@@ -1,6 +1,6 @@
-name = "o1-bhcc"
+name = "c5-nonexistence"
 version = "0.1.0"
-defaultTargets = ["O1BHCC"]
+defaultTargets = ["O1BHCC", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,11 @@ name = "O1BHCC"
 
 [[lean_lib]]
 name = "IntegrableSystems"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
