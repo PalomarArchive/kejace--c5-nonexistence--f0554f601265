@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="/web/site.css">
 <link rel="stylesheet" href="/web/home.css">
 <style>
+  h1 { text-wrap: balance; }
   .viz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0; }
   @media (max-width: 760px) { .viz-grid { grid-template-columns: 1fr; } }
   .viz-card { border: 1px solid #d8d4cc; border-radius: 6px; padding: 1rem; background: #fcfbf8; }
@@ -28,12 +29,15 @@
   .pill { font-size: 0.78rem; padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 600; }
   .pill.ok { background: #e6f4ea; color: #137333; } .pill.no { background: #fce8e6; color: #a50e0e; }
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
 <script type="module" src="/web/playground.js"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#content">Skip to content</a>
 <main id="content" class="site-main">
-<h1>Four-dimensional scalar lattice equations consistent around the five-cube</h1>
+<h1>Four-dimensional scalar lattice equations consistent around the <span style="white-space:nowrap;">five-cube</span></h1>
 <p class="author">Kristoffer Josefsson, 2026 &mdash; <em>nonexistence of essential equations</em></p>
 <p class="links">[ <a href="/paper/o1-bhcc.pdf">Paper (PDF)</a> | <a href="https://github.com/kejace/c5-nonexistence">Lean source</a> | <a href="https://github.com/kejace/c5-nonexistence/blob/main/Challenge.lean">Comparator</a> | <a href="#playground">Interactive Explorer</a> ]</p>
 <hr>
@@ -75,7 +79,7 @@ def E3Core (Q : (Vertex 4 → K) → K) (A : AdmissibleData Q) : Prop :=
 <hr>
 <section id="playground" aria-labelledby="playground-title">
 <h2 id="playground-title">Interactive Explorer: The 4-Cube Gauge Lattice &amp; Sharp Boundary Controls</h2>
-<p>Rotate the <strong>4-cube (tesseract)</strong> showing its 16 vertices colored by even/odd sublattice parity (on which the Möbius gauge group <em>G</em> = GL<sub>2</sub>(<em>K</em>) &times; GL<sub>2</sub>(<em>K</em>) acts independently) and inspect the <strong>sharp boundary controls</strong> proving no clause of <code>IsBHCCPoly</code> can be dropped.</p>
+<p>Rotate the <strong>4-cube (tesseract)</strong> showing its 16 vertices colored by even/odd sublattice parity (on which the M&ouml;bius gauge group $G = \mathrm{GL}_2(K) \times \mathrm{GL}_2(K)$ acts independently) and inspect the <strong>sharp boundary controls</strong> proving no clause of <code>IsBHCCPoly</code> can be dropped.</p>
 
 <div class="viz-grid">
   <div class="viz-card">
