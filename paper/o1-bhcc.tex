@@ -1,0 +1,2357 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Four-dimensional scalar lattice equations consistent around the five-cube: nonexistence of essential equations},
+ pdfsubject={Essential five-cube consistency for autonomous scalar four-cube equations}}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,cd}
+
+\definecolor{boxfill}{RGB}{238,242,248}
+\definecolor{boxaccent}{RGB}{224,232,244}
+\tikzset{
+  nodebox/.style={draw=black!80,line width=.75pt,fill=boxfill},
+  accentbox/.style={draw=black,line width=.9pt,fill=boxaccent},
+  openbox/.style={draw=black!75,line width=.7pt,densely dashed,fill=white},
+  box/.style={rounded corners=2pt,align=center,inner sep=3pt,font=\footnotesize}}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\K}{\mathbb K}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ECfive}{\mathrm{EC}_5}
+\newcommand{\REV}{\operatorname{REV}}
+\newcommand{\INV}{\operatorname{INV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\MA}{\operatorname{MA}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\TP}{\mathrm{TP}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pdfstringdefDisableCommands{\def\,{ }}
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+
+\title{Four-dimensional scalar lattice equations consistent around\\
+the five-cube: nonexistence of essential equations}
+\author{Kristoffer Josefsson}
+\date{9 December 2026\\ {\small commit \gitrev}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multidimensional consistency---requiring an equation on the vertices of an
+$n$-cube to extend compatibly to all faces of the $(n+1)$-cube---classifies
+integrable scalar lattice equations in dimensions two and three, yet no
+genuinely four-dimensional scalar example has ever been found; Bobenko
+explicitly posed the existence question in dimension four and above
+in~\cite[Problem~14]{BobenkoOWR}. Because affine relations and rational
+edge-potential lifts satisfy cube consistency literally, we formalize
+nontriviality for autonomous scalar polynomial equations on the sixteen
+vertices of the four-cube as \emph{essential five-cube consistency} ($\ECfive$),
+requiring absolute irreducibility, generic unique solvability at every vertex,
+five-cube consistency on an inhabited principal open set, and two essentiality
+clauses (\emph{E1-edge} and \emph{E3-core}) excluding edge-potential reductions
+and disguised linearizations.
+
+Over any algebraically closed field $\K$ of characteristic zero, we prove
+unconditionally that \emph{no} polynomial $P\in\K[X_v:v\in V_4]$ is
+essentially five-cube consistent, without assuming cube symmetry, any a priori
+degree bound, or a regular constant background. The entire proof is formally
+verified in Lean~4 using only the standard foundational axioms.
+
+The proof combines automatic multiaffinity ($d\le 16$), all-degree exclusion of
+regular constant backgrounds, Hamming-layer reduction to the split-layer
+regime, a corner-reversal duality folding the double-pole-vanishing stratum at
+infinity into the finite singular stratum, and an exhaustive elimination of all
+ten direction-reversal orbits of the singular weight-$3$ gradient support via
+four general algebraic methods: dead-slot propagation and cleared-pencil
+factorization, arbitrary-order regularity cascades with hyperplane rational
+rigidity, indeterminacy bootstraps with coordinate-field intersections, and
+multiaffine layer-degree exhaustion. The open frontier now shifts strictly
+beyond autonomous scalar four-cube equations in characteristic zero.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+\subsection{Bobenko's four-dimensional question}
+
+A local equation becomes a multidimensional discrete integrable system when
+compatible copies can be placed on all intersecting cells of a lattice. For
+scalar quad equations on the four vertices of a square, consistency around the
+three-cube produced the Adler--Bobenko--Suris classifications~\cite{ABS2003,ABS2009},
+subsequently extended to asymmetric quad systems without imposed square symmetry
+by Boll~\cite{Boll2011,Boll2012}, and established a systematic link with discrete
+differential geometry and lattice integrability~\cite{BSBook,HJNBook}. In
+dimension three, Adler, Bobenko, and Suris classified integrable equations of
+octahedron type via four-dimensional consistency~\cite{ABS2012}; for scalar
+equations relating all eight vertices of a three-cube, Tsarev and Wolf
+classified multiaffine equations under full cube symmetry~\cite{TW}, and a
+companion paper classifies autonomous multiaffine eight-vertex equations without
+symmetry assumptions over algebraically closed fields of characteristic zero,
+with the Schwarzian BKP equation as the essential nonlinearizable example.
+
+In dimension four the question is far more delicate. At the 2009 Oberwolfach
+problem session Bobenko asked: ``Are there (discrete) integrable systems in
+dimension four and higher?'' In his formulation an $n$-dimensional discrete
+system is an equation on the vertices of an $n$-cube determining the last
+vertex from the others, and it is called integrable if it ``can be consistently
+set at all $n$-dimensional faces of an $(n+1)$-dimensional cube''; ``no
+examples in dimension four and higher are known''~\cite[Problem~14]{BobenkoOWR}.
+In the closely related setting of birational cube maps, Petrera and Suris
+likewise record that ``no 4D map which would be 5D consistent is presently
+known''~\cite[Conclusions]{PetreraSuris}, while the four-simplex equation of
+Bazhanov and Stroganov~\cite{BazhanovStroganov1982}---formulated on sixteen
+spin variables attached to a four-dimensional hypercube by Maillet and
+Nijhoff~\cite{MailletNijhoff1989}---lives naturally on simplicial rather than
+cubic scalar stencils.
+
+Taken literally, Bobenko's question has trivial positive answers: the affine
+relation $b\sum_v u_v + c = 0$ ($b\ne 0$) is five-cube consistent on all data
+(Theorem~\ref{thm:symmetric}), and the multiplicative mixed difference
+$\prod_{|v|\,\mathrm{even}} u_v = \prod_{|v|\,\mathrm{odd}} u_v$ is five-cube
+consistent on the nonzero chart (Proposition~\ref{prop:mmd}). Many published
+four-dimensional lattice equations also fail genuine four-dimensionality: they
+either reduce to three-dimensional relations after passing to edge ratios or
+differences, omit vertices of the four-cube, factor as products of lower faces,
+or hold only modulo lower equations in a $\tau$-function hierarchy, as noted by
+Li, Nijhoff, Sun, and Zhang~\cite[footnote~1]{LNSZ}. In the continuum,
+Sakovich documents an analogous phenomenon under linear coordinate changes,
+termed ``true integrability in fake dimensions''~\cite{Sakovich}. Likewise,
+four-dimensional transformation diagrams whose vertices are surfaces and edges
+are Darboux transforms, such as those of Takeshita and
+Yasumoto~\cite{TakeshitaYasumoto2026}, are geometric permutability diagrams
+rather than sixteen-scalar polynomial equations.
+
+To make the question mathematically sharp, we formulate the polynomial
+predicate of \emph{essential five-cube consistency} ($\ECfive$,
+Definition~\ref{def:bhcc}) for autonomous scalar equations on the sixteen
+vertices of the four-cube $V_4=\{0,1\}^4$, giving a precise algebraic
+formulation of Bobenko's four-dimensional problem.
+
+\begin{problem}[Four-cube consistency]\label{prob:o1}
+Over a field $\K$, determine whether there exists a polynomial
+$P\in\K[X_v:v\in V_4]$ satisfying essential five-cube consistency ($\ECfive$,
+Definition~\ref{def:bhcc}), and establish its structural obstructions.
+\end{problem}
+
+Figure~\ref{fig:ladder} situates Problem~\ref{prob:o1} on the dimension ladder
+of scalar cube-consistent equations.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize},
+  rung/.style={box,text width=4.0cm,minimum height=3.65cm},
+  arr/.style={-{Stealth[length=5pt]},line width=.8pt}]
+\node[rung,nodebox] (d2) at (0,0) {\textbf{2D: quad equations}\\[2pt]
+  $4$ vertex values, consistent\\ on the three-cube\\[2pt]
+  Adler--Bobenko--Suris list\\ (H1--H3, A1--A2, Q1--Q4)\\[2pt]
+  Schwarzian KdV: one\\ common M\"obius symmetry};
+\node[rung,nodebox] (d3) at (4.7,0) {\textbf{3D: cube equations}\\[2pt]
+  $8$ vertex values, consistent\\ on the four-cube\\[2pt]
+  Complete symmetry-free\\ classification\\[2pt]
+  Schwarzian BKP: independent\\ parity M\"obius symmetries};
+\node[rung,accentbox] (d4) at (9.4,0) {\textbf{4D: four-cube equations}\\[2pt]
+  $16$ vertex values, consistent\\ on the five-cube\\[2pt]
+  Essential five-cube\\ consistency ($\ECfive$, Def.~\ref{def:bhcc})\\[2pt]
+  \textbf{Unconditional nonexistence}\\ over char-0 alg.-closed $\K$\\ (Theorem~\ref{thm:main-o1})};
+\draw[arr] (d2)--(d3);
+\draw[arr] (d3)--(d4);
+\node[box,nodebox,anchor=north,text width=13.5cm] (pub) at (4.7,-2.65)
+  {\textbf{Published four-dimensional candidates} (Section~\ref{sec:published}, all excluded in stated encodings)\\[2pt]
+  \begin{tabular}{@{}l@{\quad}l@{}}
+  eight-point $M_1'$ (Wang--Zhang--Maruno) & uses $8$ of $16$ vertices; admits edge potential\\
+  King--Schief and dual AKP stencils & $14$ points; no injective unit-cube placement\\
+  discrete DKP pair (Shinzawa) & $8$ vertices each; sum (Pfaffian pair) inconsistent\\
+  Hirota four-simplex map & map, not scalar; scalar completion obstructed
+  \end{tabular}};
+\draw[arr,densely dashed] (pub.north -| d4.south) -- node[midway,right=3pt,align=left]
+  {fail $\ECfive$} (d4.south);
+\end{tikzpicture}
+\caption{The dimension ladder for autonomous scalar equations on a single cube.
+The four-dimensional rung is Problem~\ref{prob:o1}: over any algebraically
+closed field of characteristic zero, Theorem~\ref{thm:main-o1} establishes
+unconditional nonexistence.}
+\label{fig:ladder}
+\end{figure}
+
+\subsection{Main result and proof architecture}
+
+While special families can be ruled out directly over arbitrary
+characteristic-zero or infinite fields (Section~\ref{sec:families}), an
+unconditional exclusion must handle arbitrary multiaffine degree $d\le 16$
+without assuming a regular constant solution. Two structural mechanisms
+collapse the all-degree classification over algebraically closed fields of
+characteristic zero into a single pipeline:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Corner-reversal duality for double-pole-vanishing strata:}
+  Corner reversal $Q\mapsto\REV(Q)$ (replacing each $u_v$ by $u_{\mathbf{1}-v}$)
+  maps every order-$r\ge 2$ double-pole-vanishing configuration at infinity
+  directly into the finite singular stratum (Theorem~\ref{thm:dpv-duality}).
+\item \textbf{Four general algebraic methods:}
+  Once non-singular branches are eliminated, the problem lies inside the ten
+  direction-reversal orbits of the weight-$3$ gradient support
+  $T=\supp_{W_3}(\nabla\tau)$ on the finite singular stratum, which are
+  eliminated uniformly across all degrees $d\le 16$ by dead-slot propagation
+  and cleared-pencil factorization (Method~E), regularity cascades with
+  hyperplane rational rigidity (Method~R), indeterminacy bootstraps with
+  coordinate-field intersections (Method~B), and multiaffine layer-degree
+  exhaustion (Method~L).
+\end{enumerate}
+
+\begin{theorem}[Unconditional nonexistence of essential scalar five-cube consistent equations]
+\label{thm:main-o1}
+Let $\K$ be an algebraically closed field of characteristic zero. Then no
+polynomial $P\in\K[X_v:v\in V_4]$ is essentially five-cube consistent ($\ECfive$).
+\end{theorem}
+
+Every theorem, proposition, and lemma proved in this paper has been formally
+verified in Lean~4~\cite{deMouraUllrich2021} using only the standard
+foundational axioms, with no unproved assumptions and no trusted external
+evaluation (see also~\cite{ShenGuoLiuZhi2026} for related work on certified
+polynomial reasoning in Lean~4). Below we present the mathematical architecture
+and proof mechanisms, referring readers to the accompanying formalization for
+exhaustive machine-checked case verifications.
+
+The exposition follows the logical structure of the proof.
+Sections~\ref{sec:setting}--\ref{sec:controls} formalize $\ECfive$, verify
+automatic multiaffinity ($d\le 16$) and the necessity of each clause, and
+establish three general structural theorems on causal lattice extension,
+Jacobian rank, and formal defect relations.
+Section~\ref{sec:global-reduction} carries out the global all-degree reduction
+(ruling out regular constant roots, $\Delta\ne 0$, $F\equiv 0$, and $W_0\ne 0$)
+and proves corner-reversal duality (Theorem~\ref{thm:dpv-duality}), reducing
+the problem to the ten singular weight-$3$ support orbits depicted in
+Figure~\ref{fig:architecture}. Section~\ref{sec:methods} develops the four
+general elimination methods, and Section~\ref{sec:sing} applies them to all ten
+singular orbits, beginning with the following intermediate reduction.
+
+\begin{proposition}[Reduction to four singular support orbits]
+\label{prop:four-cell-reduction}
+Over any algebraically closed field $\K$ of characteristic zero, the global
+reductions of Section~\ref{sec:global-reduction} together with the elimination
+of the six nonempty support orbits $\{0,1,2,3\}$, $\{0,2,3\}$, $\{1,2,3\}$,
+$\{0,3\}$, $\{0,2\}$, and $\{0,1\}$ (plus the subcases $G\equiv 0$ and
+$W_3=W_2=0$) in Subsection~\ref{sec:sing-direct} reduce
+Problem~\ref{prob:o1} to four remaining singular support orbits: $\{1,2\}$,
+$\{0\}$, $\{1\}$, and $W_3=0$ with nonzero weight-$2$ gradient.
+\end{proposition}
+
+Subsections~\ref{sec:sing12}--\ref{sec:singw3z} eliminate those final four
+singular orbits unconditionally, completing the proof of
+Theorem~\ref{thm:main-o1}. Section~\ref{sec:named-and-open} records direct
+exclusions of named families over general fields and settles published
+four-dimensional candidates, and Section~\ref{sec:open} outlines the open
+problems beyond autonomous scalar $\ECfive$.
+
+This paper is part of the Integrable System Atlas; companion papers describe
+the atlas, its dimension ladders, and its formal repository, classify
+autonomous multiaffine eight-vertex cube equations without imposed symmetry,
+and treat the Schwarzian BKP continuum limit and the tetrahedron
+refactorization equation.
+
+% =====================================================================
+\section{Cube equations, five-cube consistency, and essentiality}
+\label{sec:setting}
+% =====================================================================
+
+Let $V_n=\{0,1\}^n$ and let $\K$ be a field. A scalar $n$-cube equation is a
+polynomial relation $Q(u)=0$ among vertex values $u_v\in\K$, $v\in V_n$. A
+polynomial $Q\in\K[X_v:v\in V_n]$ is \emph{multiaffine} if
+$\deg_{X_v} Q\le 1$ for every $v\in V_n$. On an $(n+1)$-cube, each $n$-face
+inherits the ambient ordering of its $n$ coordinate directions, so an autonomous
+equation places the same polynomial $Q$ on every $n$-face without assuming
+invariance under coordinate permutations. We write the fifteen non-top slots
+of the four-cube as
+\[
+ (b;\ s_0,s_1,s_2,s_3;\ w_{01},w_{02},w_{03},w_{12},w_{13},w_{23};\ l_0,l_1,l_2,l_3),
+\]
+where $b=u_{0000}$ is the bottom vertex, $s_i$ has weight~$1$ (bit~$i$ equal
+to~$1$), $w_{ij}$ has weight~$2$ (bits $i,j$ equal to~$1$), $l_q$ is the
+weight-$3$ vertex missing direction $q$, and $t=u_{1111}$ is the top vertex.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  edge/.style={draw=black!70,line width=.7pt},
+  low/.style={circle,fill=black,inner sep=1.6pt},
+  high/.style={circle,draw=black,fill=white,line width=.7pt,inner sep=1.4pt}]
+% (a) four-cube
+\begin{scope}[scale=1.0]
+  \foreach \i/\x/\y in {0/0/0,1/2.5/0,2/0/2.0,3/.75/.68,
+    4/2.5/2.0,5/3.25/.68,6/.75/2.68,7/3.25/2.68} {
+    \coordinate (b\i) at (\x,\y);
+    \coordinate (c\i) at ({.9+.5*\x},{.84+.5*\y});
+  }
+  \foreach \p/\q in {0/1,0/2,0/3,1/4,1/5,2/4,2/6,3/5,3/6,4/7,5/7,6/7} {
+    \draw[edge] (b\p)--(b\q);
+    \draw[edge,densely dashed] (c\p)--(c\q);
+  }
+  \foreach \i in {0,...,7} \draw[black!40,dotted,line width=.6pt] (b\i)--(c\i);
+  \foreach \i in {0,...,7} { \node[low] at (b\i) {}; \node[high] at (c\i) {}; }
+  \node[below left=-1pt] at (b0) {$u_{0000}$};
+  \node[above right=-1pt] at (b7) {$u_{1110}$};
+  \node[above=2pt,fill=white,inner sep=1.2pt] at (c7) {$u_{1111}$};
+  \node[align=center] at (1.65,-.8) {(a) four-cube: $16$ values};
+\end{scope}
+% (b) five-cube by weight
+\begin{scope}[xshift=5.3cm,yshift=-.45cm]
+  \def\dx{.35}
+  \foreach \w/\n in {0/1,1/5,2/10,3/10,4/5,5/1} {
+    \node[anchor=east] at (-.15,.68*\w) {$\w$};
+    \foreach \m in {1,...,\n} {
+      \pgfmathsetmacro{\xx}{(\m-(\n+1)/2)*\dx+1.75}
+      \ifnum\w<4
+        \node[low] at (\xx,.68*\w) {};
+      \else
+        \node[high] at (\xx,.68*\w) {};
+      \fi
+    }
+  }
+  \node[anchor=east,font=\footnotesize] at (-.15,4.02) {weight};
+  \draw[rounded corners=3pt,black!60,line width=.6pt]
+    (-.05,-.24) rectangle (3.55,2.28);
+  \node[anchor=west,align=left,font=\footnotesize] at (3.78,1.02)
+    {initial data: $26$ values\\ $y_M$ of weight $|M|\le 3$};
+  \node[anchor=west,align=left,font=\footnotesize] at (3.78,2.68)
+    {five lower four-faces $L_m$\\ solve weight-$4$ values $z_m$};
+  \node[anchor=west,align=left,font=\footnotesize] at (3.78,3.52)
+    {five upper four-faces $\Psi_c$\\ give five candidates for $u_{11111}$};
+  \draw[-{Stealth[length=4pt]},black!70] (1.75,2.94)--(1.75,3.20);
+  \draw[-{Stealth[length=4pt]},black!70] (1.75,2.20)--(1.75,2.52);
+  \node[align=center] at (1.75,-.8) {(b) five-cube by weight};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The four-cube carrying an equation of Problem~\ref{prob:o1}
+(filled vertices have last coordinate~$0$, open vertices have last
+coordinate~$1$). (b) The $32$ vertices of the five-cube grouped by Hamming
+weight. The $26$ initial values $y_M$ ($|M|\le 3$) are free; the five lower
+four-faces determine the five weight-$4$ values $z_m$, and the five upper
+four-faces yield five candidates for the top value $u_{11111}$.}
+\label{fig:cube}
+\end{figure}
+
+\subsection{Initial data and five-cube consistency}
+
+On the five-cube $V_5$, the initial data are the $26$ vertices $y_M$ indexed by
+subsets $M\subset\{0,1,2,3,4\}$ with $|M|\le 3$. Each lower four-face
+$L_m$ ($m\in\{0,\dots,4\}$) omits coordinate~$m$ and solves for the weight-$4$
+value $z_m$ at $\{0,1,2,3,4\}\setminus\{m\}$. Each upper four-face $\Psi_c$ ($c\in\{0,\dots,4\}$)
+receives eleven direct initial coordinates $y_{d_c(v)\cup\{c\}}$ ($|v|\le 2$,
+where $d_c:\{0,1,2,3\}\to\{0,1,2,3,4\}\setminus\{c\}$ is order-preserving) and
+four lag coordinates $z_{d_c(q)}$ in slots $l_q$ ($q=0,1,2,3$), producing a
+candidate value for the top vertex $u_{11111}$.
+
+For a multiaffine polynomial $Q=A\,t+B$ ($A=\partial_t Q$, $B=Q|_{t=0}$), write
+$A_m=A(L_m)$ and $B_m=B(L_m)$ for the lower face coefficients, and let
+\[
+ \hat A_c = \Bigl(\prod_{m\ne c} A_m\Bigr)\,A(\Psi_c),\qquad
+ \hat B_c = \Bigl(\prod_{m\ne c} A_m\Bigr)\,B(\Psi_c)
+\]
+be the cleared upper slope and constant term in the $26$-variable polynomial
+ring $\K[y]$, with cleared cross polynomial
+$\operatorname{cross}_{ik}(Q)=\hat B_i\hat A_k - \hat B_k\hat A_i$.
+
+\begin{definition}[Five-cube consistency]\label{def:consistent5}
+Following Bobenko's consistency-around-the-cube principle~\cite[Problem~14]{BobenkoOWR},
+a polynomial $Q\in\K[X_v:v\in V_4]$ satisfies $\operatorname{Consistent5}(Q)$ if
+there exists a polynomial $g\in\K[y]$, not identically zero on $\K^{26}$, such
+that every initial datum $y\in\K^{26}$ with $g(y)\ne 0$ admits a unique
+completion $(z_0,\dots,z_4,u_{11111})\in\K^6$ on the remaining six vertices of
+$V_5$ satisfying all ten four-face equations.
+\end{definition}
+
+\begin{theorem}[Exact pivot criterion]\label{thm:pivot}
+Let $\K$ be an infinite field and $Q$ multiaffine. Then
+$\operatorname{Consistent5}(Q)$ holds if and only if all five lower slopes
+$A_m$ are nonzero polynomials and there exists a pivot $k\in\{0,\dots,4\}$ with
+$\hat A_k\ne 0$ and $\operatorname{cross}_{ik}(Q)=0$ for every $i$.
+\end{theorem}
+
+The nonzero-pivot clause is essential: an explicit multiaffine example has all
+crosses against pivot~$0$ equal to zero while $\hat A_0\equiv 0$, and fails
+$\operatorname{Consistent5}$ over every infinite field. When $Q$ is
+irreducible and depends on $t$, every $\hat A_c$ is automatically nonzero and
+the polynomial identity $\hat A_c\hat B_d = \hat A_d\hat B_c$ holds globally on
+$\K^{26}$ (and hence restricts to any subvariety where the lower slopes do not
+identically vanish).
+
+\subsection{Admissibility, transformations, and essential five-cube consistency}
+\label{sec:spec}
+
+\begin{definition}[Admissible data and genericity]\label{def:admissible}
+To formalize generic unique solvability at every vertex~\cite[Problem~14]{BobenkoOWR},
+an \emph{admissibility polynomial} for $Q\in\K[X_v:v\in V_4]$ at a vertex
+$v\in V_4$ is a polynomial $g_v\in\K[X_w:w\in V_4\setminus\{v\}]$, nonvanishing
+at some point, such that for every assignment $(u_w)_{w\ne v}\in\K^{15}$ with
+$g_v(u)\ne 0$, the equation $Q(u)=0$ has a unique solution $u_v\in\K$. An
+\emph{admissible family} $A=\{g_v\}_{v\in V_4}$ supplies such a polynomial at
+every vertex, with domain $D_A=\bigcap_{v\in V_4}\{g_v\ne 0\}\subset\K^{16}$. A
+domain $D\subset\K^{16}$ is \emph{generic in} the solution locus $Z=\{Q=0\}$ if
+$Z\cap D\ne\emptyset$ and every principal Zariski-open set $\{h\ne 0\}$
+($h\in\K[X_v:v\in V_4]$) meeting $Z$ also meets $Z\cap D$.
+\end{definition}
+
+The symmetry group consists of independent fractional-linear transformations
+$u_v\mapsto\mu_0(u_v)$ for $|v|$ even and $u_v\mapsto\mu_1(u_v)$ for $|v|$ odd
+(matching the symmetry ladder from Schwarzian KdV to Schwarzian
+BKP~\cite{KS2001}), applied on the Zariski-open locus where no pole of $\mu_0$
+or $\mu_1$ is hit. A \emph{potential reduction along direction $i$} consists of
+a parity-wise M\"obius transformation, rational edge functions $\phi_w$ on the
+eight edges parallel to~$i$, and an eight-variable relation $R\subset\K^8$ such
+that, on a principal open set generic in the transformed solution locus (where
+all maps are defined),
+\[
+ Q(u)=0\quad\Longleftrightarrow\quad
+ \bigl(\phi_w(u_{i=0,w},u_{i=1,w})\bigr)_{w\in V_3}\in R.
+\]
+
+\begin{definition}[Essential five-cube consistency ($\ECfive$)]\label{def:bhcc}
+We introduce two essentiality clauses to exclude lower-dimensional reductions
+and disguised linearizations: a polynomial $P\in\K[X_v:v\in V_4]$ satisfies
+\emph{E1-edge} if it admits no potential reduction along any direction, and
+\emph{E3-core} if no parity-wise M\"obius transformation turns it into a
+nondegenerate affine-linear relation $\sum_{v\in V_4} c_v u_v + c = 0$
+(all $c_v\ne 0$) on the transported admissible domain (with a pole-free point).
+Combining Bobenko's consistency and solvability requirements with these clauses,
+we say that $P$ is \emph{essentially five-cube consistent} (written
+$\ECfive(P)$) if:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt]
+\item $P$ is absolutely irreducible;
+\item there exists an admissible family $A$ whose domain $D_A$ is generic in $\{P=0\}$;
+\item $\operatorname{Consistent5}(P)$ holds;
+\item E1-edge and E3-core hold with respect to $A$.
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize},
+  clause/.style={box,draw=black,line width=.8pt,fill=black!8,text width=4.55cm,minimum height=.88cm},
+  ctrl/.style={box,draw=black!60,line width=.5pt,text width=7.2cm,align=left,minimum height=.88cm},
+  arr/.style={-{Stealth[length=5pt]},line width=.8pt}]
+\node[box,draw=black,line width=.8pt] (P) at (0,0) {polynomial $P\in\K[X_v:v\in V_4]$};
+\node[clause,below=.50cm of P] (c1) {(i) absolutely irreducible};
+\node[clause,below=.52cm of c1] (c2) {(ii) admissible family $A$ with\\ $D_A$ generic in $\{P=0\}$};
+\node[clause,below=.52cm of c2] (c3) {(iii) five-cube consistent\\ ($\operatorname{Consistent5}$)};
+\node[clause,below=.52cm of c3] (c4) {(iv) E1-edge and E3-core\\ on that domain};
+\node[box,draw=black,line width=1.1pt,below=.50cm of c4] (B) {$P$ satisfies $\ECfive$};
+\foreach \a/\b in {P/c1,c1/c2,c2/c3,c3/c4,c4/B} \draw[arr] (\a.south)--(\b.north);
+\node[ctrl,right=.90cm of c1] (x1) {rejects facet products $F\cdot G$, perfect-matching
+  products, opposite-pair survivor $u_{0000}u_{1111}$};
+\node[ctrl,right=.90cm of c2] (x2) {rejects omitted-vertex equations ($M_1'$, discrete DKP,
+  $14$-point stencils) and forces multiaffinity};
+\node[ctrl,right=.90cm of c3] (x3) {rejects symmetric quadrics with $e_2$, parity sums
+  with $a\ne 0$, three-parameter span, and Pfaffian pair};
+\node[ctrl,right=.90cm of c4] (x4) {rejects mixed difference~\eqref{eq:mmd} (edge ratios),
+  locally admissible examples, and every affine equation};
+\foreach \c/\x in {c1/x1,c2/x2,c3/x3,c4/x4}
+  \draw[black!60,densely dashed,line width=.6pt] (\c.east)--(\x.west);
+\end{tikzpicture}
+\caption{The four clauses of essential five-cube consistency ($\ECfive$) and the boundary examples or excluded
+families rejected by each clause.}
+\label{fig:spec}
+\end{figure}
+
+Several foundational consequences follow from Definition~\ref{def:bhcc}:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Automatic multiaffinity and full support:} Over any
+  algebraically closed field $\K$ of characteristic zero, every $\ECfive$
+  polynomial satisfies $\deg_{X_v} P = 1$ for all $v\in V_4$; hence \emph{every
+  $\ECfive$ polynomial is multiaffine of total degree $d\le 16$}, and
+  $P = A\,t+B$ with $A,B$ coprime in $\K[X_v:v\ne t]$. Dropping generic unique
+  solvability permits non-multiaffine cube-consistent equations already in lower
+  dimensions~\cite{KN2012}.
+\item \textbf{E1-edge implies E3-core} automatically on the irreducible
+  admissible locus over any algebraically closed field.
+\item \textbf{First-order decidability:} Over algebraically closed fields,
+  $\ECfive$ is first-order in the language of rings, though direct quantifier
+  elimination over $65{,}536$ coefficients is intractable and motivates the
+  structural proof below.
+\end{itemize}
+Because $\ECfive$ is autonomous and scalar, per-direction lattice parameters
+and multifield or multivalued variants are separate problems
+(Section~\ref{sec:open}).
+
+% =====================================================================
+\section{Boundary examples and necessary structure}\label{sec:controls}
+% =====================================================================
+
+\subsection{Boundary examples and necessity of each clause}
+
+Explicit boundary examples verify that each clause of Definition~\ref{def:bhcc}
+rejects the intended degeneracies:
+\begin{proposition}[Consistency does not give essential dimension]\label{prop:mmd}
+Over every infinite field, the multiplicative mixed difference
+\begin{equation}\label{eq:mmd}
+  \prod_{|v|\,\mathrm{even}} u_v = \prod_{|v|\,\mathrm{odd}} u_v
+\end{equation}
+is five-cube consistent and does not satisfy $\ECfive$: edge ratios
+$r_w=u_{i=1,w}/u_{i=0,w}$ yield an eight-variable potential reduction on the
+nonzero chart, violating E1-edge.
+\end{proposition}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Facet products and lifted SBKP:} Any product
+  $F(u|_{x_4=0})\cdot G(u|_{x_4=1})$ fails both irreducibility and generic
+  admissibility; dropping genericity in Definition~\ref{def:admissible} lets
+  facet products spuriously pass the remaining clauses.
+\item \textbf{Affine and locally admissible examples:} Every affine equation
+  fails $\ECfive$; Adler--Bobenko--Suris nondegeneracy~\cite{ABS2009} is
+  equivalent to absolute irreducibility plus full support, and an explicit
+  locally admissible equation fails E1-edge over every field.
+\end{itemize}
+
+\subsection{Necessary structure of a five-cube consistent equation}\label{sec:structure}
+
+Write $Q(u)=A(u')u_{1111}+B(u')$ (so $u_{1111}=-B(u')/A(u')$) and assume
+forward consistency over $\operatorname{Frac}(\K[[\varepsilon]])$. Three
+structural theorems govern any regular background of a five-cube consistent
+equation:
+
+\begin{theorem}[Causal lattice extension]\label{thm:lattice}
+If initial data are prescribed on the coordinate three-skeleton of $\N^5$,
+$Q$ is forward consistent, and the recursive construction keeps all solving
+pivots nonzero, then solving one admissible four-face per lattice point
+produces a unique field satisfying $Q=0$ on every admissible four-face of $\N^5$.
+\end{theorem}
+
+\begin{theorem}[Tangent space and Jacobian rank]\label{thm:jacobian}
+At any regular five-cube background $b\in\K^{32}$ satisfying the five lower
+faces and one upper face, every variation of the $26$ initial values extends
+uniquely to a tangent vector of all ten face equations. The tangent space has
+dimension~$26$, the $10\times 32$ face Jacobian has rank exactly~$6$, and its
+rows satisfy exactly~$4$ independent linear relations.
+\end{theorem}
+
+\begin{theorem}[Four defect relations at every order]\label{thm:defects}
+For any formal five-cube $x\in\K[[\varepsilon]]^{32}$ with regular background
+as in Theorem~\ref{thm:jacobian} whose five lower faces and one upper face
+vanish below order $N>0$, the four background row relations annihilate the
+order-$N$ coefficients of the ten face residuals.
+\end{theorem}
+
+\begin{remark}[Exact sequence at a regular five-cube background]
+Let $F:\K^{32}\to\K^{10}$ be the map of ten four-face equations with solution
+variety $\mathcal{M}=\{F=0\}$, and let $R_b:\K^{10}\to\K^4$ encode the four
+independent background row relations of Theorem~\ref{thm:jacobian}. Then
+Theorems~\ref{thm:jacobian} and~\ref{thm:defects} assemble into the exact
+sequence
+\[
+  0 \longrightarrow T_b\mathcal{M} \longrightarrow \K^{32}
+    \xrightarrow{\;dF_b\;} \K^{10}
+    \xrightarrow{\;R_b\;} \K^4 \longrightarrow 0,
+\]
+in which the four defect relations cut out $\ker R_b = \operatorname{im}(dF_b)$,
+annihilating the order-$N$ face residuals at every formal order~$N>0$.
+\end{remark}
+
+% =====================================================================
+\section{All-degree reduction (\texorpdfstring{$d\le 16$}{d <= 16}) and corner-reversal duality}
+\label{sec:global-reduction}
+% =====================================================================
+
+From this point through Section~\ref{sec:sing}, let $\K$ be an algebraically
+closed field of characteristic zero, and let $P\in\K[X_v:v\in V_4]$ satisfy
+$\ECfive$. By Section~\ref{sec:spec}, $P$ is automatically multiaffine of full
+support ($d\le 16$), irreducible, five-cube consistent, and E1-essential.
+
+\subsection{All-degree exclusion of regular constant backgrounds}\label{sec:constbg}
+
+A \emph{regular constant root} of $P$ is a scalar $c\in\K$ such that
+$P(c,\dots,c)=0$ and $\partial_t P(c,\dots,c)\ne 0$. At any such root, the
+first-jet consistency equations force the gradient to be a Segre tensor
+$\partial_v P(c,\dots,c) = g_{\mathrm{top}}\prod_{i:\,v_i=0} r_i$ for a
+vector $r\in\K^4$.
+
+\begin{theorem}[No regular constant root in any degree]\label{thm:constbg}
+No $\ECfive$ polynomial $P$ of any degree $d\le 16$ admits a regular constant
+root.
+\end{theorem}
+
+The proof exhausts $r\in\K^4$ across three strata in all degrees $d\le 16$:
+(1)~the \emph{zero-gradient boundary}, where irreducibility, full support, and
+five-cube consistency force $r\in(\K^\times)^4$;
+(2)~all $16$ \emph{sign corners} $r\in\{\pm 1\}^4$ (including the alternating
+corner), where consistent survivors lie in the one-parameter M\"obius group
+family and violate E1-edge; and
+(3)~the entire \emph{open Segre $4$-torus} $(\K^\times)^4\setminus\{\pm 1\}^4$.
+
+\subsection{Hamming-layer decomposition and Branch~I (\texorpdfstring{$\Delta\ne 0$}{Delta != 0})}
+
+Restrict $P$ to the five-variable Hamming-layer profile $(Lx)_v = x_{|v|}$.
+Because $P$ is multiaffine of arbitrary degree $d\le 16$, its layer polynomial
+has exact bilinear endpoint decomposition
+\begin{equation}\label{eq:alldeg-layer}
+ F(x_0,x_1,x_2,x_3,x_4) := P(Lx)
+  = \alpha(x_1,x_2,x_3)\,x_0x_4 + \beta(x_1,x_2,x_3)\,x_0
+    + \gamma(x_1,x_2,x_3)\,x_4 + \delta(x_1,x_2,x_3),
+\end{equation}
+with all-degree endpoint discriminant $\Delta := \alpha\delta - \beta\gamma\in\K[x_1,x_2,x_3]$.
+Write $A_{\mathrm{lay}}(x_0,x_1,x_2,x_3)=\alpha x_0+\gamma$ and
+$B_{\mathrm{lay}}=\beta x_0+\delta$.
+
+\begin{theorem}[Branch~I exclusion: $\Delta\ne 0$]\label{thm:branch1}
+No $\ECfive$ polynomial $P$ of any degree $d\le 16$ satisfies $\Delta\ne 0$.
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+When $\Delta\ne 0$, the layer recurrence $x_4 = -(\beta x_0+\delta)/(\alpha x_0+\gamma)$
+is dominant and produces a consecutive layered pair normalized by a six-level
+affine gauge to a projective Segre pair $(P_{\mathrm{lo}},P_{\mathrm{up}})$
+with common Segre gradient $r\in(\K^\times)^4$, $r_3=1$, preserving
+irreducibility, full support, multiaffinity, and E1-edge. The projective
+$3$-torus $(\K^\times)^3\setminus\{\pm 1\}^3$ and all $7$ mixed sign corners
+$\{\pm 1\}^3\setminus\{(1,1,1)\}$ are eliminated first, followed by the unique
+diagonal corner $r=(1,1,1,1)$.
+\end{proof}
+
+\subsection{Branch~II (\texorpdfstring{$\Delta=0$}{Delta = 0}): vanishing layer, split normal form, and World~I}
+
+With $\Delta=0$, the layer polynomial $F$ splits cleanly into two cases:
+
+\paragraph{Subcase II.1: Vanishing layer ($F\equiv 0$).}
+Stratifying the vanishing orders of $A_{\mathrm{lay}}$ and $B_{\mathrm{lay}}$
+under corner reversal $\REV$ and common inversion $\INV$
+(Definition~\ref{def:sing-dpv}) rules out every asymmetric and proportional
+order configuration, reducing $F\equiv 0$ to simultaneous vanishing of the
+top-layer coefficients of $A$ and $B$; high-order Taylor analysis and
+dead-slot propagation (Theorem~\ref{thm:method-e1}) then eliminate every
+remaining configuration.
+
+\paragraph{Subcases II.2--II.3: Nonzero split layer ($F\not\equiv 0$) and World~I.}
+Using common translation, common inversion $\INV(P)$, and corner reversal
+$\REV(P)$ (Definition~\ref{def:sing-dpv}), every nonzero-layer Branch~II
+polynomial normalizes to an $\ECfive$ polynomial $Q$ with $\alpha\ne 0$ and
+$\Delta=0$. The layer solve is then independent of $x_0$:
+\[
+ \varphi(x_1,x_2,x_3) := -\frac{\beta(x_1,x_2,x_3)}{\alpha(x_1,x_2,x_3)},
+ \qquad
+ \text{with } \Delta=\alpha\delta-\beta\gamma=0.
+\]
+Pole collapse (vanishing of the cleared leading coefficient on the upper layer)
+is either eliminated by a parity-wise M\"obius transformation or folded into
+the singular shifted-product locus where $A(Y_0)=B(Y_0)=0$ at the upper layered
+point
+$Y_0=(x_1;x_2\cdot\mathbf{1};x_3\cdot\mathbf{1};\varphi(x_1,x_2,x_3)\cdot\mathbf{1})$.
+Every three-dimensional facet collapse (in which the equation reduces trivially
+on a three-cube facet) is unconditionally excluded.
+
+Define the weight-$1$ layer Wronskian
+$W_0(Q) = \alpha\,\partial_{x_1}\beta - \beta\,\partial_{x_1}\alpha$.
+A sharp duality identity proves $W_0(\REV Q)=0 \iff W_0(Q)=0$, partitioning all
+nonzero-layer Branch~II candidates into two $\REV$-self-dual regimes:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{World~I ($W_0(Q)\ne 0$):} Unconditionally eliminated in all
+  degrees $d\le 16$ via the one-step jet rank cascade
+  ($\rank\ge 2 \to \rank 1 \to \rank 0$).
+\item \textbf{World~II ($W_0(Q)=W_0(\REV Q)=0$):} Here $\varphi=\varphi(x_2,x_3)$
+  is independent of $x_1$. Writing the normalized lower layered gradient of
+  $\tau=-B/A$ at a generic layered point $x_0$ as
+  $\nu=(\nu_b;\mathbf{c};\mathbf{a};\mathbf{g}):=d\tau(x_0)$ (with weight-$1$
+  components $\mathbf{c}=(c_0,c_1,c_2,c_3)$), one obtains $\nu_b=0$ and
+  $\sum_{i=0}^3 c_i=0$.
+\end{itemize}
+
+\subsection{Degenerate split-layer regime (World~II) and corner-reversal duality}
+\label{sec:dpv-bridge}
+
+Within World~II, every non-singular configuration---regular or reversed poles,
+pole lines, and proportional-bottom strata---is eliminated directly or reduced
+to the finite singular stratum. Only the two degenerate strata introduced below
+remain.
+
+\begin{definition}[Corner reversal, finite singular stratum, and double-pole-vanishing strata]
+\label{def:sing-dpv}
+We introduce the following involution and degenerate World~II strata for the
+all-degree classification:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt]
+\item \emph{Corner reversal and common inversion:} For $Q\in\K[X_v:v\in V_4]$,
+  the \emph{corner reversal} $\REV(Q)$ is obtained by reversing the four-cube
+  diagonal, replacing each variable $X_v$ by $X_{\mathbf{1}-v}$
+  ($\mathbf{1}=(1,1,1,1)$). The \emph{common inversion} $\INV(Q)$ is the
+  cleared numerator obtained by substituting $X_v\mapsto X_v^{-1}$ at every
+  vertex $v\in V_4$.
+\item \emph{Finite singular stratum ($\mathrm{Sing}$):} A polynomial
+  $Q=A\,t+B$ belongs to $\mathrm{Sing}$ if it satisfies $\ECfive$, lies in
+  split-layer normal form ($\alpha\ne 0$, $\Delta=0$) and World~II
+  ($W_0(Q)=W_0(\REV Q)=0$), its upper layered point
+  $Y_0=(x_1;x_2\mathbf{1};x_3\mathbf{1};\varphi(x_2,x_3)\mathbf{1})$ lies in
+  the indeterminacy locus $I=\{A=B=0\}$ with vanishing cleared upper leading
+  coefficient, and all $2\times 2$ minors of the bottom and weight-$2$ layered
+  gradients of $A$ and $B$ vanish at generic pole triples $(x_1,x_2,x_3)$
+  (evaluated at the layered pole $x_0=-\gamma/\alpha$ where
+  $A_{\mathrm{lay}}=B_{\mathrm{lay}}=0$).
+\item \emph{Double-pole-vanishing strata ($\mathrm{DPV}_r$, $r\ge 1$):} A
+  World~II polynomial $Q$ belongs to $\mathrm{DPV}_r$ if it exhibits a
+  double-pole indeterminacy configuration at infinity along the layered locus
+  (both $Q$ and $\REV Q$ have vanishing cleared upper leading coefficient)
+  whose corner reversal $\REV Q$ has minimal bottom-top vanishing order
+  $r\ge 1$ along generic layered pole triples.
+\end{enumerate}
+\end{definition}
+
+Within $\mathrm{DPV}_r$, the full-$W_3$ and order-$r=1$ sub-strata (as well as
+the supports $\{0,2,3\}$ and $\{0,3\}$) are already ruled out directly, leaving
+six strict partial-$W_3$ configurations with order $r\ge 2$. Corner-reversal
+duality folds this entire residual stratum into $\mathrm{Sing}$ in a single
+step.
+
+\begin{theorem}[Corner-reversal duality: $\mathrm{DPV}_{r\ge 2}\subset\mathrm{Sing}$]
+\label{thm:dpv-duality}
+If $Q\in\K[X_v:v\in V_4]$ belongs to the double-pole-vanishing stratum
+$\mathrm{DPV}_r$ with minimal bottom-top order $r\ge 2$, then its corner
+reversal $\REV Q$ belongs to the finite singular stratum $\mathrm{Sing}$.
+\end{theorem}
+
+\begin{proof}
+Every defining condition of $\mathrm{Sing}$ except the vanishing of the
+$2\times 2$ bottom/weight-$2$ layered gradient minors on generic pole triples
+is transported directly from $\mathrm{DPV}_r$ on $Q$ to $\REV Q$ by
+corner-reversal equivariance and the involution $\REV(\REV Q)=Q$. The remaining
+minor condition follows from the order-$r\ge 2$ vanishing bound, which forces
+all weight-$2$ layered gradient minors against the bottom vertex to vanish on
+generic pole triples. Consequently, every residual order-$r\ge 2$
+double-pole-vanishing support ($\{1,2,3\}$, $\{0,2\}$, $\{1,2\}$, $\{0,1\}$,
+$\{0\}$, $\{1\}$) follows immediately from the corresponding finite singular
+exclusion in Section~\ref{sec:sing}.
+\end{proof}
+
+Figure~\ref{fig:architecture} depicts the resulting unified reduction from
+$\ECfive$ to the ten singular weight-$3$ support orbits.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize},
+  nd/.style={box,text width=3.15cm,minimum height=1.65cm},
+  nd3/.style={box,text width=3.15cm,minimum height=1.35cm},
+  wide/.style={box,text width=4.65cm,minimum height=1.18cm},
+  wide5/.style={box,text width=4.65cm,minimum height=1.32cm},
+  arr/.style={-{Stealth[length=4.5pt]},line width=.75pt}]
+\node[box,accentbox,text width=7.6cm,minimum height=.90cm] (root) at (0,0)
+  {$\ECfive(P)$ over an algebraically closed char-$0$ field $\K$\\
+   $\implies$ multiaffine, full support ($d\le 16$)};
+
+\node[nd,nodebox] (cb)  at (-5.4,-2.10) {Regular constant root\\ boundary, corners,\\ $4$-torus\\ \emph{Eliminated} (Thm.~\ref{thm:constbg})};
+\node[nd,nodebox] (b1)  at (-1.8,-2.10) {Branch~I ($\Delta\ne 0$)\\ $3$-torus, mixed\\ \& diagonal\\ \emph{Eliminated} (Thm.~\ref{thm:branch1})};
+\node[nd,nodebox] (lvl) at ( 1.8,-2.10) {Branch~II ($F\equiv 0$)\\ order strata\\ \& dead slots\\ \emph{Eliminated}};
+\node[nd,nodebox] (b2)  at ( 5.4,-2.10) {Branch~II\\ ($\Delta=0$, $F\not\equiv 0$)\\ split layer $\alpha\ne 0$};
+
+\coordinate (rdrop) at ($(root.south)!0.5!(root.south |- cb.north)$);
+\foreach \x in {cb,b1,lvl,b2}
+  \draw[arr] (root.south) -- (rdrop) -| (\x.north);
+
+\node[nd3,nodebox] (w1) at ( 1.8,-4.35) {World~I ($W_0\ne 0$)\\ one-step jet rank cascade\\ \emph{Eliminated}};
+\node[nd3,nodebox] (w2) at ( 5.4,-4.35) {World~II ($W_0=0$)\\ non-singular\\ strata excluded};
+
+\coordinate (b2drop) at ($(b2.south)!0.5!(b2.south |- w2.north)$);
+\draw[arr] (b2.south) -- (b2drop) -| (w1.north);
+\draw[arr] (b2.south) -- (w2.north);
+
+\node[wide,nodebox] (dpv)  at (-1.75,-6.40) {$\mathrm{DPV}_{r\ge 2}$: all $6$ residual\\
+  double-pole-vanishing cases};
+\node[wide,nodebox] (sing) at ( 5.40,-6.40) {Finite singular stratum ($\mathrm{Sing}$):\\
+  $10$ $W_3$-support orbits\\ (plus $G\equiv 0$)};
+
+\coordinate (w2drop) at ($(w2.south)!0.5!(w2.south |- sing.north)$);
+\draw[arr] (w2.south) -- (w2drop) -| (dpv.north);
+\draw[arr] (w2.south) -- (sing.north);
+\draw[arr,line width=.9pt] (dpv.east) -- node[above=2pt,align=center,font=\scriptsize]
+  {$\REV$\\[-1pt](Thm.~\ref{thm:dpv-duality})} (sing.west);
+
+\node[wide5,nodebox] (sK) at (-1.75,-8.55) {Six orbits ($|T|\ge 3$, $\{0,3\}$, $\{0,2\}$, $\{0,1\}$),\\
+  $G\equiv 0$, $W_3=W_2=0$\\
+  \textbf{Eliminated} (Prop.~\ref{prop:four-cell-reduction})};
+\node[wide5,accentbox] (sP) at ( 5.40,-8.55) {Final $4$ orbits: $\{1,2\}$, $\{0\}$, $\{1\}$,\\
+  and $W_3=0$ (nonzero $W_2$)\\
+  \textbf{Eliminated} (Thm.~\ref{thm:main-o1})};
+
+\coordinate (sdrop) at ($(sing.south)!0.5!(sing.south |- sP.north)$);
+\draw[arr] (sing.south) -- (sdrop) -| (sK.north);
+\draw[arr] (sing.south) -- (sP.north);
+\end{tikzpicture}
+\caption{Unified all-degree ($d\le 16$) proof architecture for
+Problem~\ref{prob:o1}, culminating in Theorem~\ref{thm:main-o1}.}
+\label{fig:architecture}
+\end{figure}
+
+% =====================================================================
+\section{Four general elimination methods}\label{sec:methods}
+% =====================================================================
+
+Throughout this section $Q=A\,t+B$ is multiaffine, irreducible, of full
+support, and five-cube consistent, with $\tau=-B/A$, indeterminacy locus
+$I=\{A=B=0\}\subset\K^{15}$ ($\dim I\le 13$), and face maps $L_m,\Psi_c$. At a
+layered datum $y_0$ with lower profile $x_0$, $A(x_0)\ne 0$, and upper image
+$Y_0=\Psi_c(y_0)\in I$, the differential $J_c=d\Psi_c(y_0):\K^{26}\to\K^{15}$
+depends only on $\nu=(0;\mathbf{c};\mathbf{a};\mathbf{g})=d\tau(x_0)$; face $c$
+is \emph{onto} at $y_0$ if $\rank J_c=15$, and $\Dom=\{c:\rank J_c=15\}$.
+
+\subsection{Method E: Dead-slot propagation (E1) and cleared-pencil factorization (E2)}
+\label{sec:method-e}
+
+\paragraph{Method E1 (Dead-slot propagation on $S_1$).}
+On the eleven-dimensional collapse locus
+$S_1=\{s_1=s_2=s_3,\ w_{12}=w_{13}=w_{23}\}\subset\K^{15}$, a slot $v$ is
+\emph{dead} on a family if its Wronskian $W_v = (\partial_v A) B - A (\partial_v B)$
+vanishes identically there.
+
+\begin{theorem}[Dead-slot propagation on $S_1$]\label{thm:method-e1}
+For every irreducible, full-support, multiaffine, five-cube consistent
+polynomial $Q$ over an infinite field, if $l_0$ is dead on $S_1$, then all
+eight slots $b,s_0,w_{01},w_{02},w_{03},l_1,l_2,l_3$ are dead on $S_1$.
+\end{theorem}
+
+Theorem~\ref{thm:method-e1} drives both the vanishing-layer closure
+(Section~\ref{sec:global-reduction}) and the singular $\{1\}$ orbit
+(Subsection~\ref{sec:sing1}).
+
+\paragraph{Method E2 (Cleared-pencil UFD factorization, unit transfer, and adjacent-swap links).}
+In the UFD $\K[y]$, $\hat A_c\hat B_d=\hat A_d\hat B_c$ ($\hat A_0\ne 0$)
+yields the global reduced top fraction $\Phi_{\mathrm{top}}=N/D$
+($\gcd(N,D)=1$, $D\ne 0$) and common factors $G_c\in\K[y]$ with
+\begin{equation}\label{eq:ufd-factor}
+ \hat A_c = G_c\,D,\qquad \hat B_c = -G_c\,N\qquad (c=0,\dots,4).
+\end{equation}
+Let $Z=\{N=D=0\}\subset\K^{26}$ be the global indeterminacy locus.
+
+\begin{theorem}[Unit transfer (Theorem~U) and adjacent-swap links (Theorem~S)]
+\label{thm:method-e2}
+Let $y_0$ be a regular layered datum with $Y_0=\Psi_c(y_0)\in I$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
+\item \emph{Unit transfer (Theorem~U):} If face $c_0$ is onto at $y_0$, then
+  $G_{c_0}(y_0)\ne 0$. Consequently, for every nonzero pencil member
+  $F=\alpha A+\beta B$ with lowest homogeneous Taylor form $P_F$ of order
+  $r_F\ge 1$ at $Y_0$, every face $d\in\{0,\dots,4\}$ satisfies
+  \begin{equation}\label{eq:unit-transfer}
+    P_F\circ J_d = e_d\,(P_F\circ J_{c_0}),\qquad
+    e_d := \frac{G_d(y_0)}{G_{c_0}(y_0)}\in\K
+  \end{equation}
+  with the \emph{same} scalar $e_d$ independent of $(\alpha,\beta)$. Face $d$
+  is \emph{usable} ($P_F\circ J_d\not\equiv 0$ for all $F$) iff $e_d\ne 0$.
+\item \emph{Adjacent-swap dichotomy (Theorem~S):} Let $\Delta_{c,c+1}\subset\K^{26}$
+  ($\dim=19$; abbreviated $\Delta_{01}$, $\Delta_{12}$, $\Delta_{23}$,
+  $\Delta_{34}$ for the four adjacent pairs) be the fixed locus of swapping
+  directions $c$ and $c+1$. On $\Delta_{c,c+1}$, $\Psi_c=\Psi_{c+1}$ and
+  $(G_c-G_{c+1})D=(G_c-G_{c+1})N=0$. Since $\K[\Delta_{c,c+1}]$ is a domain,
+  either \emph{transfer link} holds ($G_c=G_{c+1}$ on $\Delta_{c,c+1}$, hence
+  $e_c=e_{c+1}$, in which case \emph{faces $c$ and $c+1$ are linked}), or
+  \emph{swap collapse} occurs ($\Delta_{c,c+1}\subset Z$, i.e., $N=D=0$
+  identically on $\Delta_{c,c+1}$, forcing $\Psi_d(\Delta_{c,c+1})\subset I$
+  for every $d\in\{0,\dots,4\}$).
+\item \emph{First-order link criteria (L1--L3):} Swap collapse
+  $\Delta_{c,c+1}\subset Z$ is impossible (so faces $c$ and $c+1$ are linked)
+  whenever any of the following holds:
+  \textup{(L1)} $\rank(J_c|_{T\Delta_{c,c+1}})\ge 14>\dim I$;
+  \textup{(L2)} a helper face $d\notin\{c,c+1\}$ maps $\Delta_{c,c+1}$
+  dominantly onto the $11$-dimensional direction-symmetry locus $\Sigma_{jk}$
+  (where $A|_{\Sigma_{jk}}\not\equiv 0$ since $A(x_0)\ne 0$, so
+  $\dim(\Sigma_{jk}\cap I)\le 10$); or
+  \textup{(L3)} the restricted differential $J_d|_{T\Delta_{c,c+1}}$ into
+  $T\Sigma_{jk}$ has rank at least~$11$ (violating $\dim(\Sigma_{jk}\cap I)\le 10$).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{@{}c@{}}
+\begin{tikzcd}[column sep=4.2em, row sep=2.5em]
+  \Delta_{c,c+1} \arrow[r, hook, dashed] \arrow[d, "\Psi_d"']
+    & U \setminus Z
+      \arrow[r, shift left=0.85ex, dashed, "\Psi_c"]
+      \arrow[r, shift right=0.85ex, dashed, "\Psi_{c+1}"']
+      \arrow[rr, bend left=30, "{\Phi_{\mathrm{top}}=[N:D]}"]
+    & \K^{15} \setminus I \arrow[r, "{\tau=[-B:A]}"'] \arrow[d, hook]
+    & \mathbb{P}^1 \\
+  \Sigma_{jk} \arrow[rr, hook]
+    & & \K^{15} &
+\end{tikzcd} \\[6pt]
+{\footnotesize (a) Geometric cocone, adjacent-swap equalizer $\Delta_{c,c+1}$, and helper map $\Psi_d$ ($d\notin\{c,c+1\}$)} \\[12pt]
+\begin{tikzcd}[column sep=5.0em]
+  \mathcal{O}_{\K^{15},Y_0} \arrow[r, "\text{completion}", "\text{flat}"']
+    & \widehat{\mathcal{O}}_{\K^{15},Y_0}
+      \arrow[r, "\Psi_{c_0}^*", "\text{faithfully flat}"']
+    & \widehat{\mathcal{O}}_{\K^{26},y_0}
+    & \widehat{\mathcal{O}}_{\K^{15},Y_0} \arrow[l, "\Psi_d^*"']
+\end{tikzcd} \\[4pt]
+{\footnotesize (b) Local-ring flat pullback for Theorem~U (unit transfer at an onto face $c_0$)}
+\end{tabular}
+\caption{Geometric and local-algebraic structure of Method~E2
+(Theorem~\ref{thm:method-e2}). Here $U=\{\prod_m A_m\ne 0\}\subset\K^{26}$ is
+the open locus where all five upper faces $\Psi_0,\dots,\Psi_4$ are regular;
+dashed arrows in~\textup{(a)} are defined away from $Z$ and the excess
+divisors $V(G_c)$. Under swap collapse ($\Delta_{c,c+1}\subset Z$),
+the helper map forces $\Psi_d(\Delta_{c,c+1})\subset\Sigma_{jk}\cap I$.}
+\label{fig:method-e2}
+\end{figure}
+
+\begin{proof}
+Set $\Lambda_c := \prod_{m\ne c} A_m\in\K[y]$ ($c\in\{0,\dots,4\}$) and let
+$U:=\{\prod_{m=0}^4 A_m\ne 0\}\subset\K^{26}$ be the open locus on which all
+five lower slopes are nonzero. On $U$, every upper face morphism
+$\Psi_c:U\to\K^{15}$ is regular, and combining the cleared-face definitions
+with the UFD factorization~\eqref{eq:ufd-factor} yields
+\begin{equation}\label{eq:cleared-ufd}
+  \hat A_c = \Lambda_c\,(A\circ\Psi_c) = G_c\,D,
+  \qquad
+  \hat B_c = \Lambda_c\,(B\circ\Psi_c) = -G_c\,N
+  \qquad (c=0,\dots,4).
+\end{equation}
+At the layered datum $y_0$, every lower face evaluates to $L_m(y_0)=x_0$, so
+$\Lambda_c(y_0)=A(x_0)^4\ne 0$ for all~$c$; in particular $y_0\in U$.
+
+Geometrically, the identities~\eqref{eq:cleared-ufd} give the scheme-theoretic
+pullback decomposition
+\[
+  \Psi_c^{-1}(I)\cap U = \bigl(V(G_c)\cup Z\bigr)\cap U.
+\]
+The base locus $I=\{A=B=0\}\subset\K^{15}$ has codimension~$2$, whereas
+$V(G_c)=\{G_c=0\}\subset\K^{26}$ is an \emph{excess divisorial component}
+(codimension~$1$) produced when pulling back a codimension-$2$ locus along a
+face map $\Psi_c$ that fails to be smooth. Smoothness at an onto face $c_0$
+preserves depth~$2$ and therefore kills the excess divisor $V(G_{c_0})$
+at~$y_0$ (Figure~\ref{fig:method-e2}).
+
+\paragraph{Part~\textup{(a)}: Unit transfer (Theorem~U).}
+Because $A,B\in\K[X_v:v\ne t]$ are coprime polynomials vanishing at
+$Y_0=\Psi_{c_0}(y_0)\in I$, they remain coprime non-units in the local UFD
+$\mathcal{O}_{\K^{15},Y_0}$: an irreducible common divisor would generate a
+height-$1$ prime contracting to a principal height-$1$ prime of
+$\K[X_v:v\ne t]$ dividing both $A$ and~$B$. Hence $(A,B)$ is a regular sequence
+of length~$2$ in $\mathcal{O}_{\K^{15},Y_0}$.
+
+Because face $c_0$ is onto at $y_0$, its differential
+$J_{c_0}=d\Psi_{c_0}(y_0):\K^{26}\to\K^{15}$ is surjective, so $\Psi_{c_0}$ is
+smooth at~$y_0$. By the formal inverse function theorem, the induced pullback
+$\Psi_{c_0}^*:\widehat{\mathcal{O}}_{\K^{15},Y_0}\to\widehat{\mathcal{O}}_{\K^{26},y_0}$
+identifies $\widehat{\mathcal{O}}_{\K^{26},y_0}$ with a formal power series
+ring in $11$ indeterminates over $\widehat{\mathcal{O}}_{\K^{15},Y_0}$. Since
+both completion $\mathcal{O}_{\K^{15},Y_0}\to\widehat{\mathcal{O}}_{\K^{15},Y_0}$
+and $\Psi_{c_0}^*$ are faithfully flat (Figure~\ref{fig:method-e2}\textup{(b)}),
+their composite is flat and transports $(A,B)$ to a length-$2$ regular sequence
+$(A\circ\Psi_{c_0},\,B\circ\Psi_{c_0})$ in the integral domain
+$\widehat{\mathcal{O}}_{\K^{26},y_0}$.
+
+In any integral domain, a common divisor $h$ of a length-$2$ regular sequence
+$(f,g)$ must be a unit:
+\begin{align*}
+  f = h u,\; g = h v
+  &\implies g u = f v \in (f)
+   \implies u = f w = h u w \quad\text{for some } w, \\
+  &\implies h w = 1 \quad\text{(cancelling } u\ne 0\text{ in the domain).}
+\end{align*}
+In $\widehat{\mathcal{O}}_{\K^{26},y_0}$, the clearing factor satisfies
+$\Lambda_{c_0}(y_0)=A(x_0)^4\ne 0$ and is therefore a unit. By~\eqref{eq:cleared-ufd},
+$G_{c_0}$ divides both $A\circ\Psi_{c_0}$ and $B\circ\Psi_{c_0}$ in
+$\widehat{\mathcal{O}}_{\K^{26},y_0}$, so $G_{c_0}$ is a unit there, i.e.,
+$G_{c_0}(y_0)\ne 0$.
+
+Now let $F=\alpha A+\beta B$ be any nonzero pencil member, with $F(Y_0)=0$ and
+lowest homogeneous Taylor form $P_F$ of order $r_F\ge 1$ at~$Y_0$. Combining
+\eqref{eq:cleared-ufd} for an arbitrary face $d$ and the onto face $c_0$
+eliminates the common factor $\alpha D-\beta N$:
+\[
+  \alpha\hat A_d + \beta\hat B_d = G_d(\alpha D - \beta N)
+  \implies
+  (\alpha\hat A_d + \beta\hat B_d)\,G_{c_0}
+  = (\alpha\hat A_{c_0} + \beta\hat B_{c_0})\,G_d
+\]
+in $\K[y]$. Expanding this polynomial identity along the formal path
+$y(\varepsilon)=y_0+\varepsilon\eta$ in $\K[\eta][[\varepsilon]]$ gives
+\[
+  \Lambda_d\bigl(y(\varepsilon)\bigr)\,F\bigl(\Psi_d(y(\varepsilon))\bigr)\,G_{c_0}\bigl(y(\varepsilon)\bigr)
+  = \Lambda_{c_0}\bigl(y(\varepsilon)\bigr)\,F\bigl(\Psi_{c_0}(y(\varepsilon))\bigr)\,G_d\bigl(y(\varepsilon)\bigr).
+\]
+Because $\Psi_d(y(\varepsilon))=Y_0+\varepsilon J_d\eta+O(\varepsilon^2)$, the
+leading terms of the three factors for face $d$ (and analogously for~$c_0$) are
+\begin{align*}
+  \Lambda_d\bigl(y(\varepsilon)\bigr) &= A(x_0)^4 + O(\varepsilon), \\
+  F\bigl(\Psi_d(y(\varepsilon))\bigr) &= \varepsilon^{r_F} P_F(J_d\eta) + O(\varepsilon^{r_F+1}), \\
+  G_d\bigl(y(\varepsilon)\bigr) &= G_d(y_0) + O(\varepsilon).
+\end{align*}
+Equating coefficients of $\varepsilon^{r_F}$ on both sides yields
+\[
+  A(x_0)^4\,G_{c_0}(y_0)\,(P_F\circ J_d)
+  = A(x_0)^4\,G_d(y_0)\,(P_F\circ J_{c_0}).
+\]
+Dividing by the nonzero scalar $A(x_0)^4 G_{c_0}(y_0)$ establishes
+\eqref{eq:unit-transfer} with $e_d := G_d(y_0)/G_{c_0}(y_0)$ manifestly
+independent of $(\alpha,\beta)$. Since $J_{c_0}$ is surjective over the
+infinite field $\K$, $P_F\not\equiv 0$ implies $P_F\circ J_{c_0}\not\equiv 0$,
+and hence $P_F\circ J_d\not\equiv 0$ if and only if $e_d\ne 0$.
+
+\paragraph{Part~\textup{(b)}: Adjacent-swap dichotomy (Theorem~S).}
+Let $\sigma$ be the involution swapping the adjacent directions $c$ and $c+1$
+in $\{0,1,2,3,4\}$. Its fixed locus $\Delta_{c,c+1}\subset\K^{26}$ is a
+$19$-dimensional linear subspace (consisting of $12$ fixed vertices and $7$
+swapped pairs of weight $\le 3$), so its coordinate ring $\K[\Delta_{c,c+1}]$
+is an integral domain.
+
+Because $c$ and $c+1$ are adjacent, the order-preserving face embeddings
+$d_c,d_{c+1}:\{0,1,2,3\}\to\{0,1,2,3,4\}$ satisfy
+\[
+  \sigma\circ d_c = d_{c+1},
+  \qquad
+  \sigma\bigl(d_c(v)\cup\{c\}\bigr) = d_{c+1}(v)\cup\{c+1\}
+  \qquad (v\in V_4).
+\]
+On $\Delta_{c,c+1}$, the lower faces $L_c$ and $L_{c+1}$ therefore receive
+identical inputs, giving $A_c=A_{c+1}$, $B_c=B_{c+1}$, $z_c=z_{c+1}$, and
+$\Lambda_c=\Lambda_{c+1}$. Likewise, every direct slot $y_{d_c(v)\cup\{c\}}$
+and every lag slot $z_{d_c(q)}$ (since $d_c(q)=d_{c+1}(q)$ for $q\ne c$, while
+$d_c(c)=c+1$ and $d_{c+1}(c)=c$) of $\Psi_c$ matches the corresponding slot of
+$\Psi_{c+1}$, \emph{without} assuming any symmetry of~$Q$. Thus
+$\Psi_c=\Psi_{c+1}$, $\hat A_c=\hat A_{c+1}$, and $\hat B_c=\hat B_{c+1}$ on
+$\Delta_{c,c+1}$.
+
+Substituting~\eqref{eq:cleared-ufd} into $\hat A_c=\hat A_{c+1}$ and
+$\hat B_c=\hat B_{c+1}$ yields
+\[
+  (G_c - G_{c+1})\,D = 0,
+  \qquad
+  (G_c - G_{c+1})\,N = 0
+  \qquad\text{in }\K[\Delta_{c,c+1}].
+\]
+Since $\K[\Delta_{c,c+1}]$ is a domain, one of two alternatives must hold:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Transfer link:} $G_c=G_{c+1}$ identically on $\Delta_{c,c+1}$
+  (faces $c$ and $c+1$ are linked). Because the layered datum $y_0$ is
+  symmetric across all five directions, $y_0\in\Delta_{c,c+1}$, so
+  $G_c(y_0)=G_{c+1}(y_0)$ and hence $e_c=e_{c+1}$.
+\item \emph{Swap collapse:} $D=N=0$ identically on $\Delta_{c,c+1}$,
+  i.e., $\Delta_{c,c+1}\subset Z$. By~\eqref{eq:cleared-ufd}, every face
+  $d\in\{0,\dots,4\}$ then satisfies
+  \[
+    \Lambda_d\,(A\circ\Psi_d) = G_d D = 0,
+    \qquad
+    \Lambda_d\,(B\circ\Psi_d) = -G_d N = 0
+    \qquad\text{on }\Delta_{c,c+1}.
+  \]
+  Because $\Lambda_d(y_0)=A(x_0)^4\ne 0$, the open subset
+  $U_d:=\{\Lambda_d\ne 0\}\cap\Delta_{c,c+1}$ is dense in $\Delta_{c,c+1}$,
+  forcing $\Psi_d(U_d)\subset I$ for every $d\in\{0,\dots,4\}$.
+\end{itemize}
+
+\paragraph{Part~\textup{(c)}: First-order link criteria \textup{(L1)--(L3)}.}
+Suppose toward a contradiction that swap collapse $\Delta_{c,c+1}\subset Z$
+holds, so for each
+$d\in\{0,\dots,4\}$ the image closure $V_d:=\overline{\Psi_d(U_d)}$ on
+$U_d=\{\Lambda_d\ne 0\}\cap\Delta_{c,c+1}$ lies inside~$I$. Since
+$\operatorname{char}\K=0$, the generic rank of $d(\Psi_d|_{U_d})$ over the
+function field $\K(\Delta_{c,c+1})$ equals the transcendence degree of its
+coordinate functions, namely $\dim V_d$. Specializing at $y_0\in U_d$ cannot increase the rank of a Jacobian matrix, so
+\[
+  \rank\bigl(J_d|_{T\Delta_{c,c+1}}\bigr) \le \dim V_d
+  \qquad\text{and, taking } d=c,\qquad
+  \rank\bigl(J_c|_{T\Delta_{c,c+1}}\bigr) \le \dim V_c \le \dim I \le 13,
+\]
+which refutes~\textup{(L1)}.
+
+For~\textup{(L2)} and~\textup{(L3)}, consider a helper face
+$d\notin\{c,c+1\}$. Swapping directions $c$ and $c+1$ in the five-cube induces
+a swap of two adjacent directions $j,k$ inside the four-cube face $\Psi_d$, so
+$\Psi_d(U_d)$ lands in the $11$-dimensional fixed subspace
+$\Sigma_{jk}\subset\K^{15}$ (Figure~\ref{fig:method-e2}\textup{(a)}). Since
+$x_0\in\Sigma_{jk}$ has $A(x_0)\ne 0$, the polynomial $A|_{\Sigma_{jk}}$ is not
+identically zero on the irreducible $11$-dimensional space $\Sigma_{jk}$.
+Consequently,
+\[
+  \dim V_d \le \dim(\Sigma_{jk}\cap I)
+           \le \dim\bigl(\Sigma_{jk}\cap\{A=0\}\bigr) \le 10.
+\]
+This contradicts both dominance onto $\Sigma_{jk}$ in~\textup{(L2)} (which
+requires $\dim V_d=11$) and the rank condition in~\textup{(L3)} (which gives
+$11\le\rank(J_d|_{T\Delta_{c,c+1}})\le\dim V_d\le 10$).
+\end{proof}
+
+\subsection{Method R: Regularity cascade and hyperplane rational rigidity}
+\label{sec:method-r}
+
+Geometrically, the five-cube consistency identities
+$\tau\circ\Psi_0=\dots=\tau\circ\Psi_4$ assert that the rational map $\tau$
+factors through the coequalizer of the multi-span $\{(\Psi_c,\Psi_d)\}$. To
+formalize infinitesimal descent along this multi-span at a layered datum $y_0$,
+we introduce the following notions.
+
+\begin{definition}[Onto faces, usable faces, and invariance closure]
+\label{def:invariance-closure}
+At a regular layered datum $y_0\in\K^{26}$ with upper image
+$Y_0=\Psi_c(y_0)\in I=\{A=B=0\}$ and differentials
+$J_c=d\Psi_c(y_0):\K^{26}\to\K^{15}$ ($c=0,\dots,4$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt]
+\item \emph{Onto faces:} Face $c$ is \emph{onto} at $y_0$ if $J_c$ is
+  surjective ($\rank J_c=15$), and we set
+  $\Dom := \{c\in\{0,\dots,4\} : \rank J_c=15\}$.
+\item \emph{Usable faces:} Face $d\in\{0,\dots,4\}$ is \emph{usable} at $y_0$
+  if $P_F\circ J_d\not\equiv 0$ for every nonzero pencil member
+  $F=\alpha A+\beta B$, where $P_F$ is the lowest homogeneous Taylor form of
+  $F$ at $Y_0$. (Whenever $\Dom\ne\emptyset$ with anchor $c_0\in\Dom$,
+  Theorem~\ref{thm:method-e2}\textup{(a)} shows that face $d$ is usable if and
+  only if $e_d=G_d(y_0)/G_{c_0}(y_0)\ne 0$.)
+\item \emph{Invariance closure and annihilator:} More generally, given linear
+  maps $J_i:\K^m\to\K^n$ indexed by subsets $\Dom\subseteq S_f$ with $J_i$
+  surjective for every $i\in\Dom$, the \emph{invariance closure}
+  $N^*(\Dom,S_f)\subset\K^n$ is the smallest linear subspace $U\subset\K^n$
+  closed under the span-transport rule
+  \[
+    J_j(v)\in U \implies J_i(v)\in U
+    \qquad\text{for all } i\in\Dom,\; j\in S_f,\; v\in\K^m.
+  \]
+  Its \emph{annihilator} is
+  $W(\Dom,S_f):=\ann(N^*(\Dom,S_f))=N^*(\Dom,S_f)^\perp\subset(\K^n)^*$;
+  dually, $W(\Dom,S_f)$ is the largest subspace $W\subset(\K^n)^*$ satisfying
+  $J_i^*(W)\subseteq J_j^*(W)$ for all $i\in\Dom$ and $j\in S_f$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Arbitrary-order regularity cascade (Theorem~R)]\label{thm:method-r}
+Let $A,B\in\K[z_1,\dots,z_n]$ be coprime with $A(0)=B(0)=0$, and let
+$F_i\in\K[\eta][[\varepsilon]]^n$ ($i\in S_f$) be formal paths with
+$F_i(0)=0$, linear part $J_i$, and cross identities
+$B(F_i)A(F_j)=B(F_j)A(F_i)$ for $i,j\in S_f$. Assume that each $i\in\Dom$ has
+surjective $J_i$, that each $j\in S_f$ is usable for the lower-order member of
+$(A,B)$, and that $\dim W(\Dom,S_f)\le 1$ (equivalently, $N^*(\Dom,S_f)$
+contains a hyperplane). Then no such $(A,B)$ exists.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzcd}[column sep=4.6em, row sep=2.8em]
+  \K^n \arrow[d, "T_{J_j v}"']
+    & \K^m \arrow[l, "J_j"'] \arrow[r, "J_i"] \arrow[d, "T_v"]
+    & \K^n \arrow[d, "T_{J_i v}"]
+      \arrow[l, bend right=32, dashed, "\sigma_i"'] \\
+  \K^n
+    & \K^m \arrow[l, "J_j"'] \arrow[r, "J_i"]
+    & \K^n
+\end{tikzcd}
+\caption{Span-transport equivariance for $(i,j)\in\Dom\times S_f$ and
+$v\in\K^m$ (Step~2 of Theorem~\ref{thm:method-r}). Vertical arrows are
+translations $T_e(z)=z+e$, so both squares commute, while surjectivity of $J_i$
+supplies a linear right inverse $\sigma_i:\K^n\to\K^m$ with
+$J_i\circ\sigma_i=\mathrm{id}_{\K^n}$. Pullback along $J_j$, comparison via
+the pair identity~\eqref{eq:pair-id-proof}, and pushdown along $\sigma_i$
+transport polynomial-difference directions from $J_j(v)$ to $J_i(v)$.}
+\label{fig:span-transport}
+\end{figure}
+
+\begin{proof}
+Let $\mathfrak m=(z_1,\dots,z_n)\subset\K[z_1,\dots,z_n]$ be the maximal ideal
+at the origin. Since $A,B$ are coprime and vanish at~$0$, both are nonzero
+(if either vanished, coprimality would force the other to be a unit). Swapping
+$A$ and $B$ if needed, assume $1\le a:=\ord_0(A)\le\ord_0(B)$, and let $L$ be
+the nonzero homogeneous degree-$a$ lowest form of~$A$; by usability,
+$L\circ J_j\not\equiv 0$ for all $j\in S_f$.
+
+For any polynomial $P\in\mathfrak m^r$ with degree-$r$ homogeneous part $P_r$,
+expanding along $F_i(\eta,\varepsilon)=\varepsilon J_i(\eta)+O(\varepsilon^2)$
+in $\K[\eta][[\varepsilon]]^n$ gives
+\[
+  P(F_i) = \varepsilon^r u_i,
+  \qquad
+  u_i\in\K[\eta][[\varepsilon]],
+  \qquad
+  u_i|_{\varepsilon=0} = P_r\circ J_i.
+\]
+We construct by induction on $k\ge 0$ polynomials $t_k\in\K[z]$ such that the
+residual $R_k := B - t_k A$ lies in $\mathfrak m^{a+k}$. For $k=0$, take
+$t_0=0$ since $\ord_0(B)\ge a$.
+Given $t_k$, let $H$ be the homogeneous degree-$(a+k)$ part of $R_k$. If $H=0$,
+then $R_k\in\mathfrak m^{a+k+1}$ already and we simply set $t_{k+1}:=t_k$.
+Assume henceforth that $H\ne 0$.
+
+\paragraph{Step~1: Extracting the pair identity.}
+We replace $B$ by the residual $R_k$ and pass to lowest order in~$\varepsilon$.
+Substituting $B=R_k+t_k A$ into $B(F_i)A(F_j)=B(F_j)A(F_i)$ ($i,j\in S_f$)
+gives
+\[
+  R_k(F_i)\,A(F_j) - R_k(F_j)\,A(F_i)
+  = A(F_i)\,A(F_j)\,\bigl(t_k(F_j) - t_k(F_i)\bigr)
+\]
+in $\K[\eta][[\varepsilon]]$. Write $A(F_i)=\varepsilon^a u_i$,
+$A(F_j)=\varepsilon^a u_j$, $R_k(F_i)=\varepsilon^{a+k} v_i$, and
+$R_k(F_j)=\varepsilon^{a+k} v_j$, where $u_i|_{\varepsilon=0}=L\circ J_i$,
+$v_i|_{\varepsilon=0}=H\circ J_i$, and likewise for~$j$. Cancelling
+$\varepsilon^{2a}$ in the integral domain $\K[\eta][[\varepsilon]]$ yields
+\[
+  \varepsilon^k\,(v_i u_j - v_j u_i)
+  = u_i u_j\,\bigl(t_k(F_j) - t_k(F_i)\bigr).
+\]
+Because $u_i|_{\varepsilon=0}=L\circ J_i$ and $u_j|_{\varepsilon=0}=L\circ J_j$
+are nonzero, the prime element $\varepsilon$ divides neither $u_i$ nor $u_j$.
+Hence $\varepsilon^k$ must divide $t_k(F_j)-t_k(F_i)$, so
+$t_k(F_j)-t_k(F_i)=\varepsilon^k\delta$ for some
+$\delta\in\K[\eta][[\varepsilon]]$. Cancelling $\varepsilon^k$ and evaluating
+at $\varepsilon=0$ with $\pi:=\delta|_{\varepsilon=0}\in\K[\eta]$ yields the
+pair identity
+\begin{equation}\label{eq:pair-id-proof}
+  (H\circ J_i)(L\circ J_j) - (H\circ J_j)(L\circ J_i)
+  = (L\circ J_i)(L\circ J_j)\,\pi.
+\end{equation}
+
+\paragraph{Step~2: Polynomial-difference transport along $N^*(\Dom,S_f)$.}
+For $e\in\K^n$, write $T_e(z):=z+e$ for translation and
+$(T_e P)(z):=P(z+e)$ for its action on polynomials. Call $e\in\K^n$ a
+\emph{polynomial-difference direction} for $(H,L)$ if
+$L(T_e L)\mid (T_e H)L-H(T_e L)$ in $\K[z]$ (heuristically, the shifted ratio
+$T_e(H/L)-H/L$ has no denominator and lies in $\K[z]$), and set
+\[
+  U := \bigl\{e\in\K^n : \forall\,c\in\K,\;
+       c e\text{ is a polynomial-difference direction for }(H,L)\bigr\}.
+\]
+Clearly $0\in U$ and $U$ is closed under scaling. To verify closure under
+addition, suppose $e_1,e_2$ are polynomial-difference directions with quotients
+$q_1,q_2\in\K[z]$:
+\[
+  (T_{e_1} H)L - H(T_{e_1} L) = L(T_{e_1} L)\,q_1,
+  \qquad
+  (T_{e_2} H)L - H(T_{e_2} L) = L(T_{e_2} L)\,q_2.
+\]
+Applying $T_{e_1}$ to the second identity (using $T_{e_1}\circ T_{e_2}=T_{e_1+e_2}$),
+multiplying by~$L$, and adding $T_{e_1+e_2} L$ times the first cancels the
+cross terms $\pm (T_{e_1} H)L(T_{e_1+e_2} L)$:
+\begin{align*}
+  (T_{e_1+e_2} H)L(T_{e_1} L) - (T_{e_1} H)L(T_{e_1+e_2} L)
+    &= L(T_{e_1} L)(T_{e_1+e_2} L)\,(T_{e_1} q_2), \\
+  (T_{e_1} H)L(T_{e_1+e_2} L) - H(T_{e_1} L)(T_{e_1+e_2} L)
+    &= L(T_{e_1} L)(T_{e_1+e_2} L)\,q_1, \\[3pt]
+  \implies\quad
+  \bigl((T_{e_1+e_2} H)L - H(T_{e_1+e_2} L)\bigr)\,(T_{e_1} L)
+    &= L(T_{e_1+e_2} L)(T_{e_1} L)\,(q_1 + T_{e_1} q_2).
+\end{align*}
+Cancelling $T_{e_1} L\ne 0$ in $\K[z]$ shows that $e_1+e_2$ is again a
+polynomial-difference direction, so $U$ is a linear subspace of $\K^n$.
+
+Next we show that $U$ is closed under the span-transport rule of
+Figure~\ref{fig:span-transport}. Fix $i\in\Dom$, $j\in S_f$, and $v\in\K^m$
+with $J_j(v)\in U$. Fixing any $c\in\K$ and replacing $v$ by $c v$, choose
+$q\in\K[z]$ such that
+\[
+  (T_{J_j v} H)L - H(T_{J_j v} L) = L(T_{J_j v} L)\,q.
+\]
+Abbreviate $H_i:=H\circ J_i$, $L_i:=L\circ J_i$, $H_j:=H\circ J_j$, and
+$L_j:=L\circ J_j$, and chase Figure~\ref{fig:span-transport} in three moves:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*,itemsep=3pt]
+\item \emph{Pull back along $J_j$:} By the left equivariance square
+  $T_v(P\circ J_j)=(T_{J_j v} P)\circ J_j$, we obtain
+  \[
+    (T_v H_j)L_j - H_j(T_v L_j) = L_j(T_v L_j)\,(q\circ J_j).
+  \]
+\item \emph{Jump from $j$ to $i$ via~\eqref{eq:pair-id-proof}:} Combine the
+  $T_v$-translate of~\eqref{eq:pair-id-proof} (multiplied by $L_i L_j$), minus
+  \eqref{eq:pair-id-proof} (multiplied by $(T_v L_i)(T_v L_j)$), plus the
+  $J_j$-pullback above (multiplied by $L_i(T_v L_i)$). Every term involving
+  $H_j$ or $T_v H_j$ cancels:
+  \begin{align*}
+    \bigl((T_v H_i)L_i - H_i(T_v L_i)\bigr)\,L_j(T_v L_j)
+    &= \bigl((T_v H_i)(T_v L_j) - (T_v H_j)(T_v L_i)\bigr)\,L_i L_j \\
+    &\quad - (H_i L_j - H_j L_i)\,(T_v L_i)(T_v L_j) \\
+    &\quad + \bigl((T_v H_j)L_j - H_j(T_v L_j)\bigr)\,L_i(T_v L_i) \\
+    &= L_i(T_v L_i)L_j(T_v L_j)\,\bigl((q\circ J_j) + T_v\pi - \pi\bigr).
+  \end{align*}
+  Cancelling the nonzero factor $L_j(T_v L_j)$ in $\K[\eta]$ gives
+  \[
+    (T_v H_i)L_i - H_i(T_v L_i)
+    = L_i(T_v L_i)\,\bigl((q\circ J_j) + T_v\pi - \pi\bigr).
+  \]
+\item \emph{Push down via a right inverse $\sigma_i$:} Because $i\in\Dom$, the
+  map $J_i:\K^m\to\K^n$ is surjective and admits a linear right inverse
+  $\sigma_i:\K^n\to\K^m$ with $J_i\circ\sigma_i=\mathrm{id}_{\K^n}$. By the
+  right equivariance square of Figure~\ref{fig:span-transport},
+  \[
+    (T_v(P\circ J_i))\circ\sigma_i
+    = \bigl((T_{J_i v} P)\circ J_i\bigr)\circ\sigma_i
+    = T_{J_i v} P
+    \qquad (P\in\{H,L\}).
+  \]
+  Pulling the $J_i$-identity back along $\sigma_i$ yields
+  \[
+    (T_{J_i v} H)L - H(T_{J_i v} L) = L(T_{J_i v} L)\,\tilde q,
+    \qquad
+    \tilde q := \bigl((q\circ J_j) + T_v\pi - \pi\bigr)\circ\sigma_i\in\K[z].
+  \]
+\end{enumerate}
+Hence $J_i(v)\in U$. By minimality of $N^*(\Dom,S_f)$, we conclude that
+$N^*(\Dom,S_f)\subseteq U$.
+
+\paragraph{Step~3: Coprime reduction and divisibility $L\mid H$.}
+Factor out $G:=\gcd(H,L)$ in the UFD $\K[z]$ to write
+\[
+  H = G H', \qquad L = G L', \qquad \gcd(H',L') = 1.
+\]
+Since $H,L$ are homogeneous of degrees $a+k$ and $a$, all three factors are
+homogeneous with $\deg H'=\deg L'+k\ge\deg L'$. For every
+$e\in N^*(\Dom,S_f)\subseteq U$, substituting $(H,L)=(GH',GL')$ into the
+polynomial-difference identity and cancelling $G(T_e G)\ne 0$ gives
+\[
+  (T_e H')L' - H'(T_e L') = L'(T_e L')\,q_e
+  \qquad\text{for some } q_e\in\K[z].
+\]
+Consequently $L'\mid H'(T_e L')$ and $T_e L'\mid (T_e H')L'$. Coprimality of
+$(H',L')$ and of $(T_e H',T_e L')$ forces $L'\mid T_e L'$ and $T_e L'\mid L'$,
+so $T_e L'=c L'$ for some scalar $c\in\K^\times$. Comparing the top-degree
+homogeneous parts in
+\[
+  L'(z+e) = L'(z) + (\text{lower degree in } z) = c\,L'(z)
+\]
+forces $c=1$. Thus $L'$ is strictly translation-invariant along $N^*(\Dom,S_f)$,
+and cancelling $L'$ yields
+\[
+  T_e L' = L',
+  \qquad
+  T_e H' - H' = L'\,q_e
+  \qquad\text{for all } e\in N^*(\Dom,S_f).
+\]
+
+Suppose toward a contradiction that $d':=\deg L'\ge 1$. Then
+$\deg H'=d'+k\ge 1$, so both homogeneous polynomials vanish at the origin:
+$L'(0)=H'(0)=0$. Evaluating the two displayed relations at $z=0$ gives
+\[
+  L'(e) = L'(0) = 0,
+  \qquad
+  H'(e) = H'(0) + L'(0)\,q_e(0) = 0
+  \qquad\text{for all } e\in N^*(\Dom,S_f).
+\]
+Because $\dim W(\Dom,S_f)\le 1$, the subspace
+$N^*(\Dom,S_f)=W(\Dom,S_f)^\perp$ reduces $(H',L')$ to at most one coordinate
+in $W(\Dom,S_f)$:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item if $N^*(\Dom,S_f)=\K^n$, then $L'\equiv 0$, impossible;
+\item if $N^*(\Dom,S_f)=\ker\lambda$ for a nonzero linear form
+  $\lambda\in(\K^n)^*$ spanning $W(\Dom,S_f)$, then vanishing on $\ker\lambda$
+  over the infinite field $\K$ forces $\lambda\mid L'$ and $\lambda\mid H'$,
+  contradicting $\gcd(H',L')=1$.
+\end{itemize}
+Thus $d'=0$, so $L'\in\K^\times$ and $L=GL'\mid GH'=H$. Writing $H=q_k L$
+($q_k$ homogeneous of degree~$k$) and setting $t_{k+1}:=t_k+q_k$, we obtain
+\[
+  B - t_{k+1} A = (R_k - H) - q_k(A - L) \in \mathfrak m^{a+k+1},
+\]
+completing the induction.
+
+\paragraph{Step~4: Contradiction via Krull's intersection theorem.}
+By induction, $B-t_k A\in\mathfrak m^{a+k}\subset\mathfrak m^k$ for all
+$k\ge 0$. Hence the image $\bar B$ of $B$ in the finitely generated
+$\K[z]$-module $M:=\K[z]/(A)$ satisfies
+\[
+  \bar B \in \bigcap_{k\ge 0} \mathfrak m^k M.
+\]
+By Krull's intersection theorem, there exists $r\in\mathfrak m$ with
+$(1-r)\bar B=0$ in $M$, i.e., $A\mid(1-r)B$ in $\K[z]$. Coprimality
+$\gcd(A,B)=1$ forces $A\mid 1-r$, and evaluating at~$0$ yields
+$0=A(0)\mid 1-r(0)=1$, a contradiction.
+\end{proof}
+
+When $\Dom=\emptyset$ but all five Jacobians share one image hyperplane
+$H=\ker h\subset\K^{15}$, the exact same span-transport mechanism yields
+rational rigidity on~$H$.
+
+\begin{lemma}[Hyperplane rational rigidity]
+\label{lem:rat-rigidity}
+Suppose $J_0,\dots,J_4:\K^{26}\to H$ are surjective onto a hyperplane
+$H\subset\K^{15}$ and $\sum_{c\ne d} J_d(\ker J_c)=H$ for a target $d$. Over
+any characteristic-zero base field $K_0$, any rational function $R=U/V$ on $H$
+satisfying $R\circ J_0 = R\circ J_1 = \dots = R\circ J_4$ is constant in $K_0$.
+In particular, if homogeneous restrictions $U|_H,V|_H$ of distinct degrees
+satisfy proportional cross pullbacks, one of them vanishes identically on $H$
+(so $h\mid U$ or $h\mid V$).
+\end{lemma}
+
+\begin{proof}
+Write $R=U/V$ with $U,V\in K_0[H]$ and $V\not\equiv 0$, and keep the
+translation notation $(T_e P)(z):=P(z+e)$ on $K_0[H]$. Because every
+$J_c:\K^{26}\to H$ is surjective, $V\circ J_c\not\equiv 0$ for all~$c$, so the
+consistency condition $R\circ J_0=\dots=R\circ J_4$ is equivalent to the
+polynomial cross identities
+\begin{equation}\label{eq:hyperplane-cross}
+  (U\circ J_d)(V\circ J_c) = (U\circ J_c)(V\circ J_d)
+  \qquad (c=0,\dots,4).
+\end{equation}
+
+Define the translation-invariance set
+\[
+  \Gamma := \bigl\{e\in H : (T_e U)V = U(T_e V)\text{ in } K_0[H]\bigr\}.
+\]
+This is the homogeneous ($q=0$) specialization of the polynomial-difference
+subspace from Step~2 of Theorem~\ref{thm:method-r}, now on the shared image
+hyperplane~$H$; by the exact same telescoping cancellation (with $q_1=q_2=0$),
+$\Gamma$ contains~$0$ and is closed under addition.
+
+We now run the same span-transport step for each pair $(d,c)$ with $c\ne d$.
+Fix $v\in\ker J_c$. Since $J_c(v)=0$, translating~\eqref{eq:hyperplane-cross}
+by $v$ leaves $U\circ J_c$ and $V\circ J_c$ fixed:
+\[
+  T_v(U\circ J_d)\,(V\circ J_c) = (U\circ J_c)\,T_v(V\circ J_d).
+\]
+Multiplying by $V\circ J_d$, substituting~\eqref{eq:hyperplane-cross} for
+$(U\circ J_c)(V\circ J_d)$, and cancelling the nonzero factor $V\circ J_c$
+gives
+\[
+  \bigl((T_{J_d v} U)V\bigr)\circ J_d
+  = \bigl(U(T_{J_d v} V)\bigr)\circ J_d.
+\]
+Because $J_d:\K^{26}\to H$ is surjective, pullback along $J_d$ is injective
+(equivalently, push down along a linear right inverse $\sigma_d:H\to\K^{26}$ as
+in Figure~\ref{fig:span-transport}), so $J_d(v)\in\Gamma$.
+
+Since $J_d(\ker J_c)\subseteq\Gamma$ for every $c\ne d$ and $\Gamma$ is closed
+under addition, the spanning hypothesis forces
+\[
+  H = \sum_{c\ne d} J_d(\ker J_c) \subseteq \Gamma \subseteq H,
+\]
+whence $\Gamma=H$. Because $\operatorname{char} K_0=0$ (hence $K_0$ is
+infinite) and $V\not\equiv 0$, choose $w_0\in H$ with $V(w_0)\ne 0$ and put
+$\alpha:=U(w_0)/V(w_0)\in K_0$. For every $z\in H$, evaluating
+$(T_{z-w_0}U)V=U(T_{z-w_0}V)$ at $w_0$ gives $U(z)=\alpha V(z)$, so
+$U=\alpha V$ in $K_0[H]$ and $R=\alpha\in K_0$ is constant.
+
+For the final assertion, suppose $U|_H,V|_H$ are homogeneous of distinct
+degrees and satisfy proportional cross pullbacks. If $V|_H\equiv 0$, then $V$
+vanishes on $H=\ker h$, so $h\mid V$. Otherwise $V|_H\not\equiv 0$, and the
+first part applied to $R=U|_H/V|_H$ gives $U|_H=\alpha V|_H$ for some
+$\alpha\in K_0$; comparing homogeneous degrees forces $\alpha=0$, so
+$U|_H\equiv 0$ and hence $h\mid U$.
+\end{proof}
+
+\subsection{Method B: Indeterminacy bootstrap, field intersection, and normal comparison}
+\label{sec:method-b}
+
+When swap collapse $\Delta_{c,c+1}\subset Z$ blocks a transfer link between
+faces $c$ and $c+1$, Method~B propagates constraints from $\Delta_{c,c+1}$ into
+a $24$-dimensional component of $Z=\{N=D=0\}$.
+
+\begin{proposition}[Method B primitives]
+\label{prop:method-b}
+The following primitives hold over any algebraically closed field $\K$ of
+characteristic zero:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
+\item \emph{Indeterminacy bootstrap (Theorem~P):} On any open chart $O_c$ where
+  $y\mapsto(\Psi_c(y),R_c(y))$ is an open immersion into $\K^{15}\times\K^{11}$,
+  $Z\cap O_c = \Psi_c^{-1}(I)\cap O_c$, and every defined upper face $\Psi_d$
+  maps $Z$ into $I$. If an irreducible $13$-dimensional image
+  $V=\overline{\Psi_c(\Delta_{c,c+1})}\subset I$ meets $O_c$, then $V$ is a
+  component of $I$, $\mathcal Z=\overline{\Psi_c^{-1}(V)\cap O_c}\subset Z$ is
+  irreducible of dimension~$24$, and $\overline{\Psi_{c+1}(\mathcal Z)}=V$
+  (no component jump).
+\item \emph{Coordinate-field algebraic closure intersection:}
+  In characteristic zero, for subsets $S_1,\dots,S_k$ of one algebraically
+  independent family over $\K$, writing $\acl_\K(S)$ for the relative algebraic
+  closure of $\K(S)$ in the ambient function field,
+  $\bigcap_{j=1}^k \acl_\K(S_j) = \acl_\K\bigl(\bigcap_{j=1}^k S_j\bigr)$.
+\item \emph{Height-$1$ normal comparison:}
+  If two rational functions $f,g$ regular at $x_0$ vanish on an irreducible
+  hypersurface through $x_0$ and $df(x_0)\ne 0$, then $df(x_0)$ and $dg(x_0)$
+  are proportional.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Method L: Multiaffine layer-degree exhaustion and factor divisibility}
+\label{sec:method-l}
+
+\begin{proposition}[Layer-degree exhaustion]
+\label{prop:method-l}
+Let $F\in\K[b,s,w,l]$ be multiaffine on the $15$ non-top slots, with layered
+restriction
+$F|_{\mathrm{lay}}(u_0,u_1,u_2,u_3):=F(u_0;u_1\mathbf{1};u_2\mathbf{1};u_3\mathbf{1})$.
+Let $\varphi(u_2)=p(u_2)/q(u_2)$ be a reduced rational function with
+$E(u_2,u_3)=q(u_2)u_3-p(u_2)$ irreducible.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt]
+\item If $\ord_{Y_0}(F)\ge 4$ at every generic point $Y_0=(u_0;u_1\mathbf{1};
+  u_2\mathbf{1};\varphi(u_2)\mathbf{1})$ of $H=V(E)$, then
+  $E(u_2,u_3)^4 \mid F|_{\mathrm{lay}}$. Since $\deg_{u_3}(F|_{\mathrm{lay}})\le 4$,
+  the quotient $F|_{\mathrm{lay}}/E^4$ is independent of $u_3$.
+\item If $\varphi\equiv c_0$ is constant and $\ord_{Y_0}(F)\ge 5$ generically
+  on $H=\{u_3=c_0\}$, then $(u_3-c_0)^4 \mid (\partial_{l_q} F)|_{\mathrm{lay}}$
+  for every $q\in\{0,1,2,3\}$. Because $\partial_{l_q} F$ involves only three
+  lag variables, $\deg_{u_3}((\partial_{l_q} F)|_{\mathrm{lay}})\le 3$, forcing
+  $(\partial_{l_q} F)|_{\mathrm{lay}}\equiv 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $R:=\K[u_0,u_1,u_2]$ and $K_R:=\operatorname{Frac}(R)=\K(u_0,u_1,u_2)$, and
+view $f(u_3):=F|_{\mathrm{lay}}(u_0,u_1,u_2,u_3)$ as a polynomial in
+$R[u_3]\subset K_R[u_3]$.
+
+\paragraph{Part~\textup{(a)}: Generic order~$\ge 4$ forces $E^4\mid F|_{\mathrm{lay}}$.}
+Restricting $F$ to the four-dimensional layered subspace cannot decrease
+vanishing order, so at every generic point $(u_0,u_1,u_2)$ with $q(u_2)\ne 0$
+we have
+\[
+  \ord_{(u_0,u_1,u_2,\varphi(u_2))}(F|_{\mathrm{lay}}) \ge \ord_{Y_0}(F) \ge 4.
+\]
+In particular, $\partial_{u_3}^j f\bigl(u_0,u_1,u_2,\varphi(u_2)\bigr)=0$ for
+$j=0,1,2,3$ on a nonempty Zariski-open subset of $\K^3$. Clearing powers of
+$q(u_2)\not\equiv 0$ turns these into polynomial identities in $R$ holding on a
+nonempty open set, hence identically; thus
+$f^{(j)}\bigl(\varphi(u_2)\bigr)=0$ in $K_R$ for $j=0,1,2,3$.
+
+Because $\operatorname{char}\K=0$, the Taylor expansion of $f(u_3)$ about
+$u_3=\varphi(u_2)\in K_R$ gives divisibility in $K_R[u_3]$:
+\[
+  \bigl(u_3 - \varphi(u_2)\bigr)^4 \mid f
+  \implies
+  E(u_2,u_3)^4 = q(u_2)^4\,\bigl(u_3 - \varphi(u_2)\bigr)^4 \mid f
+  \qquad\text{in } K_R[u_3].
+\]
+Since $\varphi=p/q$ is reduced ($\gcd(p,q)=1$ in $\K[u_2]$, hence in the UFD
+$R$), the linear polynomial $E(u_2,u_3)=q(u_2)u_3-p(u_2)$ is primitive in
+$R[u_3]$. By Gauss's lemma, $E^4$ is also primitive in $R[u_3]$, so
+divisibility in $K_R[u_3]$ descends to
+\[
+  E(u_2,u_3)^4 \mid F|_{\mathrm{lay}}
+  \qquad\text{in } R[u_3] = \K[u_0,u_1,u_2,u_3].
+\]
+Finally, because $F$ is multiaffine and only the four lag slots
+$l_0,l_1,l_2,l_3$ receive $u_3$, we have $\deg_{u_3}(F|_{\mathrm{lay}})\le 4$.
+Writing $F|_{\mathrm{lay}}=G\cdot E^4$ with $G\in R[u_3]$ and noting that
+$q\not\equiv 0$ gives $\deg_{u_3}(E)=1$, either $G=0$ or
+\[
+  \deg_{u_3}(G) + 4
+  = \deg_{u_3}(G) + 4\deg_{u_3}(E)
+  = \deg_{u_3}(F|_{\mathrm{lay}})
+  \le 4,
+\]
+forcing $\deg_{u_3}(G)=0$. Hence $G=F|_{\mathrm{lay}}/E^4\in\K[u_0,u_1,u_2]$ is
+independent of~$u_3$.
+
+\paragraph{Part~\textup{(b)}: Generic order~$\ge 5$ kills every layered lag derivative.}
+Fix $q\in\{0,1,2,3\}$. Differentiation lowers the vanishing order of a
+polynomial at a point by at most~$1$, so $\ord_{Y_0}(\partial_{l_q} F)\ge 4$
+generically on $H=\{u_3=c_0\}$. Applying part~\textup{(a)} to the multiaffine
+polynomial $\partial_{l_q} F$ with $\varphi\equiv c_0$ ($E=u_3-c_0$) yields
+\[
+  (u_3 - c_0)^4 \mid (\partial_{l_q} F)|_{\mathrm{lay}}
+  \qquad\text{in } \K[u_0,u_1,u_2,u_3].
+\]
+On the other hand, multiaffinity of $F$ means that $\partial_{l_q} F$ is
+independent of $l_q$ and multiaffine in only the three remaining lag variables
+$\{l_r:r\ne q\}$, whence $\deg_{u_3}\bigl((\partial_{l_q} F)|_{\mathrm{lay}}\bigr)\le 3<4$.
+No nonzero polynomial of $u_3$-degree at most~$3$ is divisible by
+$(u_3-c_0)^4$, so $(\partial_{l_q} F)|_{\mathrm{lay}}\equiv 0$.
+\end{proof}
+
+In tandem, when a pencil lowest form $P_F$ is annihilated by two rank-$14$
+faces with distinct prime annihilators $L_1,L_3$ of disjoint variable supports
+(all coefficients nonzero), multiaffinity forces $P_F = L_1 L_3 P'_F$ with
+$P'_F$ multiaffine in the remaining $9$ variables.
+
+% =====================================================================
+\section{Elimination of the ten singular support orbits}\label{sec:sing}
+% =====================================================================
+
+By Theorem~\ref{thm:dpv-duality} and Section~\ref{sec:global-reduction}, every
+potential $\ECfive$ polynomial reduces to a polynomial $Q$ in the finite
+singular stratum $\mathrm{Sing}$ (Definition~\ref{def:sing-dpv}). At a
+nondegenerate layered profile $x\in\K^4$ (where $\alpha(x_1,x_2,x_3)\ne 0$ and
+$A_{\mathrm{lay}}(x)\ne 0$), write the normalized lower gradient as
+\[
+ \nu = (0;\ c_0,c_1,c_2,c_3;\ a_{01},a_{02},a_{03},a_{12},a_{13},a_{23};\ g_0,g_1,g_2,g_3),
+\]
+matching the slot listing of Section~\ref{sec:setting}, with
+$\sum_{p=0}^3 c_p = 0$ because $W_0(Q)=0$. Let
+\[
+ T := \{q\in\{0,1,2,3\} : g_q \not\equiv 0\}
+\]
+be the weight-$3$ gradient support. Only the identity and full direction
+reversal $(v_0,v_1,v_2,v_3)\mapsto (v_3,v_2,v_1,v_0)$ preserve
+$\operatorname{Consistent5}$ and the singular stratum. Under direction
+reversal, four of the sixteen subsets of $\{0,1,2,3\}$ are self-dual and the
+remaining twelve form six conjugate pairs, partitioning $2^{\{0,1,2,3\}}$ into
+exactly ten orbits: $|T|=4$ ($\{0,1,2,3\}$), $|T|=3$ ($\{0,2,3\}$, $\{1,2,3\}$),
+$|T|=2$ ($\{0,3\}$, $\{0,2\}$, $\{0,1\}$, $\{1,2\}$), $|T|=1$ ($\{0\}$,
+$\{1\}$), and $|T|=0$ ($W_3=0$, whose subcases are vanishing full gradient
+$G\equiv 0$, vanishing weight-$2$ gradient $W_2=0$, and $\mathbf{a}\not\equiv 0$).
+Table~\ref{tab:sing-supports} summarizes the complete elimination of all ten
+orbits.
+
+\begin{table}[ht]
+\centering\scriptsize
+\begin{tabular}{L{0.17\textwidth}L{0.25\textwidth}L{0.48\textwidth}}
+\toprule
+Support $T$ (mod rev.) & Primary Methods & Mathematical Elimination Mechanism \\
+\midrule
+$\{0,1,2,3\}$, $G\equiv 0$ & Jacobian-rank bounds, sparse lifts & Full weight-$3$ support exceeds first-order rank bounds; $G\equiv 0$ collapses differentials against full support \\
+$\{0,2,3\}$, $\{1,2,3\}$ & $14$D rank bound, invariant covector & Upper image rank exceeds $\dim I\le 13$, or an invariant covector drives an excess-order induction \\
+$\{0,3\}$ & Rank cover, Method~R & Onto faces $\{0,4\}$ close generic and residual loci; resonance $g_0=\pm g_3$ closed by higher-order cascade \\
+$\{0,2\}$ & Rank cover, Methods~E2, R & Anchor at face~$0$ and four transfer links give $\dim W=1$ uniformly on the sole residual stratum \\
+$\{0,1\}$ & Two-anchor Method~E2, Method~R & Anchors at faces $\{0,1\}$ and helper transfer links resolve every exceptional locus of the rank cover \\
+\midrule
+$\{1,2\}$ & Methods~E2, R, L & Double swap collapse on the core forces $L_1L_3\mid P_F$, $\ord\ge 4$, and layer-degree exhaustion (Thm.~\ref{thm:sing12-core}) \\
+$\{0\}$ & Methods~B (Thm.~\ref{thm:n01}), E2, R & Swap collapse $\Delta_{01}\subset Z$ excluded via coordinate-field intersections; all five faces usable with $\dim W\le 1$ \\
+$\{1\}$ & Methods~E1, B (Thm.~\ref{thm:n12}), R, slice $\mathcal D_0$ & $\Dom\ne\emptyset$ via normal comparison (Thm.~\ref{thm:n12}); $\Dom=\emptyset$ split by lag Hessian $H$ (Thms.~\ref{thm:sing1-h0}--\ref{thm:sing1-hne0}) \\
+$W_3=0$ & Klein form, Method~R, Lem.~\ref{lem:rat-rigidity} & $W_2=0$ and nonzero Klein excluded; zero-Klein families R1--R3 closed by Method~R and hyperplane rigidity (Thms.~\ref{thm:w3z-a}--\ref{thm:w3z-r123}) \\
+\bottomrule
+\end{tabular}
+\caption{Elimination of all ten singular weight-$3$ support orbits modulo
+direction reversal.}
+\label{tab:sing-supports}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{The six direct orbits and reduction to four obstructions}
+\label{sec:sing-direct}
+
+Six of the ten singular support orbits---together with the vanishing-gradient
+boundary $G\equiv 0$---close by first-order rank and transfer-link arguments
+without nonlinear bootstraps or multiaffine degree exhaustion. At the two
+extremes, $G\equiv 0$ collapses the cleared upper differentials against full
+support, while $T=\{0,1,2,3\}$ generates too many linearly independent
+first-order pullbacks across every gradient sign and vanishing pattern. For
+$|T|=3$, the orbit $\{0,2,3\}$ fails direct upper Jacobian-rank bounds, while
+$\{1,2,3\}$ either reaches a $14$-dimensional upper image exceeding
+$\dim I\le 13$ or admits an invariant covector driving an excess-order
+induction; direction reversal immediately eliminates the conjugate supports
+$\{0,1,3\}$ and $\{0,1,2\}$.
+
+Each of the three direct two-element orbits enjoys at least one generically onto
+upper face---both extreme faces $\{0,4\}$ on $\{0,3\}$, face~$0$ on $\{0,2\}$,
+and both faces $\{0,1\}$ on $\{0,1\}$. A pointwise rank-certificate cover
+isolates the finite exceptional gradient loci where the generic Jacobian
+obstruction drops rank; most close directly by polynomial cofactor identities.
+On the residual onto-face strata, Method~E2 (Theorem~\ref{thm:method-e2})
+supplies anchor units and transfer links via criteria~(L1)--(L3), feeding
+directly into Method~R (Theorem~\ref{thm:method-r}): on $\{0,3\}$, onto faces
+$\{0,4\}$ close the off-core loci and a higher-order cascade eliminates the
+resonance $g_0=\pm g_3$; on $\{0,2\}$, the sole residual stratum
+($\mathbf{c}=0$, $\mathbf{a}=a_{13}e_{w_{13}}$, $g_0g_2\ne 0$) receives an
+anchor at face~$0$ and all four transfer links ($\dim W=1$ uniformly); and on
+$\{0,1\}$, anchor charts on faces $\{0,1\}$ plus helper transfer links from
+face~$0$ resolve every exceptional leaf of the rank cover. Deferring the finite
+leaf enumerations and cofactor certificates to Lean~4, combining
+Section~\ref{sec:global-reduction} with this subsection proves
+Proposition~\ref{prop:four-cell-reduction}: Problem~\ref{prob:o1} reduces to
+the four genuine obstructions $\{1,2\}$, $\{0\}$, $\{1\}$, and $W_3=0$
+($\mathbf{a}\not\equiv 0$).
+
+% ---------------------------------------------------------------------
+\subsection{Support \texorpdfstring{$\{1,2\}$}{\{1,2\}}: squarefree multiaffine rigidity}
+\label{sec:sing12}
+
+On $T=\{1,2\}$ ($g_1g_2\ne 0$, $g_0=g_3=0$), a rank-certificate cover closes
+every off-core leaf via Methods~E2 and~R, leaving the \emph{$\{1,2\}$ core}
+($\mathbf{c}=0$, $\mathbf{a}=0$, $\mathbf{g}=(0,g_1,g_2,0)$,
+$\rho:=g_2/g_1\in\K^\times$) under \emph{double swap collapse}
+$\Delta_{12},\Delta_{23}\subset Z$, where neither $(1,2)$ nor $(2,3)$ can
+transfer usability from the unique onto face~$2$.
+
+\begin{theorem}[Unconditional elimination of singular support $\{1,2\}$ and its core]
+\label{thm:sing12-core}
+Over an algebraically closed field $\K$ of characteristic zero, the singular
+support orbit $\{1,2\}$ is impossible. In particular, the $\{1,2\}$ core under
+double swap collapse $\Delta_{12},\Delta_{23}\subset Z$ is impossible for every
+$\rho=g_2/g_1\in\K^\times$ and every vanishing order $r_A,r_B\ge 1$.
+\end{theorem}
+
+\begin{proof}[Four-step core proof outline]
+Normalize $g_1=1$, $g_2=\rho$ at $y_0\mapsto Y_0=(u_0;u_1\mathbf{1};u_2\mathbf{1};\varphi(u_2)\mathbf{1})$;
+here $\varphi(u_2)=p(u_2)/q(u_2)$ is univariate with $\varphi'(u_2)=1+\rho$, so
+$\varphi$ is constant iff $\rho=-1$.
+\begin{enumerate}[label=\textbf{Step~\arabic*.},leftmargin=*,align=left,itemsep=2pt,topsep=3pt]
+\item \textbf{Jacobians, closures, and unit transfer.}
+  Uniformly over $\rho\in\K^\times$, $\rank(J_0,\dots,J_4)=(11,14,15,14,11)$:
+  face~$2$ is onto, while faces~$1$ and~$3$ have one-dimensional annihilators
+  spanned by the disjoint prime linear forms $L_1=l_0-\rho w_{13}-w_{23}$
+  (annihilating $\operatorname{im} J_0$) and $L_3=l_3-\rho w_{01}-w_{02}$
+  (annihilating $\operatorname{im} J_4$). Theorem~U gives
+  $P_F\circ J_d=e_d(P_F\circ J_2)$, and criterion~(L3) at face~$2$ links
+  $(0,1)$ and $(3,4)$, forcing $e_0=e_1$ and $e_3=e_4$. Both one-sided closures
+  $N^*(\{2\},\{0,1,2\})$ and $N^*(\{2\},\{2,3,4\})$ have dimension~$9$,
+  confining invariant lowest forms to complementary six-variable coordinate
+  subspaces $W_{012}$ and $W_{234}$.
+
+\item \textbf{Squarefree multiaffine rigidity kills $e_0,e_1,e_3,e_4$.}
+  Under $\Delta_{12},\Delta_{23}\subset Z$, the rank excess
+  $\rank J_1=\rank J_3=14>\dim I$ forces $\tau|_{\Sigma_{12}}=\varphi(l_1)$
+  and graph ideals on $\Sigma_{01}$ and $\Sigma_{23}$. If
+  $\lambda:=e_0=e_1\ne 0$, closure invariance restricts every $P_F$ to the
+  \emph{multiaffine} (squarefree) space $\MA_{r_F}(W_{012})$ vanishing on
+  $T\Sigma_{12}$. Squarefreeness is essential: $\operatorname{Sym}^4(W_{012})$
+  admits squares of degree-$2$ solutions at $\rho=\lambda=1$, whereas inside
+  $\MA_r(W_{012})$ the solution dimension is at most~$1$ for $r=2$ and $0$ for
+  all $r\in\{1,3,4,5,6\}$ across $(\rho,\lambda)\in(\K^\times)^2$ (certified by
+  Laurent-unit pivots and a saturated Gr\"obner basis at $r=3$). Coprimality
+  $\gcd(A,B)=1$ excludes a one-dimensional common lowest space, forcing
+  $e_0=e_1=0$ and dually $e_3=e_4=0$.
+
+\item \textbf{Universal $L_1L_3$ factorization and $\ord\ge 4$.}
+  From $P_F\circ J_1=P_F\circ J_3=0$, disjointness of supports and
+  multiaffinity force $P_F=L_1L_3 P'_F$ with $P'_F$ multiaffine in the nine
+  remaining variables. The graph constraints on $\Sigma_{01}$ and $\Sigma_{23}$
+  rule out every nonzero $P'_F$ of degree~$0$ or~$1$ for all $\rho\in\K$,
+  forcing $\ord_{Y_0}(A),\ord_{Y_0}(B)\ge 4$ generically on $H=\{u_3=\varphi(u_2)\}$.
+
+\item \textbf{Layer-degree exhaustion.}
+  For $\rho\ne -1$, Proposition~\ref{prop:method-l}(a) factors
+  $A|_{\mathrm{lay}}$ and $B|_{\mathrm{lay}}$ through $E^4$ with
+  $u_3$-independent quotients, making $\varphi$ constant, a contradiction. For
+  $\rho=-1$ ($\varphi\equiv c_0$), $F=B+c_0 A\not\equiv 0$ vanishes on
+  $\Sigma_{12}$; the combined $\Sigma_{01},\Sigma_{23},\Sigma_{12}$ constraints
+  have full rank on all squarefree quadratic quotients $P'_F$, forcing
+  $\ord_{Y_0}(F)\ge 5$ on $H=\{u_3=c_0\}$, so Proposition~\ref{prop:method-l}(b)
+  gives $(\partial_{l_1} F)|_{\mathrm{lay}}\equiv 0$, contradicting $g_1\ne 0$.\qedhere
+\end{enumerate}
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Supports \texorpdfstring{$\{0\}$}{\{0\}} and \texorpdfstring{$\{1\}$}{\{1\}} (\texorpdfstring{$\Dom\ne\emptyset$}{Dom != empty}): indeterminacy bootstrap against swap collapse}
+\label{sec:sing01-boot}
+
+On support $\{0\}$ and on the onto-face strata ($\Dom\ne\emptyset$) of support
+$\{1\}$, Method~R closes every configuration as soon as one critical adjacent
+pair is linked---$(0,1)$ on $\{0\}$ and $(1,2)$ on $\{1\}$---yet first-order
+criteria~(L1)--(L3) fail there. Both succumb to the same Method~B architecture
+(Proposition~\ref{prop:method-b}): assuming swap collapse lifts the
+$19$-dimensional swap locus to a $24$-dimensional component
+$\mathcal Z\subset Z$ on which two faces agree, exposing a global contradiction
+that unlocks Method~R.
+
+\begin{theorem}[Exclusion of swap collapse $\Delta_{01}\subset Z$ and singular support $\{0\}$]
+\label{thm:n01}
+Let $Q$ be multiaffine, irreducible, of full support, and five-cube consistent
+over an algebraically closed characteristic-zero field $\K$. If $g_0\ne 0$ and
+$g_0+g_1\ne 0$ at a regular layered point $x_0$, then swap collapse
+$\Delta_{01}\subset Z$ is impossible (faces $0$ and $1$ are linked).
+Consequently, all five faces are usable and Method~R eliminates the entire
+singular $\{0\}$ orbit---core and off-core---in one stroke.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Assume $\Delta_{01}\subset Z$ and set $F:=\tau|_{\Sigma_{01}}$. Rank bounds on
+$\Delta_{01}$ restrict $F$ to $(b,s_0,w_{01},l_0)$ with
+$\partial_{l_0} F(x_0)=g_0+g_1\ne 0$, and the private $l_0$-chart $O_0$
+contains $y_0$ ($g_0\ne 0$).
+If $\partial_b F\not\equiv 0$, then $V=\overline{\Psi_0(\Delta_{01})}\subset I$
+has dimension~$13$, so Proposition~\ref{prop:method-b}(a) gives a
+$24$-dimensional component $\mathcal Z_V\subset Z$ with
+$\overline{\Psi_1(\mathcal Z_V)}=V$; parameterizing $\Psi_1(y)\in V$ produces
+an algebraic parameter obeying three simultaneous $F$-relations across faces
+$2,3,4$, whose coordinate-field intersection (Proposition~\ref{prop:method-b}(b))
+omits an independent lag variable, contradicting full support.
+If $\partial_b F\equiv 0$, then $V_{12}=\overline{\Psi_0(\Delta_{01})}$ has
+dimension~$12$, $\mathcal Z_{12}=\overline{\Psi_0^{-1}(V_{12})\cap O_0}$ has
+dimension~$23$, and Schur-complement reduction bounds
+$\rank d\Psi_1|_{T\mathcal Z_{12}}\le 13$: rank~$13$ bootstraps via
+Proposition~\ref{prop:method-b}(a)--(b) to omit an independent weight-$2$
+variable (contradicting full support), while rank~$12$ yields a hypersurface
+$H^*=\{l_0=H(s_0,s_1,w_{01},l_1)\}$ on which $\tau=F(s_0,w_{01},l_1)$, forcing
+either $\tau=\psi(l_1)$ on $\{l_1=l_2\}$ (contradicting $g_0\ne 0$) or
+independence of $F$ from $s_0$ via a $24$-dimensional rational graph on which
+$\Psi_2,\Psi_3$ are dense in $H^*$.
+
+With faces~$0$ and~$1$ linked, all five faces are usable; uniformly across
+every singular $\{0\}$ gradient ($\mathbf{c}=(-c,c,0,0)$,
+$\mathbf{a}=a\,e_{w_{01}}$, $\mathbf{g}=(g,0,0,0)$, $g\ne 0$),
+$W\subseteq\operatorname{span}(c\,db-a\,ds_1+dl_0)$ ($\dim W\le 1$), so
+Method~R closes the entire orbit without a separate off-core census.
+\end{proof}
+
+\begin{theorem}[Exclusion of swap collapse $\Delta_{12}\subset Z$ and $\Dom\ne\emptyset$ strata of $\{1\}$]
+\label{thm:n12}
+Let $Q$ be as in Theorem~\ref{thm:n01}. If at a regular layered point $x_0$ one
+has $c_0c_1g_1\ne 0$ and the vectors $u=(c_1,a_{12},a_{13},g_0)$ and
+$v=(c_0,a_{02},a_{03},g_1)$ are not parallel, then swap collapse
+$\Delta_{12}\subset Z$ is impossible (faces $1$ and $2$ are linked). Combined
+with Method~E2 and criteria~\textup{(L1)--(L3)}, faces $\{1,2,3,4\}$ become
+usable with $\dim W=1$, and Method~R eliminates every $\Dom\ne\emptyset$
+stratum of singular support $\{1\}$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Assume $\Delta_{12}\subset Z$ and set $F_{01}:=\tau|_{\Sigma_{01}}$. Rank
+bounds on $\Delta_{12}$ remove $(b,s_2,s_3,w_{23})$ from $F_{01}$, making
+$V_\Delta=\overline{\Psi_1(\Delta_{12})}\subset I$ a $13$-dimensional
+component of $I$ ($c_0g_1\ne 0$) inside a graph hypersurface
+$\mathcal G=\{l_0=F_{01}(\dots)\}$. Using a triangular private chart $O'_1$
+regular whenever $c_1g_1\ne 0$, Proposition~\ref{prop:method-b}(a) lifts
+$V_\Delta$ to a $24$-dimensional component $\mathcal Z\subset Z$ with
+$\Psi_1(\mathcal Z),\Psi_2(\mathcal Z)\subset\mathcal G$. Reading
+$l_0=z_0=\tau(X^{(0)})$ through $\Psi_1$ and $\Psi_2$ yields two rational
+identities $\tau=F_a,F_b$ on the hypersurface $X^{(0)}(\mathcal Z)\ni x_0$
+whose differentials at $x_0$ have coefficients $u$ and $-v$ along
+$(ds_1-ds_0,dw_{12}-dw_{02},dw_{13}-dw_{03},dl_0-dl_1)$; height-$1$ normal
+comparison (Proposition~\ref{prop:method-b}(c)) forces $u\parallel v$, a
+contradiction. With faces~$1$ and~$2$ linked, Method~R closes all
+$\Dom\ne\emptyset$ strata.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Support \texorpdfstring{$\{1\}$}{\{1\}} (\texorpdfstring{$\Dom=\emptyset$}{Dom = empty}): reduced collapse slices and the inactive lag Hessian}
+\label{sec:sing1}
+
+Four strata of singular support $\{1\}$ have $\Dom=\emptyset$: all share
+$\mathbf{c}=0$ and $\mathbf{g}=(0,g_1,0,0)$ ($g_1\ne 0$), with weight-$2$
+gradients $\mathcal S_{\mathrm{core}}$ ($\mathbf{a}=0$),
+$\mathcal S_{02}$ ($\mathbf{a}=u\,e_{w_{02}}$),
+$\mathcal S_{01}$ ($\mathbf{a}=v\,e_{w_{01}}$), and
+$\mathcal S_{\mathrm{can}}$ ($\mathbf{a}=u(e_{w_{02}}-e_{w_{01}})$).
+Because no upper face is onto on $\K^{26}$, two structural invariants govern
+their elimination: the top-profile $l_0$-Wronskian $W_{l_0}|_{\TP}$ (kept
+nonzero by Method~E1, Theorem~\ref{thm:method-e1}) and the \emph{inactive lag
+Hessian} $H=(h_{02},h_{03},h_{23})$ of mixed second derivatives of $\tau$ in
+the inactive lag slots along the generic lower layer.
+
+\begin{theorem}[Exclusion of $H\equiv 0$ on all four $\Dom=\emptyset$ strata]
+\label{thm:sing1-h0}
+On $\mathcal S_{\mathrm{core}}$, $\mathcal S_{02}$, $\mathcal S_{01}$, and
+$\mathcal S_{\mathrm{can}}$:
+\textup{(a)}~on the top profile
+$\TP=(x_0;\,x_1\mathbf{1};\,x_2\mathbf{1};\,l_0,l_1,l_2,l_3)$,
+$\partial_{l_0}(\tau|_{\TP})\not\equiv 0$ (i.e.\ $W_{l_0}|_{\TP}\not\equiv 0$);
+and
+\textup{(b)}~$H=(h_{02},h_{03},h_{23})\equiv(0,0,0)$ is impossible.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For~(a), $g_1\ne 0$ keeps $l_1$ alive on $S_1$, so Method~E1 forces $l_0$ alive
+on $S_1$; restricting to an $18$-parameter collapse family where $\Psi_0$ is
+dominant onto $\K^{15}$ transfers liveness of $l_0$ onto $\TP$.
+For~(b), writing $v=l_1$ and $\varphi(x_2,z)=P(z)/S(z)$ over
+$E=\K(x_0,x_1,x_2)$, multiaffine expansion under $H\equiv 0$ gives
+$S(v)B+P(v)A=M(v)(l_0-v)(l_2-v)(l_3-v)$. Part~(a) excludes $M=0$, forcing
+$M\in E^\times$ and $\max(\deg P,\deg S)=2$, which yields a degree-$2$
+resultant identity $\Delta\,A(z,z,z,z)=M\,S(z)\,W(z)$ ($\Delta\ne 0$,
+$W=P'S-PS'\ne 0$). Evaluating at the singular upper point forces $S\cdot W=0$
+along $z=\varphi(x_2,x_3)$, contradicting nonconstancy or transcendence of
+$\varphi$ across all four strata.
+\end{proof}
+
+To close $H\not\equiv 0$, restrict the five-cube to the $15$-parameter reduced
+system $\mathcal D_0$ ($y_M=x_{|M|}$ for $0\notin M$), sending lower faces
+$L_1,\dots,L_4$ into $S_1$ and upper faces $\Psi_1,\dots,\Psi_4$ into the
+$7$-dimensional graph slice $\mathcal G_0:=S_1\cap\{l_0=\varphi(s,w)\}$ over
+$E=\K(b,s,w)$. Face~$1$ is \emph{onto} $\mathcal G_0$ ($\rank J_1=7$) in all
+four strata; factoring $(A,B)|_{\mathcal G_0}=h(a,b)$ with $\gcd(a,b)=1$
+(nonzero by Method~E1) drives $H\not\equiv 0$ back to $H\equiv 0$.
+
+\begin{theorem}[Exclusion of $H\not\equiv 0$ on all four $\Dom=\emptyset$ strata]
+\label{thm:sing1-hne0}
+Over an algebraically closed field $\K$ of characteristic zero, $H\not\equiv 0$
+is impossible on $\mathcal S_{01}$, $\mathcal S_{\mathrm{can}}$,
+$\mathcal S_{02}$, and $\mathcal S_{\mathrm{core}}$, completing the elimination
+of the singular $\{1\}$ orbit.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+First, no constant projective ratio $[a:b]$ can occur on $\mathcal G_0$: in the
+polar branch ($A|_{\mathcal G_0}\equiv 0$), collapsing lower faces on
+$\mathcal D_0$ forces the multiaffine factor of $W_{l_0}|_{\TP}$ to vanish on
+$l_2=l_3$ and $l_1=l_2$, hence identically, contradicting
+Theorem~\ref{thm:sing1-h0}(a); finite or base-field constants reduce to the
+same collapse or violate the layer relation. On $\mathcal S_{01}$ and
+$\mathcal S_{\mathrm{can}}$, a reduced-slice bootstrap on $\mathcal D_0$ with
+Method~R and dead-face degree exhaustion forces $[a:b]$ constant, closing both
+strata. On $\mathcal S_{02}$ and $\mathcal S_{\mathrm{core}}$, every dead face
+$c\in\{2,3,4\}$ has exact rank~$6$ on $\mathcal G_0$, stripping $(a,b)$ to at
+most four variables. In the regular and polar regimes, multiaffinity makes the
+lowest Taylor form linear and order $2$--$3$ elimination forces $H\equiv 0$; in
+the indeterminate regime $a(u)=b(u)=0$, submersivity of $\Psi_1$ onto
+$\mathcal G_0$ yields local UFD factorizations on $\mathcal D_0$ whose
+recursive higher-order elimination (augmented by one further order on
+$\mathcal S_{\mathrm{core}}$, where the surviving quadratic space is
+one-dimensional and incompatible with $\gcd(a,b)=1$) again forces $H\equiv 0$,
+contradicting Theorem~\ref{thm:sing1-h0}(b). All four-stratum minor
+verifications are formally checked in Lean~4.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Support \texorpdfstring{$W_3=0$}{W3 = 0}: the Klein form and hyperplane rigidity}
+\label{sec:singw3z}
+
+On $T=\emptyset$ ($\mathbf{g}\equiv 0$), the subcase $\mathbf{a}\equiv 0$ is
+ruled out directly:
+
+\begin{theorem}[Exclusion of $W_3=W_2=0$]\label{thm:w3z-a}
+In the singular stratum with $\mathbf{g}\equiv 0$ and nonzero full gradient,
+the subcase $\mathbf{a}\equiv 0$ (all six weight-$2$ gradients vanishing) is
+impossible.
+\end{theorem}
+
+Assume henceforth that $\mathbf{a}\not\equiv 0$. Since $\mathbf{g}\equiv 0$,
+$\varphi=\varphi(x_2)=p_\varphi(x_2)/q_\varphi(x_2)$ depends only on $x_2$. For
+the frozen cleared pencil $\Pi_\omega:=q_\varphi(\omega)B+p_\varphi(\omega)A$,
+vanishing of $\Pi_{x_2}$ and its four $y$-partials along the diagonal
+$y=z\mathbf{1}$ of $\TP=(x_0;x_1\mathbf{1};x_2\mathbf{1};y)$ confines
+$\Pi_{x_2}|_{\TP}$ to the $2$-dimensional \emph{Klein space}:
+\begin{equation}\label{eq:klein-form}
+ \Pi_{x_2}|_{\TP} = K(C_1,C_2;y)
+ := C_1\,(y_0-y_2)(y_1-y_3) + C_2\,(y_0-y_1)(y_2-y_3).
+\end{equation}
+
+\begin{theorem}[Exclusion of nonzero Klein form $(C_1,C_2)\not\equiv(0,0)$]
+\label{thm:w3z-b}
+In the finite singular stratum with $\mathbf{g}\equiv 0$,
+$\mathbf{a}\not\equiv 0$, and $(C_1,C_2)\not\equiv(0,0)$, no such polynomial
+$Q$ exists.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Giving weight~$1$ to the six weight-$2$ deviations and weight~$2$ to the four
+lag deviations, the lower solve perturbs at order $\varepsilon^2$ by
+$K(C_1,C_2)$, so the lowest weighted form of $\Pi_{x_3}$ has weighted degree
+$k_B\in\{1,2,3,4\}$. Weighted cross-identity elimination shows that any
+separating center in $\{0,2,4\}$ forces weighted collapse $A=c\,\Pi_{x_3}$
+(contradicting $\alpha\ne 0$), while simultaneous failure isolates only two
+lines at $C_2=0$ where certified multiaffine rank bounds in Lean~4 again force
+$A=c\,\Pi_{x_3}$.
+\end{proof}
+
+\begin{theorem}[Zero Klein form reduces to three families $\{\mathrm{R1},\mathrm{R2},\mathrm{R3}\}$]
+\label{thm:w3z-c}
+In the finite singular stratum with $\mathbf{g}\equiv 0$,
+$\mathbf{a}\not\equiv 0$, and $(C_1,C_2)\equiv(0,0)$, the normalized gradient
+lies globally in one of three families (with $P\not\equiv 0$):
+\[
+\begin{array}{@{}l@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{}}
+\text{Family} & (a_{01},a_{02},a_{03},a_{12},a_{13},a_{23}) & \mathbf{c} & \varphi' & \Dom \\
+\midrule
+\mathrm{R1} & P\,(1,-1,1,1,-1,1) & 0 & 2P & \emptyset \\
+\mathrm{R2} & P\,(1,-1,1,0,-1,1) & (0,C,-C,0) & P & \{1,3\} \\
+\mathrm{R3} & P\,(1,-1,1,-1,-1,1) & 0 & 0 & \{0,1,3,4\}
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Factoring $(A,B)|_{S_1}=h_S(\alpha,\beta)$ on $S_1$, two symmetric five-cube
+specializations and direction reversal force $\mathbf{c}=(0,C,-C,0)$ and
+$(a_{01},\dots,a_{23})=(P,-P,P,R,-P,P)$. The boundary $P\equiv 0$ fails on the
+vanishing slice, while for $P\not\equiv 0$ the saturated zero-pencil ideals
+force $r(r-1)(r+1)=0$ ($r=R/P$) and $C=0$ when $r=\pm 1$, leaving
+$\mathrm{R1}$, $\mathrm{R2}$, and $\mathrm{R3}$.
+\end{proof}
+
+\begin{theorem}[Unconditional exclusion of R3, R2, and R1]
+\label{thm:w3z-r123}
+None of $\mathrm{R3}$, $\mathrm{R2}$, or $\mathrm{R1}$ can occur, completing
+the elimination of $W_3=0$ and the proof of Theorem~\ref{thm:main-o1}.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For $\mathrm{R3}$ ($\Dom=\{0,1,3,4\}$), the onto faces already give
+$W(\Dom,\Dom)=0$ for Method~R. For $\mathrm{R2}$ ($\Dom=\{1,3\}$), criterion
+(L1) links all four adjacent pairs and yields $W(\{1,3\},\{0,\dots,4\})=0$
+uniformly in $C\in\K$, closing $\mathrm{R2}$ by Methods~E2 and~R. For
+$\mathrm{R1}$, $\Dom=\emptyset$ and all five differentials share the rank-$14$
+image hyperplane $H=\ker h$, where $h=P(s_0-s_1+s_2-s_3)+(l_0-l_1+l_2-l_3)$
+($P=\varphi'/2\ne 0$). Differentiating the collapse identities along the upper
+layered locus $Y(b,s,\omega)$ and factoring out $h$ narrows $(dA(Y),dB(Y))$ to
+one parameter $\theta$ along $s_1-s_2$. Applying \emph{hyperplane rational
+rigidity} (Lemma~\ref{lem:rat-rigidity}) to the frozen pencil
+$F_\omega=B+\varphi(\omega)A$ kills $\theta$, giving $dA(Y)=dB(Y)=0$;
+differentiating $F_\omega$ in $\omega$ then forces a triple lag root
+$(l-\varphi(s))^3\mid A_{\mathrm{lay}},B_{\mathrm{lay}}$, collapsing the slice
+normal form of $h_S$ to zero on the lower slice, a contradiction. All rank and
+normal-form certificates are formalized in Lean~4.
+\end{proof}
+
+% =====================================================================
+\section{Named excluded families and published equations}
+\label{sec:named-and-open}
+% =====================================================================
+
+\subsection{Named excluded families and finite fields}\label{sec:families}
+
+Independent of the algebraically closed characteristic-zero hypothesis of
+Theorem~\ref{thm:main-o1}, several named classes admit direct classifications
+over arbitrary characteristic-zero or infinite fields, summarized in
+Table~\ref{tab:exclusions}.
+
+\begin{theorem}[$S_{16}$-symmetric multiaffine quadrics]\label{thm:symmetric}
+Over any field $\K$ of characteristic zero, every $S_{16}$-invariant
+multiaffine polynomial of total degree at most two has the form
+$P=a e_2 + b e_1 + c$, where $e_1 = \sum_{v\in V_4} u_v$ and
+$e_2 = \sum_{\{v,w\}\subset V_4} u_v u_w$ are the first two elementary
+symmetric polynomials in the sixteen vertex variables. It is five-cube
+consistent if and only if $a=0$ and $b\ne 0$ (proved by exact evaluation of
+the cleared cross polynomial $\operatorname{cross}_{01}$ on a structured
+specialization), and no such $P$ satisfies $\ECfive$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{L{0.31\textwidth}L{0.20\textwidth}L{0.40\textwidth}}
+\toprule
+Class & Field & Conclusion \\
+\midrule
+$S_{16}$-symmetric multiaffine, $\deg\le 2$ & char.\ $0$ & consistent iff $a=0\ne b$; none is $\ECfive$ \\
+Parity sums $aEO+bE+cO+d$ & char.\ $0$ & consistent iff $a=0$, $b\ne 0$, $c^2=b^2$; none is $\ECfive$ \\
+Parity determinant slice $\det(W+Evv^{\mathsf T}+Oww^{\mathsf T})$ & char.\ $0$, any size & transfers from parity sums; none is $\ECfive$ \\
+Opposite pairs (autonomous) & infinite & consistent iff only $c_0\ne 0$; reducible \\
+Pairs plus linear terms & infinite & consistency decided; survivors reducible \\
+Named three-parameter span & char.\ $0$ & never consistent (explicit B\'ezout certificate) \\
+Pfaffian pair & infinite & absolutely irreducible, never consistent \\
+\bottomrule
+\end{tabular}
+\caption{Named algebraic classes directly excluded over general infinite or
+characteristic-zero fields. Here $E=\sum_{|v|\,\mathrm{even}} u_v$ and
+$O=\sum_{|v|\,\mathrm{odd}} u_v$.}
+\label{tab:exclusions}
+\end{table}
+
+Over finite fields, nonzero polynomials can vanish identically: over $\F_2$, an
+explicit direction-dependent opposite-pair example satisfies
+$\operatorname{Consistent5}$ while failing whole-chart consistency, and a
+set-theoretic rigidity theorem shows that any Boolean relation uniquely
+solvable at every vertex on all assignments is a parity equation.
+
+\subsection{Published four-dimensional equations and computational checks}
+\label{sec:published}
+
+No published scalar equation on the sixteen vertices of a four-cube is known to
+be five-cube consistent. Four named candidates from the literature are settled
+in their stated encodings:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Eight-point equation $M_1'$ of Wang--Zhang--Maruno~\cite{WZM}:}
+  Uses only $8$ of the $16$ vertices in its unit-cube basis (failing
+  admissibility) and admits an explicit edge-potential reduction refuting E1-edge.
+\item \textbf{Fourteen-point King--Schief~\cite{KingSchief2003} and dual discrete AKP~\cite{vanderKamp2026} stencils:}
+  Admit no injective additive placement in any unit four-cube; every
+  fourteen-variable encoding fails admissibility.
+\item \textbf{Discrete DKP pair of Shinzawa~\cite{Shinzawa}:}
+  Each equation relates only the $8$ even- or $8$ odd-weight vertices, failing
+  admissibility; their sixteen-vertex sum is the Pfaffian pair, which is
+  absolutely irreducible yet never five-cube consistent over any infinite field.
+\item \textbf{Hirota four-simplex map~\cite{KonstantinouRizos2024}:}
+  Scalar completion of a surviving copy is obstructed at generic input,
+  aligning with~\cite{KashaevSergeev,DMH2015,KonstantinouRizos2023,Kassotakis2023,Sergeev2024,MihalacheMochida2026}
+  that known four-simplex constructions arise from map refactorizations or
+  polygon-pair liftings rather than essential sixteen-vertex scalar four-cube
+  equations.
+\end{itemize}
+Exact rational computations also confirm failure of five-dimensional
+consistency for seven of the eight irreducible factor branches arising from
+restrictions of the non-multiaffine degree-$24$ $2\times 2\times 2\times 2$
+hyperdeterminant~\cite{HSYY2008,TW2009} (the eighth branch being
+memory-limited) and all tested parameterizations of a discretization of the general heavenly
+equation~\cite[\S7(b)]{KS2019} (see also its affine-geometric
+formulation~\cite{SHJK2025}).
+
+% =====================================================================
+\section{Open problems}\label{sec:open}
+% =====================================================================
+
+Theorem~\ref{thm:main-o1} completely and unconditionally settles autonomous
+scalar essential five-cube consistency over algebraically closed fields of
+characteristic zero. Three natural directions beyond that scope remain open:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Per-direction lattice parameters (non-autonomous $\ECfive$):}
+  Allowing one lattice parameter per coordinate direction is motivated by
+  continuum dispersionless Hirota-type equations in four dimensions~\cite{FKN}
+  and multidimensional heavenly discretizations~\cite{KS2019,SHJK2025}, which
+  require distinct cross-ratio coefficients on distinct four-faces. Formulating
+  the parameter-aware predicate and deciding existence remain open.
+\item \textbf{Multifield, non-cubic, multivalued, and continuum-limit extensions:}
+  Classifying genuine four-dimensional integrable discrete systems beyond
+  scalar four-cubes---via matrix or multifield Lax pairs (such as discrete
+  four-dimensional self-dual Yang--Mills equations), simplicial and
+  local-tetrahedron maps~\cite{BazhanovStroganov1982,MailletNijhoff1989,KonstantinouRizos2023,ChirkovKR2024,Bardakov2024,Kassotakis2023,MihalacheMochida2026},
+  non-cubic octahedral, hyperoctahedral, face-centered, and larger cubic
+  stencils~\cite{ABS2012,Kels2021,SunZhangNijhoff2026}, or multivalued and non-multiaffine
+  consistency~\cite{KN2012,HSYY2008}---remains open, as do the continuum half
+  of the five-cube source equations (Section~\ref{sec:structure}) and the
+  lattice analogue of Sakovich's ``fake dimensions''~\cite{Sakovich} under
+  unimodular basis changes.
+\item \textbf{Positive characteristic and finite fields:}
+  Extending or finding counterexamples to Theorem~\ref{thm:main-o1} in
+  characteristic $p>0$, where coordinate-field intersection, Taylor-order
+  division, and multiaffinity arguments change fundamentally, remains open.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\small\raggedright
+
+\bibitem{ABS2003}
+V.~E.~Adler, A.~I.~Bobenko, and Yu.~B.~Suris,
+Classification of integrable equations on quad-graphs. The consistency approach,
+\emph{Communications in Mathematical Physics} \textbf{233} (2003), 513--543.
+\href{https://doi.org/10.1007/s00220-002-0762-8}{doi:10.1007/s00220-002-0762-8},
+\href{https://arxiv.org/abs/nlin/0202024}{arXiv:nlin/0202024}.
+
+\bibitem{ABS2009}
+V.~E.~Adler, A.~I.~Bobenko, and Yu.~B.~Suris,
+Discrete nonlinear hyperbolic equations. Classification of integrable cases,
+\emph{Functional Analysis and Its Applications} \textbf{43} (2009), 3--17.
+\href{https://arxiv.org/abs/0705.1663}{arXiv:0705.1663}.
+
+\bibitem{ABS2012}
+V.~E.~Adler, A.~I.~Bobenko, and Yu.~B.~Suris,
+Classification of integrable discrete equations of octahedron type,
+\emph{International Mathematics Research Notices} \textbf{2012} (2012),
+no.~8, 1822--1889.
+\href{https://doi.org/10.1093/imrn/rnr083}{doi:10.1093/imrn/rnr083},
+\href{https://arxiv.org/abs/1011.3527}{arXiv:1011.3527}.
+
+\bibitem{Bardakov2024}
+V.~G.~Bardakov, B.~B.~Chuzinov, I.~A.~Emel'yanenkov, M.~E.~Ivanov,
+T.~A.~Kozlovskaya, and V.~\`E.~Leshkov,
+Set theoretical solutions of equations of $n$-simplexes,
+\emph{Siberian Advances in Mathematics} \textbf{34} (2024), no.~1, 1--40.
+\href{https://doi.org/10.1134/S1055134424010012}{doi:10.1134/S1055134424010012},
+\href{https://arxiv.org/abs/2206.08906}{arXiv:2206.08906}.
+
+\bibitem{BazhanovStroganov1982}
+V.~V.~Bazhanov and Yu.~G.~Stroganov,
+Conditions of commutativity of transfer matrices on a multidimensional lattice,
+\emph{Theoretical and Mathematical Physics} \textbf{52} (1982), no.~1, 685--691.
+\href{https://doi.org/10.1007/BF01018635}{doi:10.1007/BF01018635}.
+
+\bibitem{BobenkoOWR}
+A.~I.~Bobenko, Problem 14, in \emph{Open Problems in Discrete Differential Geometry}
+(G.~Rote, ed.), problem session of the Oberwolfach workshop
+\emph{Discrete Differential Geometry}, 2009.
+\url{https://page.mi.fu-berlin.de/rote/Kram/OWR-DDG09-problems.pdf}.
+
+\bibitem{BSBook}
+A.~I.~Bobenko and Yu.~B.~Suris,
+\emph{Discrete Differential Geometry: Integrable Structure},
+Graduate Studies in Mathematics \textbf{98}, American Mathematical Society, 2008.
+\href{https://doi.org/10.1090/GSM/098}{doi:10.1090/GSM/098}.
+
+\bibitem{Boll2011}
+R.~Boll,
+Classification of 3D consistent quad-equations,
+\emph{Journal of Nonlinear Mathematical Physics} \textbf{18} (2011),
+no.~3, 337--365.
+\href{https://doi.org/10.1142/S1402925111001647}{doi:10.1142/S1402925111001647},
+\href{https://arxiv.org/abs/1009.4007}{arXiv:1009.4007}.
+
+\bibitem{Boll2012}
+R.~Boll,
+On multidimensional consistent systems of asymmetric quad-equations, 2012.
+\href{https://arxiv.org/abs/1201.1203}{arXiv:1201.1203}.
+
+\bibitem{ChirkovKR2024}
+M.~Chirkov and S.~Konstantinou-Rizos,
+On the solutions of the local Zamolodchikov tetrahedron equation,
+\emph{Journal of Physics A: Mathematical and Theoretical} \textbf{57} (2024),
+no.~24, 245203.
+\href{https://doi.org/10.1088/1751-8121/ad4fce}{doi:10.1088/1751-8121/ad4fce},
+\href{https://arxiv.org/abs/2403.17070}{arXiv:2403.17070}.
+
+\bibitem{deMouraUllrich2021}
+L.~de~Moura and S.~Ullrich,
+The Lean~4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science
+\textbf{12699}, Springer, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{DMH2015}
+A.~Dimakis and F.~M\"uller-Hoissen,
+Simplex and polygon equations,
+\emph{SIGMA} \textbf{11} (2015), 042, 49~pages.
+\href{https://doi.org/10.3842/SIGMA.2015.042}{doi:10.3842/SIGMA.2015.042},
+\href{https://arxiv.org/abs/1409.7855}{arXiv:1409.7855}.
+
+\bibitem{FKN}
+E.~V.~Ferapontov, B.~Kruglikov, and V.~S.~Novikov,
+Integrability of dispersionless Hirota-type equations and the symplectic
+Monge--Amp\`ere property,
+\emph{International Mathematics Research Notices} \textbf{2021} (2021),
+no.~18, 14220--14251.
+\href{https://doi.org/10.1093/imrn/rnaa025}{doi:10.1093/imrn/rnaa025},
+\href{https://arxiv.org/abs/1707.08070}{arXiv:1707.08070}.
+
+\bibitem{HJNBook}
+J.~Hietarinta, N.~Joshi, and F.~W.~Nijhoff,
+\emph{Discrete Systems and Integrability},
+Cambridge Texts in Applied Mathematics, Cambridge University Press, 2016.
+\href{https://doi.org/10.1017/CBO9781107337411}{doi:10.1017/CBO9781107337411}.
+
+\bibitem{HSYY2008}
+P.~Huggins, B.~Sturmfels, J.~Yu, and D.~Yuster,
+The hyperdeterminant and triangulations of the $4$-cube,
+\emph{Mathematics of Computation} \textbf{77} (2008), no.~263, 1653--1679.
+\href{https://doi.org/10.1090/S0025-5718-08-02088-0}{doi:10.1090/S0025-5718-08-02088-0},
+\href{https://arxiv.org/abs/math/0602149}{arXiv:math/0602149}.
+
+\bibitem{KashaevSergeev}
+R.~M.~Kashaev and S.~M.~Sergeev,
+On pentagon, ten-term, and tetrahedron relations,
+\emph{Communications in Mathematical Physics} \textbf{195} (1998), 309--319.
+\href{https://doi.org/10.1007/s002200050391}{doi:10.1007/s002200050391},
+\href{https://arxiv.org/abs/q-alg/9607032}{arXiv:q-alg/9607032}.
+
+\bibitem{Kassotakis2023}
+P.~Kassotakis,
+Matrix factorizations and pentagon maps,
+\emph{Proceedings of the Royal Society A} \textbf{479} (2023), no.~2280, 20230276.
+\href{https://doi.org/10.1098/rspa.2023.0276}{doi:10.1098/rspa.2023.0276},
+\href{https://arxiv.org/abs/2302.02889}{arXiv:2302.02889}.
+
+\bibitem{KN2012}
+P.~Kassotakis and M.~Nieszporski,
+On non-multiaffine consistent-around-the-cube lattice equations,
+\emph{Physics Letters A} \textbf{376} (2012), 3135--3140.
+\href{https://doi.org/10.1016/j.physleta.2012.10.009}{doi:10.1016/j.physleta.2012.10.009},
+\href{https://arxiv.org/abs/1106.0435}{arXiv:1106.0435}.
+
+\bibitem{Kels2021}
+A.~P.~Kels,
+Interaction-round-a-face and consistency-around-a-face-centered-cube,
+\emph{Journal of Mathematical Physics} \textbf{62} (2021), 033509.
+\href{https://doi.org/10.1063/5.0024630}{doi:10.1063/5.0024630},
+\href{https://arxiv.org/abs/2003.08883}{arXiv:2003.08883}.
+
+\bibitem{KingSchief2003}
+A.~D.~King and W.~K.~Schief,
+Tetrahedra, octahedra and cubo-octahedra: integrable geometry of multi-ratios,
+\emph{Journal of Physics A: Mathematical and General} \textbf{36} (2003),
+no.~3, 785--802.
+\href{https://doi.org/10.1088/0305-4470/36/3/313}{doi:10.1088/0305-4470/36/3/313}.
+
+\bibitem{KS2001}
+B.~G.~Konopelchenko and W.~K.~Schief,
+Reciprocal figures, graphical statics and inversive geometry of the Schwarzian BKP hierarchy,
+\emph{Studies in Applied Mathematics} \textbf{109} (2002), 89--124.
+\href{https://arxiv.org/abs/nlin/0107001}{arXiv:nlin/0107001}.
+
+\bibitem{KS2019}
+B.~G.~Konopelchenko and W.~K.~Schief,
+On an integrable multi-dimensionally consistent $2n+2n$-dimensional heavenly-type
+equation,
+\emph{Proceedings of the Royal Society A} \textbf{475} (2019), no.~2230, 20190091.
+\href{https://doi.org/10.1098/rspa.2019.0091}{doi:10.1098/rspa.2019.0091},
+\href{https://arxiv.org/abs/1902.06045}{arXiv:1902.06045}.
+
+\bibitem{KonstantinouRizos2023}
+S.~Konstantinou-Rizos,
+Birational solutions to the set-theoretical 4-simplex equation,
+\emph{Physica D: Nonlinear Phenomena} \textbf{448} (2023), 133696.
+\href{https://doi.org/10.1016/j.physd.2023.133696}{doi:10.1016/j.physd.2023.133696},
+\href{https://arxiv.org/abs/2211.16338}{arXiv:2211.16338}.
+
+\bibitem{KonstantinouRizos2024}
+S.~Konstantinou-Rizos,
+Electric network and Hirota type 4-simplex maps,
+\emph{Journal of High Energy Physics} \textbf{2024} (2024), no.~6, 094.
+\href{https://doi.org/10.1007/JHEP06(2024)094}{doi:10.1007/JHEP06(2024)094},
+\href{https://arxiv.org/abs/2303.13333}{arXiv:2303.13333}.
+
+\bibitem{LNSZ}
+S.~Li, F.~W.~Nijhoff, Y.-y.~Sun, and D.-J.~Zhang,
+Symmetric discrete AKP and BKP equations,
+\emph{Journal of Physics A: Mathematical and Theoretical} \textbf{54} (2021),
+no.~7, 075201.
+\href{https://doi.org/10.1088/1751-8121/abd998}{doi:10.1088/1751-8121/abd998},
+\href{https://arxiv.org/abs/2009.04054}{arXiv:2009.04054}.
+
+\bibitem{MailletNijhoff1989}
+J.-M.~Maillet and F.~W.~Nijhoff,
+The tetrahedron equation and the four-simplex equation,
+\emph{Physics Letters A} \textbf{134} (1989), no.~4, 221--228.
+\href{https://doi.org/10.1016/0375-9601(89)90400-3}{doi:10.1016/0375-9601(89)90400-3}.
+
+\bibitem{MihalacheMochida2026}
+\c{S}.~M.~Mihalache and T.~Mochida,
+Constructing solutions of simplex equations from polygon equations,
+\emph{SIGMA} \textbf{22} (2026), 082, 32~pages.
+\href{https://doi.org/10.3842/SIGMA.2026.082}{doi:10.3842/SIGMA.2026.082},
+\href{https://arxiv.org/abs/2510.12905}{arXiv:2510.12905}.
+
+\bibitem{PetreraSuris}
+M.~Petrera and Yu.~B.~Suris,
+On the classification of multidimensionally consistent 3D maps,
+\emph{Letters in Mathematical Physics} \textbf{107} (2017), 2013--2027.
+\href{https://doi.org/10.1007/s11005-017-0976-5}{doi:10.1007/s11005-017-0976-5},
+\href{https://arxiv.org/abs/1509.03129}{arXiv:1509.03129}.
+
+\bibitem{Sakovich}
+S.~Sakovich,
+Integrability of one bilinear equation: singularity analysis and dimension,
+\emph{Nonlinear Phenomena in Complex Systems} \textbf{24} (2021), no.~4, 311--316.
+\href{https://arxiv.org/abs/2109.02073}{arXiv:2109.02073}.
+
+\bibitem{SHJK2025}
+W.~K.~Schief, U.~Hertrich-Jeromin, and B.~G.~Konopelchenko,
+Affine manifolds: The differential geometry of the multi-dimensionally
+consistent TED equation,
+\emph{Journal of Geometry and Physics} \textbf{207} (2025), 105366.
+\href{https://doi.org/10.1016/j.geomphys.2024.105366}{doi:10.1016/j.geomphys.2024.105366},
+\href{https://arxiv.org/abs/2402.11779}{arXiv:2402.11779}.
+
+\bibitem{Sergeev2024}
+S.~M.~Sergeev,
+``Pentagonal algebra'' and four-simplex equation, 2024.
+\href{https://arxiv.org/abs/2407.05299}{arXiv:2407.05299}.
+
+\bibitem{ShenGuoLiuZhi2026}
+H.~Shen, J.~Guo, J.~Liu, and L.~Zhi,
+Automated tactics for polynomial reasoning in Lean~4, 2026.
+\href{https://arxiv.org/abs/2604.13514}{arXiv:2604.13514}.
+
+\bibitem{Shinzawa}
+N.~Shinzawa,
+Symmetric linear B\"acklund transformation for discrete BKP and DKP equations,
+\emph{Journal of Physics A: Mathematical and General} \textbf{33} (2000),
+no.~21, 3957--3970.
+\href{https://doi.org/10.1088/0305-4470/33/21/309}{doi:10.1088/0305-4470/33/21/309},
+\href{https://arxiv.org/abs/solv-int/9907016}{arXiv:solv-int/9907016}.
+
+\bibitem{SunZhangNijhoff2026}
+P.~Sun, C.~Zhang, and F.~Nijhoff,
+On consistency around a $3\times 3\times 3$ cube and $Q_3$ analogue of the
+lattice Boussinesq equation, 2026.
+\href{https://arxiv.org/abs/2601.05565}{arXiv:2601.05565}.
+
+\bibitem{TakeshitaYasumoto2026}
+S.~Takeshita and M.~Yasumoto,
+Iterated minimal Darboux transformations, 2026.
+\href{https://arxiv.org/abs/2611.06086}{arXiv:2611.06086}.
+
+\bibitem{TW}
+S.~P.~Tsarev and T.~Wolf,
+Classification of 3-dimensional integrable scalar discrete equations,
+\emph{Letters in Mathematical Physics} \textbf{84} (2008), 31--39.
+\href{https://doi.org/10.1007/s11005-008-0230-2}{doi:10.1007/s11005-008-0230-2},
+\href{https://arxiv.org/abs/0706.2464}{arXiv:0706.2464}.
+
+\bibitem{TW2009}
+S.~P.~Tsarev and T.~Wolf,
+Hyperdeterminants as integrable discrete systems,
+\emph{Journal of Physics A: Mathematical and Theoretical} \textbf{42} (2009),
+454023.
+\href{https://doi.org/10.1088/1751-8113/42/45/454023}{doi:10.1088/1751-8113/42/45/454023},
+\href{https://arxiv.org/abs/0903.3864}{arXiv:0903.3864}.
+
+\bibitem{vanderKamp2026}
+P.~H.~van~der~Kamp, D.-J.~Zhang, and G.~R.~W.~Quispel,
+On the relation between the dual AKP equation and an equation by King and
+Schief, and its $N$-soliton solution,
+\emph{Mathematical Physics, Analysis and Geometry} (2026).
+\href{https://doi.org/10.1007/s11040-026-09574-y}{doi:10.1007/s11040-026-09574-y},
+\href{https://arxiv.org/abs/1912.02299}{arXiv:1912.02299}.
+
+\bibitem{WZM}
+J.~Wang, D.-J.~Zhang, and K.-i.~Maruno,
+Connection between the symmetric discrete AKP system and bilinear ABS lattice equations,
+\emph{Physica D: Nonlinear Phenomena} \textbf{462} (2024), 134155.
+\href{https://doi.org/10.1016/j.physd.2024.134155}{doi:10.1016/j.physd.2024.134155},
+\href{https://arxiv.org/abs/2312.15669}{arXiv:2312.15669}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,14 @@
+name = "o1-bhcc"
+version = "0.1.0"
+defaultTargets = ["O1BHCC"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "O1BHCC"
+
+[[lean_lib]]
+name = "IntegrableSystems"
