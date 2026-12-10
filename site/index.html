@@ -43,10 +43,30 @@
 <ul class="theorems">
 <li>Main Theorem (unconditional nonexistence): <code>IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly</code></li>
 </ul>
-<pre class="lean-stmt"><code>theorem IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly
+<pre class="lean-stmt"><code>def IsBHCCPoly (P : MvPolynomial (Vertex 4) K) : Prop :=
+  AbsIrreducible P ∧ ∃ A : AdmissibleData (polyFn P),
+    GenericIn A.Domain (SolLocus (polyFn P) 1 false) ∧
+      Consistent5 (polyFn P) ∧ E1Edge (polyFn P) ∧ E3Core (polyFn P) A
+
+theorem IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly
     {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
     (P : MvPolynomial (Vertex 4) K) :
     ¬ IsBHCCPoly P</code></pre>
+<details style="margin:-0.4rem 0 1rem;font-size:0.86rem;">
+<summary style="cursor:pointer;color:#1e3a5f;font-weight:600;">Show exact clauses of <code>IsBHCCPoly</code> (from <code>Challenge.lean</code>)</summary>
+<pre class="lean-stmt"><code>def AbsIrreducible {σ : Type*} (P : MvPolynomial σ K) : Prop :=
+  Irreducible (MvPolynomial.map (algebraMap K (AlgebraicClosure K)) P)
+
+def Consistent5 (Q : (Vertex 4 → K) → K) : Prop :=
+  ∃ h : MvPolynomial (InitialVertex 4) K, (∃ a, eval a h ≠ 0) ∧
+    Cube.ConsistentOn (equation Q) fun _ a ↦ eval a h ≠ 0
+
+def E1Edge (Q : (Vertex 4 → K) → K) : Prop :=
+  ∀ i γ b φ R h, ¬ PotentialLift Q i γ b φ R h
+
+def E3Core (Q : (Vertex 4 → K) → K) (A : AdmissibleData Q) : Prop :=
+  ∀ γ b c₀ ℓ, ¬ LinearOn Q γ b c₀ ℓ (TransDomain A γ b)</code></pre>
+</details>
 
 <hr>
 <section id="playground" aria-labelledby="playground-title">
