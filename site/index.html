@@ -22,6 +22,7 @@
   .pass { color: #137333; font-weight: 600; }
   .fail { color: #9b2c2c; font-weight: 600; }
   svg.proof-diag { width: 100%; height: auto; display: block; margin: 0.75rem 0; }
+  pre.lean-stmt { background: #f7f5f0; border: 1px solid #ddd7cc; border-radius: 5px; padding: 0.75rem 0.9rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.45; margin: 0.6rem 0 1rem; }
 </style>
 <script type="module" src="/web/playground.js"></script>
 </head>
@@ -40,9 +41,12 @@
 <h2>Formalization &amp; Independent Kernel Verification</h2>
 <p>The unconditional proof is formalized in Lean&nbsp;4 (<code>v4.36.0</code>) with Mathlib (2,228 modules, 0 open cells, zero <code>sorry</code>, strictly standard axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). The standalone specification in <a href="https://github.com/kejace/c5-nonexistence/blob/main/Challenge.lean"><code>Challenge.lean</code></a> (Mathlib imports only) is audited against <code>Solution.lean</code> by <code>lake comparator</code> (Lean, NanoDa, <code>con-ron</code>).</p>
 <ul class="theorems">
-<li>Unconditional nonexistence: <code>IntegrableSystems.BHCC.GlobalO1.not_isBHCCPoly</code></li>
-<li>Negation form: <code>IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly</code></li>
+<li>Main Theorem (unconditional nonexistence): <code>IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly</code></li>
 </ul>
+<pre class="lean-stmt"><code>theorem IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly
+    {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
+    (P : MvPolynomial (Vertex 4) K) :
+    ¬ IsBHCCPoly P</code></pre>
 
 <hr>
 <section id="playground" aria-labelledby="playground-title">
@@ -67,7 +71,7 @@
         <tr><td><strong>Linear rank-1</strong></td><td class="pass">PASS</td><td class="pass">PASS</td><td class="fail">FAIL</td><td class="fail">FAIL</td></tr>
         <tr><td><strong>Mult. mixed diff (<code>mmd</code>)</strong></td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="fail">FAIL</td></tr>
         <tr><td><strong>Facet-lifted sBKP</strong></td><td class="fail">FAIL</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
-        <tr><td><strong>Any <code>IsBHCCPoly</code></strong></td><td colspan="4" class="fail" style="text-align:center;">NONE EXISTS (<code>not_isBHCCPoly</code>)</td></tr>
+        <tr><td><strong>Any <code>IsBHCCPoly</code></strong></td><td colspan="4" class="fail" style="text-align:center;">NONE EXISTS (<code>no_bhcc_poly</code>)</td></tr>
       </tbody>
     </table>
     <div class="viz-meta">All three sharpness controls are kernel-checked in <code>BHCC/Spec.lean</code> (<code>not_isBHCCPoly_linearRankOne</code>, <code>not_isBHCCPoly_mmd</code>, <code>not_isBHCCPoly_sbkpLift</code>).</div>
@@ -82,7 +86,7 @@
   <rect x="200" y="66" width="190" height="44" rx="6" fill="#f7fafc" stroke="#4a5568"/><text x="295" y="85" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d3748">Branch 1 &amp; Level Strata</text><text x="295" y="100" text-anchor="middle" font-size="10" fill="#4a5568">DiagCorner, LevelIdeal/Prop/Inf</text>
   <rect x="200" y="120" width="190" height="44" rx="6" fill="#f7fafc" stroke="#4a5568"/><text x="295" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d3748">Branch 2 World 2</text><text x="295" y="154" text-anchor="middle" font-size="10" fill="#4a5568">SingCell1 + SingCell0 (N01)</text>
   <rect x="440" y="56" width="165" height="58" rx="6" fill="#eef7f1" stroke="#276749"/><text x="522" y="81" text-anchor="middle" font-size="12" font-weight="600" fill="#22543d">O1OpenAssembly1</text><text x="522" y="99" text-anchor="middle" font-size="10.5" fill="#234">+ World2S2ZSing0Close</text>
-  <rect x="650" y="56" width="160" height="58" rx="6" fill="#742a2a" stroke="#742a2a"/><text x="730" y="81" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">False</text><text x="730" y="99" text-anchor="middle" font-size="10.5" fill="#fed7d7">not_isBHCCPoly</text>
+  <rect x="650" y="56" width="160" height="58" rx="6" fill="#742a2a" stroke="#742a2a"/><text x="730" y="81" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">¬ IsBHCCPoly P</text><text x="730" y="99" text-anchor="middle" font-size="10.5" fill="#fed7d7">no_bhcc_poly</text>
   <line x1="160" y1="75" x2="198" y2="34" stroke="#4a5568" stroke-width="1.4" marker-end="url(#arr)"/>
   <line x1="160" y1="85" x2="198" y2="88" stroke="#4a5568" stroke-width="1.4" marker-end="url(#arr)"/>
   <line x1="160" y1="95" x2="198" y2="142" stroke="#4a5568" stroke-width="1.4" marker-end="url(#arr)"/>

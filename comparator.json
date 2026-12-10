@@ -2,7 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "IntegrableSystems.BHCC.GlobalO1.not_isBHCCPoly",
     "IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly"
   ],
   "definition_names": [],

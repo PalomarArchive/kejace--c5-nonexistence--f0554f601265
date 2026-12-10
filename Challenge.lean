@@ -151,10 +151,6 @@ namespace GlobalO1
 
 variable {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
 
-theorem not_isBHCCPoly
-    {P : MvPolynomial (Vertex 4) K} (h : IsBHCCPoly P) : False := by
-  sorry
-
 theorem no_bhcc_poly (P : MvPolynomial (Vertex 4) K) : ¬ IsBHCCPoly P := by
   sorry
 
