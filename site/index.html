@@ -22,7 +22,11 @@
   .pass { color: #137333; font-weight: 600; }
   .fail { color: #9b2c2c; font-weight: 600; }
   svg.proof-diag { width: 100%; height: auto; display: block; margin: 0.75rem 0; }
-  pre.lean-stmt { background: #f7f5f0; border: 1px solid #ddd7cc; border-radius: 5px; padding: 0.75rem 0.9rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.45; margin: 0.6rem 0 1rem; }
+  pre.lean-stmt { background: #f7f5f0; border: 1px solid #ddd7cc; border-radius: 5px; padding: 0.75rem 0.9rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.48; margin: 0.6rem 0 1rem; color: #1f2937; }
+  .lk { color: #8b2252; font-weight: 600; } .lt { color: #1e4e8c; } .ls { color: #5b21b6; } .lc { color: #6b7280; font-style: italic; }
+  .ctrl-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
+  .pill { font-size: 0.78rem; padding: 0.15rem 0.5rem; border-radius: 999px; font-weight: 600; }
+  .pill.ok { background: #e6f4ea; color: #137333; } .pill.no { background: #fce8e6; color: #a50e0e; }
 </style>
 <script type="module" src="/web/playground.js"></script>
 </head>
@@ -84,17 +88,11 @@ def E3Core (Q : (Vertex 4 → K) → K) (A : AdmissibleData Q) : Prop :=
     <div class="viz-meta">Blue = even parity (<em>g</em><sub>1</sub> &isin; GL<sub>2</sub>) &middot; Amber = odd parity (<em>g</em><sub>2</sub> &isin; GL<sub>2</sub>) &middot; 32 edges, 16 vertices.</div>
   </div>
   <div class="viz-card">
-    <h3>Sharpness Controls (Why Every Clause Matters)</h3>
-    <table class="ctrl-table">
-      <thead><tr><th>Control Equation</th><th>Irr.</th><th>C5</th><th>E3-core</th><th>E1-edge</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Linear rank-1</strong></td><td class="pass">PASS</td><td class="pass">PASS</td><td class="fail">FAIL</td><td class="fail">FAIL</td></tr>
-        <tr><td><strong>Mult. mixed diff (<code>mmd</code>)</strong></td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="fail">FAIL</td></tr>
-        <tr><td><strong>Facet-lifted sBKP</strong></td><td class="fail">FAIL</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
-        <tr><td><strong>Any <code>IsBHCCPoly</code></strong></td><td colspan="4" class="fail" style="text-align:center;">NONE EXISTS (<code>no_bhcc_poly</code>)</td></tr>
-      </tbody>
-    </table>
-    <div class="viz-meta">All three sharpness controls are kernel-checked in <code>BHCC/Spec.lean</code> (<code>not_isBHCCPoly_linearRankOne</code>, <code>not_isBHCCPoly_mmd</code>, <code>not_isBHCCPoly_sbkpLift</code>).</div>
+    <h3>Why Every Clause of <code>IsBHCCPoly</code> Is Necessary</h3>
+    <div class="viz-controls" id="ctrl-buttons"></div>
+    <div id="ctrl-detail" class="viz-meta"></div>
+    <div id="ctrl-pills" class="ctrl-pills"></div>
+    <div id="ctrl-witness" class="viz-meta" style="border-top:1px solid #e6e2da;padding-top:0.5rem;"></div>
   </div>
 </div>
 
@@ -116,5 +114,15 @@ def E3Core (Q : (Vertex 4 → K) → K) (A : AdmissibleData Q) : Prop :=
   <line x1="605" y1="85" x2="648" y2="85" stroke="#742a2a" stroke-width="1.8" marker-end="url(#arr)"/>
 </svg>
 </section>
+<section class="footnotes" aria-label="References"><hr>
+<h2>References</h2>
+<ol>
+<li>V. E. Adler, A. I. Bobenko, and Yu. B. Suris, <i>Classification of integrable equations on quad-graphs. The consistency approach</i>, Commun. Math. Phys. <b>233</b> (2003), 513&ndash;543; <a href="https://arxiv.org/abs/nlin/0202024">nlin/0202024</a>.</li>
+<li>V. E. Adler, A. I. Bobenko, and Yu. B. Suris, <i>Classification of integrable discrete equations of octahedron type</i>, Int. Math. Res. Not. (2012), 1822&ndash;1889; <a href="https://arxiv.org/abs/1011.3527">arXiv:1011.3527</a>.</li>
+<li>A. I. Bobenko and Yu. B. Suris, <i>Discrete Differential Geometry: Integrable Structure</i>, Graduate Studies in Mathematics <b>98</b>, AMS (2008).</li>
+<li>A. King and W. K. Schief, <i>Application of an incidence theorem for conics: Cauchy problem and integrability of the dCKP equation</i>, J. Phys. A <b>39</b> (2006), 1899&ndash;1913.</li>
+</ol>
+</section>
 </main>
+<footer class="site-bottom"><hr><address>Kristoffer Josefsson &middot; source at <a href="https://github.com/kejace/c5-nonexistence">github.com/kejace/c5-nonexistence</a></address></footer>
 </body></html>

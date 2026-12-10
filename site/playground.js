@@ -50,7 +50,60 @@ function draw() {
   requestAnimationFrame(draw);
 }
 
+const CONTROLS = [
+  {
+    id: 'mmd', label: 'Mult. Mixed Diff (mmd)',
+    eq: '∏_{wt even} x_v − ∏_{wt odd} x_v = 0  (multiplicative alternating 4-cube)',
+    clauses: [['AbsIrreducible', true], ['Admissible', true], ['Consistent5', true], ['E3-core (nonlinear)', true], ['E1-edge (no lift)', false]],
+    witness: 'Fails ONLY E1-edge: along any direction i, the edge-potential ratio φ_w(x, y) = y / x collapses the 16-vertex 4-cube equation to a 3-cube relation on the 8 edge ratios. Kernel-checked: <code>not_isBHCCPoly_mmd</code>.'
+  },
+  {
+    id: 'sbkp', label: 'Facet-Lifted sBKP',
+    eq: 'P(x) = sBKP(x|_{v_4=0}) · sBKP(x|_{v_4=1})  (reducible product of 3D facets)',
+    clauses: [['AbsIrreducible', false], ['Admissible', true], ['Consistent5', true], ['E3-core (nonlinear)', true], ['E1-edge (no lift)', true]],
+    witness: 'Fails ONLY AbsIrreducible: lifting an integrable 3D equation as a product of two 3-faces satisfies 5-cube consistency and E1/E3, proving irreducibility cannot be omitted. Kernel-checked: <code>not_isBHCCPoly_sbkpLift</code>.'
+  },
+  {
+    id: 'lin', label: 'Linear Rank-1',
+    eq: '∑_{v ∈ {0,1}⁴} (-1)^{wt(v)} x_v = 0  (linear difference equation)',
+    clauses: [['AbsIrreducible', true], ['Admissible', true], ['Consistent5', true], ['E3-core (nonlinear)', false], ['E1-edge (no lift)', false]],
+    witness: 'Fails E3-core & E1-edge: already linear (trivial gauge γ = 1) and lifts via additive edge potentials φ_w(x, y) = y − x. Kernel-checked: <code>not_isBHCCPoly_linearRankOne</code>.'
+  }
+];
+
+function highlightLean() {
+  document.querySelectorAll('pre.lean-stmt code').forEach(el => {
+    let s = el.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    s = s.replace(/\b(theorem|def|abbrev|structure|inductive|namespace|end|where|by|fun|let|in|if|then|else|match|with|∀|∃)\b/g, '<span class="lk">$1</span>');
+    s = s.replace(/\b(MvPolynomial|Vertex|Fin|Prop|Type|Set|Nat|ℕ|ℝ|ℤ|Field|IsAlgClosed|CharZero|Irreducible|CommRing|IsDomain|Algebra|Module|Function)\b/g, '<span class="lt">$1</span>');
+    s = s.replace(/(¬|∧|∨|↔|→|↦|≤|≥|≠)/g, '<span class="ls">$1</span>');
+    el.innerHTML = s;
+  });
+}
+
+function renderControl(idx) {
+  const c = CONTROLS[idx];
+  document.getElementById('ctrl-detail').innerHTML = `<strong>${c.label}</strong><br>${c.eq}`;
+  document.getElementById('ctrl-pills').innerHTML = c.clauses
+    .map(([name, ok]) => `<span class="pill ${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'} ${name}</span>`).join('');
+  document.getElementById('ctrl-witness').innerHTML = c.witness;
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  highlightLean();
+  const cbtns = document.getElementById('ctrl-buttons');
+  CONTROLS.forEach((c, idx) => {
+    const b = document.createElement('button');
+    b.textContent = c.label;
+    if (idx === 0) b.className = 'active';
+    b.onclick = () => {
+      cbtns.querySelectorAll('button').forEach((x, k) => x.classList.toggle('active', k === idx));
+      renderControl(idx);
+    };
+    cbtns.appendChild(b);
+  });
+  renderControl(0);
+
   const canvas = document.getElementById('tess-canvas');
   canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
   window.addEventListener('pointerup', () => { dragging = false; });
