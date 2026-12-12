@@ -54,8 +54,8 @@
 
 \title{Four-dimensional scalar lattice equations consistent around\\
 the five-cube: nonexistence of essential equations}
-\author{Kristoffer Josefsson}
-\date{9 December 2026\\ {\small commit \gitrev}}
+\author{Kristoffer Josefsson\thanks{Email: \href{mailto:kejace@gmail.com}{\texttt{kejace@gmail.com}}. Website: \url{https://kejace.github.io}. Lean~4 formalization: \url{https://github.com/kejace/c5-nonexistence}.}}
+\date{11 December 2026\\ {\small commit \gitrev}}
 
 \begin{document}
 \maketitle
@@ -91,6 +91,10 @@ factorization, arbitrary-order regularity cascades with hyperplane rational
 rigidity, indeterminacy bootstraps with coordinate-field intersections, and
 multiaffine layer-degree exhaustion. The open frontier now shifts strictly
 beyond autonomous scalar four-cube equations in characteristic zero.
+
+\medskip
+\noindent\textbf{MSC 2020:} 39A36 (Primary); 37K10, 37K60, 14Q99, 68V20 (Secondary).\\
+\noindent\textbf{Keywords:} multidimensional consistency, five-cube consistency, Bobenko's Problem~14, multiaffine lattice equations, discrete integrable systems, Lean~4 formalization.
 \end{abstract}
 
 % =====================================================================
@@ -232,9 +236,11 @@ Every theorem, proposition, and lemma proved in this paper has been formally
 verified in Lean~4~\cite{deMouraUllrich2021} using only the standard
 foundational axioms, with no unproved assumptions and no trusted external
 evaluation (see also~\cite{ShenGuoLiuZhi2026} for related work on certified
-polynomial reasoning in Lean~4). Below we present the mathematical architecture
-and proof mechanisms, referring readers to the accompanying formalization for
-exhaustive machine-checked case verifications.
+polynomial reasoning in Lean~4). The standalone Lean~4 formalization is
+available at \url{https://github.com/kejace/c5-nonexistence} (main target
+\texttt{lake build IntegrableSystems.BHCC.GlobalO1.O1Main}). Below we present
+the mathematical architecture and proof mechanisms, referring readers to the
+repository for exhaustive machine-checked case verifications.
 
 The exposition follows the logical structure of the proof.
 Sections~\ref{sec:setting}--\ref{sec:controls} formalize $\ECfive$, verify
