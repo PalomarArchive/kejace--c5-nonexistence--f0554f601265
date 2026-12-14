@@ -292,24 +292,25 @@ theorem eval_signH_zero {K : Type*} [CommRing K] (b0 : Bool) (t κ : K) :
   · exact eval_pairHPlus_zero t κ
   · exact eval_pairH_zero t κ
 
-private theorem eval_mobiusTransform_QSign_eq_prod_snd {R : Type*} [CommRing R]
-    (s : Fin 4 → Bool) (t κ : R) (f : Cube.Vertex 4 → R) :
-    eval f (mobiusTransform t (QSign s κ)) =
-      (∏ v : Cube.Vertex 4,
-        (1 + (QuadExt.ofR (κ := κ) t + QuadExt.ofR (signGrad s v) * QuadExt.s) *
-          QuadExt.ofR (f v))).snd := by
+private theorem eval_mobiusTransform_eq_prod_snd_generic {σ R : Type*} [Fintype σ] [DecidableEq σ] [CommRing R]
+    (P : MvPolynomial σ R) (g : σ → R) (t κ : R) (f : σ → R)
+    (hc : ∀ S : Finset σ, P.coeff (sqExp S) =
+      if S.card % 2 = 1 then κ ^ (S.card / 2) * ∏ v ∈ S, g v else 0) :
+    eval f (mobiusTransform t P) =
+      (∏ v : σ, (1 + (QuadExt.ofR (κ := κ) t + QuadExt.ofR (g v) * QuadExt.s) *
+        QuadExt.ofR (f v))).snd := by
   classical
   have hprod :
-      (∏ v : Cube.Vertex 4,
+      (∏ v : σ,
         ((1 : QuadExt R κ) +
-          (QuadExt.ofR t + QuadExt.ofR (signGrad s v) * QuadExt.s) * QuadExt.ofR (f v))) =
-      ∑ S : Finset (Cube.Vertex 4),
+          (QuadExt.ofR t + QuadExt.ofR (g v) * QuadExt.s) * QuadExt.ofR (f v))) =
+      ∑ S : Finset (σ),
         (QuadExt.s (κ := κ)) ^ S.card *
-          QuadExt.ofR ((∏ v ∈ S, signGrad s v * f v) * ∏ v ∈ Sᶜ, (1 + t * f v)) := by
-    have hsplit : ∀ v : Cube.Vertex 4,
+          QuadExt.ofR ((∏ v ∈ S, g v * f v) * ∏ v ∈ Sᶜ, (1 + t * f v)) := by
+    have hsplit : ∀ v : σ,
         ((1 : QuadExt R κ) +
-          (QuadExt.ofR t + QuadExt.ofR (signGrad s v) * QuadExt.s) * QuadExt.ofR (f v)) =
-        QuadExt.s * QuadExt.ofR (signGrad s v * f v) + QuadExt.ofR (1 + t * f v) := by
+          (QuadExt.ofR t + QuadExt.ofR (g v) * QuadExt.s) * QuadExt.ofR (f v)) =
+        QuadExt.s * QuadExt.ofR (g v * f v) + QuadExt.ofR (1 + t * f v) := by
       intro v; apply QuadExt.ext <;> simp
     rw [Finset.prod_congr rfl fun v _ ↦ hsplit v, Finset.prod_add]
     refine Finset.sum_congr rfl fun S _ ↦ ?_
@@ -320,7 +321,7 @@ private theorem eval_mobiusTransform_QSign_eq_prod_snd {R : Type*} [CommRing R]
   conv_lhs =>
     simp only [mobiusTransform, map_sum, map_mul, eval_C, map_prod, eval_X, map_add, map_one]
   refine Finset.sum_congr rfl fun S _ ↦ ?_
-  rw [coeff_QSign_sqExp]
+  rw [hc]
   by_cases hodd : S.card % 2 = 1
   · have hcard : S.card = 2 * (S.card / 2) + 1 := by omega
     rw [ite_eq_left hodd]
@@ -331,6 +332,15 @@ private theorem eval_mobiusTransform_QSign_eq_prod_snd {R : Type*} [CommRing R]
   · have hcard : S.card = 2 * (S.card / 2) := by omega
     rw [ite_eq_right hodd, zero_mul, zero_mul]
     conv_rhs => rw [hcard, QuadExt.s_pow_even, ← map_mul, QuadExt.ofR_snd]
+
+theorem eval_mobiusTransform_QSign_eq_prod_snd {R : Type*} [CommRing R]
+    (s : Fin 4 → Bool) (t κ : R) (f : Cube.Vertex 4 → R) :
+    eval f (mobiusTransform t (QSign s κ)) =
+      (∏ v : Cube.Vertex 4,
+        (1 + (QuadExt.ofR (κ := κ) t + QuadExt.ofR (signGrad s v) * QuadExt.s) *
+          QuadExt.ofR (f v))).snd := by
+  exact eval_mobiusTransform_eq_prod_snd_generic (QSign s κ) (signGrad s) t κ f
+    (coeff_QSign_sqExp s κ)
 
 private theorem prod_one_add_s_snd_QSign3 {R : Type*} [CommRing R]
     (s3 : Fin 3 → Bool) (κ : R) (z : Cube.Vertex 3 → R) :

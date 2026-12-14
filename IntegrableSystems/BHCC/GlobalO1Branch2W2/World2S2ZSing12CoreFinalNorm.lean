@@ -7,7 +7,7 @@ module
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinalGeo
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreCharacters
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreOrder
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2TwoLagRegDefs
 
 /-!
 # Sing `{1,2}` Core: `g₁ ≠ 0` Scaling Normalization, Tangent Linearization, and Order Bounds

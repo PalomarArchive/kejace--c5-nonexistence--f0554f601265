@@ -132,7 +132,7 @@ theorem upper_den_prod (Q : (Vertex 4 → K) → K) (i : Fin 5) :
     refine ⟨lagW3 q, ?_, ?_⟩
     · simp only [S, Finset.mem_filter, Finset.mem_univ, true_and]
       rw [weight_insertNth_true_eq4_iff]
-      exact weight_lagW3 q
+      exact OneStep.weight_lagW3 q
     · rw [missCoord_insertNth_true_lagW3, hq]
   · intro v hv
     have h4 := (Finset.mem_filter.mp hv).2

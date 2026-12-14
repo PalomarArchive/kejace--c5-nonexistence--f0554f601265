@@ -1,7 +1,7 @@
 module
 
 public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairJetBridge
-public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairHighDeg
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairHighDegBase
 public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.W10Data
 public import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
 public import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
@@ -1629,6 +1629,82 @@ theorem w10BasisZ_pivot : ∀ a b : Fin 10,
   · have hne : a.val ≠ b.val := fun h' ↦ hab (Fin.ext h')
     simpa [hab, hne] using h
 
+private theorem plain_monom_injective_at_rows {N : Nat} {isAnti : Bool}
+    {mons : List Nat} {colMasks : List Nat}
+    {bGroups : List (Nat × Nat × Nat × Nat)}
+    {chunks : List (List (List Int × List (Nat × Nat × Nat)))}
+    (hM : mons.length = N) (hcol : colMasks = buildColMasks mons)
+    (hN : N ≤ 4 * bGroups.length) (hsmall : 6 * (4 * bGroups.length) < laneBase)
+    (hb : checkBRowsBound N bGroups = true)
+    (hcov : checkPtChunkCoverage N chunks = true)
+    (hchunks : ∀ ch ∈ chunks, checkPlainMonomChunk N isAnti colMasks (buildTables bGroups) ch = true)
+    {K : Type*} [Field K] [CharZero K]
+    (c : Fin N → K)
+    (hc : ∀ r ∈ flattenPtChunks chunks,
+      ∑ k : Fin N, (pairDefectMaskZ isAnti (mons.getD k.val 0) r.2.1 r.2.2.1 : K) * c k = 0) :
+    ∀ k : Fin N, c k = 0 := by
+  subst hcol
+  obtain ⟨hlen, hrow_idx, hvalid_rows⟩ := checkPtChunkCoverage_spec hcov
+  set flat := flattenPtChunks chunks
+  let M : Matrix (Fin N) (Fin N) ℤ := fun i k ↦
+    let r := flat[i.val]'(hlen.symm ▸ i.isLt)
+    pairDefectMaskZ isAnti (mons.getD k.val 0) r.2.1 r.2.2.1
+  let B : Matrix (Fin N) (Fin N) (ZMod 3) := fun k j ↦
+    ((lane j.val ((flattenGroups bGroups).getD k.val 0) : Nat) : ZMod 3)
+  apply injective_of_zmod3_inv M B
+  · intro i j
+    have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
+    set r := flat[i.val]'hi_lt with hr_def
+    have hr_row : r.1 = i.val := hrow_idx i
+    have hr_mem : r ∈ flat := List.getElem_mem hi_lt
+    simp only [flat, flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
+    obtain ⟨ch, hch, ⟨pt, sfs⟩, hpt, ⟨rowIdx, faceIdx, q⟩, hsf, heq⟩ := hr_mem
+    have hchk := hchunks ch hch
+    simp only [checkPlainMonomChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq,
+      decide_eq_true_eq] at hchk
+    obtain ⟨⟨⟨_, hqlt⟩, hqmask⟩, hmul⟩ := hchk (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
+    set lowTops := linLowerPlusTopsZ pt
+    have hl0 := evalMonomsBS_packFaceMod3 hM (linLowerPlusFaceZ pt 0)
+    have hu0 := evalMonomsBS_packFaceMod3 hM (antiFaceZ (linUpperPlusFaceZ pt lowTops 0))
+    have hli := evalMonomsBS_packFaceMod3 hM (linLowerPlusFaceZ pt faceIdx)
+    have hui := evalMonomsBS_packFaceMod3 hM (antiFaceZ (linUpperPlusFaceZ pt lowTops faceIdx))
+    have hrow := bsPairDefect4_valid_and_get isAnti hli.1 hl0.1 hui.1 hu0.1
+    have hdot := row_dot_from_check hN hsmall hb hrow.1 hqlt hqmask hmul j
+    have hpt_eq : flat[i.val].2.1 = pt := by rw [← hr_def, ← heq]
+    have hface_eq : flat[i.val].2.2.1 = faceIdx := by rw [← hr_def, ← heq]
+    have hrow_eq : rowIdx = i.val := by rw [← hr_row, ← heq]
+    refine Eq.trans ?_ (by simpa [B, hrow_eq, Fin.ext_iff] using hdot)
+    refine Finset.sum_congr rfl fun k _ ↦ congrArg (· * _) ?_
+    dsimp only [M]; rw [hpt_eq, hface_eq]
+    rw [hrow.2 k.val k.isLt, hli.2 k.val k.isLt, hl0.2 k.val k.isLt, hui.2 k.val k.isLt, hu0.2 k.val k.isLt]
+    unfold pairDefectMaskZ; cases isAnti <;> simp [lowTops]
+  · intro i
+    have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
+    have hok := hvalid_rows _ (List.getElem_mem hi_lt)
+    exact hc _ (List.getElem_mem hi_lt)
+
+private theorem checkDeg2AntiChunk_plain {colMasks : List Nat} {tables : List TriTree}
+    {ch : List (List Int × List (Nat × Nat × Nat))}
+    (h : checkDeg2AntiChunk colMasks tables ch = true) :
+    checkPlainMonomChunk 107 true colMasks tables ch = true := by
+  simp only [checkPlainMonomChunk, checkDeg2AntiChunk, List.all_eq_true, Bool.and_eq_true] at h ⊢
+  intro p hp r hr
+  exact (h p hp r hr).1
+
+private theorem checkDeg2AntiChunk_kernel {colMasks : List Nat} {tables : List TriTree}
+    {ch : List (List Int × List (Nat × Nat × Nat))}
+    (h : checkDeg2AntiChunk colMasks tables ch = true) :
+    ∀ p ∈ ch, ∀ r ∈ p.2, ∀ a ∈ List.range 10,
+      (evalQuadSparse (w10BasisSparse.getD a []) (linLowerPlusFaceZ p.1 r.2.1) -
+        (w10BasisSparse.map fun sp ↦ evalQuadSparse sp (linLowerPlusFaceZ p.1 0)).getD a 0) -
+      (evalQuadSparse (w10BasisSparse.getD a [])
+          (antiFaceZ (linUpperPlusFaceZ p.1 (linLowerPlusTopsZ p.1) r.2.1)) -
+        (w10BasisSparse.map fun sp ↦ evalQuadSparse sp
+          (antiFaceZ (linUpperPlusFaceZ p.1 (linLowerPlusTopsZ p.1) 0))).getD a 0) = 0 := by
+  simp only [checkDeg2AntiChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq] at h
+  intro p hp r hr a ha
+  exact (h p hp r hr).2 a ha
+
 /-- **Master `Deg2Anti` Kernel Classification:**
 If `h : Fin 120 → K` satisfies `antiDefectPlus = 0` on all integer 26-tuples AND vanishes on the
 3 gauge pairs `(0,1), (1,2), (3,5)`, then `h` is a `K`-linear combination of `w10BasisZ[0..9]`! -/
@@ -1735,54 +1811,18 @@ theorem deg2_anti_kernel_of_chunks
         simp [Ne.symm hnot.1, Ne.symm hnot.2]
       simp [hf]
   -- Apply `injective_of_zmod3_inv` on the 107 dependent indices!
-  obtain ⟨hlen, hrow_idx, hvalid_rows⟩ := checkPtChunkCoverage_spec hcov
-  set flat := flattenPtChunks chunks
-  let M : Matrix (Fin 107) (Fin 107) ℤ := fun i k ↦
-    let r := flat[i.val]'(hlen.symm ▸ i.isLt)
-    pairDefectMaskZ true (deg2AntiDepMasks.getD k.val 0) r.2.1 r.2.2.1
-  let B : Matrix (Fin 107) (Fin 107) (ZMod 3) := fun k j ↦
-    ((lane j.val ((flattenGroups bGroups).getD k.val 0) : Nat) : ZMod 3)
+  obtain ⟨_, _, hvalid_rows⟩ := checkPtChunkCoverage_spec hcov
   let c : Fin 107 → K := fun k ↦ h' ⟨depIdx107.getD k.val 0, hdep_lt k⟩
   have hM107 : deg2AntiDepMasks.length = 107 := rfl
   have hc_zero : ∀ k : Fin 107, c k = 0 := by
-    apply injective_of_zmod3_inv M B
-    · intro i j
-      have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
-      set r := flat[i.val]'hi_lt with hr_def
-      have hr_row : r.1 = i.val := hrow_idx i
-      have hr_mem : r ∈ flat := List.getElem_mem hi_lt
-      simp only [flat, flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
+    as_aux_lemma =>
+      apply plain_monom_injective_at_rows hM107 rfl hN hsmall hb hcov
+        (fun ch hch ↦ checkDeg2AntiChunk_plain (hchunks ch hch)) c
+      intro r hr_mem
+      have hok := hvalid_rows r hr_mem
+      simp only [flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
       obtain ⟨ch, hch, ⟨pt, sfs⟩, hpt, ⟨rowIdx, faceIdx, q⟩, hsf, heq⟩ := hr_mem
-      have hchk := hchunks ch hch
-      simp only [checkDeg2AntiChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq,
-        decide_eq_true_eq] at hchk
-      obtain ⟨⟨⟨⟨_, hqlt⟩, hqmask⟩, hmul⟩, _⟩ := hchk (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
-      set lowTops := linLowerPlusTopsZ pt
-      have hl0 := evalMonomsBS_packFaceMod3 hM107 (linLowerPlusFaceZ pt 0)
-      have hu0 := evalMonomsBS_packFaceMod3 hM107 (antiFaceZ (linUpperPlusFaceZ pt lowTops 0))
-      have hli := evalMonomsBS_packFaceMod3 hM107 (linLowerPlusFaceZ pt faceIdx)
-      have hui := evalMonomsBS_packFaceMod3 hM107 (antiFaceZ (linUpperPlusFaceZ pt lowTops faceIdx))
-      have hrow := bsPairDefect4_valid_and_get true hli.1 hl0.1 hui.1 hu0.1
-      have hdot := row_dot_from_check hN hsmall hb hrow.1 hqlt hqmask hmul j
-      have hpt_eq : flat[i.val].2.1 = pt := by rw [← hr_def, ← heq]
-      have hface_eq : flat[i.val].2.2.1 = faceIdx := by rw [← hr_def, ← heq]
-      have hrow_eq : rowIdx = i.val := by rw [← hr_row, ← heq]
-      refine Eq.trans ?_ (by simpa [B, hrow_eq, Fin.ext_iff] using hdot)
-      refine Finset.sum_congr rfl fun k _ ↦ congrArg (· * _) ?_
-      dsimp only [M]; rw [hpt_eq, hface_eq]
-      rw [hrow.2 k.val k.isLt, hli.2 k.val k.isLt, hl0.2 k.val k.isLt, hui.2 k.val k.isLt, hu0.2 k.val k.isLt]
-      unfold pairDefectMaskZ; simp [lowTops]
-    · intro i
-      have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
-      set r := flat[i.val]'hi_lt with hr_def
-      have hok := hvalid_rows r (List.getElem_mem hi_lt)
-      have hr_mem : r ∈ flat := List.getElem_mem hi_lt
-      simp only [flat, flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
-      obtain ⟨ch, hch, ⟨pt, sfs⟩, hpt, ⟨rowIdx, faceIdx, q⟩, hsf, heq⟩ := hr_mem
-      have hchk := hchunks ch hch
-      simp only [checkDeg2AntiChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq,
-        decide_eq_true_eq] at hchk
-      obtain ⟨_, hker⟩ := hchk (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
+      have hker := checkDeg2AntiChunk_kernel (hchunks ch hch) (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
       have hpt_eq : r.2.1 = pt := by rw [← heq]
       have hface_eq : r.2.2.1 = faceIdx := by rw [← heq]
       -- Each `w10BasisZ[a]` is annihilated over `ℤ` on `(pt, faceIdx)`!
@@ -1791,79 +1831,82 @@ theorem deg2_anti_kernel_of_chunks
             let pq := allPairs16.getD j.val (0, 0)
             (w10BasisZ.getD a.val []).getD j.val 0 *
               pairDefectMaskZ true ((1 <<< pq.1) ||| (1 <<< pq.2)) pt faceIdx) = 0 := by
-        intro a
-        have ha := hker a.val (List.mem_range.mpr a.isLt)
-        have hsp_get : ∀ face : List Int,
-            evalQuadSparse (w10BasisSparse.getD a.val []) face =
-              evalQuadDense (w10BasisZ.getD a.val []) face := fun face ↦ by
-          have h1 : w10BasisSparse.getD a.val [] = toSparsePairs (w10BasisZ.getD a.val []) := by
-            have ha' : a.val < w10BasisZ.length := a.isLt
-            simp [w10BasisSparse, List.getD_eq_getElem?_getD, ha']
-          rw [h1]; exact evalQuadSparse_eq_dense (w10BasisZ_lengths a) face
-        have hmap_get : ∀ face : List Int,
-            (w10BasisSparse.map fun sp ↦ evalQuadSparse sp face).getD a.val 0 =
-              evalQuadDense (w10BasisZ.getD a.val []) face := fun face ↦ by
-          have ha' : a.val < w10BasisSparse.length := by rw [w10BasisSparse, List.length_map]; exact a.isLt
-          rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem ha',
-              Option.map_some, Option.getD_some, ← hsp_get face]
-          congr 1; simp [List.getD_eq_getElem?_getD, ha']
-        rw [hsp_get, hsp_get, hmap_get, hmap_get] at ha
-        unfold evalQuadDense at ha
-        refine Eq.trans ?_ ha
-        rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun j _ ↦ ?_
-        have hlt := allPairs16_lt j
-        unfold pairDefectMaskZ
-        simp only [↓reduceIte, hpair_eval _ _ hlt.1 hlt.2]
-        ring
+        as_aux_lemma =>
+          intro a
+          have ha := hker a.val (List.mem_range.mpr a.isLt)
+          have hsp_get : ∀ face : List Int,
+              evalQuadSparse (w10BasisSparse.getD a.val []) face =
+                evalQuadDense (w10BasisZ.getD a.val []) face := fun face ↦ by
+            have h1 : w10BasisSparse.getD a.val [] = toSparsePairs (w10BasisZ.getD a.val []) := by
+              have ha' : a.val < w10BasisZ.length := a.isLt
+              simp [w10BasisSparse, List.getD_eq_getElem?_getD, ha']
+            rw [h1]; exact evalQuadSparse_eq_dense (w10BasisZ_lengths a) face
+          have hmap_get : ∀ face : List Int,
+              (w10BasisSparse.map fun sp ↦ evalQuadSparse sp face).getD a.val 0 =
+                evalQuadDense (w10BasisZ.getD a.val []) face := fun face ↦ by
+            have ha' : a.val < w10BasisSparse.length := by rw [w10BasisSparse, List.length_map]; exact a.isLt
+            rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem ha',
+                Option.map_some, Option.getD_some, ← hsp_get face]
+            congr 1; simp [List.getD_eq_getElem?_getD, ha']
+          rw [hsp_get, hsp_get, hmap_get, hmap_get] at ha
+          unfold evalQuadDense at ha
+          refine Eq.trans ?_ ha
+          rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+          refine Finset.sum_congr rfl fun j _ ↦ ?_
+          have hlt := allPairs16_lt j
+          unfold pairDefectMaskZ
+          simp only [↓reduceIte, hpair_eval _ _ hlt.1 hlt.2]
+          ring
       have hh'_row : (∑ j : Fin 120,
           let pq := allPairs16.getD j.val (0, 0)
           (pairDefectMaskZ true ((1 <<< pq.1) ||| (1 <<< pq.2)) pt faceIdx : K) * h' j) = 0 := by
-        have h0 := hh pt faceIdx (hpt_eq ▸ hok.1) (hface_eq ▸ hok.2.1) (hface_eq ▸ hok.2.2)
-        simp only [h', mul_sub, Finset.sum_sub_distrib, h0, zero_sub, neg_eq_zero]
-        simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
-        refine Finset.sum_eq_zero fun a _ ↦ ?_
-        have hka := congrArg (Int.cast (R := K)) (hkerZ a)
-        push_cast at hka
-        have : ∑ j : Fin 120,
-            (pairDefectMaskZ true ((1 <<< (allPairs16.getD j.val (0, 0)).1) |||
-              (1 <<< (allPairs16.getD j.val (0, 0)).2)) pt faceIdx : K) *
-              (t a * ((w10BasisZ.getD a.val []).getD j.val 0 : K)) =
-            t a * ∑ j : Fin 120,
-              ((w10BasisZ.getD a.val []).getD j.val 0 : K) *
+        as_aux_lemma =>
+          have h0 := hh pt faceIdx (hpt_eq ▸ hok.1) (hface_eq ▸ hok.2.1) (hface_eq ▸ hok.2.2)
+          simp only [h', mul_sub, Finset.sum_sub_distrib, h0, zero_sub, neg_eq_zero]
+          simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
+          refine Finset.sum_eq_zero fun a _ ↦ ?_
+          have hka := congrArg (Int.cast (R := K)) (hkerZ a)
+          push_cast at hka
+          have : ∑ j : Fin 120,
               (pairDefectMaskZ true ((1 <<< (allPairs16.getD j.val (0, 0)).1) |||
-                (1 <<< (allPairs16.getD j.val (0, 0)).2)) pt faceIdx : K) := by
-          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ ↦ by ring
-        rw [this, hka, mul_zero]
+                (1 <<< (allPairs16.getD j.val (0, 0)).2)) pt faceIdx : K) *
+                (t a * ((w10BasisZ.getD a.val []).getD j.val 0 : K)) =
+              t a * ∑ j : Fin 120,
+                ((w10BasisZ.getD a.val []).getD j.val 0 : K) *
+                (pairDefectMaskZ true ((1 <<< (allPairs16.getD j.val (0, 0)).1) |||
+                  (1 <<< (allPairs16.getD j.val (0, 0)).2)) pt faceIdx : K) := by
+            rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ ↦ by ring
+          rw [this, hka, mul_zero]
       -- Restrict sum over Fin 120 to the 107 dependent indices!
-      have hsum_eq : ∑ k : Fin 107, (M i k : K) * c k =
+      have hsum_eq : ∑ k : Fin 107, (pairDefectMaskZ true (deg2AntiDepMasks.getD k.val 0) pt faceIdx : K) * c k =
           ∑ j : Fin 120,
             let pq := allPairs16.getD j.val (0, 0)
             (pairDefectMaskZ true ((1 <<< pq.1) ||| (1 <<< pq.2)) pt faceIdx : K) * h' j := by
-        let emb : Fin 107 ↪ Fin 120 := ⟨fun k ↦ ⟨depIdx107.getD k.val 0, hdep_lt k⟩, hdep_inj⟩
-        have hsub : ∑ k : Fin 107, (M i k : K) * c k =
-            ∑ j ∈ Finset.univ.map emb,
-              let pq := allPairs16.getD j.val (0, 0)
-              (pairDefectMaskZ true ((1 <<< pq.1) ||| (1 <<< pq.2)) pt faceIdx : K) * h' j := by
-          rw [Finset.sum_map]
-          refine Finset.sum_congr rfl fun k _ ↦ ?_
-          dsimp only [M, c, emb]; rw [← hr_def, hpt_eq, hface_eq]
-          have hmk : deg2AntiDepMasks.getD k.val 0 =
-              let pq := allPairs16.getD (depIdx107.getD k.val 0) (0, 0)
-              (1 <<< pq.1) ||| (1 <<< pq.2) := by
-            have hk' : k.val < depIdx107.length := hdep_len.symm ▸ k.isLt
-            rw [hdep_masks]; simp [List.getD_eq_getElem?_getD, hk']
-          rw [hmk]; rfl
-        rw [hsub]
-        apply Finset.sum_subset (Finset.subset_univ _)
-        intro j _ hnot
-        rcases hbi j with ⟨k, hk⟩ | ⟨g, hg⟩ | ⟨a, ha⟩
-        · exfalso; apply hnot; exact Finset.mem_map.mpr ⟨k, Finset.mem_univ k, Fin.ext hk⟩
-        · have hj : j = ⟨gaugePairIdx.getD g.val 0, hglt g⟩ := Fin.ext hg.symm
-          rw [hj, hh'_gauge g, mul_zero]
-        · have hj : j = ⟨w10PivotIdx.getD a.val 0, hpiv_lt a⟩ := Fin.ext ha.symm
-          rw [hj, hh'_piv a, mul_zero]
-      rw [hsum_eq, hh'_row]
+        as_aux_lemma =>
+          let emb : Fin 107 ↪ Fin 120 := ⟨fun k ↦ ⟨depIdx107.getD k.val 0, hdep_lt k⟩, hdep_inj⟩
+          have hsub : ∑ k : Fin 107, (pairDefectMaskZ true (deg2AntiDepMasks.getD k.val 0) pt faceIdx : K) * c k =
+              ∑ j ∈ Finset.univ.map emb,
+                let pq := allPairs16.getD j.val (0, 0)
+                (pairDefectMaskZ true ((1 <<< pq.1) ||| (1 <<< pq.2)) pt faceIdx : K) * h' j := by
+            rw [Finset.sum_map]
+            refine Finset.sum_congr rfl fun k _ ↦ ?_
+            dsimp only [c, emb]
+            have hmk : deg2AntiDepMasks.getD k.val 0 =
+                let pq := allPairs16.getD (depIdx107.getD k.val 0) (0, 0)
+                (1 <<< pq.1) ||| (1 <<< pq.2) := by
+              have hk' : k.val < depIdx107.length := hdep_len.symm ▸ k.isLt
+              rw [hdep_masks]; simp [List.getD_eq_getElem?_getD, hk']
+            rw [hmk]; rfl
+          rw [hsub]
+          apply Finset.sum_subset (Finset.subset_univ _)
+          intro j _ hnot
+          rcases hbi j with ⟨k, hk⟩ | ⟨g, hg⟩ | ⟨a, ha⟩
+          · exfalso; apply hnot; exact Finset.mem_map.mpr ⟨k, Finset.mem_univ k, Fin.ext hk⟩
+          · have hj : j = ⟨gaugePairIdx.getD g.val 0, hglt g⟩ := Fin.ext hg.symm
+            rw [hj, hh'_gauge g, mul_zero]
+          · have hj : j = ⟨w10PivotIdx.getD a.val 0, hpiv_lt a⟩ := Fin.ext ha.symm
+            rw [hj, hh'_piv a, mul_zero]
+      rw [hpt_eq, hface_eq, hsum_eq, hh'_row]
   intro j
   have hj0 : h' j = 0 := by
     rcases hbi j with ⟨k, hk⟩ | ⟨g, hg⟩ | ⟨a, ha⟩
@@ -2174,6 +2217,25 @@ theorem evalMaj2LoZ_eq_sum (face : List Int) :
       omega
   rw [hmaj_sum, hprod]; ring
 
+private theorem checkDeg3AntiChunk_plain {colMasks : List Nat} {tables : List TriTree}
+    {ch : List (List Int × List (Nat × Nat × Nat))}
+    (h : checkDeg3AntiChunk colMasks tables ch = true) :
+    checkPlainMonomChunk 559 true colMasks tables ch = true := by
+  simp only [checkPlainMonomChunk, checkDeg3AntiChunk, List.all_eq_true, Bool.and_eq_true] at h ⊢
+  intro p hp r hr
+  exact (h p hp r hr).1
+
+private theorem checkDeg3AntiChunk_maj {colMasks : List Nat} {tables : List TriTree}
+    {ch : List (List Int × List (Nat × Nat × Nat))}
+    (h : checkDeg3AntiChunk colMasks tables ch = true) :
+    ∀ p ∈ ch, ∀ r ∈ p.2,
+      (evalMaj2LoZ (linLowerPlusFaceZ p.1 r.2.1) - evalMaj2LoZ (linLowerPlusFaceZ p.1 0)) -
+      (evalMaj2LoZ (antiFaceZ (linUpperPlusFaceZ p.1 (linLowerPlusTopsZ p.1) r.2.1)) -
+        evalMaj2LoZ (antiFaceZ (linUpperPlusFaceZ p.1 (linLowerPlusTopsZ p.1) 0))) = 0 := by
+  simp only [checkDeg3AntiChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq] at h
+  intro p hp r hr
+  exact (h p hp r hr).2
+
 /-- **Master `Deg3Anti` Kernel Classification:**
 If `c : Fin 560 → K` satisfies `antiDefectPlus = 0` on all integer 26-tuples, then `c` is a
 scalar multiple of `maj2Lo`! -/
@@ -2276,115 +2338,82 @@ theorem deg3_anti_kernel_of_chunks
             decide_eq_false (Ne.symm hnot.2.2)]
         rfl
       simp [hf]
-  obtain ⟨hlen, hrow_idx, hvalid_rows⟩ := checkPtChunkCoverage_spec hcov
-  set flat := flattenPtChunks chunks
-  let M : Matrix (Fin 559) (Fin 559) ℤ := fun i k ↦
-    let r := flat[i.val]'(hlen.symm ▸ i.isLt)
-    pairDefectMaskZ true (deg3AntiMasks.getD k.val 0) r.2.1 r.2.2.1
-  let B : Matrix (Fin 559) (Fin 559) (ZMod 3) := fun k j ↦
-    ((lane j.val ((flattenGroups bGroups).getD k.val 0) : Nat) : ZMod 3)
+  obtain ⟨_, _, hvalid_rows⟩ := checkPtChunkCoverage_spec hcov
   let cv : Fin 559 → K := fun k ↦ c' ⟨depIdx559.getD k.val 0, hdep_lt k⟩
   have hM559 : deg3AntiMasks.length = 559 := by decide +kernel
   have hcv_zero : ∀ k : Fin 559, cv k = 0 := by
-    apply injective_of_zmod3_inv M B
-    · intro i j
-      have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
-      set r := flat[i.val]'hi_lt with hr_def
-      have hr_row : r.1 = i.val := hrow_idx i
-      have hr_mem : r ∈ flat := List.getElem_mem hi_lt
-      simp only [flat, flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
+    as_aux_lemma =>
+      apply plain_monom_injective_at_rows hM559 rfl hN hsmall hb hcov
+        (fun ch hch ↦ checkDeg3AntiChunk_plain (hchunks ch hch)) cv
+      intro r hr_mem
+      have hok := hvalid_rows r hr_mem
+      simp only [flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
       obtain ⟨ch, hch, ⟨pt, sfs⟩, hpt, ⟨rowIdx, faceIdx, q⟩, hsf, heq⟩ := hr_mem
-      have hchk := hchunks ch hch
-      simp only [checkDeg3AntiChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq,
-        decide_eq_true_eq] at hchk
-      obtain ⟨⟨⟨⟨_, hqlt⟩, hqmask⟩, hmul⟩, _⟩ := hchk (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
-      set lowTops := linLowerPlusTopsZ pt
-      have hl0 := evalMonomsBS_packFaceMod3 hM559 (linLowerPlusFaceZ pt 0)
-      have hu0 := evalMonomsBS_packFaceMod3 hM559 (antiFaceZ (linUpperPlusFaceZ pt lowTops 0))
-      have hli := evalMonomsBS_packFaceMod3 hM559 (linLowerPlusFaceZ pt faceIdx)
-      have hui := evalMonomsBS_packFaceMod3 hM559 (antiFaceZ (linUpperPlusFaceZ pt lowTops faceIdx))
-      have hrow := bsPairDefect4_valid_and_get true hli.1 hl0.1 hui.1 hu0.1
-      have hdot := row_dot_from_check hN hsmall hb hrow.1 hqlt hqmask hmul j
-      have hpt_eq : flat[i.val].2.1 = pt := by rw [← hr_def, ← heq]
-      have hface_eq : flat[i.val].2.2.1 = faceIdx := by rw [← hr_def, ← heq]
-      have hrow_eq : rowIdx = i.val := by rw [← hr_row, ← heq]
-      refine Eq.trans ?_ (by simpa [B, hrow_eq, Fin.ext_iff] using hdot)
-      refine Finset.sum_congr rfl fun k _ ↦ congrArg (· * _) ?_
-      dsimp only [M]; rw [hpt_eq, hface_eq]
-      rw [hrow.2 k.val k.isLt, hli.2 k.val k.isLt, hl0.2 k.val k.isLt, hui.2 k.val k.isLt, hu0.2 k.val k.isLt]
-      unfold pairDefectMaskZ; simp [lowTops]
-    · intro i
-      have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
-      set r := flat[i.val]'hi_lt with hr_def
-      have hok := hvalid_rows r (List.getElem_mem hi_lt)
-      have hr_mem : r ∈ flat := List.getElem_mem hi_lt
-      simp only [flat, flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
-      obtain ⟨ch, hch, ⟨pt, sfs⟩, hpt, ⟨rowIdx, faceIdx, q⟩, hsf, heq⟩ := hr_mem
-      have hchk := hchunks ch hch
-      simp only [checkDeg3AntiChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq,
-        decide_eq_true_eq] at hchk
-      obtain ⟨_, hmaj_ok⟩ := hchk (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
+      have hmaj_ok := checkDeg3AntiChunk_maj (hchunks ch hch) (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
       have hpt_eq : r.2.1 = pt := by rw [← heq]
       have hface_eq : r.2.2.1 = faceIdx := by rw [← heq]
       have hmajZ : (∑ j : Fin 560,
           let t := allTriples16.getD j.val (0, 0, 0)
           majCoeffZ j * pairDefectMaskZ true ((1 <<< t.1) ||| (1 <<< t.2.1) ||| (1 <<< t.2.2)) pt faceIdx) = 0 := by
-        rw [evalMaj2LoZ_eq_sum, evalMaj2LoZ_eq_sum, evalMaj2LoZ_eq_sum, evalMaj2LoZ_eq_sum] at hmaj_ok
-        refine Eq.trans ?_ hmaj_ok
-        rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
-        refine Finset.sum_congr rfl fun j _ ↦ ?_
-        have hlt := allTriples16_lt j
-        unfold pairDefectMaskZ
-        simp only [↓reduceIte, htriple_eval _ _ _ hlt.1 hlt.2.1 hlt.2.2, majCoeffZ]
-        ring
+        as_aux_lemma =>
+          rw [evalMaj2LoZ_eq_sum, evalMaj2LoZ_eq_sum, evalMaj2LoZ_eq_sum, evalMaj2LoZ_eq_sum] at hmaj_ok
+          refine Eq.trans ?_ hmaj_ok
+          rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+          refine Finset.sum_congr rfl fun j _ ↦ ?_
+          have hlt := allTriples16_lt j
+          unfold pairDefectMaskZ
+          simp only [↓reduceIte, htriple_eval _ _ _ hlt.1 hlt.2.1 hlt.2.2, majCoeffZ]
+          ring
       have hc'_row : (∑ j : Fin 560,
           let t := allTriples16.getD j.val (0, 0, 0)
           (pairDefectMaskZ true ((1 <<< t.1) ||| (1 <<< t.2.1) ||| (1 <<< t.2.2)) pt faceIdx : K) * c' j) = 0 := by
-        have h0 := hc pt faceIdx (hpt_eq ▸ hok.1) (hface_eq ▸ hok.2.1) (hface_eq ▸ hok.2.2)
-        have hmK := congrArg (Int.cast (R := K)) hmajZ
-        push_cast at hmK
-        simp only [c', mul_sub, Finset.sum_sub_distrib, h0, zero_sub, neg_eq_zero]
-        have : ∑ j : Fin 560,
-            (pairDefectMaskZ true ((1 <<< (allTriples16.getD j.val (0, 0, 0)).1) |||
-              (1 <<< (allTriples16.getD j.val (0, 0, 0)).2.1) |||
-              (1 <<< (allTriples16.getD j.val (0, 0, 0)).2.2)) pt faceIdx : K) *
-              (b * (majCoeffZ j : K)) =
-            b * ∑ j : Fin 560, (majCoeffZ j : K) *
+        as_aux_lemma =>
+          have h0 := hc pt faceIdx (hpt_eq ▸ hok.1) (hface_eq ▸ hok.2.1) (hface_eq ▸ hok.2.2)
+          have hmK := congrArg (Int.cast (R := K)) hmajZ
+          push_cast at hmK
+          simp only [c', mul_sub, Finset.sum_sub_distrib, h0, zero_sub, neg_eq_zero]
+          have : ∑ j : Fin 560,
               (pairDefectMaskZ true ((1 <<< (allTriples16.getD j.val (0, 0, 0)).1) |||
                 (1 <<< (allTriples16.getD j.val (0, 0, 0)).2.1) |||
-                (1 <<< (allTriples16.getD j.val (0, 0, 0)).2.2)) pt faceIdx : K) := by
-          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ ↦ by ring
-        rw [this, hmK, mul_zero]
-      have hsum_eq : ∑ k : Fin 559, (M i k : K) * cv k =
+                (1 <<< (allTriples16.getD j.val (0, 0, 0)).2.2)) pt faceIdx : K) *
+                (b * (majCoeffZ j : K)) =
+              b * ∑ j : Fin 560, (majCoeffZ j : K) *
+                (pairDefectMaskZ true ((1 <<< (allTriples16.getD j.val (0, 0, 0)).1) |||
+                  (1 <<< (allTriples16.getD j.val (0, 0, 0)).2.1) |||
+                  (1 <<< (allTriples16.getD j.val (0, 0, 0)).2.2)) pt faceIdx : K) := by
+            rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ ↦ by ring
+          rw [this, hmK, mul_zero]
+      have hsum_eq : ∑ k : Fin 559, (pairDefectMaskZ true (deg3AntiMasks.getD k.val 0) pt faceIdx : K) * cv k =
           ∑ j : Fin 560,
             let t := allTriples16.getD j.val (0, 0, 0)
             (pairDefectMaskZ true ((1 <<< t.1) ||| (1 <<< t.2.1) ||| (1 <<< t.2.2)) pt faceIdx : K) * c' j := by
-        let emb : Fin 559 ↪ Fin 560 := ⟨fun k ↦ ⟨depIdx559.getD k.val 0, hdep_lt k⟩, hdep_inj⟩
-        have hsub : ∑ k : Fin 559, (M i k : K) * cv k =
-            ∑ j ∈ Finset.univ.map emb,
-              let t := allTriples16.getD j.val (0, 0, 0)
-              (pairDefectMaskZ true ((1 <<< t.1) ||| (1 <<< t.2.1) ||| (1 <<< t.2.2)) pt faceIdx : K) * c' j := by
-          rw [Finset.sum_map]
-          refine Finset.sum_congr rfl fun k _ ↦ ?_
-          dsimp only [M, cv, emb, Function.Embedding.coeFn_mk]; rw [← hr_def, hpt_eq, hface_eq]
-          have hmk : deg3AntiMasks.getD k.val 0 =
-              let t := allTriples16.getD (depIdx559.getD k.val 0) (0, 0, 0)
-              (1 <<< t.1) ||| (1 <<< t.2.1) ||| (1 <<< t.2.2) := by
-            have hk' : k.val < depIdx559.length := hdep_len.symm ▸ k.isLt
-            rw [hdep_masks, List.getD_eq_getElem?_getD, List.getElem?_map,
-                List.getElem?_eq_getElem hk', Option.map_some, Option.getD_some]
-            have hdk : depIdx559[k.val]'hk' = depIdx559.getD k.val 0 := by
-              rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hk', Option.getD_some]
-            rw [hdk]
-          rw [hmk]
-        rw [hsub]
-        apply Finset.sum_subset (Finset.subset_univ _)
-        intro j _ hnot
-        rcases hbi j with ⟨k, hk⟩ | hjp
-        · exfalso; apply hnot; exact Finset.mem_map.mpr ⟨k, Finset.mem_univ k, Fin.ext hk⟩
-        · have hj : j = ⟨pivIdx, hpiv_lt⟩ := Fin.ext hjp
-          rw [hj, hc'_piv, mul_zero]
-      rw [hsum_eq, hc'_row]
+        as_aux_lemma =>
+          let emb : Fin 559 ↪ Fin 560 := ⟨fun k ↦ ⟨depIdx559.getD k.val 0, hdep_lt k⟩, hdep_inj⟩
+          have hsub : ∑ k : Fin 559, (pairDefectMaskZ true (deg3AntiMasks.getD k.val 0) pt faceIdx : K) * cv k =
+              ∑ j ∈ Finset.univ.map emb,
+                let t := allTriples16.getD j.val (0, 0, 0)
+                (pairDefectMaskZ true ((1 <<< t.1) ||| (1 <<< t.2.1) ||| (1 <<< t.2.2)) pt faceIdx : K) * c' j := by
+            rw [Finset.sum_map]
+            refine Finset.sum_congr rfl fun k _ ↦ ?_
+            dsimp only [cv, emb, Function.Embedding.coeFn_mk]
+            have hmk : deg3AntiMasks.getD k.val 0 =
+                let t := allTriples16.getD (depIdx559.getD k.val 0) (0, 0, 0)
+                (1 <<< t.1) ||| (1 <<< t.2.1) ||| (1 <<< t.2.2) := by
+              have hk' : k.val < depIdx559.length := hdep_len.symm ▸ k.isLt
+              rw [hdep_masks, List.getD_eq_getElem?_getD, List.getElem?_map,
+                  List.getElem?_eq_getElem hk', Option.map_some, Option.getD_some]
+              have hdk : depIdx559[k.val]'hk' = depIdx559.getD k.val 0 := by
+                rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hk', Option.getD_some]
+              rw [hdk]
+            rw [hmk]
+          rw [hsub]
+          apply Finset.sum_subset (Finset.subset_univ _)
+          intro j _ hnot
+          rcases hbi j with ⟨k, hk⟩ | hjp
+          · exfalso; apply hnot; exact Finset.mem_map.mpr ⟨k, Finset.mem_univ k, Fin.ext hk⟩
+          · have hj : j = ⟨pivIdx, hpiv_lt⟩ := Fin.ext hjp
+            rw [hj, hc'_piv, mul_zero]
+      rw [hpt_eq, hface_eq, hsum_eq, hc'_row]
   intro j
   have hj0 : c' j = 0 := by
     rcases hbi j with ⟨k, hk⟩ | hjp
@@ -2394,6 +2423,91 @@ theorem deg3_anti_kernel_of_chunks
       rwa [show (⟨pivIdx, hpiv_lt⟩ : Fin 560) = j from Fin.ext hjp.symm] at this
   have hsub := sub_eq_zero.mp hj0
   simpa [majCoeffZ] using hsub
+
+/- Keep dimensions and row data abstract while checking the packed certificates. -/
+private def combinedSymRow (n : Nat) (colMasks : List Nat) (pairs : List (Nat × Nat))
+    (pt : List Int) (faceIdx : Nat) (f1 f2 : List (List (List Int))) : Nat × Nat :=
+  let lowTops := linLowerPlusTopsZ pt
+  let l0 := evalMonomsBS n (packFaceMod3 (linLowerPlusFaceZ pt 0)) colMasks
+  let u0 := evalMonomsBS n (packFaceMod3 (antiFaceZ (linUpperPlusFaceZ pt lowTops 0))) colMasks
+  let li := evalMonomsBS n (packFaceMod3 (linLowerPlusFaceZ pt faceIdx)) colMasks
+  let ui := evalMonomsBS n (packFaceMod3 (antiFaceZ (linUpperPlusFaceZ pt lowTops faceIdx))) colMasks
+  let row := bsPairDefect4 n false li l0 ui u0
+  bsConcat n row (listToBS (pairs.map fun (a, b) ↦
+    ((symForcing3EntryZ f1 f2 faceIdx a b).emod 3).toNat))
+
+private theorem combinedSymRow_dot {n m : Nat} {mons : List Nat} {pairs : List (Nat × Nat)}
+    (hM : mons.length = n) (hPairs : pairs.length = m)
+    {bGroups : List (Nat × Nat × Nat × Nat)} {pt : List Int} {faceIdx rowIdx q : Nat}
+    {f1 f2 : List (List (List Int))}
+    (hN : (n + m) ≤ 4 * bGroups.length) (hsmall : 6 * (4 * bGroups.length) < laneBase)
+    (hb : checkBRowsBound (n + m) bGroups = true)
+    (hqlt : q < 1 <<< (laneW * (n + m)))
+    (hqmask : (q &&& repMask (laneMask - ((1 <<< 11) - 1)) (n + m)) = 0)
+    (hmul : 3 * q + (1 <<< (laneW * rowIdx)) = mulRowFour (buildTables bGroups)
+      (combinedSymRow n (buildColMasks mons) pairs pt faceIdx f1 f2).1
+      (combinedSymRow n (buildColMasks mons) pairs pt faceIdx f1 f2).2 0) (j : Fin (n + m)) :
+    (∑ k : Fin (n + m),
+      ((if _hk : k.val < n then pairDefectMaskZ false (mons.getD k.val 0) pt faceIdx
+        else let ab := pairs.getD (k.val - n) (0, 0); symForcing3EntryZ f1 f2 faceIdx ab.1 ab.2 : Int) : ZMod 3) *
+        ((lane j.val ((flattenGroups bGroups).getD k.val 0) : Nat) : ZMod 3)) =
+      if rowIdx = j.val then 1 else 0 := by
+  set lowTops := linLowerPlusTopsZ pt
+  have hl0 := evalMonomsBS_packFaceMod3 hM (linLowerPlusFaceZ pt 0)
+  have hu0 := evalMonomsBS_packFaceMod3 hM (antiFaceZ (linUpperPlusFaceZ pt lowTops 0))
+  have hli := evalMonomsBS_packFaceMod3 hM (linLowerPlusFaceZ pt faceIdx)
+  have hui := evalMonomsBS_packFaceMod3 hM (antiFaceZ (linUpperPlusFaceZ pt lowTops faceIdx))
+  have hn := bsPairDefect4_valid_and_get false hli.1 hl0.1 hui.1 hu0.1
+  set fm_ls := pairs.map fun (a, b) ↦ ((symForcing3EntryZ f1 f2 faceIdx a b).emod 3).toNat
+  have hfm_lt : ∀ d ∈ fm_ls, d < 3 := by
+    intro d hd; simp only [fm_ls, List.mem_map] at hd
+    obtain ⟨⟨a, b⟩, _, rfl⟩ := hd
+    have h1 : 0 ≤ (symForcing3EntryZ f1 f2 faceIdx a b).emod 3 := Int.emod_nonneg _ (by decide)
+    have h2 : (symForcing3EntryZ f1 f2 faceIdx a b).emod 3 < 3 := Int.emod_lt_of_pos _ (by decide)
+    exact (Int.toNat_lt h1).mpr h2
+  have hfm := listToBS_valid_and_get hfm_lt
+  have hfm_len : fm_ls.length = m := by simp [fm_ls, hPairs]
+  rw [hfm_len] at hfm
+  have hcat := bsConcat_valid_and_get hn.1 hfm.1
+  have hdot := row_dot_from_check hN hsmall hb hcat.1 hqlt hqmask hmul j
+  refine Eq.trans ?_ hdot
+  refine Finset.sum_congr rfl fun k _ ↦ congrArg (· * _) ?_
+  by_cases hk : k.val < n
+  · rw [dite_eq_left hk, hcat.2.1 k.val hk, hn.2 k.val hk,
+        hli.2 k.val hk, hl0.2 k.val hk, hui.2 k.val hk, hu0.2 k.val hk]
+    unfold pairDefectMaskZ; simp [lowTops]
+  · rw [dite_eq_right hk]
+    have hk2 : k.val - n < m := by omega
+    have hk_eq : k.val = n + (k.val - n) := by omega
+    conv_rhs => rw [hk_eq]
+    rw [hcat.2.2 (k.val - n) hk2, hfm.2 (k.val - n) hk2]
+    have hget : fm_ls.getD (k.val - n) 0 =
+        ((symForcing3EntryZ f1 f2 faceIdx (pairs.getD (k.val - n) (0, 0)).1
+          (pairs.getD (k.val - n) (0, 0)).2).emod 3).toNat := by
+      have hl : k.val - n < pairs.length := hPairs.symm ▸ hk2
+      simp [fm_ls, List.getD_eq_getElem?_getD, hl]
+    rw [hget]
+    set z := symForcing3EntryZ f1 f2 faceIdx (pairs.getD (k.val - n) (0, 0)).1
+      (pairs.getD (k.val - n) (0, 0)).2
+    have hnn : 0 ≤ z.emod 3 := Int.emod_nonneg _ (by decide)
+    rw [← Int.cast_natCast, Int.toNat_of_nonneg hnn]
+    exact (ZMod.intCast_mod z 3).symm
+
+private def checkedSymRow (colMasks : List Nat) (pt : List Int) (fi : Nat) : Nat × Nat :=
+  combinedSymRow 559 colMasks w10SymPairs55 pt fi
+    (computeForcing3Raw pt) (computeForcing3Raw (antiInitPtZ pt))
+
+private theorem checkDeg3SymChunk_spec {colMasks : List Nat} {tables : List TriTree}
+    {ch : List (List Int × List (Nat × Nat × Nat))}
+    (h : checkDeg3SymChunk colMasks tables ch = true) :
+    ∀ p ∈ ch, ∀ r ∈ p.2,
+      (((r.1 < 614 ∧ r.2.2 < 1 <<< (laneW * 614)) ∧
+        (r.2.2 &&& repMask (laneMask - ((1 <<< 11) - 1)) 614) = 0) ∧
+        3 * r.2.2 + (1 <<< (laneW * r.1)) = mulRowFour tables
+          (checkedSymRow colMasks p.1 r.2.1).1 (checkedSymRow colMasks p.1 r.2.1).2 0) := by
+  simp only [checkDeg3SymChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq,
+    decide_eq_true_eq] at h
+  exact h
 
 /-- **Master `Deg3Sym` + `W_10` Kill Theorem (`614 × 614`):**
 Given `c : Fin 559 → K` (cubic coefficients off `(0, 1, 2)`) and `q55 : Fin 55 → K` (quadratic
@@ -2434,86 +2548,48 @@ theorem deg3_sym_and_W10_kill_of_chunks
   have hM559 : deg3SymMasks.length = 559 := by decide +kernel
   have h55_len : w10SymPairs55.length = 55 := by decide +kernel
   have hv_zero : ∀ k : Fin 614, v k = 0 := by
-    apply injective_of_zmod3_inv M B
-    · intro i j
-      have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
-      set r := flat[i.val]'hi_lt with hr_def
-      have hr_row : r.1 = i.val := hrow_idx i
-      have hr_mem : r ∈ flat := List.getElem_mem hi_lt
-      simp only [flat, flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
-      obtain ⟨ch, hch, ⟨pt, sfs⟩, hpt, ⟨rowIdx, faceIdx, q⟩, hsf, heq⟩ := hr_mem
-      have hchk := hchunks ch hch
-      simp only [checkDeg3SymChunk, List.all_eq_true, Bool.and_eq_true, beq_iff_eq,
-        decide_eq_true_eq] at hchk
-      obtain ⟨⟨⟨_, hqlt⟩, hqmask⟩, hmul⟩ := hchk (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
-      set lowTops := linLowerPlusTopsZ pt
-      have hl0 := evalMonomsBS_packFaceMod3 hM559 (linLowerPlusFaceZ pt 0)
-      have hu0 := evalMonomsBS_packFaceMod3 hM559 (antiFaceZ (linUpperPlusFaceZ pt lowTops 0))
-      have hli := evalMonomsBS_packFaceMod3 hM559 (linLowerPlusFaceZ pt faceIdx)
-      have hui := evalMonomsBS_packFaceMod3 hM559 (antiFaceZ (linUpperPlusFaceZ pt lowTops faceIdx))
-      have h559 := bsPairDefect4_valid_and_get false hli.1 hl0.1 hui.1 hu0.1
-      set f1 := computeForcing3Raw pt
-      set f2 := computeForcing3Raw (antiInitPtZ pt)
-      set f55_ls := w10SymPairs55.map fun (a, b) ↦ ((symForcing3EntryZ f1 f2 faceIdx a b).emod 3).toNat
-      have hf55_lt : ∀ d ∈ f55_ls, d < 3 := by
-        intro d hd; simp only [f55_ls, List.mem_map] at hd
-        obtain ⟨⟨a, b⟩, _, rfl⟩ := hd
-        have h1 : 0 ≤ (symForcing3EntryZ f1 f2 faceIdx a b).emod 3 := Int.emod_nonneg _ (by decide)
-        have h2 : (symForcing3EntryZ f1 f2 faceIdx a b).emod 3 < 3 := Int.emod_lt_of_pos _ (by decide)
-        exact (Int.toNat_lt h1).mpr h2
-      have hf55 := listToBS_valid_and_get hf55_lt
-      have hf55_len : f55_ls.length = 55 := by simp [f55_ls, h55_len]
-      rw [hf55_len] at hf55
-      have hcat := bsConcat_valid_and_get h559.1 hf55.1
-      have hdot := row_dot_from_check hN hsmall hb hcat.1 hqlt hqmask hmul j
-      have hpt_eq : flat[i.val].2.1 = pt := by rw [← hr_def, ← heq]
-      have hface_eq : flat[i.val].2.2.1 = faceIdx := by rw [← hr_def, ← heq]
-      have hrow_eq : rowIdx = i.val := by rw [← hr_row, ← heq]
-      refine Eq.trans ?_ (by simpa [B, hrow_eq, Fin.ext_iff] using hdot)
-      refine Finset.sum_congr rfl fun k _ ↦ congrArg (· * _) ?_
-      dsimp only [M]; rw [hpt_eq, hface_eq]
-      by_cases hk : k.val < 559
-      · rw [dite_eq_left hk, hcat.2.1 k.val hk, h559.2 k.val hk,
-            hli.2 k.val hk, hl0.2 k.val hk, hui.2 k.val hk, hu0.2 k.val hk]
-        unfold pairDefectMaskZ; simp [lowTops]
-      · rw [dite_eq_right hk]
-        have hk2 : k.val - 559 < 55 := by omega
-        have hk_eq : k.val = 559 + (k.val - 559) := by omega
-        conv_rhs => rw [hk_eq]
-        rw [hcat.2.2 (k.val - 559) hk2, hf55.2 (k.val - 559) hk2]
-        have hget : f55_ls.getD (k.val - 559) 0 =
-            ((symForcing3EntryZ f1 f2 faceIdx (w10SymPairs55.getD (k.val - 559) (0, 0)).1
-              (w10SymPairs55.getD (k.val - 559) (0, 0)).2).emod 3).toNat := by
-          have hl : k.val - 559 < w10SymPairs55.length := h55_len.symm ▸ hk2
-          simp [f55_ls, List.getD_eq_getElem?_getD, hl]
-        rw [hget]
-        set z := symForcing3EntryZ f1 f2 faceIdx (w10SymPairs55.getD (k.val - 559) (0, 0)).1
-          (w10SymPairs55.getD (k.val - 559) (0, 0)).2
-        have hnn : 0 ≤ z.emod 3 := Int.emod_nonneg _ (by decide)
-        rw [← Int.cast_natCast, Int.toNat_of_nonneg hnn]
-        exact (ZMod.intCast_mod z 3).symm
-    · intro i
-      have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
-      have hok := hvalid_rows _ (List.getElem_mem hi_lt)
-      have hsplit : ∑ k : Fin 614, (M i k : K) * v k =
-          (∑ k : Fin 559, (M i ⟨k.val, by omega⟩ : K) * v ⟨k.val, by omega⟩) +
-          (∑ p : Fin 55, (M i ⟨559 + p.val, by omega⟩ : K) * v ⟨559 + p.val, by omega⟩) := by
-        let e : Fin 559 ⊕ Fin 55 ≃ Fin 614 := finSumFinEquiv
-        rw [← Equiv.sum_comp e, Fintype.sum_sum_type]
-        rfl
-      rw [hsplit]
-      have h1 : ∀ k : Fin 559, (M i ⟨k.val, by omega⟩ : K) * v ⟨k.val, by omega⟩ =
-          (pairDefectMaskZ false (deg3SymMasks.getD k.val 0) (flat[i.val]'hi_lt).2.1 (flat[i.val]'hi_lt).2.2.1 : K) * c559 k :=
-        fun k ↦ by simp [M, v, k.isLt]
-      have h2 : ∀ p : Fin 55, (M i ⟨559 + p.val, by omega⟩ : K) * v ⟨559 + p.val, by omega⟩ =
-          let ab := w10SymPairs55.getD p.val (0, 0)
-          (symForcing3EntryZ (computeForcing3Raw (flat[i.val]'hi_lt).2.1)
-            (computeForcing3Raw (antiInitPtZ (flat[i.val]'hi_lt).2.1))
-            (flat[i.val]'hi_lt).2.2.1 ab.1 ab.2 : K) * q55 p := fun p ↦ by
-        have hnot : ¬ (559 + p.val < 559) := by omega
-        simp [M, v, hnot]
-      simp_rw [h1, h2]
-      exact hjoint _ _ hok.1 hok.2.1 hok.2.2
+    as_aux_lemma =>
+      apply injective_of_zmod3_inv M B
+      · as_aux_lemma =>
+          intro i j
+          have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
+          set r := flat[i.val]'hi_lt with hr_def
+          have hr_row : r.1 = i.val := hrow_idx i
+          have hr_mem : r ∈ flat := List.getElem_mem hi_lt
+          simp only [flat, flattenPtChunks, List.mem_flatMap, List.mem_map] at hr_mem
+          obtain ⟨ch, hch, ⟨pt, sfs⟩, hpt, ⟨rowIdx, faceIdx, q⟩, hsf, heq⟩ := hr_mem
+          have hchk := checkDeg3SymChunk_spec (hchunks ch hch)
+          obtain ⟨⟨⟨_, hqlt⟩, hqmask⟩, hmul⟩ := hchk (pt, sfs) hpt (rowIdx, faceIdx, q) hsf
+          have hdot := combinedSymRow_dot (mons := deg3SymMasks) (pairs := w10SymPairs55)
+            (f1 := computeForcing3Raw pt) (f2 := computeForcing3Raw (antiInitPtZ pt))
+            hM559 h55_len hN hsmall hb hqlt hqmask hmul j
+          have hpt_eq : flat[i.val].2.1 = pt := by rw [← hr_def, ← heq]
+          have hface_eq : flat[i.val].2.2.1 = faceIdx := by rw [← hr_def, ← heq]
+          have hrow_eq : rowIdx = i.val := by rw [← hr_row, ← heq]
+          simpa only [M, B, hpt_eq, hface_eq, hrow_eq, Fin.ext_iff] using hdot
+      · as_aux_lemma =>
+          intro i
+          have hi_lt : i.val < flat.length := hlen.symm ▸ i.isLt
+          have hok := hvalid_rows _ (List.getElem_mem hi_lt)
+          have hsplit : ∑ k : Fin 614, (M i k : K) * v k =
+              (∑ k : Fin 559, (M i ⟨k.val, by omega⟩ : K) * v ⟨k.val, by omega⟩) +
+              (∑ p : Fin 55, (M i ⟨559 + p.val, by omega⟩ : K) * v ⟨559 + p.val, by omega⟩) := by
+            let e : Fin 559 ⊕ Fin 55 ≃ Fin 614 := finSumFinEquiv
+            rw [← Equiv.sum_comp e, Fintype.sum_sum_type]
+            rfl
+          rw [hsplit]
+          have h1 : ∀ k : Fin 559, (M i ⟨k.val, by omega⟩ : K) * v ⟨k.val, by omega⟩ =
+              (pairDefectMaskZ false (deg3SymMasks.getD k.val 0) (flat[i.val]'hi_lt).2.1 (flat[i.val]'hi_lt).2.2.1 : K) * c559 k :=
+            fun k ↦ by simp [M, v, k.isLt]
+          have h2 : ∀ p : Fin 55, (M i ⟨559 + p.val, by omega⟩ : K) * v ⟨559 + p.val, by omega⟩ =
+              let ab := w10SymPairs55.getD p.val (0, 0)
+              (symForcing3EntryZ (computeForcing3Raw (flat[i.val]'hi_lt).2.1)
+                (computeForcing3Raw (antiInitPtZ (flat[i.val]'hi_lt).2.1))
+                (flat[i.val]'hi_lt).2.2.1 ab.1 ab.2 : K) * q55 p := fun p ↦ by
+            have hnot : ¬ (559 + p.val < 559) := by omega
+            simp [M, v, hnot]
+          simp_rw [h1, h2]
+          exact hjoint _ _ hok.1 hok.2.1 hok.2.2
   refine ⟨fun k ↦ ?_, fun p ↦ ?_⟩
   · have := hv_zero ⟨k.val, by omega⟩; simpa [v, k.isLt] using this
   · have := hv_zero ⟨559 + p.val, by omega⟩

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2TwoLagRegDefs
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertDispatch
 
 /-!
@@ -85,13 +85,13 @@ private theorem r3Mat0_apply (P : K) (n : Fin 26 → K) :
   · simpa [r3Mat, r3_lowCol] using
       (tauMat_mulVec_lt11 (fun _ ↦ r3Grad P) 0 n 10)
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 0 n 0) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 0 n 1) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 0 n 2) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 0 n 3) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
 
 private theorem r3Mat1_apply (P : K) (n : Fin 26 → K) :
     r3Mat P 1 *ᵥ n =
@@ -124,13 +124,13 @@ private theorem r3Mat1_apply (P : K) (n : Fin 26 → K) :
   · simpa [r3Mat, r3_lowCol] using
       (tauMat_mulVec_lt11 (fun _ ↦ r3Grad P) 1 n 10)
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 1 n 0) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 1 n 1) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 1 n 2) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 1 n 3) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
 
 private theorem r3Mat3_apply (P : K) (n : Fin 26 → K) :
     r3Mat P 3 *ᵥ n =
@@ -163,13 +163,13 @@ private theorem r3Mat3_apply (P : K) (n : Fin 26 → K) :
   · simpa [r3Mat, r3_lowCol] using
       (tauMat_mulVec_lt11 (fun _ ↦ r3Grad P) 3 n 10)
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 3 n 0) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 3 n 1) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 3 n 2) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 3 n 3) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
 
 private theorem r3Mat4_apply (P : K) (n : Fin 26 → K) :
     r3Mat P 4 *ᵥ n =
@@ -202,13 +202,13 @@ private theorem r3Mat4_apply (P : K) (n : Fin 26 → K) :
   · simpa [r3Mat, r3_lowCol] using
       (tauMat_mulVec_lt11 (fun _ ↦ r3Grad P) 4 n 10)
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 4 n 0) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 4 n 1) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 4 n 2) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
   · convert (tauMat_mulVec_w3 (fun _ ↦ r3Grad P) 4 n 3) using 1 <;>
-      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ] <;> ring
+      simp [r3Mat, r3Grad, r3_w3Col, Fin.sum_univ_succ, Fin.succAbove] <;> ring
 
 /-- A right inverse for face 0. -/
 def r3Lift0 (P : K) (y : Fin 15 → K) : Fin 26 → K :=

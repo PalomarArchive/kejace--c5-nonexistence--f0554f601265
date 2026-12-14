@@ -57,10 +57,17 @@ theorem map_lowerB_of_bool (hQ : ∀ S, Q' (boolVec4 S) = σ (Q (boolVec4 S))) (
 /-- The lower slope polynomial commutes with coefficient embeddings. -/
 theorem map_lowerA_of_bool (hQ : ∀ S, Q' (boolVec4 S) = σ (Q (boolVec4 S))) (i : Fin 5) :
     map σ (lowerA4 Q i) = lowerA4 Q' i := by
-  rw [lowerA4, lowerA4, map_sub, map_lowerB_of_bool σ hQ,
-    homog_map_of_bool σ hQ, map_lowerVec, map_one]
-  simp only [Pi.one_apply, map_one]
-  rfl
+  have hn : (fun v ↦ map σ (lowerVec4 (1 : MvPolynomial (InitialVertex 4) K) i v)) =
+      lowerVec4 (1 : MvPolynomial (InitialVertex 4) L) i := by
+    funext v
+    simp only [lowerVec4]
+    split_ifs <;> simp
+  have hd : (fun v : Vertex 4 ↦ map σ ((1 : Vertex 4 → MvPolynomial (InitialVertex 4) K) v)) = 1 := by
+    funext v
+    exact map_one _
+  have hm := homog_map_of_bool σ hQ (lowerVec4 1 i) 1
+  rw [hn, hd] at hm
+  exact (map_sub (map σ) _ _).trans (congrArg₂ (fun a b ↦ a - b) hm (map_lowerB_of_bool σ hQ i))
 
 private theorem map_upperN (hQ : ∀ S, Q' (boolVec4 S) = σ (Q (boolVec4 S)))
     (c : MvPolynomial (InitialVertex 4) K) (i : Fin 5) :

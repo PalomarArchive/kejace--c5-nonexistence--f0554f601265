@@ -5,7 +5,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01Tab
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02F1Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2TwoLagRegDefs
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSheet
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLMultiSplit
 
 /-!
 # Sing cell `{0,1}`: the sheet theorem at a nondegenerate point, certificate form (`World2S2ZSing01GCore`)
@@ -44,6 +47,27 @@ open IntegrableSystems.BHCC.GlobalO1Branch2W2.N11Defect
 open IntegrableSystems.BHCC.RegCascade (Ser linForm sigLamSub)
 
 variable {K : Type*} [Field K]
+
+private theorem normG_zero_of_gradient_zero {Q : MvPolynomial (Vertex 4) K} {x : Fin 4 → K}
+    (hαx : eval (midTriple x) (allDegAlpha Q) ≠ 0)
+    {q : Fin 4} (hq0 : clearedGradX Q (lagW3 q) = 0) : normG Q x q = 0 := by
+  have hev := eval_clearedGradX Q (lagW3 q) x hαx
+  rw [hq0, map_zero] at hev
+  have hp0 : eval (splitProfX Q x) (pderiv (lagW3 q) Q) = 0 :=
+    (mul_eq_zero.mp hev.symm).resolve_left (pow_ne_zero _ hαx)
+  simp [normG, hp0]
+
+private theorem normG_ne_zero_of_eval_gradient_ne_zero {Q : MvPolynomial (Vertex 4) K}
+    {x : Fin 4 → K} (hαx : eval (midTriple x) (allDegAlpha Q) ≠ 0)
+    (hAx : eval x (allDegA Q) ≠ 0) {q : Fin 4}
+    (hq : eval x (clearedGradX Q (lagW3 q)) ≠ 0) : normG Q x q ≠ 0 := by
+  rw [eval_clearedGradX Q (lagW3 q) x hαx] at hq
+  exact div_ne_zero (neg_ne_zero.mpr (right_ne_zero_of_mul hq)) hAx
+
+private theorem col_eq_dot_single {ν : Fin 15 → K} (U : Fin 15 → K) (i : Fin 5) (col : Fin 26) :
+    s03Col U ν i col = ∑ r : Fin 15, U r * (tauMat (fun _ ↦ ν) i *ᵥ Pi.single col 1) r := by
+  rw [← s03Pair_eq_dot]
+  simp [s03Pair, Pi.single_apply]
 
 /-- The stratum `S_w23`: `c = 0` and `a = a0 e_{w23}`. -/
 def S01Sw23 (c0 c1 c2 c3 a1 a2 a3 a4 a5 : K) : Prop :=
@@ -135,12 +159,12 @@ theorem s01_hG [CharZero K] [IsAlgClosed K] {Q : MvPolynomial (Vertex 4) K} (h :
         (normG Q x 0) (normG Q x 1)) i *ᵥ restrictV5 η) ∧ normG Q x 0 ≠ 0 ∧ normG Q x 1 ≠ 0 := by
   obtain ⟨hαx, hAx, hgx⟩ := hx
   have hMA : IsMultiAffine Q := (allDegCandidate_of_isBHCCPoly h.hQ).1.multiAffine
-  have hg2 : normG Q x 2 = 0 := s03_normG_eq_zero_of_clearedGradX_eq_zero hαx
+  have hg2 : normG Q x 2 = 0 := normG_zero_of_gradient_zero hαx
     (by by_contra hne; exact absurd ((hT 2).mp hne) (by decide))
-  have hg3 : normG Q x 3 = 0 := s03_normG_eq_zero_of_clearedGradX_eq_zero hαx
+  have hg3 : normG Q x 3 = 0 := normG_zero_of_gradient_zero hαx
     (by by_contra hne; exact absurd ((hT 3).mp hne) (by decide))
-  refine ⟨fun η i ↦ ?_, s03_normG_ne_zero_of_eval_clearedGradX_ne_zero hαx hAx (hgx 0 (by decide)),
-    s03_normG_ne_zero_of_eval_clearedGradX_ne_zero hαx hAx (hgx 1 (by decide))⟩
+  refine ⟨fun η i ↦ ?_, normG_ne_zero_of_eval_gradient_ne_zero hαx hAx (hgx 0 (by decide)),
+    normG_ne_zero_of_eval_gradient_ne_zero hαx hAx (hgx 1 (by decide))⟩
   rw [← cagVec_eq_s01Nu _ _ _ hg2 hg3]
   exact tauUp_eq_tauMat_of_hW123 (c := normC Q x) (a := normA Q x) (g := normG Q x)
     (tauUp_layB_lagW3_eq_w123_of_splitProfX hMA h.hΔ hαx hAx) η i
@@ -170,7 +194,7 @@ theorem sheet_cover_all {ν : Fin 15 → K} {i3 : Fin 5} {Sig : Finset (Fin 15)}
     apply hUy
     have hU0 : U = 0 := by
       refine hc3 U (fun col ↦ ?_) (fun v hv hvp ↦ ?_)
-      · rw [s03Col_eq_dot_single]
+      · rw [col_eq_dot_single]
         exact hU _ ⟨Pi.single col 1, by simp⟩
       · have hmem : sheetB lam p v ∈ N := by
           rw [hN, RegCascade.mem_sigLamSub]

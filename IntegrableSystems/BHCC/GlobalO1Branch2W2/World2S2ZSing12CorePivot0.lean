@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivotCert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2TwoLagSing12CoreResidual
 
 /-!
 # Exact eigen coefficient pivots: faces 0, 1

@@ -1684,64 +1684,11 @@ private theorem eval_QSign_eq_prod_snd {K : Type*} [CommRing K]
     eval f (QSign s κ) =
       (∏ v : Vertex 4,
         ((1 : QuadExt K κ) + QuadExt.s * QuadExt.ofR (signGrad s v * f v))).snd := by
-  classical
-  have hprod :
-      (∏ v : Vertex 4, ((1 : QuadExt K κ) + QuadExt.s * QuadExt.ofR (signGrad s v * f v))) =
-      ∑ S : Finset (Vertex 4),
-        (QuadExt.s (κ := κ)) ^ S.card * QuadExt.ofR (∏ v ∈ S, signGrad s v * f v) := by
-    have hcomm : ∀ v : Vertex 4,
-        ((1 : QuadExt K κ) + QuadExt.s * QuadExt.ofR (signGrad s v * f v)) =
-        QuadExt.s * QuadExt.ofR (signGrad s v * f v) + 1 := fun _ ↦ add_comm _ _
-    rw [Finset.prod_congr rfl fun v _ ↦ hcomm v, Finset.prod_add]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [Finset.prod_const_one, mul_one, Finset.prod_mul_distrib, Finset.prod_const, ← map_prod]
-  rw [hprod, QuadExt.sum_snd]
-  have hQ : QSign s κ = ∑ S : Finset (Vertex 4),
-      C ((QSign s κ).coeff (sqExp S)) * ∏ v ∈ S, X v := eq_sum_sqExp_of_multiaffine (degreeOf_QSign_le_one s κ)
-  conv_lhs => rw [hQ]; simp only [map_sum, map_mul, eval_C, map_prod, eval_X]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
-  have hcQ : (QSign s κ).coeff (sqExp S) =
-      if S.card % 2 = 1 then κ ^ (S.card / 2) * ∏ v ∈ S, signGrad s v else 0 := by
-    have h0 := congrArg (fun P ↦ P.coeff (sqExp S)) (mobiusTransform_zero (degreeOf_QSign_le_one s κ))
-    -- Compute directly from `QSign`:
-    classical
-    simp only [QSign, coeff_sum, coeff_C_mul]
-    have hterm : ∀ r ∈ Finset.range 8,
-        κ ^ r * (elemSymSign (R := K) s (2 * r + 1)).coeff (sqExp S) =
-          if S.card = 2 * r + 1 then κ ^ r * ∏ v ∈ S, signGrad s v else 0 := by
-      intro r _; unfold elemSymSign; rw [coeff_sum]
-      have ht : ∀ T ∈ (Finset.univ : Finset (Vertex 4)).powersetCard (2 * r + 1),
-          (∏ v ∈ T, (C (signGrad (R := K) s v) * X v)).coeff (sqExp S) =
-            if T = S then ∏ v ∈ S, signGrad s v else 0 := by
-        intro T _; rw [Finset.prod_mul_distrib, ← map_prod, coeff_C_mul, ← monomial_sqExp, coeff_monomial]
-        by_cases h : T = S
-        · subst h; simp
-        · rw [ite_eq_right (fun heq ↦ h (sqExp_injective heq)), ite_eq_right h, mul_zero]
-      rw [Finset.sum_congr rfl ht]
-      by_cases hd : S.card = 2 * r + 1
-      · rw [ite_eq_left hd, Finset.sum_eq_single S]
-        · simp
-        · intro T _ hne; exact ite_eq_right hne
-        · intro hnot; exact absurd (Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, hd⟩) hnot
-      · rw [ite_eq_right hd, Finset.sum_eq_zero (fun T hT ↦ ite_eq_right (fun h : T = S ↦ hd (by rw [← h]; exact (Finset.mem_powersetCard.mp hT).2))), mul_zero]
-    rw [Finset.sum_congr rfl hterm]
-    have hle : S.card ≤ 16 := (Finset.card_le_univ S).trans (by decide)
-    by_cases hodd : S.card % 2 = 1
-    · rw [ite_eq_left hodd, Finset.sum_eq_single (S.card / 2)]
-      · rw [ite_eq_left (by omega)]
-      · intro r _ hne; exact ite_eq_right (by omega)
-      · intro hnot; exact absurd (Finset.mem_range.mpr (by omega)) hnot
-    · rw [ite_eq_right hodd]; exact Finset.sum_eq_zero fun r _ ↦ ite_eq_right (by omega)
-  rw [hcQ]
-  by_cases hodd : S.card % 2 = 1
-  · have hcard : S.card = 2 * (S.card / 2) + 1 := by omega
-    rw [ite_eq_left hodd]
-    conv_rhs => rw [hcard, QuadExt.s_pow_odd]
-    simp only [QuadExt.mul_snd, QuadExt.ofR_fst, QuadExt.ofR_snd, mul_zero, zero_add, Finset.prod_mul_distrib]
-    ring
-  · have hcard : S.card = 2 * (S.card / 2) := by omega
-    rw [ite_eq_right hodd, zero_mul]
-    conv_rhs => rw [hcard, QuadExt.s_pow_even, ← map_mul, QuadExt.ofR_snd]
+  have h := eval_mobiusTransform_QSign_eq_prod_snd s 0 κ f
+  rw [mobiusTransform_zero (degreeOf_QSign_le_one s κ)] at h
+  refine h.trans (congrArg QuadExt.snd (Finset.prod_congr rfl fun v _ ↦ ?_))
+  rw [map_zero, zero_add, map_mul]
+  ring
 
 /-- **Universal Edge-Section Minor Obstruction for `QSign s κ`:**
 For EVERY sign corner `s : Fin 4 → Bool`, EVERY `κ : K`, and EVERY direction-0 edge `w : Vertex 3`,

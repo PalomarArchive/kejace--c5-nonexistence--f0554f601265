@@ -537,40 +537,9 @@ theorem eval₂_substitute_powerSeries (scale shift : Vertex 4 → K)
 theorem slope4_polyFn_eq_pderiv {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
     (f : Vertex 4 → K) :
     slope4 (polyFn P) f = MvPolynomial.eval f (pderiv top4V P) := by
-  classical
-  have hp : ∀ S : Finset (Vertex 4),
-      pderiv top4V (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-        if top4V ∈ S then ∏ v ∈ S.erase top4V, X v else 0 := by
-    intro S
-    induction S using Finset.induction_on with
-    | empty => simp
-    | @insert a S ha ih =>
-      rw [Finset.prod_insert ha, Derivation.leibniz, ih, pderiv_X]
-      by_cases hta : a = top4V
-      · subst hta
-        simp [Pi.single_eq_same, Finset.erase_insert ha, ha]
-      · have hne : top4V ≠ a := Ne.symm hta
-        simp only [Pi.single_eq_of_ne hta, smul_eq_mul, mul_zero, add_zero,
-          Finset.mem_insert, hne, false_or]
-        split_ifs with hS
-        · rw [Finset.erase_insert_of_ne hta, Finset.prod_insert (fun h ↦ ha (Finset.mem_of_mem_erase h))]
-        · simp
   unfold slope4 polyFn
-  conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-  conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-  simp only [map_sum, pderiv_C_mul, map_mul, eval_C, map_prod, eval_X, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
-  rw [hp S]
-  by_cases htop : top4V ∈ S
-  · rw [ite_eq_left htop, ← Finset.mul_prod_erase S _ htop, ← Finset.mul_prod_erase S _ htop]
-    have hrest (y : K) : ∏ v ∈ S.erase top4V, update f top4V y v = ∏ v ∈ S.erase top4V, f v :=
-      Finset.prod_congr rfl fun v hv ↦ by rw [update_of_ne (Finset.ne_of_mem_erase hv)]
-    rw [hrest 1, hrest 0, update_self, update_self, map_prod]
-    simp only [eval_X]; ring
-  · rw [ite_eq_right htop, map_zero, mul_zero]
-    have hrest (y : K) : ∏ v ∈ S, update f top4V y v = ∏ v ∈ S, f v :=
-      Finset.prod_congr rfl fun v hv ↦ by rw [update_of_ne (show v ≠ top4V from fun h ↦ htop (h ▸ hv))]
-    rw [hrest 1, hrest 0, sub_self]
+  have h := eval_update_of_degreeOf_le_one (hMA top4V) f 1
+  simpa only [one_mul, add_sub_cancel_right] using congrArg (fun z ↦ z - eval (update f top4V 0) P) h
 
 /-- **Bridge from `GlobalO1.exists_projSegrePair_of_allDegDisc_ne_zero` to `PairHasFormalCompletion`**:
 any 6-level affine frame `(x, lam, cLo, cUp, r)` producing `(Plo, Pup)` with `Plo(0) = Pup(0) = 0`

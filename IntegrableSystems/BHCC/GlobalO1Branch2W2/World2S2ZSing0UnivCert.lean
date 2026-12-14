@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2TwoLagRegDefs
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Onto04
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 

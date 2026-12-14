@@ -6,6 +6,7 @@ module
 
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0W01Cancel
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingR2Bridge
 
 /-!
 # Generic-to-global bridges for the remaining `Sing {1}` strata
