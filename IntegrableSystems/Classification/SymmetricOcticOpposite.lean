@@ -1,4 +1,6 @@
-import IntegrableSystems.Classification.SymmetricOcticBridges
+module
+
+public import IntegrableSystems.Classification.SymmetricOcticBridges
 
 /-!
 # The opposite slice of the symmetric octic: normalized `β = 0`
@@ -19,6 +21,8 @@ Scope: the normalized gauge `α₀ = α₂ = 0`, `α₁ = 1` only. The gauge red
 `β·O`, the root-order strata and the S3.S iff are open; `GenericAgree` is never transported along
 a gauge here. Not BHCC.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.CubeType.SymmetricOctic
 

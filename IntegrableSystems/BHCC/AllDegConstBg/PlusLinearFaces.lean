@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
-import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
-import IntegrableSystems.BHCC.AllMinusAllDeg.ThirdJet
-import IntegrableSystems.BHCC.AllMinusAllDeg.HighDegInjectivity
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
+public import IntegrableSystems.BHCC.AllMinusAllDeg.ThirdJet
+public import IntegrableSystems.BHCC.AllMinusAllDeg.HighDegInjectivity
 
 /-!
 # All-plus linear 5-cube faces, sign-twist duality, and the even-degree operator `defectEven`
@@ -18,6 +20,8 @@ Defines:
   * For every EVEN `d`, `defectPlus F = 0 ↔ defectEven (signTwist F) = 0`, where `defectEven`
     commutes directly with `δ = ∑_v ∂_v`, `rev4V`, and `anti4V`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg
 

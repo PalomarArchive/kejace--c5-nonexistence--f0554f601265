@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcR2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcR2
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`, `r = 2`, exceptional `ρ`: the case `H = c λ₁ L`
@@ -20,6 +22,8 @@ In the setting of `Cell03ExcR2Alg`, suppose `H = c λ₁ L` (`λ₁ = lam1V g0 g
 * `lowEta_eq_of_lam1_r2`: the partial-fraction residues give the pole-class relations of
   `pole04_degreeOf_eq_zero`, so `D` is free of every slot containing the coordinate `0` or `3`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

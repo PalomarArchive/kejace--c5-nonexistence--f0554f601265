@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.InversionAndMidCollapse
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.InversionAndMidCollapse
 
 /-!
 # All-Degree Pole-Regime Leading-Order Constraints (`r_A = 2, r_B = 1` & Dual `r_A = 1, r_B = 2`)
@@ -28,6 +30,8 @@ asymmetric diagonal-order regimes `(r_A, r_B) = (2, 1)` and `(1, 2)` of Branch I
    (`r_A = 1, r_B = 2`) transfers directly to Case A2 for `invertPoly P`, forcing the exact dual
    leading-order vanishing dichotomy on `invertPoly P`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

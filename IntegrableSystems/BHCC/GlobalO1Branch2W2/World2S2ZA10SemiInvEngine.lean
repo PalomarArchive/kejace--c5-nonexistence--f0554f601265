@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseW3Alt
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1Alg
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseW3Alt
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1Alg
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
 
 /-!
 # World II, Subcase S2: Unified `A10Mat` Multiaffine Semi-Invariant Engine (`World2S2ZA10SemiInvEngine`)
@@ -52,6 +54,8 @@ etc.) without introducing any new equivalent wrapper `Prop`s.
      `false_of_dr_P2_uncond` / `P2Alt`!) ready for `false_of_doublePoleVanish_dual_Dr_support`
      and ultra-sparse `Sing`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

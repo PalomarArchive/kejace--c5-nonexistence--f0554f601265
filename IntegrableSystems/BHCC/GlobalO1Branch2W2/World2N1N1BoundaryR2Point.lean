@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Tau
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Tau
 
 /-!
 # World II, stratum `(1,1)`: the data at one generic pole point for `r = 2` (lane N11H)
@@ -11,6 +13,8 @@ generic pole point: a layered zero of the top pair, `G ≡ 0`, `α = DA bot ≠ 
 * `R2Point.slope_eq`: the first-order slope of a lower face of a direction `σ = f ∘ val` is
   `f(bot) α + f(s) a + (f(v₁) − f(v₂)) β`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

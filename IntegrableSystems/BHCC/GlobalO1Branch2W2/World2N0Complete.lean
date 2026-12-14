@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0Finish
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0StarCHigher
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0Finish
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0StarCHigher
 
 /-!
 # World II `|N| = 0` Complete Unconditional Closure (`not_worldII_N0_of_isBHCCPoly`)
@@ -14,6 +16,8 @@ Then `Btop3_eq_zero` ⇒ `layer2_peel_H1_of_Btop3_zero` (`H1`) ⇒ `layer1_peel_
 `layer1_peel_H3` (`H3`) ⇒ `false_of_H1_H2_H3` ⇒ **`False`**, closing `|N| = 0` unconditionally
 in ALL degrees `d ≤ 16`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

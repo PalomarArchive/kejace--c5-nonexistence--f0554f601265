@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPolarity
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2SmallNSetup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPolarity
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2SmallNSetup
 
 /-!
 # World II, Subcase S2, `G ≡ 0` (`Q ∈ J_c`): Five-Variable Missing-Coordinate UFD Rigidity & `G ≡ 0` Order Reduction (`World2S2JcFiveVar`)
@@ -36,6 +38,8 @@ Provides three pure-kernel pillars for closing `G ≡ 0` and `Q ∈ J_c`:
      `≥ 2` on ALL of `W_low = topProfile x₀ x₁ x₂ (fun _ ↦ x₃) 0`, and its vanishing order at the
      degenerate upper point `U = topProfile x₁ x₂ x₃ (fun _ ↦ 0) 0` is automatically `≥ ord_{W_low}(B')`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -227,7 +231,7 @@ private theorem wt_insertNth_true_of_w3 (i : Fin 5) (v : Vertex 4) (hv : Cube.we
     Cube.weight (Fin.insertNth i true v : Vertex 5) = 4 := by
   revert i v hv; decide
 
-private theorem degreeOf_w3KappaPoly_self (k : ℕ) (U : Vertex 4 → K)
+theorem degreeOf_w3KappaPoly_self (k : ℕ) (U : Vertex 4 → K)
     (F : MvPolynomial (Vertex 4) K) (i : Fin 5) :
     (w3KappaPoly k U F i).degreeOf i = 0 := by
   classical
@@ -251,7 +255,7 @@ private theorem degreeOf_w3KappaPoly_self (k : ℕ) (U : Vertex 4 → K)
       · simp
   exact hgen (w3HomogPart k F)
 
-private theorem w3KappaPoly_homog (k : ℕ) (U : Vertex 4 → K) (F : MvPolynomial (Vertex 4) K)
+theorem w3KappaPoly_homog (k : ℕ) (U : Vertex 4 → K) (F : MvPolynomial (Vertex 4) K)
     (i : Fin 5) :
     ∀ μ ∈ (w3KappaPoly k U F i).support, μ.sum (fun _ e ↦ e) = k := by
   classical

@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapNormalPullback
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapNormalPullback
 
 /-!
 # The two N12 normal formulas from an actual rational restriction identity
@@ -11,6 +13,9 @@ This module differentiates the symmetric restriction and both lower-face reading
 The restriction identity and the common image prime remain explicit hypotheses;
 neither is asserted to follow from VAN here.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Bootstrap

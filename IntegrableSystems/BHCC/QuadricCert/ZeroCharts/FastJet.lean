@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.QuadricCert.Defs
-import IntegrableSystems.BHCC.QuadricCert.PolyReflect
-import IntegrableSystems.BHCC.QuadricCert.JetEngine
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.Common
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Defs
+public import IntegrableSystems.BHCC.QuadricCert.PolyReflect
+public import IntegrableSystems.BHCC.QuadricCert.JetEngine
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.Common
 
 /-!
 # Fast kernel-computable combinatorial tables, jet evaluators, and O(log N) SLP engine
@@ -11,6 +13,8 @@ pattern-matched tables and primitive `Nat.div`/`Nat.mod` bit arithmetic, and rep
 list-append SLP execution with an `O(log N)` binary trie `RowTree`. Every fast definition is
 proved extensionally equal to its specification in `Defs`/`JetEngine`/`Common`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroCharts
 
@@ -632,12 +636,12 @@ private theorem w3LowRefs_nodup_fst (i : Fin 5) :
     ((w3LowRefs i).map Prod.fst).Nodup := by
   revert i; decide +kernel
 
-private def pmulFast (p q : FPoly) : FPoly :=
+def _p_ZeroCharts_FastJet_pmulFast (p q : FPoly) : FPoly :=
   if fpolyEmpty p || fpolyEmpty q then [] else pmul p q
 
 private theorem eval_pmulFast {K : Type*} [CommRing K] (p q : FPoly) (c : ℕ → K) :
-    FPoly.eval (pmulFast p q) c = FPoly.eval p c * FPoly.eval q c := by
-  unfold pmulFast
+    FPoly.eval (_p_ZeroCharts_FastJet_pmulFast p q) c = FPoly.eval p c * FPoly.eval q c := by
+  unfold _p_ZeroCharts_FastJet_pmulFast
   split_ifs with hor
   · simp only [Bool.or_eq_true] at hor
     rcases hor with h1 | h2
@@ -653,10 +657,10 @@ def q2CoeffFast (Z : Fin 4 → Bool) (a b : Fin 26) (t1a t1b : FPoly)
   let vi := insertBitFast v i true
   let upProd :=
     if a == b then
-      pmulFast (z1BasisFast Z a t1a ui) (z1BasisFast Z a t1a vi)
+      _p_ZeroCharts_FastJet_pmulFast (z1BasisFast Z a t1a ui) (z1BasisFast Z a t1a vi)
     else
-      padd (pmulFast (z1BasisFast Z a t1a ui) (z1BasisFast Z b t1b vi))
-           (pmulFast (z1BasisFast Z b t1b ui) (z1BasisFast Z a t1a vi))
+      padd (_p_ZeroCharts_FastJet_pmulFast (z1BasisFast Z a t1a ui) (z1BasisFast Z b t1b vi))
+           (_p_ZeroCharts_FastJet_pmulFast (z1BasisFast Z b t1b ui) (z1BasisFast Z a t1a vi))
   let upTerm := if fpolyEmpty upProd then [] else pscale (-1, []) upProd
   let lowTerms := (w3LowRefs i).map fun ref ↦
     let g := segreGradZFast Z ref.1
@@ -666,11 +670,11 @@ def q2CoeffFast (Z : Fin 4 → Bool) (a b : Fin 26) (t1a t1b : FPoly)
       let vj := insertBitFast v ref.2 false
       let prod :=
         if a == b then
-          pmulFast (z1BasisFast Z a [] uj) (z1BasisFast Z a [] vj)
+          _p_ZeroCharts_FastJet_pmulFast (z1BasisFast Z a [] uj) (z1BasisFast Z a [] vj)
         else
-          padd (pmulFast (z1BasisFast Z a [] uj) (z1BasisFast Z b [] vj))
-               (pmulFast (z1BasisFast Z b [] uj) (z1BasisFast Z a [] vj))
-      pmulFast g prod
+          padd (_p_ZeroCharts_FastJet_pmulFast (z1BasisFast Z a [] uj) (z1BasisFast Z b [] vj))
+               (_p_ZeroCharts_FastJet_pmulFast (z1BasisFast Z b [] uj) (z1BasisFast Z a [] vj))
+      _p_ZeroCharts_FastJet_pmulFast g prod
   padd upTerm (psum 8 lowTerms)
 
 /-- Ultra-fast second-jet `LinRow` on zero stratum `Z` for `(face, a, b)`. -/
@@ -1648,7 +1652,7 @@ def q2KnownFast (Z : Fin 4 → Bool) (zc : Z1Cache) (b0 b1 b2 b3 b4 : FPoly) (i 
     match j.val with | 0 => b0 | 1 => b1 | 2 => b2 | 3 => b3 | _ => b4
   let linPart := pscale (-1, []) <| psum 8 <| (w3LowRefs i).map fun ref ↦
     let g := segreGradZFast Z ref.1
-    if fpolyEmpty g then [] else pmulFast g (getB ref.2)
+    if fpolyEmpty g then [] else _p_ZeroCharts_FastJet_pmulFast g (getB ref.2)
   let quadPart := pscale (-1, []) <| psum 64 <| allPairsFast.map fun item ↦
     let u := item.2.1; let v := item.2.2
     let z1u := zc.get true (insertBitFast u i true)
@@ -1666,8 +1670,8 @@ def b3KnownFast (Z : Fin 4 → Bool) (zc : Z1Cache) (z2c : Z2Cache) (j : Fin 5) 
     let u := item.2.1; let v := item.2.2
     let uj := insertBitFast u j false
     let vj := insertBitFast v j false
-    let t1 := pmulFast (zc.get false uj) (z2c.get false vj)
-    let t2 := pmulFast (z2c.get false uj) (zc.get false vj)
+    let t1 := _p_ZeroCharts_FastJet_pmulFast (zc.get false uj) (z2c.get false vj)
+    let t2 := _p_ZeroCharts_FastJet_pmulFast (z2c.get false uj) (zc.get false vj)
     let s := padd t1 t2
     if fpolyEmpty s then []
     else
@@ -1677,13 +1681,13 @@ def b3KnownFast (Z : Fin 4 → Bool) (zc : Z1Cache) (z2c : Z2Cache) (j : Fin 5) 
 def q3KnownFast (Z : Fin 4 → Bool) (zc : Z1Cache) (z2c : Z2Cache) (i : Fin 5) : FPoly :=
   let linPart := pscale (-1, []) <| psum 8 <| (w3LowRefs i).map fun ref ↦
     let g := segreGradZFast Z ref.1
-    if fpolyEmpty g then [] else pmulFast g (b3KnownFast Z zc z2c ref.2)
+    if fpolyEmpty g then [] else _p_ZeroCharts_FastJet_pmulFast g (b3KnownFast Z zc z2c ref.2)
   let quadPart := pscale (-1, []) <| psum 64 <| allPairsFast.map fun item ↦
     let u := item.2.1; let v := item.2.2
     let ui := insertBitFast u i true
     let vi := insertBitFast v i true
-    let t1 := pmulFast (zc.get true ui) (z2c.get true vi)
-    let t2 := pmulFast (z2c.get true ui) (zc.get true vi)
+    let t1 := _p_ZeroCharts_FastJet_pmulFast (zc.get true ui) (z2c.get true vi)
+    let t2 := _p_ZeroCharts_FastJet_pmulFast (z2c.get true ui) (zc.get true vi)
     let s := padd t1 t2
     if fpolyEmpty s then []
     else
@@ -1875,9 +1879,9 @@ private theorem eval_b3KnownFast {K : Type*} [CommRing K] (Z : Fin 4 → Bool) {
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   dsimp only [Function.comp_apply]
   rw [insertBitFast_eq, insertBitFast_eq]
-  have hs : FPoly.eval (padd (pmulFast (zc.get false (insertBit (pairOf k).1 j false))
+  have hs : FPoly.eval (padd (_p_ZeroCharts_FastJet_pmulFast (zc.get false (insertBit (pairOf k).1 j false))
       (z2c.get false (insertBit (pairOf k).2 j false)))
-      (pmulFast (z2c.get false (insertBit (pairOf k).1 j false))
+      (_p_ZeroCharts_FastJet_pmulFast (z2c.get false (insertBit (pairOf k).1 j false))
         (zc.get false (insertBit (pairOf k).2 j false)))) (extZParam r κ a) =
       z1Val r (evalEs es) 0 (insertBit (pairOf k).1 j false) *
       z2Val r (hKnown Z r a κ) (evalEs es) 0 (insertBit (pairOf k).2 j false) +
@@ -1947,9 +1951,9 @@ private theorem eval_q3KnownFast {K : Type*} [CommRing K] (Z : Fin 4 → Bool) {
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     dsimp only [Function.comp_apply]
     rw [insertBitFast_eq, insertBitFast_eq]
-    have hs : FPoly.eval (padd (pmulFast (zc.get true (insertBit (pairOf k).1 i true))
+    have hs : FPoly.eval (padd (_p_ZeroCharts_FastJet_pmulFast (zc.get true (insertBit (pairOf k).1 i true))
         (z2c.get true (insertBit (pairOf k).2 i true)))
-        (pmulFast (z2c.get true (insertBit (pairOf k).1 i true))
+        (_p_ZeroCharts_FastJet_pmulFast (z2c.get true (insertBit (pairOf k).1 i true))
           (zc.get true (insertBit (pairOf k).2 i true)))) (extZParam r κ a) =
         z1Val r (evalEs es) (T1 r (evalEs es) 0) (insertBit (pairOf k).1 i true) *
         z2Val r (hKnown Z r a κ) (evalEs es) (Q2 r (hKnown Z r a κ) (evalEs es) 0)

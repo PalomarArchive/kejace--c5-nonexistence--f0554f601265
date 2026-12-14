@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
 
 /-!
 # R1: the fourteen-dimensional common-image closure certificate
@@ -11,6 +13,8 @@ Coordinates are the report's first fourteen subset coordinates; the omitted lag 
 The fourteen selected witnesses are exactly target zero's saved det-minus-one minor.
 An explicit inverse certifies full closure, retaining every nonzero gradient scale P.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 

@@ -1,8 +1,12 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.Helpers
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.Helpers
 
 /-!
 Exceptional line `r = (-1, t, -1, 0)` (`t = 1` point + uniform `t ≠ 0, ±1` line).
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

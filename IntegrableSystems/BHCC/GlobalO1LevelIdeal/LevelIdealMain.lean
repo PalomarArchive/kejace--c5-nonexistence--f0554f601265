@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPoleKillers
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPoleKillers
 
 /-!
 # Master Unification: Branch II Subcase II.1 (`layerPoly P = 0`) in All Degrees `d ≤ 16`
@@ -31,6 +33,8 @@ This module unifies the pure-kernel Lean 4 results of `GlobalO1LevelIdeal` into:
    leaving only the proportional and vanishing-weight-3 strata (`(2,2)`-prop, `(1,1)`-prop,
    `topB ≡ 0 ∧ topA ≢ 0`, `topA ≡ 0 ∧ topB ≢ 0`, and `topA ≡ 0 ∧ topB ≡ 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

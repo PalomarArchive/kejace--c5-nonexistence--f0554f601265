@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2TheoremG
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceFourDom
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2TheoremG
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceFourDom
 
 /-!
 # P2' on the `r = 2` DPV survivor families: a derivation-kill route
@@ -69,6 +71,8 @@ and neither are the other strata of `gUniv = 0`.
 
 The hypotheses `Σ π ≠ 0` and `Σ ζ ≠ 0` of the admissible family are not used.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 

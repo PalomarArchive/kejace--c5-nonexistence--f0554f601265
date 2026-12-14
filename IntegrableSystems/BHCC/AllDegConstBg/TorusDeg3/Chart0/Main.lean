@@ -1,40 +1,44 @@
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init0
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init1
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init2
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init3
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init4
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init5
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init6
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init7
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step0
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step1
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step2
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step3
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step4
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step5
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step6
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step7
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step8
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step9
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step10
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step11
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step12
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step13
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step14
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step15
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step16
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step17
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step18
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step19
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step20
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step21
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step22
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step23
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step24
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step25
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step26
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step27
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Tri
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init0
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init1
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init2
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init3
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init4
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init5
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init6
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Init7
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step0
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step1
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step2
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step3
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step4
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step5
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step6
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step7
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step8
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step9
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step10
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step11
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step12
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step13
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step14
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step15
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step16
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step17
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step18
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step19
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step20
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step21
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step22
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step23
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step24
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step25
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step26
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Step27
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Tri
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0
 

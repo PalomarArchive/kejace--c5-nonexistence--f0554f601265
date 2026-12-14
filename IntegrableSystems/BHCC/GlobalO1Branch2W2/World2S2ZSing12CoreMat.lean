@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Tab
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Tab
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # The normalized `{1,2}` core: exact Jacobians
@@ -16,6 +18,8 @@ permutation needed for the existing `tauMat` API. The matrices are transcribed
 from Astra's independently constructed `J0.json` through `J4.json`; all certificates
 below are checked by Lean over an arbitrary field, with the sole pivot `rho ≠ 0`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 noncomputable section

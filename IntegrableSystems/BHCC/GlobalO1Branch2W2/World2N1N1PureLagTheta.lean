@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagCore
 
 /-!
 # World II, stratum `(1,1)`: the first-order lower solves as functions of the bottom value
@@ -15,6 +17,8 @@ layered point on the pole with top value `φ` (`theta1_xShift0`). At `W₀` the 
 `botTopDisc` at the middle profile, divided by `−α²`: the pole term `λ = s⁻¹` multiplies exactly
 the first-order part of `botTopDisc` (§13.2 of `docs/conjectures/o1-branch2-world2.md`, case `r = 1`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

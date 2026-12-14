@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
-import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
-import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
-import IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
-import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
+public import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
+public import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+public import IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
 
 /-!
 # Pure-kernel `ZMod 3` block & degree-2 verification bridge for `defectEven`
@@ -16,6 +18,8 @@ directly, changing only the upper-face sign (`combineDefectBS N fli fl0 fu0 fui`
 3. `deg2Even_injective_of_chunks`: `119 × 119` mod-3 invertibility on the 119 pairs other than
    `(0, 1)`, proving `ker(defectEven)` on `V 2 K` is spanned by `elemSymSigned 2`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.PlusBlockVerify
 

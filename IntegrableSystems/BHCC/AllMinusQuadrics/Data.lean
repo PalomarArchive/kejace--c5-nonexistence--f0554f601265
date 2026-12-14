@@ -1,7 +1,11 @@
-import IntegrableSystems.BHCC.SparseJetCertificate
+module
+
+public import IntegrableSystems.BHCC.SparseJetCertificate
 
 /-! Explicit eleven-parameter second-jet kernel at r=(-1,-1,-1,-1).
 Its coverage of all consistent quadrics is a separate replay obligation. -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

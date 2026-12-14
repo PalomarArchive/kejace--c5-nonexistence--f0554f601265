@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceBlowup
-import IntegrableSystems.BHCC.GlobalO1LevelProp.Fw1CrossKill
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceBlowup
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.Fw1CrossKill
 
 /-!
 # 4-Face Blowup Helpers at `k_up = 2` (`FourFaceK2Blowup.lean`)
@@ -11,6 +13,8 @@ specialized to `topA P x₀ x₁ x₂ = (X 1 - X 2) * HA`, `topB P x₀ x₁ x�
 with `HA(c, c) ≢ 0`.
 Also proves the `revPoly` symmetry swapping trailing orders `k₁ ↔ k₂` between `W₁` and `W₂`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaCaseB
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDiag
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaCaseB
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDiag
 
 /-!
 # Stratum 5c: `y₀` alive on `S₁` makes `y₂` dead on `S₁` (`LeafBetaY2`, O1 lane BETA)
@@ -27,6 +29,8 @@ draft) uses no engine statement:
 `rename_eq_zero_of_sweepN_collapse` is the sweep of any number of lowers of an upper face whose
 direct coordinates factor through a collapse.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

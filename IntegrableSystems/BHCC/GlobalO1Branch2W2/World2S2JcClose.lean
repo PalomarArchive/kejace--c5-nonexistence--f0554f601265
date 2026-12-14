@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part4b
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcCloseKillW3Ne0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part4b
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcCloseKillW3Ne0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
 
 /-!
 # World II, Subcase S2, `G ≡ 0` (Lane `J_c`): Unconditional Closure (`World2S2JcClose`)
@@ -30,6 +32,8 @@ Together these yield:
 
 ZERO `sorry`, ZERO `admit`, ZERO `native_decide`, ZERO imports of `BranchIIb`/`LevelInfStratum5c`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

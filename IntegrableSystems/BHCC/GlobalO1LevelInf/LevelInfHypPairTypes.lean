@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3Nonvanish
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3Nonvanish
 
 /-!
 # Self-pair Wronskian nonvanishing for all four complementary slots (`LevelInfHypPairTypes`)
@@ -20,6 +22,8 @@ hyperplane is moved to `invertPoly P` exactly as in `not_wronskianZeroOnPair_N3`
 
 Nothing is assumed beyond `AllDegCandidate P` over an infinite field.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

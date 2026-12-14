@@ -2,23 +2,25 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB3a
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB3b
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4a
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1c1s
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1cc
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5a1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5a2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5b1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5b2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5bw
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5c
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB6i
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02NL
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB3a
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB3b
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4a
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1c1s
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1cc
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5a1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5a2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5b1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5b2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5bw
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB5c
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB6i
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02NL
 
 /-!
 # Sing cell `{0,2}`: the gradient lies in the exceptional locus (`World2S2ZSing02Main`)
@@ -40,6 +42,8 @@ section 7), kernel-checked, with one chart left as a hypothesis.
 * `singData_two02_exc`: for `SingData Q` with `W₃` support `{0,2}`, the normalized gradient at
   every nondegenerate `x` lies in `F1 ∪ … ∪ F7` (a kill contradicts `SingData.hS2Z`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 

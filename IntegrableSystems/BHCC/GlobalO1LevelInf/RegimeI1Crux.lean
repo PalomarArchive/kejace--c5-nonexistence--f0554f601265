@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Sweeps
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Sweeps
 
 /-!
 # Regime `I₁`: the residual split into two engine statements and a crux (`RegimeI1Crux`, lane L8t)
@@ -28,6 +30,8 @@ Setting: an `AllDegCandidate P` in Regime `I₁`, placement `diagCollapse5`, slo
   `hypRegimeI1GraphRule_of_gapRegimeI1`: each of the three follows from `GapRegimeI1 K`, so nothing
   stronger than `GapRegimeI1 K` is asked.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

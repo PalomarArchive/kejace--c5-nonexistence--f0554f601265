@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2OmegaKillSubII
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2OmegaKillSubII
 
 /-!
 # Leaf `(β)` `H₂` Class `(A-nc)` Subcase-II: `H₁₃`/`H₁₂` Factorizations and `π₂₃`/`π₁₃` Branch-1A Engine
@@ -26,6 +28,8 @@ characteristic needed to close all four cases of `classAnc_subcaseII_four_case_d
    ratio of `rename tripleCollapse (mA, mB)`), proves `w1Sub 2 ∉ mA.vars ∧ w1Sub 2 ∉ mB.vars`,
    and returns the exact vanishing locus `J_F^{(13)}` (`y₀ = F(b, u₁, u₂, u₃), y₂ = F(b, u₀, u₁, u₃)`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

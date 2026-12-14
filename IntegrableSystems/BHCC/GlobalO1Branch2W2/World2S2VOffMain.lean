@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffPairRank
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZReduction
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffPairRank
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZReduction
 
 /-!
 # World II, S2, case (T) pole lines: `a⁰(s)` geometry, unequal-limit rescaled transfer, and strictly narrower residual (`World2S2VOffMain`)
@@ -20,6 +22,8 @@ and connects `S2ZClosureBlocked` into a strictly narrower reduction of `HypWorld
    Case `(T)` pole-line polynomial whose layered first-order data have `E_∞(S) = 15` or full-support
    codimension-1 `E_∞(S) = 14`), assembled with `World2S2ZReduction` into `HypWorldIIS2 K`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

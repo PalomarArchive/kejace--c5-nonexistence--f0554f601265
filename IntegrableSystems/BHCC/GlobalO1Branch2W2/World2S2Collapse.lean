@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2Main
 
 /-!
 # World II pole collapse forces full shifted vanishing
@@ -21,6 +23,8 @@ Write `φ = −β/α` and `m* = (x₂, x₃, φ(x₁,x₂,x₃))`; pole collapse
 Consequence: `hypWorldIIRevPole` (the REV pole-escape residue is vacuous), and Subcase S2 is
 equivalent to the full-shifted-vanishing case.
 -/
+
+@[expose] public section
 
 noncomputable section
 

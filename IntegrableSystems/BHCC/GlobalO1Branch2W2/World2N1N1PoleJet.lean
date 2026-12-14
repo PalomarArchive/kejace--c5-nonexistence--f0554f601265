@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1AllDeg
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.TopDiagOrder
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1AllDeg
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.TopDiagOrder
 
 /-!
 # World II, stratum `(1,1)`: the statements delivered by the pole-based arguments (lane L4r)
@@ -40,6 +42,8 @@ Kernel-checked here:
   `(1,2)`, `(1,3)`, `(2,0)` (informally proved in §13) and `N11PairHyp` at the boundary pairs `(0,1)`,
   `(0,3)`, `(3,2)` (open).
 -/
+
+@[expose] public section
 
 noncomputable section
 

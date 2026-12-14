@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3
 
@@ -12,7 +16,7 @@ def bGroups : List (Nat × Nat × Nat × Nat) := bGroupsTree.toList
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem brows_ok : checkBRowsBound 614 bGroups = true := rfl
+theorem brows_ok : checkBRowsBound 614 bGroups = true := by decide +kernel
 
 private theorem check_append (xs ys : List (List Int × List (Nat × Nat × Nat))) :
     checkDeg3Chunk (buildTables bGroups) (xs ++ ys) = true ↔

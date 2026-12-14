@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Spec
+module
+
+public import IntegrableSystems.BHCC.Spec
 
 /-!
 # Affine equations fail the BHCC essentiality condition
@@ -7,6 +9,8 @@ Every affine scalar equation on the sixteen vertices fails the repaired BHCC spe
 over every field. The proof uses the actual admissible domain containing a solution. This
 provides the essentiality step for bounded consistency classifications with affine survivors.
 -/
+
+@[expose] public section
 
 noncomputable section
 

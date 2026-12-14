@@ -2,14 +2,16 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.MvPolynomial.Nilpotent
+module
+
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Nilpotent
 
 /-!
 # The regularity cascade: orders at the origin and the Krull end (`World2S2ZSing03RegKrull`)
@@ -28,6 +30,8 @@ The order of a polynomial at the origin is measured by the powers of
   `A(0) = 0`, and for every `k` there is a polynomial `t` with `B - t A ∈ 𝔪 ^ k`, then `False`
   (Krull's intersection theorem for the module `K[X] / (A)`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

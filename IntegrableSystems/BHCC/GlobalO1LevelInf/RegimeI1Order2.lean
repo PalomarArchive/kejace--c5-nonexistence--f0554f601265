@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RatJacobian
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafGammaAndI1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RatJacobian
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafGammaAndI1
 
 /-!
 # Pure-Kernel Exclusion of Order-2 Regime `I₁` (`r_A = r_B = 2 → False`, All Degrees `d ≤ 16`)
@@ -22,6 +24,8 @@ arbitrary degree `d ≤ 16`):
    `crossPoly4 0 1 = 0` yields `wronskianSub P bot4V (upper 0) * topASub P (upper 1) = 0` on the
    full generic 5-cube, contradicting `wronskianSub_ne_zero` and `coprime_topABSub`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

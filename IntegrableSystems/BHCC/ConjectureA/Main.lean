@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ConjectureA.TwoPath
+module
+
+public import IntegrableSystems.BHCC.ConjectureA.TwoPath
 
 /-!
 # Complete Resolution of Conjecture A (the 16-dimensional bracket-product span)
@@ -14,6 +16,8 @@ This file resolves **Conjecture A** unconditionally across **all 35** two-dimens
 * `not_isBHCCStrictPoly_of_memBracketSpan`: no polynomial `P` in `MemBracketSpan H P` satisfies
   `IsBHCCStrictPoly P`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConjectureA
 

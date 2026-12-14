@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.PolynomialSeriesCompletion
-import IntegrableSystems.BHCC.QuadricCert.Defs
-import IntegrableSystems.BHCC.QuadricCert.JetEngine
-import IntegrableSystems.BHCC.QuadricCert.Torus.AxisRev
-import IntegrableSystems.BHCC.E1ImpliesE3
+module
+
+public import IntegrableSystems.BHCC.PolynomialSeriesCompletion
+public import IntegrableSystems.BHCC.QuadricCert.Defs
+public import IntegrableSystems.BHCC.QuadricCert.JetEngine
+public import IntegrableSystems.BHCC.QuadricCert.Torus.AxisRev
+public import IntegrableSystems.BHCC.E1ImpliesE3
 
 /-!
 # Shared All-Degree Formal-Solving-Series Infrastructure (`ZeroGradAllDeg.Defs`)
@@ -25,6 +27,8 @@ multiaffine polynomial `P = X_{top4V} * A + B` with `A(0) = 1` and `B(0) = 0`:
 6. `revPoly`: coordinate reversal `v ↦ revV4 v` transporting `Consistent5`, `Irreducible`,
    full-support, `eval 0 = 0`, and `segreGrad r ↦ segreGrad (r ∘ Fin.rev)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ZeroGradAllDeg
 

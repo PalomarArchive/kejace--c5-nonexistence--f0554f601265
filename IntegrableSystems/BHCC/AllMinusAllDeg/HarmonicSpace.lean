@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import Mathlib.Data.Rat.Cast.Defs
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import Mathlib.Data.Rat.Cast.Defs
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Harmonic multilinear spaces on the 4-cube
@@ -21,6 +23,8 @@ Develops the homogeneous squarefree polynomial spaces `V d K = SqSet d → K` on
 - the degree-4 non-harmonic generator `F0_deg4` and its four-block criterion
   `deg4_eq_zero_of_four_blocks`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

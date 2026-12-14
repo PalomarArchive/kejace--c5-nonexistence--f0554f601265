@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.AllDegConstBg.SignCornerE1
-import IntegrableSystems.BHCC.QuadricCert.Torus.AxisRev
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.SignCornerE1
+public import IntegrableSystems.BHCC.QuadricCert.Torus.AxisRev
 
 /-!
 # Core definitions and symmetry reductions for all 16 sign corners (`SignCornersAllDeg`)
@@ -21,6 +23,8 @@ For every sign corner `s : Fin 4 → Bool` (representing Segre parameters
    (via `AxisRev.consistent5_rev`), plus the 2-block (`C₂ = ⟨anti4⟩`) and 4-block
    (`C₂ × C₂ = ⟨rev4, anti4⟩`) harmonic dimension-counting criteria.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg
 

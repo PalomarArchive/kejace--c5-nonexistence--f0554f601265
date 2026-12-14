@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.QuadricCert.Torus.AllMinusCover
-import IntegrableSystems.BHCC.QuadricCert.Torus.Chart0
-import IntegrableSystems.BHCC.QuadricCert.Torus.Chart1
-import IntegrableSystems.BHCC.QuadricCert.Torus.Chart2
-import IntegrableSystems.BHCC.QuadricCert.Torus.Chart3
-import IntegrableSystems.BHCC.QuadricCert.Torus.MobiusThird
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Torus.AllMinusCover
+public import IntegrableSystems.BHCC.QuadricCert.Torus.Chart0
+public import IntegrableSystems.BHCC.QuadricCert.Torus.Chart1
+public import IntegrableSystems.BHCC.QuadricCert.Torus.Chart2
+public import IntegrableSystems.BHCC.QuadricCert.Torus.Chart3
+public import IntegrableSystems.BHCC.QuadricCert.Torus.MobiusThird
 
 /-!
 # Complete nonzero-gradient regular-constant-root O1 quadric exclusion (`TorusMain`)
@@ -17,6 +19,8 @@ Together these prove that every `Consistent5` normalized multiaffine quadric `qu
 with `∀ i : Fin 4, r i ≠ 0` has `h = 0` (hence total degree ≤ 1).
 Zero `sorry`, zero `native_decide`, standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.Torus
 

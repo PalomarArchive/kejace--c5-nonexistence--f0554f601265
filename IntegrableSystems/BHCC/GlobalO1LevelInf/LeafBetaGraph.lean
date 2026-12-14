@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.S1NVIndet
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.S1NVIndet
 
 /-!
 # The `c₀` lemma on a common factor of a lower face (`LeafBetaGraph`, O1 lane BETA)
@@ -27,6 +29,8 @@ lower slope has to be nonzero.
 
 None of these statements assumes Stratum 5c.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

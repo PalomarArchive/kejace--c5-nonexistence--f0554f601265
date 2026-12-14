@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03A0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcR2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Bridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03A0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcR2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Bridge
 
 /-!
 # The open DPV cell `{0,3}`, `a = 0`, reduced to the nine exceptional values of `ρ`
@@ -26,6 +28,8 @@ case further to two statements of polynomial algebra.
 * `not_isBHCCPoly_of_open_cells14_03A0_exc`: the O1 master reduction with the cell `{0,3}`, `a = 0`
   replaced by `O1Cell03LO04`, `O1DPVCell03A0ExcR2` and `O1DPVCell03A0ExcGe3`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

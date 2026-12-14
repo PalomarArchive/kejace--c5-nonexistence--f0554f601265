@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBW02
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBW02
 
 /-!
 # Theorem 5: Complete Case (b) Closure of Stratum `core` (`O1SingCell1`, `Dom = ∅`)
@@ -40,6 +42,8 @@ and the final pencil cancellation finish!
      `H 4 5 = 0 ∧ H 4 6 = 0 ∧ H 5 6 = 0`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open MvPolynomial
@@ -52,7 +56,7 @@ section CoreCaseBInfra
 
 variable {K : Type*} [Field K]
 
-private abbrev SerCore (σ : Type*) (R : Type*) [CommSemiring R] := PowerSeries (MvPolynomial σ R)
+abbrev SerCore (σ : Type*) (R : Type*) [CommSemiring R] := PowerSeries (MvPolynomial σ R)
 
 /-- On stratum `core`, the linear face map `coreJac c` sends each `X i` (`i : Fin 7`) to a
 single variable `X (coreRen c i)` (`Fin 11`). -/

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.PacketLift4
+module
+
+public import IntegrableSystems.BHCC.PacketLift4
 
 /-!
 # S2-B8: the pair-plus-linear family on the 5-cube, all branches
@@ -26,6 +28,8 @@ Together these decide `Consistent5` on the whole B2 family over an infinite fiel
 Scope: the B2 family only; consistent members are reducible (`c₀ ≠ 0`) or linear (`c₀ = 0`).
 This is not a BHCC nonexistence statement beyond B2.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

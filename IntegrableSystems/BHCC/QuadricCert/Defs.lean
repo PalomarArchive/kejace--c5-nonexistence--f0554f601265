@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.ConstantGradient
-import IntegrableSystems.BHCC.AffineCubeConjugacy
-import IntegrableSystems.BHCC.PolynomialJetTower
-import IntegrableSystems.BHCC.AffineExclusion
-import Mathlib.Tactic
+module
+
+public import IntegrableSystems.BHCC.ConstantGradient
+public import IntegrableSystems.BHCC.AffineCubeConjugacy
+public import IntegrableSystems.BHCC.PolynomialJetTower
+public import IntegrableSystems.BHCC.AffineExclusion
+public import Mathlib.Tactic
 
 /-!
 # Shared definitions and normal-form reductions for O1 quadric certificates
@@ -17,6 +19,8 @@ Provides:
 * irreducibility / full-support exclusion lemmas `not_irreducible_and_fullSupport_of_factor` and
   `not_fullSupport_of_zero_bottom`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert
 

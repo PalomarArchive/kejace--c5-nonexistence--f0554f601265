@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12TreeB1p1n0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12TreeB1p1n127
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12TreeB1p1n0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12TreeB1p1n127
 
 /-!
 # Sing cell `{1,2}`: the zero sets of the nonlinear factors of chart `B1p1`
@@ -11,6 +13,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12TreeB1p1n127
 Covers the two nonlinear nodes of `B1p1` (root `c3 * r0 = a3 * r2` via `B1p1n0`, and
 `c3 = r2 = 0`, `a2 * a3 = g1 * g2 * r0 * r1` via `B1p1n127`).
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 set_option linter.style.longLine false

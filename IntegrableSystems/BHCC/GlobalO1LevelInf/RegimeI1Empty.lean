@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.AllDeadI1
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZeroRev
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.AllDeadI1
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZeroRev
 
 /-!
 # Regime `I₁`: Theorem G of lane L8y and the reversal step (`RegimeI1Empty`)
@@ -21,6 +23,8 @@ variables that are affine in each: the corner values are the coordinates, vanish
 `T_low` leaves five parameters, and `(y₀ - y₃) W(y) = (y₀ - y₂)(y₂ - y₃) H(y₀, y₃)` with `H` the jet
 bracket (exact; found and checked with `scripts/cas/o1-l8y/check_theorem_g.py`'s normal form).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

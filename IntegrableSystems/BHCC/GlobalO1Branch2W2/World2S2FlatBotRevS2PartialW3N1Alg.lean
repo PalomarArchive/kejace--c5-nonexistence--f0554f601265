@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1b
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1b
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish` Partial-`W₃` (`n₀ = 1`) Pure Algebraic Core (`World2S2FlatBotRevS2PartialW3N1Alg`)
@@ -26,6 +28,8 @@ Proves the pure-algebraic core for the `|supp(G_R[W₃])| = 3`, `n₀ = 1` branc
    - Works for ANY nonzero `Dr` vanishing when `W₁` is constant and `W₂ = 0` (excluding `Dr` supported
      only on `{singV 1} ∪ W₃`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

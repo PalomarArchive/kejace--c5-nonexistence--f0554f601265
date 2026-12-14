@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2Main
 
 /-!
 # World II, stratum `|N(Q)| = 1 ∧ |N(REV Q)| = 1`: reduction of `HypWorldIIN11`
@@ -28,6 +30,8 @@ free. That step is not formalized.
 `HypN11DoubleResidual` (also OPEN, also unused) is the residual case of the informal all-orders jet argument of §10
 of that document: the first-order data at the lower split profile are pure-lag for `Q` and for `REV Q`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

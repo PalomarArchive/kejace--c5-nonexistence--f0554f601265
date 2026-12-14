@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaGraphEngine
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafPairFacts
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaGraphEngine
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafPairFacts
 
 /-!
 # The `y₀`-graph device on `S₁` (`LeafBetaS1Graph`, O1 lane BETA)
@@ -19,6 +21,8 @@ This is the formal form of the graph device of `docs/conjectures/o1-level-inf-l1
 `o1-level-inf-leaf.md` §3.3. The inputs are `pairAlive_y0`, `pairAlive_y1` (`LeafPairFacts`) and the
 engines of `LeafBetaGraphEngine`. No statement assumes Stratum 5c.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

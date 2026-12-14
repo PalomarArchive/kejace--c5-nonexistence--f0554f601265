@@ -1,5 +1,7 @@
-import IntegrableSystems.Simplex.TrackT.DualNumberConsistency
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import IntegrableSystems.Simplex.TrackT.DualNumberConsistency
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Sharp tangent completion on a specified Jacobian pivot chart
@@ -9,6 +11,8 @@ The original finite tangent-completion obligation holds exactly when the remaini
 rows annihilate that candidate for every initial variation. The criterion is the vanishing
 of an explicit residual matrix. No nonlinear existence or implicit-function theorem is used.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -200,15 +204,15 @@ def firstInitial (k : ℕ) : Set (Fin (k + 1)) := {0}
 def chainFaces : Fin 3 → MvPolynomial (Fin 3) K :=
   ![X 1 - X 0 ^ 2, X 2 - X 1 ^ 2, X 2 - X 0 ^ 4]
 
-private def nonzeroFinEquiv (k : ℕ) :
+def _p_TrackT_TangentCompletionJacobian_nonzeroFinEquiv (k : ℕ) :
     Fin k ≃ {i : Fin (k + 1) // i ∉ firstInitial k} := finSuccAboveEquiv 0
 
 private theorem nonzeroFinEquiv_apply (k : ℕ) (i : Fin k) :
-    ((nonzeroFinEquiv k) i : Fin (k + 1)) = i.succ := rfl
+    ((_p_TrackT_TangentCompletionJacobian_nonzeroFinEquiv k) i : Fin (k + 1)) = i.succ := rfl
 
 /-- The two pivot rows for the chain control are the first two equations. -/
 def chainPivot (i : {i : Fin 3 // i ∉ firstInitial 2}) : Fin 3 :=
-  ((nonzeroFinEquiv 2).symm i).castSucc
+  ((_p_TrackT_TangentCompletionJacobian_nonzeroFinEquiv 2).symm i).castSucc
 
 /-- The chain background satisfies all three original nonlinear equations. -/
 theorem chain_background (t : K) : ∀ j, eval ![t, t ^ 2, t ^ 4] (chainFaces j) = 0 := by
@@ -226,7 +230,7 @@ private theorem chain_jacobian (t : K) :
 /-- This chain has a nonsingular chosen pivot at every scalar background, in every field. -/
 theorem chain_pivot_det (t : K) :
     (pivotBlock (jacobian chainFaces ![t, t ^ 2, t ^ 4]) (firstInitial 2) chainPivot).det = 1 := by
-  have hd := det_submatrix_equiv_self (nonzeroFinEquiv 2)
+  have hd := det_submatrix_equiv_self (_p_TrackT_TangentCompletionJacobian_nonzeroFinEquiv 2)
     (pivotBlock (jacobian chainFaces ![t, t ^ 2, t ^ 4]) (firstInitial 2) chainPivot)
   apply hd.symm.trans
   rw [det_fin_two]
@@ -291,7 +295,7 @@ private theorem incompatible_jacobian :
 private theorem incompatible_pivot_det :
     (pivotBlock (jacobian (incompatibleFaces (K := K)) 0)
       (firstInitial 1) incompatiblePivot).det = 1 := by
-  have hd := det_submatrix_equiv_self (nonzeroFinEquiv 1)
+  have hd := det_submatrix_equiv_self (_p_TrackT_TangentCompletionJacobian_nonzeroFinEquiv 1)
     (pivotBlock (jacobian (incompatibleFaces (K := K)) 0)
       (firstInitial 1) incompatiblePivot)
   apply hd.symm.trans

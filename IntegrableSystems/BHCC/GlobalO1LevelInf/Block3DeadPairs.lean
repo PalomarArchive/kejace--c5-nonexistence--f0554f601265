@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.CompensationEngine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.CompensationEngine
 
 /-!
 # Theorem D.2 of lane L8y: two dead slots on `Block3(0)` (`Block3DeadPairs`)
@@ -14,6 +16,8 @@ by the vertices `[5] ∖ {r, k}` at the slots `y_s`, `s ≠ 0`, of `Block3(0)` (
 * `block3_not_dead_y0_u1`: `y₀` and `u₁` are not both dead on `Block3(0)`
   (compensation with `V = {1,2,3}`, `W = {1}`, uppers `3, 4`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairDefs
-import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
-import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairDefs
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
+public import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
 
 /-!
 # Formal Pair Jet Bridge, Order-3 Joint Defect, and Zero-Matrix Order-5 `MAJ` Kill
@@ -19,6 +21,8 @@ Provides the complete formal power-series jet machinery for consistent pairs `(P
    `[(8,1),(9,-1),(10,-1),(11,1),(20,1),(21,-1),(22,-1),(23,1)]`, where every face of
    `(L_1, L_2, U_1, U_2)` has only 4 nonzero entries and the exact integer forcing is `-48 b^2 = 0`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Split
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Split
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi3
 
 /-!
 # Leaf `(β)`, Hypothesis `H₂` (`y₀` dead on `S₁`): `φ₂`/`φ₃` transfers (`Λ₁₃`, `Λ₁₂`) and Subcase-I Möbius reduction (`LeafBetaH2Phi23`)
@@ -24,6 +26,8 @@ over **any infinite field `K` of arbitrary characteristic**:
 5. **`GapLeafBetaClassAncNarrow`** and **`gapLeafBetaClassAnc_of_narrow`**: strictly narrower
    replacement for `GapLeafBetaClassAnc`, wired into `O1NarrowAssembly`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

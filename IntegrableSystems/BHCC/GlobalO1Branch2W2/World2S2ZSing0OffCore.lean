@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0UnivCert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GeoL3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0UnivCert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GeoL3
 
 /-!
 # Universal `Sing {0}` Closure for Arbitrary `(c, a)` and `g = (g₀, 0, 0, 0)`, `g₀ ≠ 0`
@@ -17,6 +19,8 @@ inputs produce a 14-dimensional subspace whose orthogonal complement lies in the
 `span ![-c₀, 0, -a₅, -a₄, -a₃, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]`, closing every `Sing {0}` stratum
 at once via `one_anchor_reg_false_of_order`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 noncomputable section

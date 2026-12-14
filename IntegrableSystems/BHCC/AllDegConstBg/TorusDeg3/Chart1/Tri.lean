@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart1.Bank
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart1.Bank
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart1
 

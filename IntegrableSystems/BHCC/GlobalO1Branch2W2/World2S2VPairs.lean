@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorTransfer
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorTransfer
 
 /-!
 # World II, S2, case (T): the transfer step with pair and triple coordinates (lane S2V)
@@ -26,6 +28,8 @@ Evidence that `hsolve`, `hconn` hold at generic layered pole points with a pole 
 weight-2 part `D₂` of `∇A` is generic (exact rational ranks):
 `scripts/cas/o1-s2v/s2v_pair_graph.py`, `results/s2v-pair-graph-{equal,unequal}.txt`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

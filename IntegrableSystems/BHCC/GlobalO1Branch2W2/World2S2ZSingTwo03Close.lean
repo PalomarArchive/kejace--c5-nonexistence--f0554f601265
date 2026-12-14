@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo03
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPropB
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo03
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPropB
 
 /-!
 # World II, Subcase S2, `Sing`: Closure of `{0, 3}` Special-Locus Survivors (`World2S2ZSingTwo03Close`)
@@ -44,6 +46,8 @@ closure of the `{0, 3}` (`g 1 = 0, g 2 = 0, g 0 ≠ 0, g 3 ≠ 0`) special-locus
    Sections 2–3, unconditionally discharging **765 of 768** supports at `r = 2` and **767 of 768**
    supports at `r ≥ 3` off `two03BadG (g 0) (g 3)`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

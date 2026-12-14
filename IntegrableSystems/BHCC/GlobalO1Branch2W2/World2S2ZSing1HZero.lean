@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1TP0
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank2AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1TP0
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank2AllDeg
 
 /-!
 # World II, Subcase S2, `Sing {1}`: Theorem B1 — Unconditional Exclusion of `H ≡ 0`
@@ -37,6 +39,8 @@ unconditionally on `O1SingCell1` / `SingW3SuppEq Q {1}`, including all four `Dom
      - `wronskian1 Q = 0` (`core`, `cancel`): `φ = φ(x₃)` non-constant (`wronskian2 Q ≠ 0`);
      - `wronskian1 Q ≠ 0` (`w02`, `w01`): `∂_{x₂} φ ≠ 0`, varying `x₂` at generic fixed `(x₁, x₃)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

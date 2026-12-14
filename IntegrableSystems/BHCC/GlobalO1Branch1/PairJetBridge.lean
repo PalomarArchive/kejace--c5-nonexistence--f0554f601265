@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairMobiusGauge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairMobiusGauge
 
 /-!
 # Pair Jet Bridge, Antipodal Duality, and Cross-Face Condition 1 & 2 (`PairJetBridge`)
@@ -21,6 +23,8 @@ Provides the core jet-tower and lowering engine for Branch I (`allDegDisc P ≠ 
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 
@@ -848,10 +852,10 @@ def wIdx5 (k : Fin 4) (u : Fin 8) (wk wk1 : Bool) : Fin 32 :=
   insertBitFast (ins3to4 u k wk) k.succ wk1
 
 /-- The 3 coordinates of `Fin 5` outside `{k.castSucc, k.succ}` (matching `otherCoords k`). -/
-private def fiberOther (k : Fin 4) (m : Fin 3) : Fin 5 := otherCoords k m
+def _p_GlobalO1Branch1_PairJetBridge_fiberOther (k : Fin 4) (m : Fin 3) : Fin 5 := otherCoords k m
 
 /-- Find the unique 4-cube vertex `v` whose insertion into `(i, _)` equals `w` (O(1) bitwise!). -/
-private def unins5 (w : Fin 32) (i : Fin 5) : Fin 16 :=
+def _p_GlobalO1Branch1_PairJetBridge_unins5 (w : Fin 32) (i : Fin 5) : Fin 16 :=
   let low := w.val &&& ((1 <<< i.val) - 1)
   let high := (w.val >>> (i.val + 1)) <<< i.val
   ⟨(low ||| high) % 16, Nat.mod_lt _ (by decide)⟩
@@ -861,23 +865,23 @@ only `u ∈ {0, 1, 2, 4}` are nonzero! -/
 noncomputable def fiberC {K : Type*} [Field K] (k : Fin 4) (r : Fin 4 → K) (a : Fin 8 → K)
     (u : Fin 8) : K :=
   let c1 : K :=
-    -(segreGrad r (unins5 (wIdx5 k 1 true false) (fiberOther k 0)))⁻¹ *
-      (segreGrad r (unins5 (wIdx5 k 1 false false) (fiberOther k 0)) * a 1 +
-       segreGrad r (unins5 (wIdx5 k 3 false false) (fiberOther k 0)) * a 3 +
-       segreGrad r (unins5 (wIdx5 k 5 false false) (fiberOther k 0)) * a 5 +
-       segreGrad r (unins5 (wIdx5 k 7 false false) (fiberOther k 0)) * a 7)
+    -(segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 1 true false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)))⁻¹ *
+      (segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 1 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * a 1 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 3 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * a 3 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 5 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * a 5 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 7 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * a 7)
   let c2 : K :=
-    -(segreGrad r (unins5 (wIdx5 k 2 true false) (fiberOther k 1)))⁻¹ *
-      (segreGrad r (unins5 (wIdx5 k 2 false false) (fiberOther k 1)) * a 2 +
-       segreGrad r (unins5 (wIdx5 k 3 false false) (fiberOther k 1)) * a 3 +
-       segreGrad r (unins5 (wIdx5 k 6 false false) (fiberOther k 1)) * a 6 +
-       segreGrad r (unins5 (wIdx5 k 7 false false) (fiberOther k 1)) * a 7)
+    -(segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 2 true false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)))⁻¹ *
+      (segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 2 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * a 2 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 3 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * a 3 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 6 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * a 6 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 7 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * a 7)
   let c4 : K :=
-    -(segreGrad r (unins5 (wIdx5 k 4 true false) (fiberOther k 2)))⁻¹ *
-      (segreGrad r (unins5 (wIdx5 k 4 false false) (fiberOther k 2)) * a 4 +
-       segreGrad r (unins5 (wIdx5 k 5 false false) (fiberOther k 2)) * a 5 +
-       segreGrad r (unins5 (wIdx5 k 6 false false) (fiberOther k 2)) * a 6 +
-       segreGrad r (unins5 (wIdx5 k 7 false false) (fiberOther k 2)) * a 7)
+    -(segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 4 true false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)))⁻¹ *
+      (segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 4 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * a 4 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 5 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * a 5 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 6 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * a 6 +
+       segreGrad r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 7 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * a 7)
   if u = 1 then c1
   else if u = 2 then c2
   else if u = 4 then c4
@@ -1021,7 +1025,7 @@ private theorem fiberSol_face_case {K : Type*} [Field K] {r : Fin 4 → K} (hr :
     fin_cases k <;> fin_cases i <;> cases b <;>
       (dsimp only [fiberSol, fiberC];
        simp only [segreGrad_eq_expr];
-       dsimp only [segreGradExpr, ins3to4, wIdx5, unins5, fiberOther, otherCoords, proj3,
+       dsimp only [segreGradExpr, ins3to4, wIdx5, _p_GlobalO1Branch1_PairJetBridge_unins5, _p_GlobalO1Branch1_PairJetBridge_fiberOther, otherCoords, proj3,
          insertBitFast];
        norm_num;
        first

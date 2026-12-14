@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1B4b
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1B4b
 
 /-!
 # Leaf `(β)`, `H₂`, Class `(A-const)`, Branch `(II'b)`, Subcase 2B-2 — Phase 3A (`Step23`)
@@ -23,6 +25,8 @@ zero `sorry` / `admit` / `native_decide`) of **Steps 2 and 3** of the accepted p
    - Eliminates Case 3a (`A₀,₁₀ = 0`), Case 3b (`B₁,₁₀ = 0`), and Cases 3c–3e (`A₀,₁₀, B₁,₁₀ ≠ 0`),
      leaving ONLY the two monomial cases `mA` (`B₁,₁₀ = A₀,₀₁ = 0`) and `mB` (`B₁,₀₁ = A₀,₁₀ = 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
@@ -708,7 +712,7 @@ theorem not_B1_prop_A0 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : Branch
 /-! ## 2. Step 2: Proof that `Δ₁ := B₁,₁₀ A₀,₀₁ - B₁,₀₁ A₀,₁₀ ≠ 0` -/
 
 /-- **Step 2 Case 2.1:** `A₀,₁₀ = A₀,₀₁ = 0 → False` (using `AllZeroHyp.not_all_zero` + `(M2)`). -/
-private theorem step2_case21 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : BranchIIbHyp P)
+theorem step2_case21 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : BranchIIbHyp P)
     (hA010 : A010 P = 0) (hA001 : A001 P = 0) : False := by
   have hMA := hb.cand.multiAffine
   have hA_ne : ∀ m : Fin 5, lowerA4 (polyFn P) m ≠ 0 := fun m ↦ by
@@ -2861,7 +2865,7 @@ private theorem step2_case22_not_E4 [Infinite K] {P : MvPolynomial (Vertex 4) K}
   exact hb.not_B1_prop_A0 hB1_eq
 
 /-- **Step 2 Case 2.2:** `A₀,₁₀ ≠ 0 ∧ Δ₁ = 0 → False`. -/
-private theorem step2_case22 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : BranchIIbHyp P)
+theorem step2_case22 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : BranchIIbHyp P)
     (hA010 : A010 P ≠ 0) (hD1 : Delta1 P = 0) : False := by
   have hMA := hb.cand.multiAffine
   have hA_ne : ∀ m : Fin 5, lowerA4 (polyFn P) m ≠ 0 := fun m ↦ by
@@ -3189,7 +3193,7 @@ private theorem step2_case22 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : 
   exact hb.not_B1_prop_A0 hc
 
 /-- **Step 2 Case 2.3:** `A₀,₁₀ = 0 ∧ A₀,₀₁ ≠ 0 ∧ Δ₁ = 0 → False` (closes directly via `(K2)`). -/
-private theorem step2_case23 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : BranchIIbHyp P)
+theorem step2_case23 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : BranchIIbHyp P)
     (hA010 : A010 P = 0) (hA001 : A001 P ≠ 0) (hD1 : Delta1 P = 0) : False := by
   have hMA := hb.cand.multiAffine
   have hB110 : B110 P = 0 := by

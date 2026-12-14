@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
-import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-!
 # E2: cleared factors, symmetric restrictions, and transfer at arbitrary order
@@ -15,6 +17,8 @@ nonvanishing certificates L2/L3 are NOT constructed here. In particular the expl
 hypotheses of `usable_all_of_links` are not asserted to follow from `SingData`.
 See DESIGN.md for the exact outstanding obligations.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 
@@ -116,7 +120,7 @@ def swapVertex (c : Fin 4) (v : Vertex 5) : Vertex 5 :=
 def deltaVertex (c : Fin 4) (v : Vertex 5) : Vertex 5 :=
   if v c.castSucc = true ∧ v c.succ = false then swapVertex c v else v
 
-private theorem weight_deltaVertex :
+theorem weight_deltaVertex :
     ∀ c : Fin 4, ∀ v : Vertex 5, weight (deltaVertex c v) = weight v := by decide
 
 /-- Representative of an initial vertex on the symmetric locus. -/
@@ -186,15 +190,13 @@ theorem delta_lowerB_pair (Q : (Vertex 4 → K) → K) (c : Fin 4) :
 
 theorem delta_lowerA_pair (Q : (Vertex 4 → K) → K) (c : Fin 4) :
     deltaMap c (lowerA4 Q c.castSucc) = deltaMap c (lowerA4 Q c.succ) := by
-  have hh : deltaMap c (homog4 Q (lowerVec4 (1 : InitRing K) c.castSucc) 1) =
-      deltaMap c (homog4 Q (lowerVec4 (1 : InitRing K) c.succ) 1) := by
-    rw [map_homog, map_homog]
-    congr 1
-    funext v
-    exact delta_lowerVec_pair c 1 v
-  change deltaMap c (_ - lowerB4 Q c.castSucc) =
-    deltaMap c (_ - lowerB4 Q c.succ)
-  rw [map_sub, map_sub, hh, delta_lowerB_pair]
+  unfold lowerA4
+  rw [map_sub, map_sub, delta_lowerB_pair]
+  refine congrArg (· - deltaMap c (lowerB4 Q c.succ)) ?_
+  rw [map_homog, map_homog]
+  refine congrArg (fun f ↦ homog4 Q f (fun v ↦ deltaMap c ((1 : Vertex 4 → InitRing K) v))) ?_
+  funext v
+  exact delta_lowerVec_pair c 1 v
 
 private theorem delta_lowerB_rep (Q : (Vertex 4 → K) → K) (c : Fin 4) (m : Fin 5) :
     deltaMap c (lowerB4 Q (faceRep c m)) = deltaMap c (lowerB4 Q m) := by

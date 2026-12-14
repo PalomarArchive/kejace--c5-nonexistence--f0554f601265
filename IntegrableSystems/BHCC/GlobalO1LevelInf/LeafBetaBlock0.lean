@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaZ
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaZ
 
 /-!
 # `P` does not vanish identically on the first `S₁`-block (`LeafBetaBlock0`)
@@ -22,6 +24,8 @@ reduced to its Steps 1-2 (the normal form of Statement B2 and `P ≡ 0` on `L`);
 `gapLeafBeta_of_block0_of_y0Dead` records the two remaining inputs of `GapLeafBeta` as explicit
 hypotheses.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

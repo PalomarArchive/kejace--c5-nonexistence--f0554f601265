@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Defs
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Defs
 
 /-!
 # Theorem LO-04 for the DPV cell `{0,3}`, `a = 0`: semi-invariants of degree one and two
@@ -21,6 +23,8 @@ Infrastructure for `…Cell03LO04Main`.
   degree two has `κ⁷ = ρ⁶`; in both degrees two semi-invariants with the same character are
   proportional.
 -/
+
+@[expose] public section
 
 noncomputable section
 

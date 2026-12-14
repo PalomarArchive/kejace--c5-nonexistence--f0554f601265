@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDeadPart3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDeadPart3
 
 /-!
 # Branch `(I-dead)`, Part 4: Coprime bit-zero-false branch elimination
@@ -6,6 +8,8 @@ import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDeadP
 Sequential dependency part of `LeafBetaH2ClassAconstBranchIDead`.
 Shared implementation helpers live in `LeafBetaH2ClassAconstBranchIDeadInternal`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

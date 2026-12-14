@@ -1,21 +1,23 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairDefs
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairJetBridge
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairHighDeg
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertEngine
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.DiagCornerE1
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Anti
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Anti
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Sym
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4PE
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4PO
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AE
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5PE
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5PO
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AO
-import IntegrableSystems.BHCC.GlobalO1.GlobalMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairDefs
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairJetBridge
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairHighDeg
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertEngine
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.DiagCornerE1
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Anti
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Anti
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Sym
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4PE
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4PO
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AE
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5PE
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5PO
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AO
+public import IntegrableSystems.BHCC.GlobalO1.GlobalMain
 
 /-!
 # Complete Classification & E1 Exclusion at the Unique Projective Diagonal Corner `r = (1, 1, 1, 1)`
@@ -33,6 +35,8 @@ Branch I (`GlobalO1.exists_projSegrePair_of_allDegDisc_ne_zero`):
 3. **`not_isBHCCPoly_of_projSegrePair_allOne`**: No `IsBHCCPoly P` can realize a 6-level affine
    Segre pair at `r = (1, 1, 1, 1)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner
 

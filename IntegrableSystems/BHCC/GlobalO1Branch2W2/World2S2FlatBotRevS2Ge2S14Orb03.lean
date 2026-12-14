@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb023
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb023
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-!
 # World II, Subcase S2, `DoublePoleVanishPartialW3` (`r ≥ 2`): `{0, 3}` Closures
@@ -12,6 +14,8 @@ import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 - `false_of_w3SuppEq_03_a_ne_zero_r_ge_2` (100% unconditional for ALL `r ≥ 2`, ALL `a ≠ 0`, ALL `T_Q`)
 - `false_of_w3SuppEq_03_a_eq_zero_all5_r_ge_2` (`a = 0` under `all5` `hpair`)
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Loc
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapComponents
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Chain
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Loc
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapComponents
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Chain
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # N12 diagonal image prime, height 2, and 7-coordinate Sigma01 restriction from VAN(12)
@@ -26,6 +28,9 @@ with `eval x (allDegA Q) ≠ 0`, `normC Q x 0 ≠ 0`, `normG Q x 1 ≠ 0`, this 
    - reduced-denominator regularity `eval (s₀ ∘ n12ReducedIndex) S ≠ 0`, and
    - graph membership `X 11 * rename n12UpperRead S - rename n12UpperRead R ∈ n12DiagPrime Q`.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000
 noncomputable section

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaLambdaPoint
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaLambdaPoint
 
 /-!
 # The placement `φ₂`: upper `1` is dead at `y₀` (O1 lane BETA)
@@ -22,6 +24,8 @@ With `stratum5c_phi1_upper2_zero_at` (the locus `Λ`):
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

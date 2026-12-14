@@ -1,10 +1,14 @@
-import IntegrableSystems.BHCC.BilinearRank
+module
+
+public import IntegrableSystems.BHCC.BilinearRank
 
 /-!
 # Two-generator pencils from vanishing bilinear section minors
 
 The argument keeps the rank-one branch and constructs the spanning coefficients explicitly.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.BilinearRank
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0AllDeg
 
 /-!
 # World II `|N| = 0` Final Closure (ALL Degrees `d ≤ 16`)
@@ -10,6 +12,8 @@ This module completes the unconditional elimination of the `|N| = 0` branch of W
    `multiaffine_star3_ord_le_one` (`ord_ε ≤ 1`) and 4×4 / 3×3 diagonal & triangular Jacobians.
 2. **`not_worldII_N0_of_isBHCCPoly`** (full `|N| = 0` closure).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 
@@ -36,7 +40,7 @@ abbrev Var10Base := Fin 4 ⊕ Pair4
 /-- 29-variable `(dx, dz, dy, a)` type (adds 4 `ε`-perturbation vars `a : Fin 4` on `starEdge5 j`). -/
 abbrev Var29 := Var25H3 ⊕ Fin 4
 
-private def predSlot5F (j a : Fin 5) : Fin 4 :=
+def _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F (j a : Fin 5) : Fin 4 :=
   if h : a.val < j.val then ⟨a.val, by omega⟩ else ⟨a.val - 1, by omega⟩
 
 private theorem eval₂_C_eval₂_C {σ τ ρ : Type*} (f : σ → MvPolynomial τ K) (g : τ → MvPolynomial ρ K)
@@ -381,7 +385,7 @@ noncomputable def collapseStarP14 (v₀ : Fin 4) (P₀ : MvPolynomial Var14P K) 
     | Sum.inr q => X (Sum.inr (Sum.inr q))) P₀
 
 private theorem inStar5_upEdge5_iff_touchesStar (j m : Fin 5) (hjm : j ≠ m) (p : Pair4) :
-    inStar5 j (upEdge5 m p) = touchesStar (predSlot5F m j) p := by
+    inStar5 j (upEdge5 m p) = touchesStar (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) p := by
   revert j m hjm p; decide
 
 private theorem eval₂_starCollapse_zPoly14 (P₀ : MvPolynomial Var14P K) (j m : Fin 5) :
@@ -401,7 +405,7 @@ private theorem eval₂_starCollapse_zPoly14_eq_collapse (P₀ : MvPolynomial Va
         | Sum.inr (Sum.inl (Sum.inl q)) => X (Sum.inl (Sum.inl (m.succAbove q)))
         | Sum.inr (Sum.inl (Sum.inr p)) => X (Sum.inr (upEdge5 m p))
         | Sum.inr (Sum.inr q) => X (Sum.inl (Sum.inr (starEdge5 m q))))
-        (collapseStarP14 (predSlot5F m j) P₀) := by
+        (collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) P₀) := by
   rw [eval₂_starCollapse_zPoly14]; unfold collapseStarP14; rw [eval₂_C_eval₂_C]
   congr 1; funext u; rcases u with (q | p) | q
   · simp
@@ -425,14 +429,14 @@ noncomputable def zCollPoly (j m : Fin 5) (R : MvPolynomial (Unit ⊕ Var14P) K)
     | Sum.inr (Sum.inl (Sum.inr p)) => X (Sum.inr (upEdge5 m p))
     | Sum.inr (Sum.inr q) => X (Sum.inl (Sum.inr (starEdge5 m q)))) R
 
-/-- `zCollPoly j m` is injective on ANY polynomial `R` that doesn't use `touchesStar (predSlot5F m j)`! -/
+/-- `zCollPoly j m` is injective on ANY polynomial `R` that doesn't use `touchesStar (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j)`! -/
 private theorem zCollPoly_ne_zero_of_no_touch {j m : Fin 5} (hjm : j ≠ m)
     {R : MvPolynomial (Unit ⊕ Var14P) K}
-    (hno_touch : ∀ p : Pair4, touchesStar (predSlot5F m j) p = true →
+    (hno_touch : ∀ p : Pair4, touchesStar (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) p = true →
       R.degreeOf (Sum.inr (Sum.inl (Sum.inr p))) = 0)
     (hne : R ≠ 0) :
     zCollPoly j m R ≠ 0 := by
-  let v₀ := predSlot5F m j
+  let v₀ := _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j
   let emb : Unit ⊕ Var14P → Var25H3 := fun u ↦ match u with
     | Sum.inl () => Sum.inr (starEdge5 j 0)
     | Sum.inr (Sum.inl (Sum.inl q)) => Sum.inl (Sum.inl (m.succAbove q))
@@ -559,9 +563,9 @@ private theorem collapseStarP14_no_touch (v₀ : Fin 4) (P₀ : MvPolynomial Var
   exact (h0 t.support).le
 
 private theorem zCollPoly_ne_zero_of_collapse {j m : Fin 5} (hjm : j ≠ m)
-    {P₀ : MvPolynomial Var14P K} (hne : collapseStarP14 (predSlot5F m j) P₀ ≠ 0) :
-    zCollPoly j m (collapseStarP14 (predSlot5F m j) P₀) ≠ 0 :=
-  zCollPoly_ne_zero_of_no_touch hjm (collapseStarP14_no_touch (predSlot5F m j) P₀) hne
+    {P₀ : MvPolynomial Var14P K} (hne : collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) P₀ ≠ 0) :
+    zCollPoly j m (collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) P₀) ≠ 0 :=
+  zCollPoly_ne_zero_of_no_touch hjm (collapseStarP14_no_touch (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) P₀) hne
 
 /-- **4-face Jacobian Kill Wrapper on `starCollapseSub j` (`Var25H3`):**
 given `j ≠ i`, any 4 `Z`-polynomials `z : Fin 4 → MvPolynomial Var25H3 K`, and 4 variables `v : Fin 4 → Var25H3`
@@ -571,24 +575,24 @@ private theorem kill_G_of_4x4_det_ne_zero [CharZero K] (j i : Fin 5) (hji : j �
     {z : Fin 4 → MvPolynomial Var25H3 K} {v : Fin 4 → Var25H3}
     (hv_priv : ∀ (k : Fin 4) (u : Var10Base),
       v k ≠ match u with
-        | Sum.inl q => if q = predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
+        | Sum.inl q => if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
         | Sum.inr p => Sum.inl (Sum.inr (upEdge5 i p)))
     (hdet : (Matrix.of fun k q : Fin 4 ↦ pderiv (v k) (z q)).det ≠ 0)
     (G : MvPolynomial (Var10Base ⊕ Fin 4) K)
     (hG : eval₂ C (fun u : Var10Base ⊕ Fin 4 ↦ match u with
       | Sum.inl (Sum.inl q) =>
-          if q = predSlot5F i j then X (Sum.inr (starEdge5 j 0)) else X (Sum.inr (starEdge5 i q))
+          if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then X (Sum.inr (starEdge5 j 0)) else X (Sum.inr (starEdge5 i q))
       | Sum.inl (Sum.inr p) => X (Sum.inl (Sum.inr (upEdge5 i p)))
       | Sum.inr q => z q) G = 0) :
     G = 0 := by
   classical
   let baseVar : Var10Base → Var25H3 := fun u ↦ match u with
-    | Sum.inl q => if q = predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
+    | Sum.inl q => if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
     | Sum.inr p => Sum.inl (Sum.inr (upEdge5 i p))
   have hbase_inj : Function.Injective baseVar := by
     have hall : ∀ (j' i' : Fin 5), j' ≠ i' →
         Function.Injective (fun u : Var10Base ↦ match u with
-          | Sum.inl q => (if q = predSlot5F i' j' then Sum.inr (starEdge5 j' 0) else Sum.inr (starEdge5 i' q) : Var25H3)
+          | Sum.inl q => (if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i' j' then Sum.inr (starEdge5 j' 0) else Sum.inr (starEdge5 i' q) : Var25H3)
           | Sum.inr p => Sum.inl (Sum.inr (upEdge5 i' p))) := by decide
     exact hall j i hji
   let Priv := {w : Var25H3 // w ∉ Set.range baseVar}
@@ -632,14 +636,14 @@ private theorem kill_G_of_4x4_det_ne_zero [CharZero K] (j i : Fin 5) (hji : j �
     have hren := congrArg (rename e.symm) hG
     rw [map_zero] at hren
     have hren_eq : rename e.symm (eval₂ C (fun u : Var10Base ⊕ Fin 4 ↦ match u with
-        | Sum.inl (Sum.inl q) => if q = predSlot5F i j then X (Sum.inr (starEdge5 j 0)) else X (Sum.inr (starEdge5 i q))
+        | Sum.inl (Sum.inl q) => if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then X (Sum.inr (starEdge5 j 0)) else X (Sum.inr (starEdge5 i q))
         | Sum.inl (Sum.inr p) => X (Sum.inl (Sum.inr (upEdge5 i p)))
         | Sum.inr q => z q) G) = eval₂ C (Sum.elim (fun t ↦ X (Sum.inl t)) z') G := by
       rw [rename_eq_eval₂_C, eval₂_C_eval₂_C]; congr 1; funext u
       rcases u with (q | p) | q
       · simp only [Sum.elim_inl]
         have hba : e (Sum.inl (Sum.inl q)) =
-            (if q = predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)) := rfl
+            (if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)) := rfl
         split_ifs with hq
         · rw [ite_eq_left hq] at hba; rw [eval₂_X, ← hba, e.symm_apply_apply]
         · rw [ite_eq_right hq] at hba; rw [eval₂_X, ← hba, e.symm_apply_apply]
@@ -655,24 +659,24 @@ private theorem kill_G_of_3x3_det_ne_zero [CharZero K] (j i : Fin 5) (hji : j �
     {z : Fin 3 → MvPolynomial Var29 K} {v : Fin 3 → Var29}
     (hv_priv : ∀ (k : Fin 3) (u : Var10Base),
       v k ≠ Sum.inl (match u with
-        | Sum.inl q => if q = predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
+        | Sum.inl q => if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
         | Sum.inr p => Sum.inl (Sum.inr (upEdge5 i p))))
     (hdet : (Matrix.of fun k q : Fin 3 ↦ pderiv (v k) (z q)).det ≠ 0)
     (G : MvPolynomial (Var10Base ⊕ Fin 3) K)
     (hG : eval₂ C (fun u : Var10Base ⊕ Fin 3 ↦ match u with
       | Sum.inl (Sum.inl q) =>
-          if q = predSlot5F i j then X (Sum.inl (Sum.inr (starEdge5 j 0))) else X (Sum.inl (Sum.inr (starEdge5 i q)))
+          if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then X (Sum.inl (Sum.inr (starEdge5 j 0))) else X (Sum.inl (Sum.inr (starEdge5 i q)))
       | Sum.inl (Sum.inr p) => X (Sum.inl (Sum.inl (Sum.inr (upEdge5 i p))))
       | Sum.inr q => z q) G = 0) :
     G = 0 := by
   classical
   let baseVar : Var10Base → Var29 := fun u ↦ Sum.inl (match u with
-    | Sum.inl q => if q = predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
+    | Sum.inl q => if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
     | Sum.inr p => Sum.inl (Sum.inr (upEdge5 i p)))
   have hbase_inj : Function.Injective baseVar := by
     have hall : ∀ (j' i' : Fin 5), j' ≠ i' →
         Function.Injective (fun u : Var10Base ↦ match u with
-          | Sum.inl q => (if q = predSlot5F i' j' then Sum.inr (starEdge5 j' 0) else Sum.inr (starEdge5 i' q) : Var25H3)
+          | Sum.inl q => (if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i' j' then Sum.inr (starEdge5 j' 0) else Sum.inr (starEdge5 i' q) : Var25H3)
           | Sum.inr p => Sum.inl (Sum.inr (upEdge5 i' p))) := by decide
     intro a b h; exact hall j i hji (Sum.inl.inj h)
   let Priv := {w : Var29 // w ∉ Set.range baseVar}
@@ -717,14 +721,14 @@ private theorem kill_G_of_3x3_det_ne_zero [CharZero K] (j i : Fin 5) (hji : j �
     rw [map_zero] at hren
     have hren_eq : rename e.symm (eval₂ C (fun u : Var10Base ⊕ Fin 3 ↦ match u with
         | Sum.inl (Sum.inl q) =>
-            if q = predSlot5F i j then X (Sum.inl (Sum.inr (starEdge5 j 0))) else X (Sum.inl (Sum.inr (starEdge5 i q)))
+            if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then X (Sum.inl (Sum.inr (starEdge5 j 0))) else X (Sum.inl (Sum.inr (starEdge5 i q)))
         | Sum.inl (Sum.inr p) => X (Sum.inl (Sum.inl (Sum.inr (upEdge5 i p))))
         | Sum.inr q => z q) G) = eval₂ C (Sum.elim (fun t ↦ X (Sum.inl t)) z') G := by
       rw [rename_eq_eval₂_C, eval₂_C_eval₂_C]; congr 1; funext u
       rcases u with (q | p) | q
       · simp only [Sum.elim_inl]
         have hba : e (Sum.inl (Sum.inl q)) =
-            Sum.inl (if q = predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)) := rfl
+            Sum.inl (if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)) := rfl
         split_ifs with hq
         · rw [ite_eq_left hq] at hba; rw [eval₂_X, ← hba, e.symm_apply_apply]
         · rw [ite_eq_right hq] at hba; rw [eval₂_X, ← hba, e.symm_apply_apply]
@@ -944,7 +948,7 @@ private theorem pderiv_zCollPoly_dx_eq (j m : Fin 5) (r : Fin 4) (R : MvPolynomi
     · simp [pderiv_X]
 
 private theorem pderiv_zCollPoly_dy_eq (j m : Fin 5) (hjm : j ≠ m) (p : Pair4)
-    (hp : touchesStar (predSlot5F m j) p = false) (R : MvPolynomial (Unit ⊕ Var14P) K) :
+    (hp : touchesStar (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) p = false) (R : MvPolynomial (Unit ⊕ Var14P) K) :
     pderiv (Sum.inr (upEdge5 m p) : Var25H3) (zCollPoly j m R) =
       zCollPoly j m (pderiv (Sum.inr (Sum.inl (Sum.inr p))) R) := by
   have hne_st0 : starEdge5 j 0 ≠ upEdge5 m p := by
@@ -1284,7 +1288,7 @@ private theorem starSlot5_starEdge5 (j : Fin 5) (q : Fin 4) :
   revert j q; decide
 
 private theorem starSlot5_upEdge5_starPair4_injective (j m : Fin 5) (hjm : j ≠ m) :
-    Function.Injective (fun k : Fin 3 ↦ starSlot5 j (upEdge5 m (starPair4 (predSlot5F m j) k))) := by
+    Function.Injective (fun k : Fin 3 ↦ starSlot5 j (upEdge5 m (starPair4 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) k))) := by
   revert j m hjm; decide
 
 /-- `ε`-perturbation substitution `dy(starEdge5 j q) = c + a_q * ε` into `Polynomial (MvPolynomial Var29 K)`. -/
@@ -1300,9 +1304,9 @@ noncomputable def starEpsSub (j : Fin 5) : Var25H3 → Polynomial (MvPolynomial 
 /-- Linear (`[ε^1]`) part of `eval₂ Polynomial.C (starEpsSub j) (zPoly14 P₀ m)` for `m ≠ j`. -/
 noncomputable def linStarZ (j m : Fin 5) (P₀ : MvPolynomial Var14P K) : MvPolynomial Var29 K :=
   ∑ k : Fin 3,
-    X (Sum.inr (starSlot5 j (upEdge5 m (starPair4 (predSlot5F m j) k)))) *
-      rename Sum.inl (zCollPoly j m (collapseStarP14 (predSlot5F m j)
-        (pderiv (Sum.inl (Sum.inr (starPair4 (predSlot5F m j) k))) P₀)))
+    X (Sum.inr (starSlot5 j (upEdge5 m (starPair4 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) k)))) *
+      rename Sum.inl (zCollPoly j m (collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j)
+        (pderiv (Sum.inl (Sum.inr (starPair4 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) k))) P₀)))
 
 private theorem poly_coeff_zero_mul {R : Type*} [CommRing R] (p q : Polynomial R) :
     (p * q).coeff 0 = p.coeff 0 * q.coeff 0 := by
@@ -1345,7 +1349,7 @@ private theorem coeff_one_eval₂_poly {σ R : Type*} [Fintype σ] [DecidableEq 
 
 private theorem coeff_zero_starEpsSub_zPoly14 (j m : Fin 5) (hjm : j ≠ m) (P₀ : MvPolynomial Var14P K) :
     (eval₂ (Polynomial.C.comp (C : K →+* MvPolynomial Var29 K)) (starEpsSub j) (zPoly14 P₀ m)).coeff 0 =
-      rename Sum.inl (zCollPoly j m (collapseStarP14 (predSlot5F m j) P₀)) := by
+      rename Sum.inl (zCollPoly j m (collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) P₀)) := by
   rw [coeff_zero_eval₂_poly]
   have hst : eval₂ C (fun u ↦ (starEpsSub j u).coeff 0) (zPoly14 P₀ m) =
       rename Sum.inl (eval₂ C (starCollapseSub j) (zPoly14 P₀ m)) := by
@@ -1394,9 +1398,11 @@ private theorem coeff_one_starEpsSub_zPoly14 (j m : Fin 5) (hjm : j ≠ m) (P₀
         | Sum.inl (Sum.inl q) => starEpsSub j (Sum.inl (Sum.inl (m.succAbove q)))
         | Sum.inl (Sum.inr p) => starEpsSub j (Sum.inr (upEdge5 m p))
         | Sum.inr q => starEpsSub j (Sum.inl (Sum.inr (starEdge5 m q)))).coeff 0) R =
-      rename Sum.inl (zCollPoly j m (collapseStarP14 (predSlot5F m j) R)) := by
-    unfold zCollPoly
-    rw [← eval₂_starCollapse_zPoly14_eq_collapse R j m hjm, eval₂_starCollapse_zPoly14,
+      rename Sum.inl (zCollPoly j m (collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) R)) := by
+    have hz : zCollPoly j m (collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) R) =
+        eval₂ C (starCollapseSub j) (zPoly14 R m) :=
+      (eval₂_starCollapse_zPoly14_eq_collapse R j m hjm).symm
+    rw [hz, eval₂_starCollapse_zPoly14,
       rename_eq_eval₂_C, eval₂_C_eval₂_C]
     congr 1; funext u
     rcases u with (q | p) | q
@@ -1405,7 +1411,7 @@ private theorem coeff_one_starEpsSub_zPoly14 (j m : Fin 5) (hjm : j ≠ m) (P₀
     · simp [starEpsSub]
   unfold linStarZ
   -- Match the sum over `Pair4` (where only `touchesStar v₀ p = true` has nonzero `coeff 1`) with `Fin 3` (`starPair4 v₀`)!
-  let v₀ := predSlot5F m j
+  let v₀ := _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j
   have hfilt : (∑ p : Pair4, (starEpsSub j (Sum.inr (upEdge5 m p))).coeff 1 *
       eval₂ C (fun w : Var14P ↦ (match w with
         | Sum.inl (Sum.inl q) => starEpsSub j (Sum.inl (Sum.inl (m.succAbove q)))
@@ -1477,11 +1483,11 @@ private theorem pderiv_linStarZ_dx_eq (j m : Fin 5) (r : Fin 4) (P₀ : MvPolyno
 
 private theorem linStarZ_ne_zero [Infinite K] (j m : Fin 5) (hjm : j ≠ m)
     {R : MvPolynomial Var14P K} (hMA : IsMA R) (hR_ne : R ≠ 0)
-    (hcoll0 : collapseStarP14 (predSlot5F m j) R = 0) :
+    (hcoll0 : collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) R = 0) :
     linStarZ j m R ≠ 0 := by
-  obtain ⟨k₀, hk₀⟩ := collapseStarP14_pderiv_starPair4_ne_zero (predSlot5F m j) hMA hR_ne hcoll0
+  obtain ⟨k₀, hk₀⟩ := collapseStarP14_pderiv_starPair4_ne_zero (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) hMA hR_ne hcoll0
   intro h0
-  let a₀ : Fin 4 := starSlot5 j (upEdge5 m (starPair4 (predSlot5F m j) k₀))
+  let a₀ : Fin 4 := starSlot5 j (upEdge5 m (starPair4 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) k₀))
   have hpd := congrArg (pderiv (Sum.inr a₀ : Var29)) h0
   rw [map_zero] at hpd; unfold linStarZ at hpd; rw [map_sum] at hpd
   have hpd_inl : ∀ S : MvPolynomial Var25H3 K, pderiv (Sum.inr a₀ : Var29) (rename Sum.inl S) = 0 := by
@@ -1492,11 +1498,11 @@ private theorem linStarZ_ne_zero [Infinite K] (j m : Fin 5) (hjm : j ≠ m)
   rw [Finset.sum_eq_single k₀] at hpd
   · rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, hpd_inl, mul_zero, zero_add, pderiv_X,
       Pi.single_apply, ite_eq_left rfl, mul_one] at hpd
-    have hz0 : zCollPoly j m (collapseStarP14 (predSlot5F m j) (pderiv (Sum.inl (Sum.inr (starPair4 (predSlot5F m j) k₀))) R)) = 0 :=
+    have hz0 : zCollPoly j m (collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) (pderiv (Sum.inl (Sum.inr (starPair4 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) k₀))) R)) = 0 :=
       (MvPolynomial.rename_injective Sum.inl Sum.inl_injective) (by rw [map_zero]; exact hpd)
     exact zCollPoly_ne_zero_of_collapse hjm hk₀ hz0
   · intro k _ hkk0
-    have hne_a : starSlot5 j (upEdge5 m (starPair4 (predSlot5F m j) k)) ≠ a₀ := fun heq ↦
+    have hne_a : starSlot5 j (upEdge5 m (starPair4 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) k)) ≠ a₀ := fun heq ↦
       hkk0 (starSlot5_upEdge5_starPair4_injective j m hjm heq)
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, hpd_inl, mul_zero, zero_add, pderiv_X,
       Pi.single_apply, ite_eq_right (fun h ↦ hne_a (Sum.inr.inj h)), mul_zero]
@@ -1608,11 +1614,11 @@ private theorem coeff_eval₂_poly_homog {τ R : Type*} [DecidableEq τ] [CommRi
     exact Finset.sum_congr rfl fun m hm ↦ (hmon m (hhom m hm)).2
 
 set_option maxHeartbeats 800000 in
-/-- **`δ = 1` Universal Kill Wrapper:** if `collapseStarP14 (predSlot5F m j) P₀ = 0` for all `m ≠ j`,
+/-- **`δ = 1` Universal Kill Wrapper:** if `collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) P₀ = 0` for all `m ≠ j`,
 and the 3 remaining `linStarZ` polynomials on face `i ≠ j` have a nonzero 3×3 private Jacobian, then `F₀ = 0`! -/
 private theorem kill_F0_of_delta1_3x3 [CharZero K] (j i : Fin 5) (hji : j ≠ i)
     {P₀ : MvPolynomial Var14P K} (hP₀_ne : P₀ ≠ 0)
-    (hcoll0 : ∀ m : Fin 5, m ≠ j → collapseStarP14 (predSlot5F m j) P₀ = 0)
+    (hcoll0 : ∀ m : Fin 5, m ≠ j → collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m j) P₀ = 0)
     {A₀ : MvPolynomial Pair4 K} (hA₀_ne : A₀ ≠ 0)
     {F₀ : MvPolynomial (Var10Base ⊕ Fin 4) K} (hF₀_MA : IsMA F₀)
     (hF₀_c1 : ∀ (c : K) (up_dz : Pair4 → K) (Z : Fin 4 → K),
@@ -1624,10 +1630,10 @@ private theorem kill_F0_of_delta1_3x3 [CharZero K] (j i : Fin 5) (hji : j ≠ i)
     {v : Fin 3 → Var29}
     (hv_priv : ∀ (k : Fin 3) (u : Var10Base),
       v k ≠ Sum.inl (match u with
-        | Sum.inl q => if q = predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
+        | Sum.inl q => if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then Sum.inr (starEdge5 j 0) else Sum.inr (starEdge5 i q)
         | Sum.inr p => Sum.inl (Sum.inr (upEdge5 i p))))
     (hdet : (Matrix.of fun k q : Fin 3 ↦
-      pderiv (v k) (linStarZ j (i.succAbove ((predSlot5F i j).succAbove q)) P₀)).det ≠ 0) :
+      pderiv (v k) (linStarZ j (i.succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j).succAbove q)) P₀)).det ≠ 0) :
     F₀ = 0 := by
   classical
   let φ : K →+* MvPolynomial Var29 K := C
@@ -1804,10 +1810,10 @@ private theorem kill_F0_of_delta1_3x3 [CharZero K] (j i : Fin 5) (hji : j ≠ i)
     by_cases h0 : ab.1 = 0
     · rw [h0, hbase0, zero_mul]
     · rw [hZ_lt ab.2 (by omega), mul_zero]
-  -- Step 2: Split `F₀ = F_no + X (Sum.inr p₀) * F_yes` where `p₀ := predSlot5F i j` (`i.succAbove p₀ = j`)!
-  let p₀ : Fin 4 := predSlot5F i j
+  -- Step 2: Split `F₀ = F_no + X (Sum.inr p₀) * F_yes` where `p₀ := _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j` (`i.succAbove p₀ = j`)!
+  let p₀ : Fin 4 := _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j
   have hp0_eq : i.succAbove p₀ = j :=
-    (by decide : ∀ (j' i' : Fin 5), j' ≠ i' → i'.succAbove (predSlot5F i' j') = j') j i hji
+    (by decide : ∀ (j' i' : Fin 5), j' ≠ i' → i'.succAbove (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i' j') = j') j i hji
   let emb3 : Var10Base ⊕ Fin 3 → Var10Base ⊕ Fin 4 := Sum.map id p₀.succAbove
   have hemb3_inj : Function.Injective emb3 :=
     Sum.map_injective.mpr ⟨Function.injective_id, p₀.succAbove_right_injective⟩
@@ -1902,7 +1908,7 @@ private theorem kill_F0_of_delta1_3x3 [CharZero K] (j i : Fin 5) (hji : j ≠ i)
     | inl q =>
       dsimp only [baseF, starEpsSub]
       have hiff : inStar5 j (starEdge5 i q) = (q == p₀) := by
-        have hall : ∀ (j' i' : Fin 5), j' ≠ i' → ∀ q' : Fin 4, inStar5 j' (starEdge5 i' q') = (q' == predSlot5F i' j') := by decide
+        have hall : ∀ (j' i' : Fin 5), j' ≠ i' → ∀ q' : Fin 4, inStar5 j' (starEdge5 i' q') = (q' == _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i' j') := by decide
         exact hall j i hji q
       rw [hiff]; by_cases hqp : q = p₀
       · subst hqp; simp
@@ -2032,11 +2038,11 @@ private theorem eval_starCollapse_upper_eq_zero [Infinite K] (j i : Fin 5) (hji 
       rename (fun p ↦ Sum.inl (Sum.inr (upEdge5 i p))) A₀ * upperPoly14 P₀ F₀ j) :
     eval₂ C (fun u : Var10Base ⊕ Fin 4 ↦ match u with
       | Sum.inl (Sum.inl q) =>
-          if q = predSlot5F i j then X (Sum.inr (starEdge5 j 0)) else X (Sum.inr (starEdge5 i q))
+          if q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j then X (Sum.inr (starEdge5 j 0)) else X (Sum.inr (starEdge5 i q))
       | Sum.inl (Sum.inr p) => X (Sum.inl (Sum.inr (upEdge5 i p)))
       | Sum.inr q =>
           if i.succAbove q = j then zPoly14 P₀ j
-          else zCollPoly j (i.succAbove q) (collapseStarP14 (predSlot5F (i.succAbove q) j) P₀)) F₀ = 0 := by
+          else zCollPoly j (i.succAbove q) (collapseStarP14 (_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F (i.succAbove q) j) P₀)) F₀ = 0 := by
   have hc := congrArg (eval₂ C (starCollapseSub j)) hcross
   rw [eval₂_mul, eval₂_mul] at hc
   have hA_fix (a : Fin 5) : eval₂ C (starCollapseSub j) (rename (fun p ↦ Sum.inl (Sum.inr (upEdge5 a p))) A₀) =
@@ -2072,9 +2078,9 @@ private theorem eval_starCollapse_upper_eq_zero [Infinite K] (j i : Fin 5) (hji 
   rw [← hUi0]; unfold upperPoly14; rw [eval₂_C_eval₂_C]
   congr 1; funext u; rcases u with (q | p) | q
   · simp only [eval₂_X, starCollapseSub]
-    have hiff : inStar5 j (starEdge5 i q) = (q == predSlot5F i j) :=
-      (by decide : ∀ (j' i' : Fin 5), j' ≠ i' → ∀ q' : Fin 4, inStar5 j' (starEdge5 i' q') = (q' == predSlot5F i' j')) j i hji q
-    rw [hiff]; by_cases hq : q = predSlot5F i j
+    have hiff : inStar5 j (starEdge5 i q) = (q == _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j) :=
+      (by decide : ∀ (j' i' : Fin 5), j' ≠ i' → ∀ q' : Fin 4, inStar5 j' (starEdge5 i' q') = (q' == _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i' j')) j i hji q
+    rw [hiff]; by_cases hq : q = _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F i j
     · subst hq; simp
     · simp [hq]
   · simp [starCollapseSub]
@@ -2221,8 +2227,8 @@ theorem kill_F0_of_A0_cross_eq_H123 [CharZero K]
   have hP0_dx : ∃ r : Fin 4, pderiv (Sum.inl (Sum.inl r)) P₀ ≠ 0 :=
     exists_pderiv_dx_ne_zero_of_P0 hP₀_ne hP₀_MA hP₀_c1
   have hMA_pd (u : Var14P) : IsMA (pderiv u P₀) := fun w ↦ (pderiv_degreeOf_le_bt u w P₀).trans (hP₀_MA w)
-  have hpred_j0 : ∀ m : Fin 5, m ≠ 0 → predSlot5F m 0 = 0 := by decide
-  have hpred_j4 : ∀ m : Fin 5, m ≠ 4 → predSlot5F m 4 = 3 := by decide
+  have hpred_j0 : ∀ m : Fin 5, m ≠ 0 → _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m 0 = 0 := by decide
+  have hpred_j4 : ∀ m : Fin 5, m ≠ 4 → _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F m 4 = 3 := by decide
   -- Helper 1: `δ_4 = 1` + `∂_{dz_0} P₀ ≠ 0` kills `F₀ = 0` on `j = 4, i = 0` (3×3 DIAGONAL)!
   have hkill_d3_dz0 (hcoll3 : collapseStarP14 3 P₀ = 0) (hdz0 : pderiv (Sum.inr 0) P₀ ≠ 0) : F₀ = 0 := by
     refine kill_F0_of_delta1_3x3 (j := 4) (i := 0) (by decide) hP₀_ne
@@ -2234,16 +2240,16 @@ theorem kill_F0_of_A0_cross_eq_H123 [CharZero K]
         exact (by decide : ∀ (k' : Fin 3) (p' : Pair4), starEdge5 0 k'.castSucc ≠ upEdge5 0 p') k p he
     · refine det3_ne_zero_of_diag _ (fun k q hkq ↦ ?_) (fun k ↦ ?_)
       · simp only [Matrix.of_apply]
-        have hno : ∀ r : Fin 4, starEdge5 ((0 : Fin 5).succAbove ((predSlot5F 0 4).succAbove q)) r ≠ starEdge5 0 k.castSucc :=
+        have hno : ∀ r : Fin 4, starEdge5 ((0 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 0 4).succAbove q)) r ≠ starEdge5 0 k.castSucc :=
           (by decide : ∀ k' q' : Fin 3, k' ≠ q' →
-            ∀ r : Fin 4, starEdge5 ((0 : Fin 5).succAbove ((predSlot5F 0 4).succAbove q')) r ≠ starEdge5 0 k'.castSucc) k q hkq
+            ∀ r : Fin 4, starEdge5 ((0 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 0 4).succAbove q')) r ≠ starEdge5 0 k'.castSucc) k q hkq
         exact pderiv_linStarZ_dz_zero 4 _ _ hno P₀
       · simp only [Matrix.of_apply]
-        have heq : starEdge5 0 k.castSucc = starEdge5 ((0 : Fin 5).succAbove ((predSlot5F 0 4).succAbove k)) 0 :=
-          (by decide : ∀ k' : Fin 3, starEdge5 0 k'.castSucc = starEdge5 ((0 : Fin 5).succAbove ((predSlot5F 0 4).succAbove k')) 0) k
+        have heq : starEdge5 0 k.castSucc = starEdge5 ((0 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 0 4).succAbove k)) 0 :=
+          (by decide : ∀ k' : Fin 3, starEdge5 0 k'.castSucc = starEdge5 ((0 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 0 4).succAbove k')) 0) k
         rw [heq, pderiv_linStarZ_dz_eq]
-        have hne4 : (4 : Fin 5) ≠ (0 : Fin 5).succAbove ((predSlot5F 0 4).succAbove k) :=
-          (by decide : ∀ k' : Fin 3, (4 : Fin 5) ≠ (0 : Fin 5).succAbove ((predSlot5F 0 4).succAbove k')) k
+        have hne4 : (4 : Fin 5) ≠ (0 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 0 4).succAbove k) :=
+          (by decide : ∀ k' : Fin 3, (4 : Fin 5) ≠ (0 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 0 4).succAbove k')) k
         refine linStarZ_ne_zero 4 _ hne4 (hMA_pd _) hdz0 ?_
         rw [hpred_j4 _ hne4.symm, ← pderiv_collapseStarP14_dz, hcoll3, map_zero]
   -- Helper 2: `∂_{dz_0} (collapseStarP14 3 P₀) ≠ 0` kills `F₀ = 0` on `j = 4, i = 0` (4×4 DIAGONAL)!
@@ -2289,13 +2295,13 @@ theorem kill_F0_of_A0_cross_eq_H123 [CharZero K]
         · simp only [Matrix.of_apply]
           exact pderiv_linStarZ_dz_zero 0 _ _
             ((by decide : ∀ k' q' : Fin 3, k' ≠ q' →
-              ∀ r : Fin 4, starEdge5 ((4 : Fin 5).succAbove ((predSlot5F 4 0).succAbove q')) r ≠ starEdge5 4 k'.succ) k q hkq) P₀
+              ∀ r : Fin 4, starEdge5 ((4 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 4 0).succAbove q')) r ≠ starEdge5 4 k'.succ) k q hkq) P₀
         · simp only [Matrix.of_apply]
-          have heq : starEdge5 4 k.succ = starEdge5 ((4 : Fin 5).succAbove ((predSlot5F 4 0).succAbove k)) 3 :=
-            (by decide : ∀ k' : Fin 3, starEdge5 4 k'.succ = starEdge5 ((4 : Fin 5).succAbove ((predSlot5F 4 0).succAbove k')) 3) k
+          have heq : starEdge5 4 k.succ = starEdge5 ((4 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 4 0).succAbove k)) 3 :=
+            (by decide : ∀ k' : Fin 3, starEdge5 4 k'.succ = starEdge5 ((4 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 4 0).succAbove k')) 3) k
           rw [heq, pderiv_linStarZ_dz_eq]
-          have hne0 : (0 : Fin 5) ≠ (4 : Fin 5).succAbove ((predSlot5F 4 0).succAbove k) :=
-            (by decide : ∀ k' : Fin 3, (0 : Fin 5) ≠ (4 : Fin 5).succAbove ((predSlot5F 4 0).succAbove k')) k
+          have hne0 : (0 : Fin 5) ≠ (4 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 4 0).succAbove k) :=
+            (by decide : ∀ k' : Fin 3, (0 : Fin 5) ≠ (4 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 4 0).succAbove k')) k
           refine linStarZ_ne_zero 0 _ hne0 (hMA_pd _) hdz3 ?_
           rw [hpred_j0 _ hne0.symm, ← pderiv_collapseStarP14_dz, hcoll0, map_zero]
     · by_cases hdz1 : pderiv (Sum.inr 1) P₀ ≠ 0
@@ -2311,13 +2317,13 @@ theorem kill_F0_of_A0_cross_eq_H123 [CharZero K]
           · simp only [Matrix.of_apply]
             exact pderiv_linStarZ_dz_zero 0 _ _
               ((by decide : ∀ k' q' : Fin 3, k' ≠ q' →
-                ∀ r : Fin 4, starEdge5 ((1 : Fin 5).succAbove ((predSlot5F 1 0).succAbove q')) r ≠ starEdge5 1 k'.succ) k q hkq) P₀
+                ∀ r : Fin 4, starEdge5 ((1 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 1 0).succAbove q')) r ≠ starEdge5 1 k'.succ) k q hkq) P₀
           · simp only [Matrix.of_apply]
-            have heq : starEdge5 1 k.succ = starEdge5 ((1 : Fin 5).succAbove ((predSlot5F 1 0).succAbove k)) 1 :=
-              (by decide : ∀ k' : Fin 3, starEdge5 1 k'.succ = starEdge5 ((1 : Fin 5).succAbove ((predSlot5F 1 0).succAbove k')) 1) k
+            have heq : starEdge5 1 k.succ = starEdge5 ((1 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 1 0).succAbove k)) 1 :=
+              (by decide : ∀ k' : Fin 3, starEdge5 1 k'.succ = starEdge5 ((1 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 1 0).succAbove k')) 1) k
             rw [heq, pderiv_linStarZ_dz_eq]
-            have hne0 : (0 : Fin 5) ≠ (1 : Fin 5).succAbove ((predSlot5F 1 0).succAbove k) :=
-              (by decide : ∀ k' : Fin 3, (0 : Fin 5) ≠ (1 : Fin 5).succAbove ((predSlot5F 1 0).succAbove k')) k
+            have hne0 : (0 : Fin 5) ≠ (1 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 1 0).succAbove k) :=
+              (by decide : ∀ k' : Fin 3, (0 : Fin 5) ≠ (1 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 1 0).succAbove k')) k
             refine linStarZ_ne_zero 0 _ hne0 (hMA_pd _) hdz1 ?_
             rw [hpred_j0 _ hne0.symm, ← pderiv_collapseStarP14_dz, hcoll0, map_zero]
       · by_cases hdz2 : pderiv (Sum.inr 2) P₀ ≠ 0
@@ -2341,19 +2347,19 @@ theorem kill_F0_of_A0_cross_eq_H123 [CharZero K]
             · simp only [Matrix.of_apply, Matrix.cons_val_zero]; exact pderiv_linStarZ_dz_zero 0 _ _ (by decide) P₀
             · simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.head_cons]; exact pderiv_linStarZ_dz_zero 0 _ _ (by decide) P₀
             · simp only [Matrix.of_apply, Matrix.cons_val_zero]
-              have hm : (3 : Fin 5).succAbove ((predSlot5F 3 0).succAbove 0) = 1 := by decide
+              have hm : (3 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 3 0).succAbove 0) = 1 := by decide
               have he : starEdge5 3 1 = starEdge5 1 2 := by decide
               rw [hm, he, pderiv_linStarZ_dz_eq]
               refine linStarZ_ne_zero 0 1 (by decide) (hMA_pd _) hdz2 ?_
               rw [hpred_j0 1 (by decide), ← pderiv_collapseStarP14_dz, hcoll0, map_zero]
             · simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.head_cons]
-              have hm : (3 : Fin 5).succAbove ((predSlot5F 3 0).succAbove 1) = 2 := by decide
+              have hm : (3 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 3 0).succAbove 1) = 2 := by decide
               have he : starEdge5 3 2 = starEdge5 2 2 := by decide
               rw [hm, he, pderiv_linStarZ_dz_eq]
               refine linStarZ_ne_zero 0 2 (by decide) (hMA_pd _) hdz2 ?_
               rw [hpred_j0 2 (by decide), ← pderiv_collapseStarP14_dz, hcoll0, map_zero]
             · simp only [Matrix.of_apply, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
-              have hm : (3 : Fin 5).succAbove ((predSlot5F 3 0).succAbove 2) = 4 := by decide
+              have hm : (3 : Fin 5).succAbove ((_p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 3 0).succAbove 2) = 4 := by decide
               rw [hm, pderiv_linStarZ_dx_eq]
               refine linStarZ_ne_zero 0 4 (by decide) (hMA_pd _) hr ?_
               rw [hpred_j0 4 (by decide), ← pderiv_collapseStarP14_dx, hcoll0, map_zero]
@@ -2991,14 +2997,14 @@ theorem kill_F0_of_A0_cross_eq_H123 [CharZero K]
                           · simp only [Fin.zero_eta, Matrix.cons_val_zero, show (0 : Fin 5).succAbove 0 = 1 by decide,
                               show (1 : Fin 5) ≠ 3 by decide, ↓reduceIte]
                             have he : starEdge5 0 0 = starEdge5 1 0 := by decide
-                            have hp13 : predSlot5F 1 3 = 2 := by decide
+                            have hp13 : _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 1 3 = 2 := by decide
                             rw [he, pderiv_zCollPoly_dz_eq, pderiv_collapseStarP14_dz]
                             refine zCollPoly_ne_zero_of_collapse (by decide) ?_
                             rw [hp13, ← pderiv_collapseStarP14_dz]; exact hdz0_2
                           · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.head_cons, show (0 : Fin 5).succAbove 1 = 2 by decide,
                               show (2 : Fin 5) ≠ 3 by decide, ↓reduceIte]
                             have he : starEdge5 0 1 = starEdge5 2 0 := by decide
-                            have hp23 : predSlot5F 2 3 = 2 := by decide
+                            have hp23 : _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 2 3 = 2 := by decide
                             rw [he, pderiv_zCollPoly_dz_eq, pderiv_collapseStarP14_dz]
                             refine zCollPoly_ne_zero_of_collapse (by decide) ?_
                             rw [hp23, ← pderiv_collapseStarP14_dz]; exact hdz0_2
@@ -3008,7 +3014,7 @@ theorem kill_F0_of_A0_cross_eq_H123 [CharZero K]
                             rw [he, pderiv_zPoly14_dz_eq]; exact zPoly14_ne_zero hdz0_P 3
                           · simp only [show (⟨3, by omega⟩ : Fin 4) = 3 from rfl, Matrix.cons_val_three, Matrix.tail_cons, Matrix.head_cons, show (0 : Fin 5).succAbove 3 = 4 by decide,
                               show (4 : Fin 5) ≠ 3 by decide, ↓reduceIte]
-                            have hp43 : predSlot5F 4 3 = 3 := by decide
+                            have hp43 : _p_GlobalO1Branch2W2_World2N0Finish_predSlot5F 4 3 = 3 := by decide
                             rw [pderiv_zCollPoly_dx_eq, pderiv_collapseStarP14_dx]
                             refine zCollPoly_ne_zero_of_collapse (by decide) ?_
                             rw [hp43, ← pderiv_collapseStarP14_dx]; exact hr

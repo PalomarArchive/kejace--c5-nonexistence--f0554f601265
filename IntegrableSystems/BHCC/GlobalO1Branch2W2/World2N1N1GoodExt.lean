@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1GoodCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1GoodCore
 
 /-!
 # World II, stratum `(1,1)`, lane L4t: extending the same-group identities to all defined data
@@ -7,6 +9,8 @@ For the pole shape every coordinate of `M̃_j` is a quotient by `∏ᵢ Denᵢ`.
 `F ∘ M̃_j = F ∘ M̃_{j'}` that holds where the lower solves are defined and a nonzero polynomial `g`
 does not vanish holds wherever the lower solves are defined (`inv_extend`). Kernel-checked.
 -/
+
+@[expose] public section
 
 noncomputable section
 

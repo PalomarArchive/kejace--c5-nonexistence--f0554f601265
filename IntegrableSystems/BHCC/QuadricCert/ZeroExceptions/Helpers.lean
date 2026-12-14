@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.QuadricCert.Defs
-import IntegrableSystems.BHCC.QuadricCert.PolyReflect
-import IntegrableSystems.BHCC.QuadricCert.JetEngine
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Defs
+public import IntegrableSystems.BHCC.QuadricCert.PolyReflect
+public import IntegrableSystems.BHCC.QuadricCert.JetEngine
 
 /-!
 # Fast pure-kernel reflection engines for O1 zero-gradient exceptions
@@ -17,6 +19,8 @@ Provides two zero-`native_decide`, zero-`sorry` master exclusion theorems:
   bottom-row full-support exclusion, two hoisted third-jet monomial checks, and
   factorization exclusion.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroExceptions
 

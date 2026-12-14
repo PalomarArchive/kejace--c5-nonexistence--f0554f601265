@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlg
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlg
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
 /-!
 # The regularity cascade: Theorem R, abstract form (`World2S2ZSing03RegCascade`)
@@ -24,6 +26,8 @@ coefficient of a series in this ring, hence a polynomial in `η`.
 * `reg_false_of_order`, `reg_false` (**Theorem R**): onto target faces, usable source faces and an
   invariance closure that contains a hyperplane exclude coprime `A`, `B` with `A(0) = B(0) = 0`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

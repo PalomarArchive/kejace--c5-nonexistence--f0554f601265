@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg2
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg2
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3
 
 /-!
 # Third-jet normal form and degree-3 kernel characterization
@@ -12,6 +14,8 @@ Bridges the pure-kernel `ZMod 3` + exact `ℤ` certificates `Certs.Deg2` (`109 �
 2. `allminus_third_jet_normal_form`: for any multiaffine `P` with `P(0) = 0`, `∇P(0) = g4`, and
    formal completions, `∃ t κ, homogSqPart 2 P = C t * M_poly ∧ homogSqPart 3 P = C (t²) * CM_poly + C κ * elemSymSigned 3`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

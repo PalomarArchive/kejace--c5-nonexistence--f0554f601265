@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2Rigidity
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2Rigidity
 
 /-!
 # World II, Subcase S2 (`r ≥ 2`): Universal $\mathfrak{sl}_2$ Degree Bound & Pure-Layer Vanishing
@@ -40,6 +42,8 @@ formalization of:
      by `complementPoly` self-duality (`hvanQ`), for EVERY `m : Fin 3 → K` and EVERY `d : ℕ`,
      `layerRestrict 1 (homogPartBT d (shiftPolyBT (midProf m) (botTopDisc (complementPoly Q)))) = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

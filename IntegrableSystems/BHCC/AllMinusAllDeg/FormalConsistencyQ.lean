@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.RingTheory.PowerSeries.Exp
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.PowerSeries.Substitution
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.RingTheory.PowerSeries.Exp
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.Substitution
 
 /-!
 # Formal 5-cube consistency of `Q_κ` and its Möbius transforms
@@ -14,6 +16,8 @@ Proves:
 - `exists_series_completion_mobius`: formal series completion at zero is preserved by
   `mobiusTransform t` for every multiaffine polynomial `P`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

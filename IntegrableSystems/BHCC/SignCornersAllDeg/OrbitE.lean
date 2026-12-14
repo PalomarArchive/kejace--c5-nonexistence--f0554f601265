@@ -1,20 +1,24 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.BlockVerify
-import IntegrableSystems.BHCC.SignCornersAllDeg.JetBridge
-import IntegrableSystems.BHCC.SignCornersAllDeg.HighDegBridge
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.Deg2
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_PP
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_PM
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_MP
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_MM
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D4_PP
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D4_PM
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D4_MP
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D4_MM
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.Deg2
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PP
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_MP
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_MM
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.BlockVerify
+public import IntegrableSystems.BHCC.SignCornersAllDeg.JetBridge
+public import IntegrableSystems.BHCC.SignCornersAllDeg.HighDegBridge
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.Deg2
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_PP
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_PM
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_MP
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_MM
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D4_PP
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D4_PM
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D4_MP
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D4_MM
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.Deg2
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PP
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_MP
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_MM
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg
 

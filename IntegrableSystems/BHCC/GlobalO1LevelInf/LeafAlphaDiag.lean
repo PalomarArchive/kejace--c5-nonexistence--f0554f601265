@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafWallZero
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaTripleNV
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafWallZero
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaTripleNV
 
 /-!
 # Leaf `(α)` is empty (`LeafAlphaDiag`)
@@ -28,6 +30,8 @@ In Leaf `(α)` with `w1DiagAlpha P ≠ 0`, `A|_D = α Ω₆` and `B|_D = β Ω�
 direction on `D` does not depend on `y₀` (`leafAlpha_diag_indep`). The case `w1DiagAlpha P = 0` goes to
 `invertPoly P` (`w1DiagAlpha_invertPoly_ne_zero`), as in `leafAlpha_false_of_gaps`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

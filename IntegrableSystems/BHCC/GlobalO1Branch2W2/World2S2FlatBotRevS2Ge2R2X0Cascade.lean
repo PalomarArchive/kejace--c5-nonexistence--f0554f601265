@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceZero
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceZero
 
 /-!
 # The all-order `X_l0` cascade (Theorem C / C'' of the `r = 2` DPV analysis, objective LO-11)
@@ -58,6 +60,8 @@ polynomial (`G = Z ^ a g`). Every statement then lives in `MvPolynomial (Vertex 
 The open inputs are `FourFaceRatio` (P2' at the tangent-cone datum; certified mod `p` at the census
 `J`, not symbolically) and `FaceOneDom` (D1). Neither is proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

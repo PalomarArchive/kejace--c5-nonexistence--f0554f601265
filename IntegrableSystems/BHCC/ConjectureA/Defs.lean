@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.IrreducibleConverse4
-import IntegrableSystems.BHCC.Consistent5Cross
-import IntegrableSystems.BHCC.ConstantLayerConsequence
+module
+
+public import IntegrableSystems.BHCC.IrreducibleConverse4
+public import IntegrableSystems.BHCC.Consistent5Cross
+public import IntegrableSystems.BHCC.ConstantLayerConsequence
 
 /-!
 # Conjecture A: the 16-dimensional bracket-product span
@@ -23,6 +25,8 @@ and proves its core structural properties over any field `K`:
   (`exists_slope4_ne_zero_of_fixed_facet`), and the 3-matching non-collapse lemma
   (`not_all_three_matchings_collapse`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConjectureA
 

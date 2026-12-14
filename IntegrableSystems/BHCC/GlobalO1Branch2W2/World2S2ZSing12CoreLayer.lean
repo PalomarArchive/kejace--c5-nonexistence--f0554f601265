@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreMat
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.Polynomial.GaussLemma
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreMat
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.Polynomial.GaussLemma
 
 /-!
 # Normal jets and exhaustion of the fourth power
@@ -14,6 +16,8 @@ ring. The normal-jet hypothesis is explicit. Translating ambient order on a dens
 subset of the graph into this hypothesis is a separate geometric obligation.
 The degree arguments allow a zero restriction; no cancellation of it is used.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 noncomputable section

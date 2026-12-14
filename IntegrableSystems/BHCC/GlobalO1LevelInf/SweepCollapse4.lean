@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.CompensationEngine
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZeroSweep
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.CompensationEngine
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZeroSweep
 
 /-!
 # Four-lower sweep of an upper face on a collapse (`SweepCollapse4`, lane L8y)
@@ -15,6 +17,8 @@ profile, and the skip sweep applies to each.
 `clearedAB_ne_zero_of_sweep4_collapse`: the nondegeneracy statement. If the cleared `A` and `B` of
 upper `r` both vanish, then `A` and `B` vanish on the locus `c`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

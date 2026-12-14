@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaPoleStep
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaPoleStep
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
 
 /-!
 # Pure-Kernel Leaf `(α)` Wronskian Collapse & Weight-3 Constant Structure (`d ≤ 16`)
@@ -26,6 +28,8 @@ This module builds directly on `LeafAlphaPoleStep` (`omega6_dvd_M0_of_leafAlpha`
    under `commonTranslate c P`.
 -/
 
+@[expose] public section
+
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
 open Cube MvPolynomial Function
@@ -46,7 +50,7 @@ def edgeW2 (a b : Fin 5) (hab : a ≠ b) : InitialVertex 4 :=
     revert a b hab; decide⟩
 
 /-- The two `true` coordinates `(a, b)` (`a < b`) of a weight-2 vertex `w : InitialVertex 4`. -/
-private def w2Pair (w : Vertex 5) : Fin 5 × Fin 5 :=
+def _p_GlobalO1LevelInf_LeafAlphaClose_w2Pair (w : Vertex 5) : Fin 5 × Fin 5 :=
   let a : Fin 5 :=
     if w 0 then 0 else if w 1 then 1 else if w 2 then 2 else if w 3 then 3 else 4
   let b : Fin 5 :=
@@ -61,7 +65,7 @@ Notice ALL 11 non-weight-3 vertices of BOTH `upper i` and `upper j₀` are 100% 
 noncomputable def rank1PairSub (j₀ i : Fin 5) (w : InitialVertex 4) :
     MvPolynomial (InitialVertex 4) K :=
   if _ : Cube.weight w.1 = 2 ∧ w.1 j₀ = false ∧ w.1 i = false then
-    let p := w2Pair w.1
+    let p := _p_GlobalO1LevelInf_LeafAlphaClose_w2Pair w.1
     if hia : i ≠ p.1 then
       if hib : i ≠ p.2 then X (edgeW2 i p.1 hia) * X (edgeW2 i p.2 hib) else X w
     else X w
@@ -94,7 +98,7 @@ theorem eval_rank1PairSub_omega6_zero {j₀ i : Fin 5} (hji : j₀ ≠ i) (a : I
         let q2 := lagW2Second k'
         (w.1 i' = false ∧
           Cube.weight w.1 = 2 ∧ w.1 j' = false ∧
-          (w2Pair w.1).1 = j'.succAbove q1 ∧ (w2Pair w.1).2 = j'.succAbove q2 ∧
+          (_p_GlobalO1LevelInf_LeafAlphaClose_w2Pair w.1).1 = j'.succAbove q1 ∧ (_p_GlobalO1LevelInf_LeafAlphaClose_w2Pair w.1).2 = j'.succAbove q2 ∧
           i' ≠ j'.succAbove q1 ∧ i' ≠ j'.succAbove q2) ∨
         (w.1 i' = true ∧ i' = j'.succAbove q1 ∧ i' ≠ j'.succAbove q2 ∧
           w.1 = (fun r : Fin 5 ↦ decide (r = i' ∨ r = j'.succAbove q2))) ∨
@@ -109,13 +113,13 @@ theorem eval_rank1PairSub_omega6_zero {j₀ i : Fin 5} (hji : j₀ ≠ i) (a : I
           (lowerInitSub j₀ (lagW2Sub k)).1 i = false := ⟨hw2, hwj, hwi⟩
       dsimp only [rank1PairSub]
       rw [dite_eq_left hcond]
-      have hia : i ≠ (w2Pair (lowerInitSub j₀ (lagW2Sub k)).1).1 := hp1 ▸ hne1
-      have hib : i ≠ (w2Pair (lowerInitSub j₀ (lagW2Sub k)).1).2 := hp2 ▸ hne2
+      have hia : i ≠ (_p_GlobalO1LevelInf_LeafAlphaClose_w2Pair (lowerInitSub j₀ (lagW2Sub k)).1).1 := hp1 ▸ hne1
+      have hib : i ≠ (_p_GlobalO1LevelInf_LeafAlphaClose_w2Pair (lowerInitSub j₀ (lagW2Sub k)).1).2 := hp2 ▸ hne2
       rw [dite_eq_left hia, dite_eq_left hib, map_mul, eval_X, eval_X]
-      have he1 : edgeW2 i (w2Pair (lowerInitSub j₀ (lagW2Sub k)).1).1 hia =
+      have he1 : edgeW2 i (_p_GlobalO1LevelInf_LeafAlphaClose_w2Pair (lowerInitSub j₀ (lagW2Sub k)).1).1 hia =
           edgeW2 i (j₀.succAbove (lagW2First k)) hne1 := by
         apply Subtype.ext; ext r; simp [edgeW2, hp1]
-      have he2 : edgeW2 i (w2Pair (lowerInitSub j₀ (lagW2Sub k)).1).2 hib =
+      have he2 : edgeW2 i (_p_GlobalO1LevelInf_LeafAlphaClose_w2Pair (lowerInitSub j₀ (lagW2Sub k)).1).2 hib =
           edgeW2 i (j₀.succAbove (lagW2Second k)) hne2 := by
         apply Subtype.ext; ext r; simp [edgeW2, hp2]
       rw [he1, he2]
@@ -161,10 +165,10 @@ theorem aeval_rank1PairSub_omega6_ne_zero {j₀ i k : Fin 5} (hji : j₀ ≠ i) 
     aeval (rank1PairSub (K := K) j₀ i) (rename (lowerInitSub k) (omega6W2 (K := K))) ≠ 0 := by
   have hex : ∃ S : Finset (Fin 5 × Fin 5),
       let aZ : InitialVertex 4 → ℤ := fun w ↦
-        if Cube.weight w.1 = 2 ∧ (w2Pair w.1) ∈ S then 1 else 0
+        if Cube.weight w.1 = 2 ∧ (_p_GlobalO1LevelInf_LeafAlphaClose_w2Pair w.1) ∈ S then 1 else 0
       let evZ (w : InitialVertex 4) : ℤ :=
         if Cube.weight w.1 = 2 ∧ w.1 j₀ = false ∧ w.1 i = false then
-          let p := w2Pair w.1
+          let p := _p_GlobalO1LevelInf_LeafAlphaClose_w2Pair w.1
           if hia : i ≠ p.1 then
             if hib : i ≠ p.2 then aZ (edgeW2 i p.1 hia) * aZ (edgeW2 i p.2 hib) else aZ w
           else aZ w
@@ -192,10 +196,10 @@ theorem aeval_rank1PairSub_omega6_ne_zero {j₀ i k : Fin 5} (hji : j₀ ≠ i) 
       refine ⟨{mk j₀ i, mk j₀ a, mk i b}, ?_⟩
       revert j₀ i k hji hkj hki a b haj hai hak hbj hbi hbk hab; decide
   obtain ⟨S, hS⟩ := hex
-  let aZ : InitialVertex 4 → ℤ := fun w ↦ if Cube.weight w.1 = 2 ∧ w2Pair w.1 ∈ S then 1 else 0
+  let aZ : InitialVertex 4 → ℤ := fun w ↦ if Cube.weight w.1 = 2 ∧ _p_GlobalO1LevelInf_LeafAlphaClose_w2Pair w.1 ∈ S then 1 else 0
   let evZ : InitialVertex 4 → ℤ := fun w ↦
     if Cube.weight w.1 = 2 ∧ w.1 j₀ = false ∧ w.1 i = false then
-      let p := w2Pair w.1
+      let p := _p_GlobalO1LevelInf_LeafAlphaClose_w2Pair w.1
       if hia : i ≠ p.1 then
         if hib : i ≠ p.2 then aZ (edgeW2 i p.1 hia) * aZ (edgeW2 i p.2 hib) else aZ w
       else aZ w

@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03PoleKill
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03PoleKill
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: the cell is empty when `ρ = g3 / g0` is not exceptional
@@ -25,6 +27,8 @@ relative to Theorem LO-04 on the 4-cube.
 * `false_of_dpv_cell03A0_of_excPoly_ne`: if `cell03ExcPoly Q ≠ 0` and `Cell03LO04At g0 g3` holds
   whenever `g3⁶ ≠ g0⁶` and `g3⁵ ≠ -g0⁵`, the cell is empty.
 -/
+
+@[expose] public section
 
 noncomputable section
 

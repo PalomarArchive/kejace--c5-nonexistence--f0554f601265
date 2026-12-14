@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingMasterM
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingMasterM
 
 /-!
 # The derivative-free core of Master M
@@ -11,6 +13,8 @@ The collapse and three-slot peeling arguments use only the five core hypotheses.
 This module ports those arguments into a separate namespace without changing the original
 Master M module or assuming a vanishing weight-two derivative.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +35,7 @@ open IntegrableSystems.BHCC.GlobalO1Branch2W2
 variable {K : Type*} [Field K]
 
 /-- Lift a univariate polynomial `f : Polynomial K` into `MvPolynomial σ K` at variable `v : σ`. -/
-private def liftVar {σ : Type*} (v : σ) (f : Polynomial K) : MvPolynomial σ K :=
+def liftVar {σ : Type*} (v : σ) (f : Polynomial K) : MvPolynomial σ K :=
   Polynomial.aeval (X v : MvPolynomial σ K) f
 
 private theorem eval_liftVar {σ : Type*} (v : σ) (f : Polynomial K) (g : σ → K) :

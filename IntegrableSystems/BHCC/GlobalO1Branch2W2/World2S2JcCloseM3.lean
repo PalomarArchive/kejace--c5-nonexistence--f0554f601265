@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcOrderKill
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcOrderKill
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
 
 /-!
 # World II, Subcase S2, `G ≡ 0`: Unconditional Closure of `M₃ = Fin 4` (`w3Deg(B) ≥ 2 ∧ topB ≠ 0`) (`World2S2JcCloseM3`)
@@ -31,6 +33,8 @@ of characteristic `0` (`[Field K] [CharZero K]`):
    Setting `R := A - C c₀ * B` kills `wPart k P_R` for ALL `k : ℕ`, hence `restrictW23 (shiftPolyBT U R) = 0`,
    hence `x₁ α(x₂, u, x₃) + γ(x₂, u, x₃) = 0` on a nonempty Zariski-open locus, contradicting `allDegAlpha Q ≠ 0`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Jc
 

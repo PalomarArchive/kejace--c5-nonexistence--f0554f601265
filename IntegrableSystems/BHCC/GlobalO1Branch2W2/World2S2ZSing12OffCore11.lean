@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCore4
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCore4
 
 /-!
 # Off-Core Closure for `Sing {1,2}`: Leaves `Z1133`, `Z1158`, `Z1156`, and `Z118`
@@ -16,6 +18,8 @@ This module closes unconditionally:
 All four leaves have `Dom = {1, 2, 3}` off `Z` and `N1`, so zero `L1`/`L3` link certificates are
 needed; the `ρ = -1, a₃ = 0` subcases (`N2`) close uniformly via `s12_false_of_l1l2_shear_torus`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0Layer3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0Layer3
 
 /-!
 # World II `|N| = 0` Step A: Pure-Scalar Bi-Homogeneous `K_5` Closure (`World2N0StepA.lean`)
@@ -7,6 +9,8 @@ This module proves the pure-scalar bi-homogeneous `(dy, dz)` `K_5` edge-algebra 
 `pure_scalar_dy_dz_eq_zero`, which eliminates every nonzero weighted-leading term of `B_top`
 in the `(dy, dz)` perturbation on the 5-cube for all degrees `d ≤ 16`.
 -/
+
+@[expose] public section
 
 private def maskBit4 (m : Fin 16) (q : Fin 4) : Bool :=
   (m.val / 2 ^ q.val) % 2 == 1

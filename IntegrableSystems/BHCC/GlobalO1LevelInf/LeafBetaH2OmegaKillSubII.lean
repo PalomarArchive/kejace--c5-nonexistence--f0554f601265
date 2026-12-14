@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIINarrow
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Omega6Kill
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIINarrow
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Omega6Kill
 
 /-!
 # Leaf `(β)` `H₂` Class `(A-nc)` Subcase-II: `Ω₆` Kill & Exact 4-Case Dichotomy
@@ -29,6 +31,8 @@ of arbitrary characteristic:
      4. `mA|_D(U, t, t, t) = mB|_D(U, t, t, t) = 0`, `(mA|_D, mB|_D)|_{B₃} ≠ (0, 0)`,
         `mA|_D|_{B₃} β(t) = mB|_D|_{B₃} α(t)`, and (`w₀₂` or `w₀₃` alive in `(MA, MB)`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

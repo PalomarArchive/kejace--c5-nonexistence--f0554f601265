@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2
 
 /-!
 # The placement `φ₂`: upper `1` is degenerate (O1 lane BETA)
@@ -25,6 +27,8 @@ line (§7.3). This last step is not in this module.
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

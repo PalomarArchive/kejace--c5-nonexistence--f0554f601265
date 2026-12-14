@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1CruxY0
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1CruxY0
 
 /-!
 # Regime `I₁`: the `Block3(0)` wall forces `P ≡ 0` on `T₀` (`AllDeadI1`, lane L8y)
@@ -32,6 +34,8 @@ and `HypRegimeI1AllDead K` (no `AllDegCandidate` in Regime `I₁` is all-dead on
 `HypBlock3WallZero K` (module `Block3Wall`) is open as well. Section 6 names three statements that
 have paper proofs only (`HypBlock3DeadY0B`, `HypBlock3DeadBU1`, `HypTripleDeadY0Split`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

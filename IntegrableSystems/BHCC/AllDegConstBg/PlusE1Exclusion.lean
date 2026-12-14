@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
-import IntegrableSystems.BHCC.AllMinusAllDeg.E1Exclusion
-import IntegrableSystems.BHCC.Spec
-import IntegrableSystems.BHCC.AffineCubeConjugacy
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.E1Exclusion
+public import IntegrableSystems.BHCC.Spec
+public import IntegrableSystems.BHCC.AffineCubeConjugacy
 
 /-!
 # E1-edge exclusion for `mobiusTransform t (QPlus κ)` and BHCC consequence
@@ -16,6 +18,8 @@ Proves:
   all-plus classification, no `IsBHCCPoly` polynomial over an algebraically closed
   characteristic-zero field has a constant root with constant nonzero gradient.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg
 

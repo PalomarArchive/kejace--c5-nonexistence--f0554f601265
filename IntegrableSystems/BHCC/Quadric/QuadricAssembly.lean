@@ -1,10 +1,12 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.Quadric.GenericFaceRegularity
-import IntegrableSystems.BHCC.Quadric.EqualGradConjugacy
-import IntegrableSystems.BHCC.Quadric.ZeroLayer
-import IntegrableSystems.BHCC.Quadric.Discriminant
-import IntegrableSystems.BHCC.Quadric.SplitLayer
-import IntegrableSystems.BHCC.Quadric.OneStep
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.Quadric.GenericFaceRegularity
+public import IntegrableSystems.BHCC.Quadric.EqualGradConjugacy
+public import IntegrableSystems.BHCC.Quadric.ZeroLayer
+public import IntegrableSystems.BHCC.Quadric.Discriminant
+public import IntegrableSystems.BHCC.Quadric.SplitLayer
+public import IntegrableSystems.BHCC.Quadric.OneStep
 
 /-!
 # Assembly of the symmetry-free quadratic O1 classification
@@ -24,6 +26,8 @@ Main exported theorems:
   satisfies `IsBHCCPoly` over an algebraically closed field of characteristic zero
   (using `IsBHCCPoly.multiaffine` to discharge multiaffinity automatically).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

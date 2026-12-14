@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResCore
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResCertE1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResCertE2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResCertE1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResCertE2
 
 /-!
 # Sing cell `{0,3}`: the residual types `E1` and `E2` at a generic point (`World2S2ZSing03ResE12`)
@@ -20,6 +22,8 @@ Section 12.3 of `docs/conjectures/o1-sing03-close.md`, first item, in Lean.
 * `s03_E2_pt`: at a nondegenerate point of type `E2` with `a2 ≠ 0`, `Dr ≠ 0` and some nonzero pole
   coefficient there is a contradiction (`ν_{s1} = c1 = 0` kills the shape `κ (X_{s1} - X_{s2})^r`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
 
 /-!
 # World II, Subcase S2, `Q ∈ J_c`: General Triangular Multiaffine Peeling Engine (`World2S2JcPeel`)
@@ -23,6 +25,8 @@ Provides a 100% elementary, pure-algebra sequential peeling theorem over ANY inf
    vanishes on `upLimB b (lowVal P b) k_hit` for all regular `b` zero on `Z` and each `mobiusDisc P`
    is nonzero on `{b|_Z = 0}` at `L_{m_r}`, then **`F = 0` identically**!
 -/
+
+@[expose] public section
 
 noncomputable section
 

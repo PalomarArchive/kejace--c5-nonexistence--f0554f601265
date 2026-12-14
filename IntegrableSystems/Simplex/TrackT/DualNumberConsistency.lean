@@ -1,7 +1,9 @@
-import Mathlib.Algebra.DualNumber
-import Mathlib.LinearAlgebra.Matrix.DualNumber
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.LinearAlgebra.Matrix.DualNumber
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Tactic
 
 /-!
 # First-order product identities (Track T5f/T5h)
@@ -14,6 +16,8 @@ This is an algebraic first-order theorem, not a claim that consistency over a fi
 passes to the dual numbers. The scalar equation `y² = 0` witnesses that such an implication
 needs additional hypotheses. The potential and equivariance bridges remain separate.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.Simplex.TrackT.DualNumberConsistency
 

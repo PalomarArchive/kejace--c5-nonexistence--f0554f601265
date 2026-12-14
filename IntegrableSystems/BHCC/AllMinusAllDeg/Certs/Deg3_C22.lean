@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_Base
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_Base
+
+@[expose] public section
 
 -- Check the packed certificates sequentially to bound peak memory.
 set_option Elab.async false

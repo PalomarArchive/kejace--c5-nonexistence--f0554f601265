@@ -1,7 +1,12 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreSixBasis
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreClosureDimension
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreSixBasis
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreClosureDimension
 
 /-! Coordinate descent of arbitrary supported multiaffine homogeneous forms. -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core
 open MvPolynomial

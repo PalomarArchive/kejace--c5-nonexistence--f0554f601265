@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
 
 /-!
 # Block verification bridge between `ZMod3Engine` and integer 5-cube linear face evaluations
@@ -9,6 +11,8 @@ permutations (`revMask4`, `antiMask4`), pair-product evaluation, and the verifie
 connecting `ZMod3Engine.evalFaceMasks` + `ZMod3Engine.row_dot_eq_delta` to the exact integer
 defect matrix `defectSymZ` (and `F0` column for degree 4).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
 

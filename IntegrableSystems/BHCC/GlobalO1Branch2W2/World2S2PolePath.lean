@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PoleGeneric
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PoleGeneric
 
 /-!
 # World II: blow-up at pole triples along a moving bottom value (lane L7g)
@@ -22,6 +24,8 @@ The last statement uses the path `x0f ε = x₀ + ε`: on lower face `j` the slo
 term are `ε (α₃ + a · u⁽ʲ⁾) + O(ε²)` and `ε (β₃ + b · u⁽ʲ⁾) + O(ε²)`. The Jacobian of the five
 limit values `−(β₃ + b · u⁽ʲ⁾)/(α₃ + a · u⁽ʲ⁾)` at `u = 0` is the face matrix of `E`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.LinearFaces
-import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
-import IntegrableSystems.BHCC.PolynomialJetTower
-import IntegrableSystems.BHCC.PolynomialSeriesCompletion
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.LinearFaces
+public import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
+public import IntegrableSystems.BHCC.PolynomialJetTower
+public import IntegrableSystems.BHCC.PolynomialSeriesCompletion
 
 /-!
 # Formal jet bridge and unified classification assembly for all 16 sign corners
@@ -20,6 +22,8 @@ For any sign corner `s : Fin 4 → Bool`:
    every `Consistent5` multiaffine `P` with `P(0) = 0` and `∇P(0) = signGrad s` equals
    `mobiusTransform t (QSign s κ)` for some `t, κ : K`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg
 

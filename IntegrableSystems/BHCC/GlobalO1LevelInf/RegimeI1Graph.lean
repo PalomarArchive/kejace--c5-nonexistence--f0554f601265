@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1GraphPlacement
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1GraphPlacement
 
 /-!
 # Regime `I₁`: the graph rule (`RegimeI1Graph`, O1 lane L8w)
@@ -27,6 +29,8 @@ on the graph locus `Π` (the profiles of upper `1` of `a'` with a free value `c�
 `hypRegimeI1GraphRule` assembles this; with `hypRegimeI1AlphaRule` (lane L8u),
 `gapRegimeI1_of_crux : HypRegimeI1Crux K → GapRegimeI1 K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2TheoremGUniv
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingR2Bridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2TheoremGUniv
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingR2Bridge
 
 /-!
 # DPV at `r = 2`: (D1) for any face, and Theorem G for the cells `S ∋ 3` and `S = {0}`
@@ -41,6 +43,8 @@ all have a `gUniv` corollary at `r = 2` now: `123`, `12`, `01`, `1` (`1 ∈ S`, 
 The remaining hypothesis in every cell is `gUniv ≠ 0` at generic `x` (for `Q` or for
 `revDirPoly Q`); the cases `r ≥ 3` are not touched.
 -/
+
+@[expose] public section
 
 noncomputable section
 

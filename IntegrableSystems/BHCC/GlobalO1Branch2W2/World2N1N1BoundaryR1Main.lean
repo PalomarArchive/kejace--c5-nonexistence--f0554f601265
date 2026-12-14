@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryFacet
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryFacet
 
 /-!
 # World II, stratum `(1,1)`: the boundary Π-facets off the second-order residual (lane N11F)
@@ -25,6 +27,8 @@ slot principle of §15.10 (`piFacet_zeroOne_of_weight2`, `piFacet_zeroThree_of_w
   `(0,2)`, `(3,1)` (whose `REV` images are `(2,0)`, `(1,3)`), so `HypWorldIIN11` follows from
   `HypN11UpperPureLagAt K 1 2` and `HypN11PiFacetDegAt` at `(0,1)`, `(0,3)`, `(3,2)`, `(0,2)`, `(3,1)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.Algebra.PolynomialJetReplay
-import IntegrableSystems.BHCC.PolynomialJetCertificate
+module
+
+public import IntegrableSystems.Algebra.PolynomialJetReplay
+public import IntegrableSystems.BHCC.PolynomialJetCertificate
 
 /-!
 # Sparse six-face packets give necessary O1 polynomial obstructions
@@ -8,6 +10,8 @@ The arithmetic checks are closed Boolean computations. Their semantic theorem
 retains original consistency, multiaffinity and the actual background pivots.
 It applies to nonconstant backgrounds as well as regular constant roots.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

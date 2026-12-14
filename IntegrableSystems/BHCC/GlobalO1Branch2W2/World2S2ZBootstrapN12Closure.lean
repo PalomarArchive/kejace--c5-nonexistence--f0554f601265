@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0UnivCert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinks
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0UnivCert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinks
 
 /-!
 # The four-source N12 closure consumer
@@ -12,6 +14,9 @@ This module wires the checked `{1,2,3,4}` certificate to Theorem R in both order
 Usability of those sources is explicit. Establishing it from LINK(12), the alternative
 regular chart, and the other two helper links is not claimed here.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing0Univ

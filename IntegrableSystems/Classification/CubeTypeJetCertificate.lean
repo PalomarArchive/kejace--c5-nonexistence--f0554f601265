@@ -1,5 +1,7 @@
-import IntegrableSystems.Classification.CubeTypeHomogeneousProbes
-import IntegrableSystems.Classification.CubeTypeTropicalCross
+module
+
+public import IntegrableSystems.Classification.CubeTypeHomogeneousProbes
+public import IntegrableSystems.Classification.CubeTypeTropicalCross
 
 /-!
 # Jet certificates: kernel-checked exclusions from truncated cross polynomials
@@ -35,6 +37,8 @@ Scope: infrastructure. No exclusion is proved here; the instances (e.g.
 `CubeTypeJetTrilinear07`) supply the family, the lines and the cofactors. Nothing here is a
 statement about O2 or BHCC.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.CubeType.JetCert
 

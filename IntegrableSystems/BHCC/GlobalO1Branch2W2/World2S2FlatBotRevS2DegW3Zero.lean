@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Split
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Split
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Unconditional Zero-`W₃` & Zero-Sum Exclusion (`World2S2FlatBotRevS2DegW3Zero`)
@@ -27,6 +29,8 @@ Because `sum_w3_pderiv_splitProfX_eq_wronskian2` equates
    `HypWorldIIS2DoublePoleVanish K` unconditionally to the strict partial-`W₃` stratum
    (`1 ≤ |supp(G[W₃])| ≤ 3` on both `Q` and `complementPoly Q`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -77,7 +81,7 @@ private theorem allDegA_ne_zero_of_alpha_ne_zero_dw3 {P : MvPolynomial (Vertex 4
   exact hα (MvPolynomial.rename_injective Fin.succ (Fin.succ_injective _)
     (h1.symm.trans (map_zero _).symm))
 
-private theorem lagW3_ne_top4V_dw3 (q : Fin 4) : lagW3 q ≠ top4V := by
+theorem lagW3_ne_top4V_dw3 (q : Fin 4) : lagW3 q ≠ top4V := by
   revert q; decide
 
 /-! ### 2. General Zero-Sum & Zero-`W₃` Exclusion from `wronskian2 ≠ 0` -/

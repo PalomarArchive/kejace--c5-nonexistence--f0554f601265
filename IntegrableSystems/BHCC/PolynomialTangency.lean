@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GenericUniqueSolvability
+module
+
+public import IntegrableSystems.BHCC.GenericUniqueSolvability
 
 /-!
 # Algebraic tangency from a principal-open zero-set inclusion
@@ -7,6 +9,8 @@ The geometric step needed by the E1/rank argument can be proved with irreducible
 and the Nullstellensatz. No smooth-fibre theorem is assumed: at a singular point of the source
 equation its gradient already vanishes.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.PolynomialTangency
 

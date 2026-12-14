@@ -1,10 +1,12 @@
-import IntegrableSystems.BHCC.Quadric.OneStepSetup
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Algebra.CharZero.Infinite
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+module
+
+public import IntegrableSystems.BHCC.Quadric.OneStepSetup
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Algebra.CharZero.Infinite
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 /-!
 # Rank-one exclusion and quadratic factorization for one-step quadrics (`ONE`)
@@ -23,6 +25,8 @@ irreducible, consistent multiaffine quadrics with the literal one-step Hamming-l
   a coordinate-free weight-2 derivative contradiction for vanishing pair gradients, and a two-pair
   hypergraph connectivity + Euler-identity argument for nonzero pair gradients in the reciprocal case.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric.OneStep
 

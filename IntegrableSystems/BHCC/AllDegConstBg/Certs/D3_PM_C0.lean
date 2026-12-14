@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_PM_Base
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_PM_Base
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_PM
 

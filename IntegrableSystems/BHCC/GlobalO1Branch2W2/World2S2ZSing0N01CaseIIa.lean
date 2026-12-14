@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseIIBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseIIBase
 
 /-!
 # Sing {0} Theorem N01 — Case (ii-a): Nonzero Rank of `Λ*` (`Λ*_b ≠ 0` or `det2_D ≠ 0`)
@@ -20,6 +22,8 @@ This module formalizes the two rank-`> 0` subcases of Case (ii) (`F_b = 0`) in T
 5. **Section 5 (`Rank0Summary`):** Combined wrapper `caseII_rank0_reduction` exporting `(RF3, SF3)`
    and `(R9, S9)` with `fracDeriv 0 lam9 = 0`, `det2_D = 0`, `deg_{s₁} ≤ 1`, and diagonal `l₁`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 noncomputable section

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+module
+
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-!
 # Irreducible quadratic layer-discriminant exclusion
@@ -18,6 +20,8 @@ The proof follows:
   character equality `c 0 = c 1 = c 2 = c 3` and the chain-rule contradiction `15 = 0` in
   characteristic zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

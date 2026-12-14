@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1b
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1b
 
 /-!
 # World II, Subcase S2: Complete `W₃`-Only `Γ`-Semi-Invariants & Unconditional `Dr` Kills (`World2S2ZSparseW3Alt`)
@@ -25,6 +27,8 @@ Classical.choice, Quot.sound]`, zero `sorry`):
    - Combined unconditional kills `false_of_dr_P2_uncond`, `false_of_dr_P2_P1_uncond`,
      `false_of_dr_P2Alt_uncond`, `false_of_dr_P2Alt_P1_uncond` (ZERO `hDr_van3` hypothesis!).
 -/
+
+@[expose] public section
 
 noncomputable section
 

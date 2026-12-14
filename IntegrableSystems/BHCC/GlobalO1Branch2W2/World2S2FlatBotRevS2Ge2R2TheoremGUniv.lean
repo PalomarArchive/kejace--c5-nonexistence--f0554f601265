@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2TheoremG
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2TheoremG
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
 
 /-!
 # Theorem G for every DPV cell at `r = 2`: the universal certificate at `η_c`
@@ -48,6 +50,8 @@ data `thetaDataOf R x` (`R = complementPoly Q`, resp. of `revDirPoly Q`) satisfy
 Zariski-dense set of `x`: the tangent cone of `R` at generic `x` lies on the hypersurface
 `w D00 Z1 Z2 Z3 F32 F30 F22 Q2w X = 0`, where `Z_q = 2 drC 0 q` for `q ∉ S`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

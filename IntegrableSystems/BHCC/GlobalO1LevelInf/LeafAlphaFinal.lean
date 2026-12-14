@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaOmega6Triple
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Order2
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfMain
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaOmega6Triple
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Order2
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
 
 /-!
 # Final Closure of Leaf `(α)` (`VanishFourS1Blocks P ∧ w1DiagAlpha P ≠ 0 → InRegimeI1 (complementPoly P)`)
@@ -25,6 +27,8 @@ This module combines `LeafAlphaClose`, `LeafAlphaPoleStep`, `LeafAlphaOmega6Trip
    applying `leafAlpha_freeW1_wronskian_on_V_omega6` + `omega6_triple_homog_kill` forces
    `wronskianSub Q w3_0Sub` to vanish identically at `W₀ = x₁'` for ALL `(u, w, y)`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -1,8 +1,10 @@
-import IntegrableSystems.Classification.LinearAugmentedPair
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+module
+
+public import IntegrableSystems.Classification.LinearAugmentedPair
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Local solvability of the pair-plus-linear family: the complete classification
@@ -33,6 +35,8 @@ one. Both classes are degenerate; this is a bounded exclusion for this explicit
 family on this chart, not a BHCC statement, and the `𝔽₂` example there shows
 the field hypothesis is needed.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.LinearAugmentedPair
 

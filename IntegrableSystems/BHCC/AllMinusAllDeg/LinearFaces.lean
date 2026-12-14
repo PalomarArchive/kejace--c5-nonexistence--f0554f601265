@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import IntegrableSystems.BHCC.Top4
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import IntegrableSystems.BHCC.Top4
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Fintype.BigOperators
 
 /-!
 # Alternating linear 5-cube faces and the multiaffine defect operator
@@ -18,6 +20,8 @@ and its invariances under:
 - coordinate reversal `rev4V` and bit-flip involution `anti4V` (`defectEval_rename_rev4`,
   `defectEval_rename_anti4`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

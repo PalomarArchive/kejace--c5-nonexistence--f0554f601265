@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZCore
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZPureE
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZK4
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZK3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMasterCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZPureE
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZK4
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZK3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMasterCore
 
 /-!
 # Theorem B (`Klein ≢ 0` Exclusion) for `O1SingCellW3ZeroNonzero` (`World2S2ZW3ZeroKleinNZ`)
@@ -36,6 +38,8 @@ without any weight-2 vanishing hypothesis:
   - `kleinZero_of_singData_w3Zero`: exact `KleinZero Q` conclusion plugging directly into `exists_masterMCore`.
   - `exists_masterMCore_of_singData_w3Zero`: direct bridge from `SingData Q` + `hW3` to `MasterMCore Q p q`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.W3Zero
 
@@ -82,18 +86,18 @@ theorem degreeOf_top4V_frozenPencil {Q : MvPolynomial (Vertex 4) K} (hMA : IsMul
   · exact (degreeOf_mul_le top4V _ _).trans (by rw [degreeOf_C, degreeOf_killVarBT_self])
   · exact (degreeOf_mul_le top4V _ _).trans (by rw [degreeOf_C, degreeOf_pderiv_self_eq_zero_bt (hMA top4V)])
 
-private def liftVarNZ {σ : Type*} (v : σ) (f : Polynomial K) : MvPolynomial σ K :=
+def _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ {σ : Type*} (v : σ) (f : Polynomial K) : MvPolynomial σ K :=
   Polynomial.aeval (X v : MvPolynomial σ K) f
 
 private theorem eval_liftVarNZ {σ : Type*} (v : σ) (f : Polynomial K) (g : σ → K) :
-    eval g (liftVarNZ v f) = f.eval (g v) := by
-  unfold liftVarNZ
+    eval g (_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ v f) = f.eval (g v) := by
+  unfold _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ
   induction f using Polynomial.induction_on' with
   | add a b ha hb => simp only [map_add, Polynomial.eval_add, ha, hb]
   | monomial n c => simp [Polynomial.aeval_monomial, Polynomial.eval_monomial]
 
 private theorem liftVarNZ_ne_zero [Infinite K] {σ : Type*} [DecidableEq σ] (v : σ)
-    {f : Polynomial K} (hf : f ≠ 0) : liftVarNZ v f ≠ 0 := by
+    {f : Polynomial K} (hf : f ≠ 0) : _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ v f ≠ 0 := by
   intro h0
   obtain ⟨t, ht⟩ : ∃ t : K, f.eval t ≠ 0 := by
     obtain ⟨t, ht⟩ := Infinite.exists_notMem_finset f.roots.toFinset
@@ -112,7 +116,7 @@ theorem eval_frozenPencil_wLow_eq_zero [Infinite K] {Q : MvPolynomial (Vertex 4)
     eval (topProfile x₀ x₁ x₂ (fun _ ↦ x₃) 0) (frozenPencil pφ qφ Q x₂) = 0 := by
   have hα4 : rename (Fin.succ : Fin 3 → Fin 4) (allDegAlpha Q) ≠ 0 := fun h0 ↦
     hα (MvPolynomial.rename_injective Fin.succ (Fin.succ_injective 3) (h0.trans (map_zero _).symm))
-  have hpoly0 : liftVarNZ (2 : Fin 4) qφ * allDegB Q + liftVarNZ (2 : Fin 4) pφ * allDegA Q = 0 := by
+  have hpoly0 : _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (2 : Fin 4) qφ * allDegB Q + _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (2 : Fin 4) pφ * allDegA Q = 0 := by
     refine CubeType.eq_zero_of_eval_eq_zero_on_nonzero_locus hα4 fun x hx ↦ ?_
     have hmid : (x ∘ (Fin.succ : Fin 3 → Fin 4)) = midTriple x := by funext i; fin_cases i <;> rfl
     rw [eval_rename, hmid] at hx
@@ -192,8 +196,8 @@ theorem eval_pderiv_lagW3_frozenPencil_wLow_eq_zero [Infinite K] {Q : MvPolynomi
   have hev_subWlow (P : MvPolynomial (Vertex 4) K) (x : Fin 4 → K) :
       eval x (eval₂ C subWlow P) = eval (topProfile (x 0) (x 1) (x 2) (fun _ ↦ x 3) 0) P := by
     rw [eval_eval₂_C_kw]; congr 2; funext v; dsimp only [subWlow, topProfile]; split_ifs <;> simp
-  have hpoly0 : liftVarNZ (2 : Fin 4) qφ * eval₂ C subWlow (pderiv (lagW3 q) (killVarBT top4V Q)) +
-      liftVarNZ (2 : Fin 4) pφ * eval₂ C subWlow (pderiv (lagW3 q) (pderiv top4V Q)) = 0 := by
+  have hpoly0 : _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (2 : Fin 4) qφ * eval₂ C subWlow (pderiv (lagW3 q) (killVarBT top4V Q)) +
+      _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (2 : Fin 4) pφ * eval₂ C subWlow (pderiv (lagW3 q) (pderiv top4V Q)) = 0 := by
     refine CubeType.eq_zero_of_eval_eq_zero_on_nonzero_locus hα4 fun x hx ↦ ?_
     have hmid : (x ∘ (Fin.succ : Fin 3 → Fin 4)) = midTriple x := by funext i; fin_cases i <;> rfl
     rw [eval_rename, hmid] at hx
@@ -240,8 +244,8 @@ def pencilC1Poly (pφ qφ : Polynomial K) (Q : MvPolynomial (Vertex 4) K) : MvPo
     else if Cube.weight v = 2 then X 2
     else if Cube.weight v = 3 then if lagW3Idx v = 0 ∨ lagW3Idx v = 1 then 1 else 0
     else 0
-  liftVarNZ (2 : Fin 3) qφ * eval₂ C sub1100 (killVarBT top4V Q) +
-    liftVarNZ (2 : Fin 3) pφ * eval₂ C sub1100 (pderiv top4V Q)
+  _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (2 : Fin 3) qφ * eval₂ C sub1100 (killVarBT top4V Q) +
+    _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (2 : Fin 3) pφ * eval₂ C sub1100 (pderiv top4V Q)
 
 def pencilC2Poly (pφ qφ : Polynomial K) (Q : MvPolynomial (Vertex 4) K) : MvPolynomial (Fin 3) K :=
   let sub1010 : Vertex 4 → MvPolynomial (Fin 3) K := fun v ↦
@@ -250,8 +254,8 @@ def pencilC2Poly (pφ qφ : Polynomial K) (Q : MvPolynomial (Vertex 4) K) : MvPo
     else if Cube.weight v = 2 then X 2
     else if Cube.weight v = 3 then if lagW3Idx v = 0 ∨ lagW3Idx v = 2 then 1 else 0
     else 0
-  liftVarNZ (2 : Fin 3) qφ * eval₂ C sub1010 (killVarBT top4V Q) +
-    liftVarNZ (2 : Fin 3) pφ * eval₂ C sub1010 (pderiv top4V Q)
+  _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (2 : Fin 3) qφ * eval₂ C sub1010 (killVarBT top4V Q) +
+    _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (2 : Fin 3) pφ * eval₂ C sub1010 (pderiv top4V Q)
 
 theorem eval_pencilC1Poly (pφ qφ : Polynomial K) (Q : MvPolynomial (Vertex 4) K) (x₀ x₁ x₂ : K) :
     eval ![x₀, x₁, x₂] (pencilC1Poly pφ qφ Q) =
@@ -1088,7 +1092,7 @@ theorem topPencil_eq_zero_core [CharZero K] {Q : MvPolynomial (Vertex 4) K}
     rw [hg_eval, map_zero] at hev
     have hu_eq : (![uF 0, uF 1, uF 2] : Fin 3 → K) = uF := by funext i; fin_cases i <;> rfl
     rw [hu_eq] at hev; exact huF hev
-  let q1 : MvPolynomial (Fin 3) K := liftVarNZ (1 : Fin 3) qφ
+  let q1 : MvPolynomial (Fin 3) K := _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZ_liftVarNZ (1 : Fin 3) qφ
   have hq1_nz : q1 ≠ 0 := liftVarNZ_ne_zero (1 : Fin 3) hq_ne
   -- For EVERY `(x₁, x₂, u)` where `(F * g_nz * q1 * allDegAlpha Q)(x₁, x₂, u) ≠ 0`, prove `∀ x₃, eval ![x₁, x₂, u, x₃] (allDegA Q) = 0`!
   have hA_zero_open (x₁ x₂ u : K) (hopen : eval ![x₁, x₂, u] (F * g_nz * q1 * allDegAlpha Q) ≠ 0) :

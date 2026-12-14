@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1.GlobalMain
-import IntegrableSystems.BHCC.Consistent5Cross
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.GlobalMain
+public import IntegrableSystems.BHCC.Consistent5Cross
 
 /-!
 # All-degree common inversion (`invertPoly`) invariance & Branch II unification (`d ≤ 16`)
@@ -24,6 +26,8 @@ establishes the exact **Branch II Unification Theorems**:
      BOTH Subcase II.2 and Subcase II.3a!) transforms via common translation + `invertPoly`
      to a candidate `Q` in Subcase II.3b (`allDegAlpha Q ≠ 0 ∧ allDegDisc Q = 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2
 

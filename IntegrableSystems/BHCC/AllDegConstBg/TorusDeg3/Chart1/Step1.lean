@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart1.Bank
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart1.Bank
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart1
 
@@ -15,7 +19,7 @@ private abbrev m4 (a b c d e f g h : Nat) : List (Nat × Nat) := [(a, b), (c, d)
 private abbrev tP (c : Nat) (m : List (Nat × Nat)) : Int × List (Nat × Nat) := (Int.ofNat c, m)
 private abbrev tN (c : Nat) (m : List (Nat × Nat)) : Int × List (Nat × Nat) := (Int.negSucc c, m)
 
-private def sub0 : List BankStep := [
+def _p_Chart1_Step1_sub0 : List BankStep := [
   .divGuard 1043 265 1,
   .divGuard 1044 268 0,
   .divGuard 1045 269 0,
@@ -24,9 +28,9 @@ private def sub0 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub0_ok : checkStepChunk bank (deg3Guards 1) sub0 = true := by decide +kernel
+private theorem sub0_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub0 = true := by decide +kernel
 
-private def sub1 : List BankStep := [
+def _p_Chart1_Step1_sub1 : List BankStep := [
   .divGuard 1047 271 1,
   .divGuard 1048 272 1,
   .divGuard 1049 1048 2,
@@ -35,9 +39,9 @@ private def sub1 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub1_ok : checkStepChunk bank (deg3Guards 1) sub1 = true := by decide +kernel
+private theorem sub1_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub1 = true := by decide +kernel
 
-private def sub2 : List BankStep := [
+def _p_Chart1_Step1_sub2 : List BankStep := [
   .divGuard 1051 1050 1,
   .divGuard 1052 274 1,
   .divGuard 1053 1052 2,
@@ -46,9 +50,9 @@ private def sub2 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub2_ok : checkStepChunk bank (deg3Guards 1) sub2 = true := by decide +kernel
+private theorem sub2_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub2 = true := by decide +kernel
 
-private def sub3 : List BankStep := [
+def _p_Chart1_Step1_sub3 : List BankStep := [
   .divGuard 1055 1054 3,
   .divGuard 1056 276 0,
   .divGuard 1057 1056 2,
@@ -57,9 +61,9 @@ private def sub3 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub3_ok : checkStepChunk bank (deg3Guards 1) sub3 = true := by decide +kernel
+private theorem sub3_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub3 = true := by decide +kernel
 
-private def sub4 : List BankStep := [
+def _p_Chart1_Step1_sub4 : List BankStep := [
   .divGuard 1059 1058 3,
   .divGuard 1060 278 0,
   .divGuard 1061 1060 3,
@@ -68,9 +72,9 @@ private def sub4 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub4_ok : checkStepChunk bank (deg3Guards 1) sub4 = true := by decide +kernel
+private theorem sub4_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub4 = true := by decide +kernel
 
-private def sub5 : List BankStep := [
+def _p_Chart1_Step1_sub5 : List BankStep := [
   .divGuard 1063 1062 1,
   .divGuard 1064 280 0,
   .divGuard 1065 1064 3,
@@ -79,9 +83,9 @@ private def sub5 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub5_ok : checkStepChunk bank (deg3Guards 1) sub5 = true := by decide +kernel
+private theorem sub5_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub5 = true := by decide +kernel
 
-private def sub6 : List BankStep := [
+def _p_Chart1_Step1_sub6 : List BankStep := [
   .divGuard 1067 1066 2,
   .divGuard 1068 282 0,
   .divGuard 1069 1068 2,
@@ -90,9 +94,9 @@ private def sub6 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub6_ok : checkStepChunk bank (deg3Guards 1) sub6 = true := by decide +kernel
+private theorem sub6_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub6 = true := by decide +kernel
 
-private def sub7 : List BankStep := [
+def _p_Chart1_Step1_sub7 : List BankStep := [
   .divGuard 1071 1070 2,
   .divGuard 1072 1071 3,
   .divGuard 1073 284 0,
@@ -101,9 +105,9 @@ private def sub7 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub7_ok : checkStepChunk bank (deg3Guards 1) sub7 = true := by decide +kernel
+private theorem sub7_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub7 = true := by decide +kernel
 
-private def sub8 : List BankStep := [
+def _p_Chart1_Step1_sub8 : List BankStep := [
   .divGuard 1075 285 1,
   .divGuard 1076 1075 1,
   .divGuard 1077 1076 2,
@@ -112,9 +116,9 @@ private def sub8 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub8_ok : checkStepChunk bank (deg3Guards 1) sub8 = true := by decide +kernel
+private theorem sub8_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub8 = true := by decide +kernel
 
-private def sub9 : List BankStep := [
+def _p_Chart1_Step1_sub9 : List BankStep := [
   .divGuard 1079 286 1,
   .divGuard 1080 1079 2,
   .divGuard 1081 1080 2,
@@ -123,9 +127,9 @@ private def sub9 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub9_ok : checkStepChunk bank (deg3Guards 1) sub9 = true := by decide +kernel
+private theorem sub9_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub9 = true := by decide +kernel
 
-private def sub10 : List BankStep := [
+def _p_Chart1_Step1_sub10 : List BankStep := [
   .divGuard 1083 287 0,
   .divGuard 1084 1083 2,
   .divGuard 1085 1084 2,
@@ -134,9 +138,9 @@ private def sub10 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub10_ok : checkStepChunk bank (deg3Guards 1) sub10 = true := by decide +kernel
+private theorem sub10_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub10 = true := by decide +kernel
 
-private def sub11 : List BankStep := [
+def _p_Chart1_Step1_sub11 : List BankStep := [
   .divGuard 1087 288 1,
   .divGuard 1088 1087 2,
   .divGuard 1089 1088 3,
@@ -145,9 +149,9 @@ private def sub11 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub11_ok : checkStepChunk bank (deg3Guards 1) sub11 = true := by decide +kernel
+private theorem sub11_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub11 = true := by decide +kernel
 
-private def sub12 : List BankStep := [
+def _p_Chart1_Step1_sub12 : List BankStep := [
   .divGuard 1091 289 0,
   .divGuard 1092 1091 2,
   .divGuard 1093 1092 3,
@@ -156,9 +160,9 @@ private def sub12 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub12_ok : checkStepChunk bank (deg3Guards 1) sub12 = true := by decide +kernel
+private theorem sub12_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub12 = true := by decide +kernel
 
-private def sub13 : List BankStep := [
+def _p_Chart1_Step1_sub13 : List BankStep := [
   .divGuard 1095 290 0,
   .divGuard 1096 1095 1,
   .divGuard 1097 1096 2,
@@ -167,9 +171,9 @@ private def sub13 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub13_ok : checkStepChunk bank (deg3Guards 1) sub13 = true := by decide +kernel
+private theorem sub13_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub13 = true := by decide +kernel
 
-private def sub14 : List BankStep := [
+def _p_Chart1_Step1_sub14 : List BankStep := [
   .divGuard 1099 291 1,
   .divGuard 1100 1099 1,
   .divGuard 1101 1100 2,
@@ -178,9 +182,9 @@ private def sub14 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub14_ok : checkStepChunk bank (deg3Guards 1) sub14 = true := by decide +kernel
+private theorem sub14_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub14 = true := by decide +kernel
 
-private def sub15 : List BankStep := [
+def _p_Chart1_Step1_sub15 : List BankStep := [
   .divGuard 1103 292 1,
   .divGuard 1104 1103 1,
   .divGuard 1105 1104 2,
@@ -189,9 +193,9 @@ private def sub15 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub15_ok : checkStepChunk bank (deg3Guards 1) sub15 = true := by decide +kernel
+private theorem sub15_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub15 = true := by decide +kernel
 
-private def sub16 : List BankStep := [
+def _p_Chart1_Step1_sub16 : List BankStep := [
   .divGuard 1107 293 1,
   .divGuard 1108 1107 2,
   .divGuard 1109 1108 3,
@@ -200,9 +204,9 @@ private def sub16 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub16_ok : checkStepChunk bank (deg3Guards 1) sub16 = true := by decide +kernel
+private theorem sub16_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub16 = true := by decide +kernel
 
-private def sub17 : List BankStep := [
+def _p_Chart1_Step1_sub17 : List BankStep := [
   .divGuard 1111 294 0,
   .divGuard 1112 1111 3,
   .divGuard 1113 1112 3,
@@ -211,9 +215,9 @@ private def sub17 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub17_ok : checkStepChunk bank (deg3Guards 1) sub17 = true := by decide +kernel
+private theorem sub17_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub17 = true := by decide +kernel
 
-private def sub18 : List BankStep := [
+def _p_Chart1_Step1_sub18 : List BankStep := [
   .divGuard 1115 1114 2,
   .divGuard 1116 1115 3,
   .divGuard 1117 1116 3,
@@ -222,9 +226,9 @@ private def sub18 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub18_ok : checkStepChunk bank (deg3Guards 1) sub18 = true := by decide +kernel
+private theorem sub18_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub18 = true := by decide +kernel
 
-private def sub19 : List BankStep := [
+def _p_Chart1_Step1_sub19 : List BankStep := [
   .divGuard 1119 1118 2,
   .divGuard 1120 1119 2,
   .divGuard 1121 1120 3,
@@ -233,9 +237,9 @@ private def sub19 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub19_ok : checkStepChunk bank (deg3Guards 1) sub19 = true := by decide +kernel
+private theorem sub19_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub19 = true := by decide +kernel
 
-private def sub20 : List BankStep := [
+def _p_Chart1_Step1_sub20 : List BankStep := [
   .divGuard 1123 1122 1,
   .divGuard 1124 1123 2,
   .divGuard 1125 1124 3,
@@ -244,9 +248,9 @@ private def sub20 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub20_ok : checkStepChunk bank (deg3Guards 1) sub20 = true := by decide +kernel
+private theorem sub20_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub20 = true := by decide +kernel
 
-private def sub21 : List BankStep := [
+def _p_Chart1_Step1_sub21 : List BankStep := [
   .divGuard 1127 1126 2,
   .divGuard 1128 1127 2,
   .divGuard 1129 1128 3,
@@ -255,9 +259,9 @@ private def sub21 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub21_ok : checkStepChunk bank (deg3Guards 1) sub21 = true := by decide +kernel
+private theorem sub21_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub21 = true := by decide +kernel
 
-private def sub22 : List BankStep := [
+def _p_Chart1_Step1_sub22 : List BankStep := [
   .divGuard 1131 1130 2,
   .divGuard 1132 1131 3,
   .divGuard 1133 1132 3,
@@ -266,9 +270,9 @@ private def sub22 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub22_ok : checkStepChunk bank (deg3Guards 1) sub22 = true := by decide +kernel
+private theorem sub22_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub22 = true := by decide +kernel
 
-private def sub23 : List BankStep := [
+def _p_Chart1_Step1_sub23 : List BankStep := [
   .divGuard 1135 1134 0,
   .divGuard 1136 1135 3,
   .divGuard 1137 301 0,
@@ -277,9 +281,9 @@ private def sub23 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub23_ok : checkStepChunk bank (deg3Guards 1) sub23 = true := by decide +kernel
+private theorem sub23_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub23 = true := by decide +kernel
 
-private def sub24 : List BankStep := [
+def _p_Chart1_Step1_sub24 : List BankStep := [
   .divGuard 1139 1138 2,
   .divGuard 1140 1139 3,
   .divGuard 1141 302 0,
@@ -288,9 +292,9 @@ private def sub24 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub24_ok : checkStepChunk bank (deg3Guards 1) sub24 = true := by decide +kernel
+private theorem sub24_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub24 = true := by decide +kernel
 
-private def sub25 : List BankStep := [
+def _p_Chart1_Step1_sub25 : List BankStep := [
   .divGuard 1143 1142 3,
   .divGuard 1144 1143 3,
   .divGuard 1145 303 0,
@@ -299,9 +303,9 @@ private def sub25 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub25_ok : checkStepChunk bank (deg3Guards 1) sub25 = true := by decide +kernel
+private theorem sub25_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub25 = true := by decide +kernel
 
-private def sub26 : List BankStep := [
+def _p_Chart1_Step1_sub26 : List BankStep := [
   .divGuard 1147 1146 1,
   .divGuard 1148 1147 2,
   .divGuard 1149 304 0,
@@ -310,9 +314,9 @@ private def sub26 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub26_ok : checkStepChunk bank (deg3Guards 1) sub26 = true := by decide +kernel
+private theorem sub26_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub26 = true := by decide +kernel
 
-private def sub27 : List BankStep := [
+def _p_Chart1_Step1_sub27 : List BankStep := [
   .divGuard 1151 1150 3,
   .divGuard 1152 305 0,
   .divGuard 1153 1152 2,
@@ -321,9 +325,9 @@ private def sub27 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub27_ok : checkStepChunk bank (deg3Guards 1) sub27 = true := by decide +kernel
+private theorem sub27_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub27 = true := by decide +kernel
 
-private def sub28 : List BankStep := [
+def _p_Chart1_Step1_sub28 : List BankStep := [
   .divGuard 1155 1154 3,
   .divGuard 1156 306 0,
   .divGuard 1157 1156 1,
@@ -332,9 +336,9 @@ private def sub28 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub28_ok : checkStepChunk bank (deg3Guards 1) sub28 = true := by decide +kernel
+private theorem sub28_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub28 = true := by decide +kernel
 
-private def sub29 : List BankStep := [
+def _p_Chart1_Step1_sub29 : List BankStep := [
   .divGuard 1159 1158 2,
   .divGuard 1160 307 0,
   .divGuard 1161 1160 0,
@@ -343,9 +347,9 @@ private def sub29 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub29_ok : checkStepChunk bank (deg3Guards 1) sub29 = true := by decide +kernel
+private theorem sub29_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub29 = true := by decide +kernel
 
-private def sub30 : List BankStep := [
+def _p_Chart1_Step1_sub30 : List BankStep := [
   .divGuard 1163 1162 3,
   .divGuard 1164 308 0,
   .divGuard 1165 1164 1,
@@ -354,9 +358,9 @@ private def sub30 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub30_ok : checkStepChunk bank (deg3Guards 1) sub30 = true := by decide +kernel
+private theorem sub30_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub30 = true := by decide +kernel
 
-private def sub31 : List BankStep := [
+def _p_Chart1_Step1_sub31 : List BankStep := [
   .divGuard 1167 1166 3,
   .divGuard 1168 309 0,
   .divGuard 1169 1168 3,
@@ -365,9 +369,9 @@ private def sub31 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub31_ok : checkStepChunk bank (deg3Guards 1) sub31 = true := by decide +kernel
+private theorem sub31_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub31 = true := by decide +kernel
 
-private def sub32 : List BankStep := [
+def _p_Chart1_Step1_sub32 : List BankStep := [
   .divGuard 1171 310 0,
   .divGuard 1172 1171 0,
   .divGuard 1173 1172 1,
@@ -376,9 +380,9 @@ private def sub32 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub32_ok : checkStepChunk bank (deg3Guards 1) sub32 = true := by decide +kernel
+private theorem sub32_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub32 = true := by decide +kernel
 
-private def sub33 : List BankStep := [
+def _p_Chart1_Step1_sub33 : List BankStep := [
   .divGuard 1175 311 0,
   .divGuard 1176 1175 1,
   .divGuard 1177 1176 1,
@@ -387,9 +391,9 @@ private def sub33 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub33_ok : checkStepChunk bank (deg3Guards 1) sub33 = true := by decide +kernel
+private theorem sub33_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub33 = true := by decide +kernel
 
-private def sub34 : List BankStep := [
+def _p_Chart1_Step1_sub34 : List BankStep := [
   .divGuard 1179 312 0,
   .divGuard 1180 1179 0,
   .divGuard 1181 1180 1,
@@ -398,9 +402,9 @@ private def sub34 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub34_ok : checkStepChunk bank (deg3Guards 1) sub34 = true := by decide +kernel
+private theorem sub34_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub34 = true := by decide +kernel
 
-private def sub35 : List BankStep := [
+def _p_Chart1_Step1_sub35 : List BankStep := [
   .divGuard 1183 313 0,
   .divGuard 1184 1183 1,
   .divGuard 1185 1184 1,
@@ -409,9 +413,9 @@ private def sub35 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub35_ok : checkStepChunk bank (deg3Guards 1) sub35 = true := by decide +kernel
+private theorem sub35_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub35 = true := by decide +kernel
 
-private def sub36 : List BankStep := [
+def _p_Chart1_Step1_sub36 : List BankStep := [
   .divGuard 1187 314 0,
   .divGuard 1188 1187 1,
   .divGuard 1189 1188 1,
@@ -420,9 +424,9 @@ private def sub36 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub36_ok : checkStepChunk bank (deg3Guards 1) sub36 = true := by decide +kernel
+private theorem sub36_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub36 = true := by decide +kernel
 
-private def sub37 : List BankStep := [
+def _p_Chart1_Step1_sub37 : List BankStep := [
   .divGuard 1191 315 0,
   .divGuard 1192 1191 0,
   .divGuard 1193 1192 1,
@@ -431,9 +435,9 @@ private def sub37 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub37_ok : checkStepChunk bank (deg3Guards 1) sub37 = true := by decide +kernel
+private theorem sub37_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub37 = true := by decide +kernel
 
-private def sub38 : List BankStep := [
+def _p_Chart1_Step1_sub38 : List BankStep := [
   .divGuard 1195 316 0,
   .divGuard 1196 1195 1,
   .divGuard 1197 1196 1,
@@ -442,9 +446,9 @@ private def sub38 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub38_ok : checkStepChunk bank (deg3Guards 1) sub38 = true := by decide +kernel
+private theorem sub38_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub38 = true := by decide +kernel
 
-private def sub39 : List BankStep := [
+def _p_Chart1_Step1_sub39 : List BankStep := [
   .divGuard 1199 317 0,
   .divGuard 1200 1199 3,
   .divGuard 1201 1200 3,
@@ -453,9 +457,9 @@ private def sub39 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub39_ok : checkStepChunk bank (deg3Guards 1) sub39 = true := by decide +kernel
+private theorem sub39_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub39 = true := by decide +kernel
 
-private def sub40 : List BankStep := [
+def _p_Chart1_Step1_sub40 : List BankStep := [
   .divGuard 1203 1202 1,
   .divGuard 1204 1203 1,
   .divGuard 1205 1204 2,
@@ -464,9 +468,9 @@ private def sub40 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub40_ok : checkStepChunk bank (deg3Guards 1) sub40 = true := by decide +kernel
+private theorem sub40_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub40 = true := by decide +kernel
 
-private def sub41 : List BankStep := [
+def _p_Chart1_Step1_sub41 : List BankStep := [
   .divGuard 1207 1206 0,
   .divGuard 1208 1207 1,
   .divGuard 1209 1208 2,
@@ -475,9 +479,9 @@ private def sub41 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub41_ok : checkStepChunk bank (deg3Guards 1) sub41 = true := by decide +kernel
+private theorem sub41_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub41 = true := by decide +kernel
 
-private def sub42 : List BankStep := [
+def _p_Chart1_Step1_sub42 : List BankStep := [
   .divGuard 1211 1210 1,
   .divGuard 1212 1211 1,
   .divGuard 1213 1212 2,
@@ -486,9 +490,9 @@ private def sub42 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub42_ok : checkStepChunk bank (deg3Guards 1) sub42 = true := by decide +kernel
+private theorem sub42_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub42 = true := by decide +kernel
 
-private def sub43 : List BankStep := [
+def _p_Chart1_Step1_sub43 : List BankStep := [
   .divGuard 1215 1214 1,
   .divGuard 1216 1215 2,
   .divGuard 1217 322 0,
@@ -497,9 +501,9 @@ private def sub43 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub43_ok : checkStepChunk bank (deg3Guards 1) sub43 = true := by decide +kernel
+private theorem sub43_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub43 = true := by decide +kernel
 
-private def sub44 : List BankStep := [
+def _p_Chart1_Step1_sub44 : List BankStep := [
   .divGuard 1219 1218 2,
   .divGuard 1220 324 1,
   .divGuard 1221 1220 2,
@@ -508,9 +512,9 @@ private def sub44 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub44_ok : checkStepChunk bank (deg3Guards 1) sub44 = true := by decide +kernel
+private theorem sub44_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub44 = true := by decide +kernel
 
-private def sub45 : List BankStep := [
+def _p_Chart1_Step1_sub45 : List BankStep := [
   .divGuard 1223 325 3,
   .divGuard 1224 326 2,
   .divGuard 1225 327 1,
@@ -519,9 +523,9 @@ private def sub45 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub45_ok : checkStepChunk bank (deg3Guards 1) sub45 = true := by decide +kernel
+private theorem sub45_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub45 = true := by decide +kernel
 
-private def sub46 : List BankStep := [
+def _p_Chart1_Step1_sub46 : List BankStep := [
   .divGuard 1227 328 3,
   .divGuard 1228 329 2,
   .divGuard 1229 330 0,
@@ -530,9 +534,9 @@ private def sub46 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub46_ok : checkStepChunk bank (deg3Guards 1) sub46 = true := by decide +kernel
+private theorem sub46_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub46 = true := by decide +kernel
 
-private def sub47 : List BankStep := [
+def _p_Chart1_Step1_sub47 : List BankStep := [
   .divGuard 1231 332 2,
   .divGuard 1232 1231 2,
   .divGuard 1233 333 1,
@@ -541,9 +545,9 @@ private def sub47 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub47_ok : checkStepChunk bank (deg3Guards 1) sub47 = true := by decide +kernel
+private theorem sub47_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub47 = true := by decide +kernel
 
-private def sub48 : List BankStep := [
+def _p_Chart1_Step1_sub48 : List BankStep := [
   .divGuard 1235 335 1,
   .divGuard 1236 336 1,
   .divGuard 1237 337 0,
@@ -552,9 +556,9 @@ private def sub48 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub48_ok : checkStepChunk bank (deg3Guards 1) sub48 = true := by decide +kernel
+private theorem sub48_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub48 = true := by decide +kernel
 
-private def sub49 : List BankStep := [
+def _p_Chart1_Step1_sub49 : List BankStep := [
   .divGuard 1239 339 2,
   .divGuard 1240 340 3,
   .divGuard 1241 341 3,
@@ -563,9 +567,9 @@ private def sub49 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub49_ok : checkStepChunk bank (deg3Guards 1) sub49 = true := by decide +kernel
+private theorem sub49_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub49 = true := by decide +kernel
 
-private def sub50 : List BankStep := [
+def _p_Chart1_Step1_sub50 : List BankStep := [
   .divGuard 1243 1242 1,
   .divGuard 1244 1243 3,
   .divGuard 1245 343 1,
@@ -574,9 +578,9 @@ private def sub50 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub50_ok : checkStepChunk bank (deg3Guards 1) sub50 = true := by decide +kernel
+private theorem sub50_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub50 = true := by decide +kernel
 
-private def sub51 : List BankStep := [
+def _p_Chart1_Step1_sub51 : List BankStep := [
   .divGuard 1247 345 3,
   .divGuard 1248 346 0,
   .divGuard 1249 1248 2,
@@ -585,9 +589,9 @@ private def sub51 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub51_ok : checkStepChunk bank (deg3Guards 1) sub51 = true := by decide +kernel
+private theorem sub51_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub51 = true := by decide +kernel
 
-private def sub52 : List BankStep := [
+def _p_Chart1_Step1_sub52 : List BankStep := [
   .divGuard 1251 347 0,
   .divGuard 1252 348 0,
   .divGuard 1253 349 1,
@@ -596,9 +600,9 @@ private def sub52 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub52_ok : checkStepChunk bank (deg3Guards 1) sub52 = true := by decide +kernel
+private theorem sub52_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub52 = true := by decide +kernel
 
-private def sub53 : List BankStep := [
+def _p_Chart1_Step1_sub53 : List BankStep := [
   .divGuard 1255 351 0,
   .divGuard 1256 352 3,
   .divGuard 1257 356 2,
@@ -607,9 +611,9 @@ private def sub53 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub53_ok : checkStepChunk bank (deg3Guards 1) sub53 = true := by decide +kernel
+private theorem sub53_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub53 = true := by decide +kernel
 
-private def sub54 : List BankStep := [
+def _p_Chart1_Step1_sub54 : List BankStep := [
   .divGuard 1259 360 3,
   .divGuard 1260 363 1,
   .divGuard 1261 365 0,
@@ -618,9 +622,9 @@ private def sub54 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub54_ok : checkStepChunk bank (deg3Guards 1) sub54 = true := by decide +kernel
+private theorem sub54_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub54 = true := by decide +kernel
 
-private def sub55 : List BankStep := [
+def _p_Chart1_Step1_sub55 : List BankStep := [
   .divGuard 1263 369 2,
   .divGuard 1264 371 0,
   .divGuard 1265 372 3,
@@ -629,9 +633,9 @@ private def sub55 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub55_ok : checkStepChunk bank (deg3Guards 1) sub55 = true := by decide +kernel
+private theorem sub55_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub55 = true := by decide +kernel
 
-private def sub56 : List BankStep := [
+def _p_Chart1_Step1_sub56 : List BankStep := [
   .divGuard 1267 374 3,
   .divGuard 1268 375 3,
   .divGuard 1269 376 3,
@@ -640,9 +644,9 @@ private def sub56 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub56_ok : checkStepChunk bank (deg3Guards 1) sub56 = true := by decide +kernel
+private theorem sub56_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub56 = true := by decide +kernel
 
-private def sub57 : List BankStep := [
+def _p_Chart1_Step1_sub57 : List BankStep := [
   .divGuard 1271 378 3,
   .divGuard 1272 381 2,
   .divGuard 1273 383 0,
@@ -651,9 +655,9 @@ private def sub57 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub57_ok : checkStepChunk bank (deg3Guards 1) sub57 = true := by decide +kernel
+private theorem sub57_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub57 = true := by decide +kernel
 
-private def sub58 : List BankStep := [
+def _p_Chart1_Step1_sub58 : List BankStep := [
   .divGuard 1275 393 0,
   .divGuard 1276 394 2,
   .divGuard 1277 395 2,
@@ -662,9 +666,9 @@ private def sub58 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub58_ok : checkStepChunk bank (deg3Guards 1) sub58 = true := by decide +kernel
+private theorem sub58_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub58 = true := by decide +kernel
 
-private def sub59 : List BankStep := [
+def _p_Chart1_Step1_sub59 : List BankStep := [
   .divGuard 1279 398 1,
   .divGuard 1280 399 2,
   .divGuard 1281 400 0,
@@ -673,9 +677,9 @@ private def sub59 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub59_ok : checkStepChunk bank (deg3Guards 1) sub59 = true := by decide +kernel
+private theorem sub59_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub59 = true := by decide +kernel
 
-private def sub60 : List BankStep := [
+def _p_Chart1_Step1_sub60 : List BankStep := [
   .divGuard 1283 402 0,
   .divGuard 1284 403 1,
   .divGuard 1285 404 0,
@@ -684,9 +688,9 @@ private def sub60 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub60_ok : checkStepChunk bank (deg3Guards 1) sub60 = true := by decide +kernel
+private theorem sub60_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub60 = true := by decide +kernel
 
-private def sub61 : List BankStep := [
+def _p_Chart1_Step1_sub61 : List BankStep := [
   .divGuard 1287 406 0,
   .divGuard 1288 407 0,
   .divGuard 1289 408 0,
@@ -695,9 +699,9 @@ private def sub61 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub61_ok : checkStepChunk bank (deg3Guards 1) sub61 = true := by decide +kernel
+private theorem sub61_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub61 = true := by decide +kernel
 
-private def sub62 : List BankStep := [
+def _p_Chart1_Step1_sub62 : List BankStep := [
   .divGuard 1291 410 1,
   .divGuard 1292 411 2,
   .divGuard 1293 412 3,
@@ -706,9 +710,9 @@ private def sub62 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub62_ok : checkStepChunk bank (deg3Guards 1) sub62 = true := by decide +kernel
+private theorem sub62_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub62 = true := by decide +kernel
 
-private def sub63 : List BankStep := [
+def _p_Chart1_Step1_sub63 : List BankStep := [
   .divGuard 1295 414 1,
   .divGuard 1296 415 3,
   .divGuard 1297 416 3,
@@ -717,9 +721,9 @@ private def sub63 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub63_ok : checkStepChunk bank (deg3Guards 1) sub63 = true := by decide +kernel
+private theorem sub63_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub63 = true := by decide +kernel
 
-private def sub64 : List BankStep := [
+def _p_Chart1_Step1_sub64 : List BankStep := [
   .divGuard 1299 418 3,
   .divGuard 1300 419 0,
   .divGuard 1301 420 2,
@@ -728,9 +732,9 @@ private def sub64 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub64_ok : checkStepChunk bank (deg3Guards 1) sub64 = true := by decide +kernel
+private theorem sub64_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub64 = true := by decide +kernel
 
-private def sub65 : List BankStep := [
+def _p_Chart1_Step1_sub65 : List BankStep := [
   .divGuard 1303 422 3,
   .divGuard 1304 423 3,
   .divGuard 1305 424 2,
@@ -739,9 +743,9 @@ private def sub65 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub65_ok : checkStepChunk bank (deg3Guards 1) sub65 = true := by decide +kernel
+private theorem sub65_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub65 = true := by decide +kernel
 
-private def sub66 : List BankStep := [
+def _p_Chart1_Step1_sub66 : List BankStep := [
   .divGuard 1307 426 3,
   .divGuard 1308 427 0,
   .divGuard 1309 428 3,
@@ -750,9 +754,9 @@ private def sub66 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub66_ok : checkStepChunk bank (deg3Guards 1) sub66 = true := by decide +kernel
+private theorem sub66_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub66 = true := by decide +kernel
 
-private def sub67 : List BankStep := [
+def _p_Chart1_Step1_sub67 : List BankStep := [
   .divGuard 1311 430 2,
   .divGuard 1312 431 3,
   .divGuard 1313 432 3,
@@ -761,9 +765,9 @@ private def sub67 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub67_ok : checkStepChunk bank (deg3Guards 1) sub67 = true := by decide +kernel
+private theorem sub67_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub67 = true := by decide +kernel
 
-private def sub68 : List BankStep := [
+def _p_Chart1_Step1_sub68 : List BankStep := [
   .divGuard 1315 434 3,
   .divGuard 1316 435 2,
   .divGuard 1317 436 0,
@@ -772,9 +776,9 @@ private def sub68 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub68_ok : checkStepChunk bank (deg3Guards 1) sub68 = true := by decide +kernel
+private theorem sub68_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub68 = true := by decide +kernel
 
-private def sub69 : List BankStep := [
+def _p_Chart1_Step1_sub69 : List BankStep := [
   .divGuard 1319 438 1,
   .divGuard 1320 439 0,
   .divGuard 1321 440 0,
@@ -783,9 +787,9 @@ private def sub69 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub69_ok : checkStepChunk bank (deg3Guards 1) sub69 = true := by decide +kernel
+private theorem sub69_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub69 = true := by decide +kernel
 
-private def sub70 : List BankStep := [
+def _p_Chart1_Step1_sub70 : List BankStep := [
   .divGuard 1323 442 0,
   .divGuard 1324 443 0,
   .divGuard 1325 444 2,
@@ -794,9 +798,9 @@ private def sub70 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub70_ok : checkStepChunk bank (deg3Guards 1) sub70 = true := by decide +kernel
+private theorem sub70_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub70 = true := by decide +kernel
 
-private def sub71 : List BankStep := [
+def _p_Chart1_Step1_sub71 : List BankStep := [
   .divGuard 1327 446 1,
   .divGuard 1328 447 1,
   .divGuard 1329 448 1,
@@ -805,9 +809,9 @@ private def sub71 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub71_ok : checkStepChunk bank (deg3Guards 1) sub71 = true := by decide +kernel
+private theorem sub71_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub71 = true := by decide +kernel
 
-private def sub72 : List BankStep := [
+def _p_Chart1_Step1_sub72 : List BankStep := [
   .divGuard 1331 450 2,
   .divGuard 1332 451 1,
   .divGuard 1333 452 1,
@@ -816,9 +820,9 @@ private def sub72 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub72_ok : checkStepChunk bank (deg3Guards 1) sub72 = true := by decide +kernel
+private theorem sub72_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub72 = true := by decide +kernel
 
-private def sub73 : List BankStep := [
+def _p_Chart1_Step1_sub73 : List BankStep := [
   .divGuard 1335 454 1,
   .divGuard 1336 455 2,
   .divGuard 1337 456 2,
@@ -827,9 +831,9 @@ private def sub73 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub73_ok : checkStepChunk bank (deg3Guards 1) sub73 = true := by decide +kernel
+private theorem sub73_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub73 = true := by decide +kernel
 
-private def sub74 : List BankStep := [
+def _p_Chart1_Step1_sub74 : List BankStep := [
   .divGuard 1339 458 2,
   .divGuard 1340 459 3,
   .divGuard 1341 460 3,
@@ -838,9 +842,9 @@ private def sub74 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub74_ok : checkStepChunk bank (deg3Guards 1) sub74 = true := by decide +kernel
+private theorem sub74_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub74 = true := by decide +kernel
 
-private def sub75 : List BankStep := [
+def _p_Chart1_Step1_sub75 : List BankStep := [
   .divGuard 1343 462 1,
   .divGuard 1344 463 1,
   .divGuard 1345 464 3,
@@ -849,9 +853,9 @@ private def sub75 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub75_ok : checkStepChunk bank (deg3Guards 1) sub75 = true := by decide +kernel
+private theorem sub75_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub75 = true := by decide +kernel
 
-private def sub76 : List BankStep := [
+def _p_Chart1_Step1_sub76 : List BankStep := [
   .divGuard 1347 466 1,
   .divGuard 1348 467 1,
   .divGuard 1349 468 2,
@@ -860,9 +864,9 @@ private def sub76 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub76_ok : checkStepChunk bank (deg3Guards 1) sub76 = true := by decide +kernel
+private theorem sub76_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub76 = true := by decide +kernel
 
-private def sub77 : List BankStep := [
+def _p_Chart1_Step1_sub77 : List BankStep := [
   .divGuard 1351 470 2,
   .divGuard 1352 471 1,
   .divGuard 1353 472 3,
@@ -871,9 +875,9 @@ private def sub77 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub77_ok : checkStepChunk bank (deg3Guards 1) sub77 = true := by decide +kernel
+private theorem sub77_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub77 = true := by decide +kernel
 
-private def sub78 : List BankStep := [
+def _p_Chart1_Step1_sub78 : List BankStep := [
   .divGuard 1355 474 2,
   .divGuard 1356 475 2,
   .divGuard 1357 476 1,
@@ -882,9 +886,9 @@ private def sub78 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub78_ok : checkStepChunk bank (deg3Guards 1) sub78 = true := by decide +kernel
+private theorem sub78_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub78 = true := by decide +kernel
 
-private def sub79 : List BankStep := [
+def _p_Chart1_Step1_sub79 : List BankStep := [
   .divGuard 1359 478 2,
   .divGuard 1360 479 3,
   .divGuard 1361 480 1,
@@ -893,9 +897,9 @@ private def sub79 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub79_ok : checkStepChunk bank (deg3Guards 1) sub79 = true := by decide +kernel
+private theorem sub79_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub79 = true := by decide +kernel
 
-private def sub80 : List BankStep := [
+def _p_Chart1_Step1_sub80 : List BankStep := [
   .divGuard 1363 482 3,
   .divGuard 1364 483 1,
   .divGuard 1365 484 2,
@@ -904,9 +908,9 @@ private def sub80 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub80_ok : checkStepChunk bank (deg3Guards 1) sub80 = true := by decide +kernel
+private theorem sub80_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub80 = true := by decide +kernel
 
-private def sub81 : List BankStep := [
+def _p_Chart1_Step1_sub81 : List BankStep := [
   .divGuard 1367 486 1,
   .divGuard 1368 487 1,
   .divGuard 1369 488 2,
@@ -915,9 +919,9 @@ private def sub81 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub81_ok : checkStepChunk bank (deg3Guards 1) sub81 = true := by decide +kernel
+private theorem sub81_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub81 = true := by decide +kernel
 
-private def sub82 : List BankStep := [
+def _p_Chart1_Step1_sub82 : List BankStep := [
   .divGuard 1371 490 0,
   .divGuard 1372 491 2,
   .divGuard 1373 492 2,
@@ -926,9 +930,9 @@ private def sub82 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub82_ok : checkStepChunk bank (deg3Guards 1) sub82 = true := by decide +kernel
+private theorem sub82_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub82 = true := by decide +kernel
 
-private def sub83 : List BankStep := [
+def _p_Chart1_Step1_sub83 : List BankStep := [
   .divGuard 1375 494 3,
   .divGuard 1376 495 0,
   .divGuard 1377 496 2,
@@ -937,9 +941,9 @@ private def sub83 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub83_ok : checkStepChunk bank (deg3Guards 1) sub83 = true := by decide +kernel
+private theorem sub83_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub83 = true := by decide +kernel
 
-private def sub84 : List BankStep := [
+def _p_Chart1_Step1_sub84 : List BankStep := [
   .divGuard 1379 498 2,
   .divGuard 1380 499 3,
   .divGuard 1381 500 2,
@@ -948,9 +952,9 @@ private def sub84 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub84_ok : checkStepChunk bank (deg3Guards 1) sub84 = true := by decide +kernel
+private theorem sub84_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub84 = true := by decide +kernel
 
-private def sub85 : List BankStep := [
+def _p_Chart1_Step1_sub85 : List BankStep := [
   .divGuard 1383 502 0,
   .divGuard 1384 503 1,
   .divGuard 1385 504 0,
@@ -959,9 +963,9 @@ private def sub85 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub85_ok : checkStepChunk bank (deg3Guards 1) sub85 = true := by decide +kernel
+private theorem sub85_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub85 = true := by decide +kernel
 
-private def sub86 : List BankStep := [
+def _p_Chart1_Step1_sub86 : List BankStep := [
   .divGuard 1387 506 0,
   .divGuard 1388 507 0,
   .divGuard 1389 508 1,
@@ -970,9 +974,9 @@ private def sub86 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub86_ok : checkStepChunk bank (deg3Guards 1) sub86 = true := by decide +kernel
+private theorem sub86_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub86 = true := by decide +kernel
 
-private def sub87 : List BankStep := [
+def _p_Chart1_Step1_sub87 : List BankStep := [
   .divGuard 1391 510 1,
   .divGuard 1392 511 0,
   .divGuard 1393 512 1,
@@ -981,9 +985,9 @@ private def sub87 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub87_ok : checkStepChunk bank (deg3Guards 1) sub87 = true := by decide +kernel
+private theorem sub87_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub87 = true := by decide +kernel
 
-private def sub88 : List BankStep := [
+def _p_Chart1_Step1_sub88 : List BankStep := [
   .divGuard 1395 514 1,
   .divGuard 1396 515 3,
   .divGuard 1397 516 3,
@@ -992,9 +996,9 @@ private def sub88 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub88_ok : checkStepChunk bank (deg3Guards 1) sub88 = true := by decide +kernel
+private theorem sub88_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub88 = true := by decide +kernel
 
-private def sub89 : List BankStep := [
+def _p_Chart1_Step1_sub89 : List BankStep := [
   .divGuard 1399 518 3,
   .divGuard 1400 519 0,
   .divGuard 1401 520 2,
@@ -1003,9 +1007,9 @@ private def sub89 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub89_ok : checkStepChunk bank (deg3Guards 1) sub89 = true := by decide +kernel
+private theorem sub89_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub89 = true := by decide +kernel
 
-private def sub90 : List BankStep := [
+def _p_Chart1_Step1_sub90 : List BankStep := [
   .divGuard 1403 522 1,
   .divGuard 1404 523 3,
   .divGuard 1405 524 1,
@@ -1014,9 +1018,9 @@ private def sub90 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub90_ok : checkStepChunk bank (deg3Guards 1) sub90 = true := by decide +kernel
+private theorem sub90_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub90 = true := by decide +kernel
 
-private def sub91 : List BankStep := [
+def _p_Chart1_Step1_sub91 : List BankStep := [
   .divGuard 1407 526 3,
   .divGuard 1408 527 2,
   .divGuard 1409 528 0,
@@ -1025,9 +1029,9 @@ private def sub91 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub91_ok : checkStepChunk bank (deg3Guards 1) sub91 = true := by decide +kernel
+private theorem sub91_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub91 = true := by decide +kernel
 
-private def sub92 : List BankStep := [
+def _p_Chart1_Step1_sub92 : List BankStep := [
   .divGuard 1411 530 0,
   .divGuard 1412 531 0,
   .divGuard 1413 532 3,
@@ -1036,9 +1040,9 @@ private def sub92 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub92_ok : checkStepChunk bank (deg3Guards 1) sub92 = true := by decide +kernel
+private theorem sub92_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub92 = true := by decide +kernel
 
-private def sub93 : List BankStep := [
+def _p_Chart1_Step1_sub93 : List BankStep := [
   .divGuard 1415 534 2,
   .divGuard 1416 535 3,
   .divGuard 1417 536 2,
@@ -1047,9 +1051,9 @@ private def sub93 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub93_ok : checkStepChunk bank (deg3Guards 1) sub93 = true := by decide +kernel
+private theorem sub93_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub93 = true := by decide +kernel
 
-private def sub94 : List BankStep := [
+def _p_Chart1_Step1_sub94 : List BankStep := [
   .divGuard 1419 538 0,
   .divGuard 1420 539 1,
   .divGuard 1421 1420 2,
@@ -1058,9 +1062,9 @@ private def sub94 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub94_ok : checkStepChunk bank (deg3Guards 1) sub94 = true := by decide +kernel
+private theorem sub94_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub94 = true := by decide +kernel
 
-private def sub95 : List BankStep := [
+def _p_Chart1_Step1_sub95 : List BankStep := [
   .divGuard 1423 541 2,
   .divGuard 1424 542 3,
   .divGuard 1425 543 3,
@@ -1069,9 +1073,9 @@ private def sub95 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub95_ok : checkStepChunk bank (deg3Guards 1) sub95 = true := by decide +kernel
+private theorem sub95_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub95 = true := by decide +kernel
 
-private def sub96 : List BankStep := [
+def _p_Chart1_Step1_sub96 : List BankStep := [
   .divGuard 1427 545 0,
   .divGuard 1428 546 1,
   .divGuard 1429 1428 2,
@@ -1080,9 +1084,9 @@ private def sub96 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub96_ok : checkStepChunk bank (deg3Guards 1) sub96 = true := by decide +kernel
+private theorem sub96_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub96 = true := by decide +kernel
 
-private def sub97 : List BankStep := [
+def _p_Chart1_Step1_sub97 : List BankStep := [
   .divGuard 1431 548 3,
   .divGuard 1432 549 0,
   .divGuard 1433 1432 0,
@@ -1091,9 +1095,9 @@ private def sub97 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub97_ok : checkStepChunk bank (deg3Guards 1) sub97 = true := by decide +kernel
+private theorem sub97_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub97 = true := by decide +kernel
 
-private def sub98 : List BankStep := [
+def _p_Chart1_Step1_sub98 : List BankStep := [
   .divGuard 1435 1434 2,
   .divGuard 1436 1435 3,
   .divGuard 1437 550 0,
@@ -1102,9 +1106,9 @@ private def sub98 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub98_ok : checkStepChunk bank (deg3Guards 1) sub98 = true := by decide +kernel
+private theorem sub98_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub98 = true := by decide +kernel
 
-private def sub99 : List BankStep := [
+def _p_Chart1_Step1_sub99 : List BankStep := [
   .divGuard 1439 1438 1,
   .divGuard 1440 1439 2,
   .divGuard 1441 1440 3,
@@ -1113,9 +1117,9 @@ private def sub99 : List BankStep := [
 
 set_option maxRecDepth 262144 in
 set_option maxHeartbeats 32000000 in
-private theorem sub99_ok : checkStepChunk bank (deg3Guards 1) sub99 = true := by decide +kernel
+private theorem sub99_ok : checkStepChunk bank (deg3Guards 1) _p_Chart1_Step1_sub99 = true := by decide +kernel
 
-def stepChunk1 : List BankStep := sub0 ++ sub1 ++ sub2 ++ sub3 ++ sub4 ++ sub5 ++ sub6 ++ sub7 ++ sub8 ++ sub9 ++ sub10 ++ sub11 ++ sub12 ++ sub13 ++ sub14 ++ sub15 ++ sub16 ++ sub17 ++ sub18 ++ sub19 ++ sub20 ++ sub21 ++ sub22 ++ sub23 ++ sub24 ++ sub25 ++ sub26 ++ sub27 ++ sub28 ++ sub29 ++ sub30 ++ sub31 ++ sub32 ++ sub33 ++ sub34 ++ sub35 ++ sub36 ++ sub37 ++ sub38 ++ sub39 ++ sub40 ++ sub41 ++ sub42 ++ sub43 ++ sub44 ++ sub45 ++ sub46 ++ sub47 ++ sub48 ++ sub49 ++ sub50 ++ sub51 ++ sub52 ++ sub53 ++ sub54 ++ sub55 ++ sub56 ++ sub57 ++ sub58 ++ sub59 ++ sub60 ++ sub61 ++ sub62 ++ sub63 ++ sub64 ++ sub65 ++ sub66 ++ sub67 ++ sub68 ++ sub69 ++ sub70 ++ sub71 ++ sub72 ++ sub73 ++ sub74 ++ sub75 ++ sub76 ++ sub77 ++ sub78 ++ sub79 ++ sub80 ++ sub81 ++ sub82 ++ sub83 ++ sub84 ++ sub85 ++ sub86 ++ sub87 ++ sub88 ++ sub89 ++ sub90 ++ sub91 ++ sub92 ++ sub93 ++ sub94 ++ sub95 ++ sub96 ++ sub97 ++ sub98 ++ sub99
+def stepChunk1 : List BankStep := _p_Chart1_Step1_sub0 ++ _p_Chart1_Step1_sub1 ++ _p_Chart1_Step1_sub2 ++ _p_Chart1_Step1_sub3 ++ _p_Chart1_Step1_sub4 ++ _p_Chart1_Step1_sub5 ++ _p_Chart1_Step1_sub6 ++ _p_Chart1_Step1_sub7 ++ _p_Chart1_Step1_sub8 ++ _p_Chart1_Step1_sub9 ++ _p_Chart1_Step1_sub10 ++ _p_Chart1_Step1_sub11 ++ _p_Chart1_Step1_sub12 ++ _p_Chart1_Step1_sub13 ++ _p_Chart1_Step1_sub14 ++ _p_Chart1_Step1_sub15 ++ _p_Chart1_Step1_sub16 ++ _p_Chart1_Step1_sub17 ++ _p_Chart1_Step1_sub18 ++ _p_Chart1_Step1_sub19 ++ _p_Chart1_Step1_sub20 ++ _p_Chart1_Step1_sub21 ++ _p_Chart1_Step1_sub22 ++ _p_Chart1_Step1_sub23 ++ _p_Chart1_Step1_sub24 ++ _p_Chart1_Step1_sub25 ++ _p_Chart1_Step1_sub26 ++ _p_Chart1_Step1_sub27 ++ _p_Chart1_Step1_sub28 ++ _p_Chart1_Step1_sub29 ++ _p_Chart1_Step1_sub30 ++ _p_Chart1_Step1_sub31 ++ _p_Chart1_Step1_sub32 ++ _p_Chart1_Step1_sub33 ++ _p_Chart1_Step1_sub34 ++ _p_Chart1_Step1_sub35 ++ _p_Chart1_Step1_sub36 ++ _p_Chart1_Step1_sub37 ++ _p_Chart1_Step1_sub38 ++ _p_Chart1_Step1_sub39 ++ _p_Chart1_Step1_sub40 ++ _p_Chart1_Step1_sub41 ++ _p_Chart1_Step1_sub42 ++ _p_Chart1_Step1_sub43 ++ _p_Chart1_Step1_sub44 ++ _p_Chart1_Step1_sub45 ++ _p_Chart1_Step1_sub46 ++ _p_Chart1_Step1_sub47 ++ _p_Chart1_Step1_sub48 ++ _p_Chart1_Step1_sub49 ++ _p_Chart1_Step1_sub50 ++ _p_Chart1_Step1_sub51 ++ _p_Chart1_Step1_sub52 ++ _p_Chart1_Step1_sub53 ++ _p_Chart1_Step1_sub54 ++ _p_Chart1_Step1_sub55 ++ _p_Chart1_Step1_sub56 ++ _p_Chart1_Step1_sub57 ++ _p_Chart1_Step1_sub58 ++ _p_Chart1_Step1_sub59 ++ _p_Chart1_Step1_sub60 ++ _p_Chart1_Step1_sub61 ++ _p_Chart1_Step1_sub62 ++ _p_Chart1_Step1_sub63 ++ _p_Chart1_Step1_sub64 ++ _p_Chart1_Step1_sub65 ++ _p_Chart1_Step1_sub66 ++ _p_Chart1_Step1_sub67 ++ _p_Chart1_Step1_sub68 ++ _p_Chart1_Step1_sub69 ++ _p_Chart1_Step1_sub70 ++ _p_Chart1_Step1_sub71 ++ _p_Chart1_Step1_sub72 ++ _p_Chart1_Step1_sub73 ++ _p_Chart1_Step1_sub74 ++ _p_Chart1_Step1_sub75 ++ _p_Chart1_Step1_sub76 ++ _p_Chart1_Step1_sub77 ++ _p_Chart1_Step1_sub78 ++ _p_Chart1_Step1_sub79 ++ _p_Chart1_Step1_sub80 ++ _p_Chart1_Step1_sub81 ++ _p_Chart1_Step1_sub82 ++ _p_Chart1_Step1_sub83 ++ _p_Chart1_Step1_sub84 ++ _p_Chart1_Step1_sub85 ++ _p_Chart1_Step1_sub86 ++ _p_Chart1_Step1_sub87 ++ _p_Chart1_Step1_sub88 ++ _p_Chart1_Step1_sub89 ++ _p_Chart1_Step1_sub90 ++ _p_Chart1_Step1_sub91 ++ _p_Chart1_Step1_sub92 ++ _p_Chart1_Step1_sub93 ++ _p_Chart1_Step1_sub94 ++ _p_Chart1_Step1_sub95 ++ _p_Chart1_Step1_sub96 ++ _p_Chart1_Step1_sub97 ++ _p_Chart1_Step1_sub98 ++ _p_Chart1_Step1_sub99
 
 theorem step1_ok : checkStepChunk bank (deg3Guards 1) stepChunk1 = true := by
   unfold stepChunk1 checkStepChunk

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+module
+
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-!
 # O1 Dominant Reducible Layer Reduction
@@ -9,6 +11,8 @@ when `layerAlpha P = 0`, `layerBeta P = C b * H`, `layerGamma P = C g * H` with
 `b ≠ 0`, `g ≠ 0`, `H.totalDegree = 1`, and `H ∣ layerDelta P`, there exists a
 regular consecutive layered pair with proportional gradients (`HasRegularPropGradPair P`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

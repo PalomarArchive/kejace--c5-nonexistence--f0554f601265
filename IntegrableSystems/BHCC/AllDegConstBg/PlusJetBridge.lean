@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
-import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
-import IntegrableSystems.BHCC.PolynomialJetTower
-import IntegrableSystems.BHCC.PolynomialSeriesCompletion
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
+public import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
+public import IntegrableSystems.BHCC.PolynomialJetTower
+public import IntegrableSystems.BHCC.PolynomialSeriesCompletion
 
 /-!
 # Formal jet bridge for the all-degree all-plus (`r = (1, 1, 1, 1)`) background
@@ -15,6 +17,8 @@ Connects `Consistent5 (polyFn P)` (via `HasFormalCompletion`) to `defectPlus`:
   `homogSqPart d (P - Q)` lies in `ker(defectPlus)`.
 - `deg2_defectPlus_zero` and `deg3_defectPlus_zero_of_deg2_zero`: immediate corollaries.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg
 

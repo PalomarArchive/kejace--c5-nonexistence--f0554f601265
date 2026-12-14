@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part1c
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcZeroMobius
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part1c
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcZeroMobius
 
 /-!
 # World II Subcase S2 (`G ≡ 0`, `Q ∈ J_c`) with `topB(Q) = 0`: Part 2 (Gauge, Lemma 4.1, Case 4A)
@@ -16,6 +18,8 @@ Section 5.3 (Case 4A: `w₁₂ ∣ A`) of `docs/conjectures/o1-s2-jc-topb0-proof
 - **Section 2 (Case 4A):** `false_of_case4A` (eliminating `w₁₂ ∣ A` using ONLY `TopB0Data Q`, so
   Case 4C-const can invoke it directly after `zeroMobiusPoly (1 / c₀)`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 

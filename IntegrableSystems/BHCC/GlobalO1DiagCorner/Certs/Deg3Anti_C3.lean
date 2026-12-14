@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Anti_Base
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Anti_Base
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Anti
 

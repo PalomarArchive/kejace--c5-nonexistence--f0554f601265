@@ -1,5 +1,7 @@
-import IntegrableSystems.Simplex.TrackT.AllOrderPolynomialExpansion
-import IntegrableSystems.Simplex.TrackT.RationalJetAlgebra
+module
+
+public import IntegrableSystems.Simplex.TrackT.AllOrderPolynomialExpansion
+public import IntegrableSystems.Simplex.TrackT.RationalJetAlgebra
 
 /-!
 # Comparing polynomial residuals at the first differing coefficient
@@ -8,6 +10,8 @@ Two tuples agreeing below a positive order have polynomial residuals differing a
 order by the background Jacobian applied to their coefficient difference. This reuses
 the exact all-order correction theorem; it does not assume either tuple solves an equation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcFiveVar
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcFiveVar
 
 /-!
 # World II, Subcase S2, `G ≡ 0`: One-Step `K¹¹` Closure & Order-Jump Theorem (`World2S2JcOrderKill`)
@@ -36,6 +38,8 @@ order-jump theorem over ANY infinite field `K`:
    - in particular, if `a < m_B` (or `a ≠ m_B`), then `homogPartBT m_B (shiftPolyBT U (killW3 B)) = 0`,
      and when `a < m_B`, `B₀ = killW3 B` vanishes to order **`≥ m_B + m - 1 ≥ 2 m - 1`** at `U`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbPart1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbPart1
 
 /-!
 # Leaf `(β)`, `H₂`, Class `(A-const)`, Branch `(II'b)`, Subcase 2B-2 — Phase 1 (`Step1A`)
@@ -19,6 +21,8 @@ of the accepted paper proof `docs/conjectures/o1-leaf-beta-branch-iib-2b2.md`:
 4. **Section 4 — Case A (`g₀₀ ≠ 0 → False`, hence `g₀₀ = f₀₀ = 0`, §4.2).**
 5. **Section 5 — Lemma 4.1 (`a₁₀₁,₀ = a₁₁₀,₀ = 0` & `(hEq_r)`) and Lemma 4.2 (`y₂ ∣ A → f₁₀ = 0`).**
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

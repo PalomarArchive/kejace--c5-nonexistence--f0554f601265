@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotN
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2BoundaryGlobal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotN
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2BoundaryGlobal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Foundation for `|supp(G_R[W₃])| ∈ {1, 2}` (`World2S2FlatBotRevS2DegW3OneTwoBase`)
@@ -34,6 +36,8 @@ closing the `|supp(G_R[W₃])| ∈ {1, 2}` strata inside `HypWorldIIS2DoublePole
      denominators are nonzero (`FaceInv g i`, e.g. `S = {0, 4}` for `Tg = {0, 3}` and `S = {0, 1}`
      for `Tg = {0, 1}`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

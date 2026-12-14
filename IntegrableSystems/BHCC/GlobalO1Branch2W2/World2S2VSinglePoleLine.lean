@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPairs
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPairs
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffMain
 
 /-!
 # World II, S2, case (T): uniform `s = 0` single-pole-line exclusion (`World2S2VSinglePoleLine`)
@@ -27,6 +29,8 @@ uniformly across **all four** directions `n ∈ Fin 4` (both boundary `n ∈ {0,
    or a single star-collapsed pole line (`PoleLineStarCollapsed Q n k`: 7 global vanishing
    identities on `GenericPoleTriple` with `¬ PoleLineBitZero Q n`), plus `S2ZClosureBlocked Q`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

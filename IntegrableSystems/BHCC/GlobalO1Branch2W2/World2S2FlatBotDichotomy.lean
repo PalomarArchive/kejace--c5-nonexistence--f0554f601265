@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
 
 /-!
 # World II, Subcase S2, Case (A): Exact `FlatPropBot` Dichotomy (`World2S2FlatBotDichotomy`)
@@ -23,6 +25,8 @@ yields an exact, unconditional dichotomy over ANY infinite field `K` (no `[CharZ
    `HypWorldIIS2FifthFlatPropBotStrong` and `HypWorldIIS2FifthFlatPropBot`) into these two
    explicit sub-residuals.
 -/
+
+@[expose] public section
 
 noncomputable section
 

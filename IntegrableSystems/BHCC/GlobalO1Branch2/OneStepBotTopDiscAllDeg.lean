@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank2AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank2AllDeg
 
 /-!
 # Bottom-Top Discriminant `botTopDisc P` & `s → ∞` Pole Expansion (All Degrees `d ≤ 16`)
@@ -24,6 +26,8 @@ branch (`OneStepWorldIRank0AllDeg.lean`) of World I:
    and extract exact `coeff n` formulas for `n < r`, `n = r`, and (at a full singular point `y`,
    `r ≥ 2`) `n = r + 1`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

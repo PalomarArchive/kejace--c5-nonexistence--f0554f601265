@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaKill
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafGammaAndI1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaKill
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafGammaAndI1
 
 /-!
 # Pure-Kernel Leaf `(α)` Cross-Cancellation & Wronskian Collapse (`d ≤ 16`)
@@ -24,6 +26,8 @@ This module builds on `LeafAlphaKill` and `LeafGammaAndI1` to establish:
    Whenever `∀ m : Fin 4, wronskianAlphaBeta P m = 0`, at every `(x₀, x₁)` with `α(x₀, x₁, ·) ≠ 0`,
    there exists a scalar `c : K` such that `β(x₀, x₁, y) = -c · α(x₀, x₁, y)` identically in `y`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

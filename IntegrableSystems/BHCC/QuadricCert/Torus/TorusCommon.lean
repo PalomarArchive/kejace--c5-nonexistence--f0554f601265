@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.QuadricCert.Defs
-import IntegrableSystems.BHCC.QuadricCert.PolyReflect
-import IntegrableSystems.BHCC.QuadricCert.JetEngine
-import IntegrableSystems.BHCC.QuadricCert.Torus.FastEngine
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Defs
+public import IntegrableSystems.BHCC.QuadricCert.PolyReflect
+public import IntegrableSystems.BHCC.QuadricCert.JetEngine
+public import IntegrableSystems.BHCC.QuadricCert.Torus.FastEngine
 
 /-!
 # Shared torus-chart helpers for O1 quadric certificates
@@ -12,6 +14,8 @@ Provides:
   second-jet row annihilates the Möbius direction;
 * `gaugeIdx`, `chartGuards`, and the master chart reduction `exists_mobius_of_chart_slp`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.Torus
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorW1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorW1
 
 /-!
 # Order-by-order tools for Theorem 3 of the S2T dossier (lane S2U)
@@ -16,6 +18,8 @@ algebra used for the induction of Theorem 3 of `docs/conjectures/o1-s2-top-s2t.m
 * `eval_update_of_support`: a polynomial none of whose monomials contains `X_v` does not depend on
   the value at `v`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

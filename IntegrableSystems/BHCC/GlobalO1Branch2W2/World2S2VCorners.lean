@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VDirectK1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VDirectK1
 
 /-!
 # World II, S2, case (T): 4-equal-`ζ` + 1-unequal-`s` setup, Corner 1, and Corner 2 (`World2S2VCorners`)
@@ -17,6 +19,8 @@ Closes `Corner1At` (`|supp(a)| = 3`) and `Corner2At` (`|supp(a)| = 4`) directly 
    directions for `(j, l) ∈ {(1, 3), (2, 4), (0, 3)}`, at least one of whose denominators
    `b₁ + 2 b₂`, `2 b₀ + b₁`, `b₀ b₁ + b₀ b₂ + b₁ b₂` is nonzero in characteristic zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

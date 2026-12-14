@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Rev
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Rev
 
 /-!
 # World II, stratum `(1,1)`: the other half of (R1), by a one-face blow-up (lane N11H, step 3)
@@ -17,6 +19,8 @@ vanishes, while the slope of face `m.succ` is `−DA w ≠ 0`; the second-order 
 (`crossΞ_slot`) the slot Wronskian vanishes at the common values. These tend to `φ` as `T → ∞`
 (`exists_scaling_T`), against (G2).
 -/
+
+@[expose] public section
 
 noncomputable section
 

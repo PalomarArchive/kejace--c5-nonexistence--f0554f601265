@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Adapted from PalomarRegistry/PalomarTemplate (Apache-2.0), scripts/verify-comparator.sh.
 set -euo pipefail
 
 # Judge Solution against Challenge the way Palomar does: with the `lake
@@ -59,11 +58,4 @@ pathlib.Path(destination).write_text(json.dumps(config, indent=2) + "\n", encodi
 PY
 
 lake exe cache get
-# On a machine where bwrap cannot create user namespaces, set
-# COMPARATOR_NO_SANDBOX=1 to run the same check unsandboxed (local use only;
-# Palomar always sandboxes).
-if [ "${COMPARATOR_NO_SANDBOX:-0}" = 1 ]; then
-  lake comparator --config "$config" --inadvisably-no-sandbox
-else
-  lake comparator --config "$config"
-fi
+lake comparator --config "$config"

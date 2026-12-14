@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCodim1Single
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCodim1Single
 
 /-!
 # World II, Subcase S2: Arbitrary-Codimension Same-Lift `E_∞(S)` Exclusion & Non-Layered Perturbed-`b` Obstruction (`World2S2ZSameLift`)
@@ -37,6 +39,8 @@ Provides three pure-kernel breakthroughs extending `World2S2ZClosure` and `World
    Defines strictly narrower S2 residuals `HypWorldIIS2FifthSingPerturbed` and
    `HypWorldIIS2FifthFlatPropBotPerturbed` with kernel-checked reductions to `Strong`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

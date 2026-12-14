@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreMat
-import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreMat
+public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 
 /-!
 # The multiaffine quotient after the two image hyperplanes
@@ -12,6 +14,8 @@ The six nonzero coefficients of `L1` and `L3` force the quotient to use precisel
 the remaining nine coordinate slots. This is an algebraic factorization theorem;
 the geometric source of the two divisibilities is not assumed proved here.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 noncomputable section

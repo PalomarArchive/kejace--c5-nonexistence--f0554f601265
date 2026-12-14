@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceBlowup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceBlowup
 
 /-!
 # Unblown 5-Cube `F_w1` Cross-Kill (`Fw1CrossKill.lean`)
@@ -16,6 +18,8 @@ then `False`!
 Applying this at `(k₁, k₂) = (0, 4)` closes ALL `k_up = 0` cases (via `FourFaceK0Core`),
 and applying it at `(k₁, k₂) = (2, 0)` closes ALL `k_up = 2` cases (via `FourFaceK2Core`)!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseAllW3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseW1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseAllW3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseW1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
 
 /-!
 # World II, Subcase S2, `Sing`: Kernel-Checked Cover Theorem (`World2S2ZSingCover`)
@@ -29,6 +31,8 @@ by the `W₃`-gradient support `T := {q : Fin 4 | clearedGradX Q (lagW3 q) ≠ 0
   partial `W₁`-only (`W₂ = 0`, `∃ p₁, clearedGradX Q (singV p₁) ≠ 0`, `∃ p₀, clearedGradX Q (singV p₀) = 0`).
 - **`G ≡ 0` (Lane `J_c`):** `∀ v : Vertex 4, v ≠ top4V → clearedGradX Q v = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

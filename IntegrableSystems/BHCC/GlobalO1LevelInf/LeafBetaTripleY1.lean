@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafWallZero
-import IntegrableSystems.BHCC.GlobalO1LevelInf.TripleNVCrux
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafWallZero
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.TripleNVCrux
 
 /-!
 # `y₁` is alive on `T₀`, and `y₂` is alive on `N₀` (`LeafBetaTripleY1`)
@@ -24,6 +26,8 @@ dead-direction rule in `a₀₂ = a₀₃ = a₀₄`).
   `T₀`, hence Regime `I₁`, against `gapRegimeI1`.
 * `hypTripleNV1 : HypTripleNV1 K`, `hypTripleNV : HypTripleNV K` (with `tripleAlive_y0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

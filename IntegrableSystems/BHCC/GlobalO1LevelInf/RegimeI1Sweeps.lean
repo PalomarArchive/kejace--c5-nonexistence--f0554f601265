@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1TripleWeak
-import IntegrableSystems.BHCC.GlobalO1LevelInf.TripleNVCrux
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1TripleWeak
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.TripleNVCrux
 
 /-!
 # Regime `I₁`: every sweep of the `c₀` template, and the exact residual (`RegimeI1Sweeps`, lane L8t)
@@ -26,6 +28,8 @@ Placement: `diagCollapse5` (`e₂, e₃, e₄ ↦ e₁`), lower `0` on `D`, lowe
   `gapRegimeI1_iff_hypRegimeI1Residual : GapRegimeI1 K ↔ HypRegimeI1Residual K`.
 * `tripleDead_u0_of_inRegimeI1`: in Regime `I₁` the slot `u₀` is dead on `T₀`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

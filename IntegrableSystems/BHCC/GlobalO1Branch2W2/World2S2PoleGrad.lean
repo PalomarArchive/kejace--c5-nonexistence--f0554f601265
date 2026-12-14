@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PolePath
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PolePath
 
 /-!
 # World II: the weight-3 gradient at generic pole triples lies in four lines (lane L7g)
@@ -24,6 +26,8 @@ along the path `x₀ + ε` (`topPropAt_of_poleTriple_of_faceDet_ne_zero`) and th
 `TopPropAt` at every triple. Then `α₃ topB P c x₁ x₂ = β₃ topA P c x₁ x₂` for all `c ≠ x₀`, hence
 for `c = x₀` (both sides are affine in `c`), so `E = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Cert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Rigidity
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Final
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1ClosePart1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Cert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Rigidity
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Final
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1ClosePart1
 
 /-!
 # Unconditional Global R1 Exclusion (`W3 = 0`, `Klein = 0`)
@@ -23,6 +25,8 @@ Connects the building-block certificates and slice structures to prove unconditi
    Case 2 (`f₂ ≡ 0`, degree-5 cross + `∂_t` identity on `f₂`).
 4. `nu_zero_of_triple_root` + `false_of_r1_nu_zero` yielding `false_of_isGlobalR1`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1200000
 

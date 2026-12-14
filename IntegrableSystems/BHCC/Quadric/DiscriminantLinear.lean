@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+module
+
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
 
 /-!
 # O1 Linear Discriminant Exclusion (`deg Δ = 1`)
@@ -11,6 +13,8 @@ Formalizes:
 Together they prove `false_of_layerDisc_deg_one`: no consistent multiaffine quadric
 can have `(layerDisc P).totalDegree = 1`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

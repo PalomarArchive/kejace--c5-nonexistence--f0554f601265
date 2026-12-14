@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseW3Alt
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseW3Alt
 
 /-!
 # World II, Subcase S2: Complete Unconditional Exclusion of All-`W₃` (`W₁ = 0`) Inside `Sing` (`World2S2ZSparseW3`)
@@ -27,6 +29,8 @@ Unconditionally eliminates **ALL** supports with `∀ q : Fin 4, g q ≠ 0` and 
    Combines (1) + `false_of_invHyperplane_of_dr_w3_ge3` (`World2S2ZSparseBase`) + (2) to eliminate
    ALL 64 supports with `∀ q, g q ≠ 0` and `W₁ = 0` inside `Sing` unconditionally!
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -174,7 +178,7 @@ private theorem botTopDisc_degreeOf_bot_top_sw3 {P : MvPolynomial (Vertex 4) K}
     · exact Nat.eq_zero_of_le_zero ((pderiv_degreeOf_le_bt bot4V top4V _).trans_eq hkt)
     · exact Nat.eq_zero_of_le_zero ((degreeOf_killVarBT_le bot4V top4V _).trans_eq hpt)
 
-private def w23Idx : Vertex 4 → Option (Fin 10) := fun v ↦
+def w23Idx : Vertex 4 → Option (Fin 10) := fun v ↦
   if v = w23V 0 then some 0
   else if v = w23V 1 then some 1
   else if v = w23V 2 then some 2
@@ -198,7 +202,7 @@ private theorem w23Idx_ne_none_exists :
 
 /-- General covector on `Vertex 4` vanishing at `bot4V, top4V`, taking values `d : Fin 4 → K` on
 `singV p` and `uCov10 g k` on `w23V k`. -/
-private def w3Cov15 (g : Fin 4 → K) (d : Fin 4 → K) (v : Vertex 4) : K :=
+def w3Cov15 (g : Fin 4 → K) (d : Fin 4 → K) (v : Vertex 4) : K :=
   if v = singV 0 then d 0
   else if v = singV 1 then d 1
   else if v = singV 2 then d 2

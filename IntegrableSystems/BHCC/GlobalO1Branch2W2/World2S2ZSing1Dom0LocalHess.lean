@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0LocalGauge
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Reg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0LocalGauge
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Reg
 
 /-!
 # Graded Power-Series Jets & Exact Lower Hessian Bridge for `O1SingCell1` (`core` & `w02`)
@@ -23,6 +25,8 @@ lower Hessian `lowHess Q x` and proves:
 4. `centeredChange` preservation helpers (`IsMultiaffine`, absent variables, `eval 0`, linear
    independence).
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 set_option maxRecDepth 2000

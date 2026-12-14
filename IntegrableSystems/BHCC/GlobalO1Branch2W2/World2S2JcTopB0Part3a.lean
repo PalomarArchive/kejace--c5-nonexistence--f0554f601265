@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part2b
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part2b
 
 /-!
 # World II Subcase S2 (`G ≡ 0`, `Q ∈ J_c`) with `topB(Q) = 0`: Part 3a (Case 4B Setup, `(4B-rat)`, and Non-Constant `f`)
@@ -23,6 +25,8 @@ Pure-kernel formalization of Section 5.2 (Case 4B: `w₁₂ ∣ Bhat`) of
 
 (Subcase 4B-2, `f` constant and the combined `false_of_case4B` live in `World2S2JcTopB0Part3b.lean`.)
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ZeroGradAllDeg.ProperZeroOrbits12
+module
+
+public import IntegrableSystems.BHCC.ZeroGradAllDeg.ProperZeroOrbits12
 
 /-!
 # Proper-Zero Strata Exclusion: Orbits with `|Z| = 3` (`ProperZeroOrbits3.lean`)
@@ -13,6 +15,8 @@ reduce `Phi_n` either directly to `C c0 * X vSZ ^ n` (when `(-r p) ^ (n - 1) ≠
 In the latter case, pointwise evaluations of `eval_order_2n_sub_1_eq_update_zero` kill every
 remaining parameter unconditionally for all `n ≥ 2` in `CharZero K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ZeroGradAllDeg
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Path
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Path
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1
 
 /-!
 # World II, stratum `(1,1)`: second-order limit values (lane N11H, step 2)
@@ -17,6 +19,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1
   With `homogPart_two_eq_sq` (`D₂ = c (X v₁ − X v₂)²`) this is the formula
   `z j = φ − c N_j² / (α κ j)` of §15.2.
 -/
+
+@[expose] public section
 
 noncomputable section
 

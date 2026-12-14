@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSheet
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSheet
 
 /-!
 # Theorem GN: the sheet theorem without a rank condition (`World2S2ZSheetN`)
@@ -37,6 +39,8 @@ The proof is the cascade of G' with three changes.
 * `sheet_theorem_N_of_order` (**Theorem GN**): `L` is invariant along `N`.
 * `sheet_split_false_N`: Theorem GN with Theorem R and a covering face.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

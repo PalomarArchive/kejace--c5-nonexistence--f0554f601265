@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Dual
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Dual
 
 /-!
 # The three `hS2Z` kills in dual form (`World2S2ZSing02Dual`)
@@ -31,6 +33,8 @@ form of `World2S2ZSing03Dual` (invariant sets of covectors), so that the cells `
 * `SingKill S ν`: the faces of `S` are onto and K1 or K3 holds; `false_of_singKill`;
   `singKill_smul`: invariance under `ν ↦ t • ν`, `t ≠ 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

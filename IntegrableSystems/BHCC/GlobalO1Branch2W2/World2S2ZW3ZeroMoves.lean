@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMasterCore
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroClassify
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMasterCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroClassify
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR3
 
 /-!
 # Global Theorem C: Move 1 & Move 2 constancy and global R1/R2/R3 trichotomy
@@ -15,6 +17,8 @@ Move 2 (`m2Collapse`, `dmap2`) directly from `MasterMCore` (`collapse_bL0`,
 closes global `P = 0` via `false_of_global_P_zero`, and combines with `singData_zero_cert`
 and `pencil03_reduction` to establish the global trichotomy `IsGlobalR1 Q ∨ IsGlobalR2 Q ∨ IsGlobalR3 Q`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

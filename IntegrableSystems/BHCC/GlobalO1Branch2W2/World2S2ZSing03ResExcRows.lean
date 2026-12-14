@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResExcCert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFace3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResExcCert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFace3
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: no multiaffine semi-invariants of degree `≥ 3` at `ρ = -1`
@@ -16,6 +18,8 @@ is flat along the forward `M`-orbits of the basis vectors (`flatsM1`, at `ρ = -
 rows in the sorted third derivatives `T3 P a b c` (`rowsM1_<n>`), and the certificate `ResExc.cert`
 (module `…ResExcCert`) kills all of them; Euler (`eq_zero_of_T3`) gives `P = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Onto04
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Onto04
 
 /-!
 # Sing cell `{0,3}`: the closure of `{0, 4}` on the residual leaves E5m, E6m
@@ -19,6 +21,8 @@ At `ρ = -1`, for `ν = s03Nu 0 0 0 0 0 a1 0 (-a1) a1 0 g0 (-g0)` (`E5`) and
 
 Data and uniform proofs only.
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 set_option linter.style.longLine false

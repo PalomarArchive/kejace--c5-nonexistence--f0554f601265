@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepKernelClassAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepKernelClassAllDeg
 
 /-!
 # Complete All-Degree Closure of World I Rank ≥ 2 (`d ≤ 16`)
@@ -34,6 +36,8 @@ of arbitrary degree `d ≤ 16` over a characteristic-zero field `K` (NO `IsQuadr
 5. **Main Export (`exists_worldI_rank_le_one_of_worldI`):**
    Every World I `AllDegCandidate` (or its `REV`) has `rank(LFormK g h1) ≤ 1` at EVERY good `x`!
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -424,9 +428,9 @@ section Case1Annihilation
 
 variable {K : Type*} [Field K]
 
-private abbrev vtxKey (v : Vertex 4) : Fin 16 := Fintype.equivFin (Vertex 4) v
+abbrev vtxKey (v : Vertex 4) : Fin 16 := Fintype.equivFin (Vertex 4) v
 
-private def pairInitW1 (a b : Fin 5) : Cube.InitialVertex 4 :=
+def pairInitW1 (a b : Fin 5) : Cube.InitialVertex 4 :=
   ⟨update (update (fun _ ↦ false) a true) b true, by revert a b; decide⟩
 
 /-- Evaluate `hessFormK P y g i` at any vector `u : Cube.InitialData 4 K` directly as a double sum. -/

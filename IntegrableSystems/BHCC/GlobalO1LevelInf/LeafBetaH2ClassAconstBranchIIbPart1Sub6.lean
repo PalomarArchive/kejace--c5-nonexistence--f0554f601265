@@ -1,10 +1,14 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbPart1Sub5
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbPart1Sub5
 
 /-!
 # Corner A at y₃: elimination
 
 Part 6 of the Branch `(II'b)` elimination.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

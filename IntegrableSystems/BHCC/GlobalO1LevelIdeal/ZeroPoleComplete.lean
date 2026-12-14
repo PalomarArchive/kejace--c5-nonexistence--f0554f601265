@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.PoleExclusion
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.PoleExclusion
 
 /-!
 # Complete All-Degree Exclusion of the Asymmetric Strata `(1, 2)` and `(2, 1)` (`d ≤ 16`)
@@ -18,6 +20,8 @@ This module unconditionally excludes BOTH asymmetric diagonal-order strata of Br
    `diagTaylor1Vec(topB) ≢ 0`:
    Follows directly from the zero-regime exclusion via `invertPoly` duality (`InversionAndMidCollapse`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

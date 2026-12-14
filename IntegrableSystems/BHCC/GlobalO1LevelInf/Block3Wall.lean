@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallC0
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallC0
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Close
 
 /-!
 # The `Block3(0)` wall for `s = 1, 2, 3` (`Block3Wall`)
@@ -22,6 +24,8 @@ The case `s = 0` stays open: upper `0` contains all three identified vertices, s
 injective on it. It is the named statement `HypBlock3WallZero K`, and
 `hypBlock3Wall_of_zero : HypBlock3WallZero K → HypBlock3Wall K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

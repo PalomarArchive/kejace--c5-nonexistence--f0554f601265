@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseIIa
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseIIa
 
 /-!
 # Theorem N01 — Case (ii-b) Part 1: Algebraic PDE `(3.3)`, 4-Variable `H`, and Case (ii-b-1)
@@ -16,6 +18,8 @@ Assuming `caseII_rank0_reduction` (`F_b = 0`, `Λ*_b = 0`, `det2_D = 0`), this f
    chart `HH` (`y234 = revRoot(X^(1)', z₂)`), proves the strictly lower-triangular `15×15` Jacobian
    of `(Ψ₄|_{l₁=l₂}, y012)` on `HH`, and contradicts `hg0 : normG Q x 0 ≠ 0` via `∂_{l₀}`!
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 noncomputable section
@@ -451,8 +455,14 @@ theorem hstar_linear_eq {E : Type*} [Field E] [Algebra K E]
   have hu14_10 : u14 10 = u 10 := rfl
   have hu14_11 : u14 11 = u 12 := rfl
   have hSF3_14 : aeval ![u14 1, u14 10, u14 11] SF3 ≠ 0 := hSF3
-  have hnum := aeval_lamStarNum14 hMA RF3 SF3 u14 hSF3_14
-  have hden := aeval_lamStarDen14 hMA RF3 SF3 u14 hSF3_14
+  let u15 : Fin 15 → E := fun r ↦
+    match invSkip11 r with | some i => u14 i | none => evalF3 RF3 SF3 (u14 1) (u14 10) (u14 11)
+  have hnum : aeval u14 (lamStarNum14 Q RF3 SF3) =
+      aeval ![u14 1, u14 10, u14 11] SF3 * aeval u15 (revRootNum Q 11) :=
+    aeval_lamStarNum14 hMA RF3 SF3 u14 hSF3_14
+  have hden : aeval u14 (lamStarDen14 Q RF3 SF3) =
+      aeval ![u14 1, u14 10, u14 11] SF3 * aeval u15 (revRootDen Q 11) :=
+    aeval_lamStarDen14 hMA RF3 SF3 u14 hSF3_14
   have hev := congrArg (aeval u14) hcross4_14
   rw [map_mul, map_mul, hnum, hden] at hev
   have hren (P : MvPolynomial (Fin 4) K) :
@@ -461,8 +471,6 @@ theorem hstar_linear_eq {E : Type*} [Field E] [Algebra K E]
     have hfn : u14 ∘ surv4In14 = ![u 1, u 2, u 10, u 12] := by funext i; fin_cases i <;> rfl
     rw [hfn]
   rw [hren SH, hren RH] at hev
-  let u15 : Fin 15 → E := fun r ↦
-    match invSkip11 r with | some i => u14 i | none => evalF3 RF3 SF3 (u14 1) (u14 10) (u14 11)
   have hrev_eq : aeval u15 (revRootNum Q 11) * aeval ![u 1, u 2, u 10, u 12] SH =
       aeval ![u 1, u 2, u 10, u 12] RH * aeval u15 (revRootDen Q 11) :=
     mul_left_cancel₀ hSF3_14 (by linear_combination hev)

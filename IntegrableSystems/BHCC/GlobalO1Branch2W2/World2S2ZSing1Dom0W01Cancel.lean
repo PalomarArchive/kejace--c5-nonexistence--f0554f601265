@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0W01CancelN12
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0W01CancelN12
 
 /-!
 # Unconditional Closure of `Sing1DomEmptyW01` and `Sing1DomEmptyCancel` (`O1SingCell1`, `Dom = ∅`)
@@ -33,6 +35,8 @@ yielding BOTH unconditional stratum eliminations as 1-line corollaries:
    Lifts pointwise proportionality on a nonempty Zariski open of `x : Fin 4 → K` to `ConstG0 Q S_κ P_κ`,
    closing via `World2S2ZSing1PolarKill.false_of_constG0_singData`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 500000
 set_option maxRecDepth 2000

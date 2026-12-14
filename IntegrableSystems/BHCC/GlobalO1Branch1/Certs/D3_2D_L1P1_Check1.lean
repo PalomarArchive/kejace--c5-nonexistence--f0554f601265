@@ -1,5 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Bank
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Defs
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Bank
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Defs
+
+@[expose] public section
 
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 200000

@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Dual
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE7Comb
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Dual
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE7Comb
 
 /-!
 # Sing cell `{0,3}`: the total relation of type `E4` forces `Dr = 0` (`World2S2ZSing03RTotE4Comb`)
@@ -23,6 +25,8 @@ bit `1`, which is `false`) has `z 1 = f` and `z 3 = rt4T f`, where
 at `singV 3` and `w2V 3` to `0`; cutting down again and dropping the bottom value gives
 `D(f) = D((f (singV 0) - f (singV 3)) • e_{singV 0}) = (f (singV 0) - f (singV 3)) ^ r * [X (singV 0) ^ r] D = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

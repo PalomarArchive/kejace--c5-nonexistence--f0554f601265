@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.CornersA
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.CornersB
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.CornersC
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.CornersD
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.LineLeft
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.LineRight
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.CornersA
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.CornersB
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.CornersC
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.CornersD
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.LineLeft
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.LineRight
 
 /-!
 # Zero-gradient exceptional lines and `{0, -1}` corners exclusion for O1 quadrics
@@ -12,6 +14,8 @@ Combines the 14 `{0, -1}` corner certificates (`CornersA`–`CornersD`), the two
 line-point certificates, and the two uniform exceptional-line certificates (`LineLeft`,
 `LineRight`) to prove `exceptional_lines_false` and `zero_minus_corners_false`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroExceptions
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2Engine
-import IntegrableSystems.BHCC.AllDegConstBg.SignCornerE1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2Engine
+public import IntegrableSystems.BHCC.AllDegConstBg.SignCornerE1
 
 /-!
 # Degree-3 Pair Engine, `e_3` Newton-Identity Kill, and `QSign` Edge-Section Obstruction (`PairDeg3Engine`)
@@ -28,6 +30,8 @@ Provides the complete degree-3 engine for Branch I (`allDegDisc P ≠ 0`):
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
 
+@[expose] public section
+
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 
 open Cube MvPolynomial Function BilinearRank
@@ -44,12 +48,12 @@ open CubeType.TropicalCross CubeType.JetCert
 
 section TripleIndexing
 
-private def binom3' (n : ℕ) : ℕ := n * (n - 1) * (n - 2) / 6
-private def binom2' (n : ℕ) : ℕ := n * (n - 1) / 2
+def _p_GlobalO1Branch1_PairDeg3Engine_binom3' (n : ℕ) : ℕ := n * (n - 1) * (n - 2) / 6
+def _p_GlobalO1Branch1_PairDeg3Engine_binom2' (n : ℕ) : ℕ := n * (n - 1) / 2
 
 /-- O(1) lexicographic index in `0..559` of a strictly increasing triple `0 ≤ a < b < c < 16`. -/
 def tripleIdxSorted (a b c : ℕ) : ℕ :=
-  (560 - binom3' (16 - a)) + (binom2' (15 - a) - binom2' (16 - b)) + (c - b - 1)
+  (560 - _p_GlobalO1Branch1_PairDeg3Engine_binom3' (16 - a)) + (_p_GlobalO1Branch1_PairDeg3Engine_binom2' (15 - a) - _p_GlobalO1Branch1_PairDeg3Engine_binom2' (16 - b)) + (c - b - 1)
 
 /-- Sort 3 `Fin 16` values into ascending order. -/
 def sort3 (a b c : Fin 16) : Fin 16 × Fin 16 × Fin 16 :=
@@ -125,12 +129,12 @@ theorem tripleOf_tripleIdxSorted {a b c : Fin 16} (hab : a < b) (hbc : b < c) :
       (a1, b1, c1) = (a2, b2, c2) := by
     intro a1 b1 c1 a2 b2 c2 h1 h2 h3 h4 heq
     have hma : ∀ x y : Fin 16, x < y →
-        560 - binom3' (16 - x.val) + binom2' (15 - x.val) ≤ 560 - binom3' (16 - y.val) := by decide +kernel
+        560 - _p_GlobalO1Branch1_PairDeg3Engine_binom3' (16 - x.val) + _p_GlobalO1Branch1_PairDeg3Engine_binom2' (15 - x.val) ≤ 560 - _p_GlobalO1Branch1_PairDeg3Engine_binom3' (16 - y.val) := by decide +kernel
     have hlb : ∀ x y z : Fin 16, x < y → y < z →
-        (binom2' (15 - x.val) - binom2' (16 - y.val)) + (z.val - y.val - 1) < binom2' (15 - x.val) := by decide +kernel
+        (_p_GlobalO1Branch1_PairDeg3Engine_binom2' (15 - x.val) - _p_GlobalO1Branch1_PairDeg3Engine_binom2' (16 - y.val)) + (z.val - y.val - 1) < _p_GlobalO1Branch1_PairDeg3Engine_binom2' (15 - x.val) := by decide +kernel
     have hmb : ∀ x y1 y2 z1 : Fin 16, x < y1 → y1 < y2 → y1 < z1 →
-        (binom2' (15 - x.val) - binom2' (16 - y1.val)) + (z1.val - y1.val - 1) <
-          binom2' (15 - x.val) - binom2' (16 - y2.val) := by decide +kernel
+        (_p_GlobalO1Branch1_PairDeg3Engine_binom2' (15 - x.val) - _p_GlobalO1Branch1_PairDeg3Engine_binom2' (16 - y1.val)) + (z1.val - y1.val - 1) <
+          _p_GlobalO1Branch1_PairDeg3Engine_binom2' (15 - x.val) - _p_GlobalO1Branch1_PairDeg3Engine_binom2' (16 - y2.val) := by decide +kernel
     have ha : a1 = a2 := by
       rcases lt_trichotomy a1 a2 with hlt | he | hgt
       · exfalso; have := hma a1 a2 hlt; have := hlb a1 b1 c1 h1 h2; unfold tripleIdxSorted at heq; omega

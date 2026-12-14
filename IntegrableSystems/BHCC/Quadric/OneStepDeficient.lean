@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.Quadric.OneStepSetup
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import IntegrableSystems.BHCC.Quadric.OneStepSetup
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Deficient-gradient classification and orientation refinement for one-step quadrics
@@ -18,6 +20,8 @@ together with the vertex-complementation orientation refinement:
   some nonzero first upper slope `L_i`, and `Q_i = L_i * F` for a common linear form `F`, then
   `IsSparseGrad a c d g`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric.OneStep
 

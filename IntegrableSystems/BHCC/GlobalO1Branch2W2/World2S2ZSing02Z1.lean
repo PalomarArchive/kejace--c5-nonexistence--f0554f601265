@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly02SingF1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksFinal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Z1Cert
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly02SingF1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksFinal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Z1Cert
 
 /-!
 # Z1: cascade consumer with concrete E2 geometry
@@ -12,6 +14,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Z1Cert
 Source-inspected, not compiled. The unconditional theorem bodies below use the concrete
 chart and pair-01 lift in World2S2ZUnitLinksFinal.lean. They have not been kernel-checked.
 -/
+
+@[expose] public section
 
 noncomputable section
 

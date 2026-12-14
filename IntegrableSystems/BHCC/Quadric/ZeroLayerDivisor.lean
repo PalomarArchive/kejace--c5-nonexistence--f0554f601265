@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
+module
+
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
 
 /-!
 # Z0: Zero-layer exclusion when all top/triple couplings vanish
@@ -8,6 +10,8 @@ over any infinite field `K`, an irreducible, full-support, consistent multiaffin
 cannot satisfy `layerA P = 0` and `∀ n : Fin 4, rCoeff P n = 0` (regardless of `layerB P` and
 arbitrary triple-triple couplings `s_{nm}`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

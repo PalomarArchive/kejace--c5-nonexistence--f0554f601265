@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaTripleNV
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaTripleNV
 
 /-!
 # The triple-locus statement `HypTripleNV`: exact narrower open statements (`TripleNVCrux`, lane L8s)
@@ -18,6 +20,8 @@ relations between them.
   So `HypTripleAliveT0 K` contains the statement that `topASub P` does not vanish on `T₀`.
 * `hypTripleAliveT0_of_hypTripleNV0`: `HypTripleNV0 K → HypTripleAliveT0 K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

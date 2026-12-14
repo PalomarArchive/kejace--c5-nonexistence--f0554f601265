@@ -2,28 +2,30 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p10
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p11
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p12
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p13
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p14
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p15
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p16
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p17
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p18
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p19
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p110
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p111
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p112
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p113
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p114
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p115
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p116
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p117
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p118
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p119
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p120
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12NLB1p1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p10
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p11
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p12
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p13
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p14
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p15
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p16
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p17
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p18
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p19
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p110
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p111
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p112
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p113
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p114
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p115
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p116
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p117
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p118
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p119
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CertB1p120
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12NLB1p1
 
 /-!
 # Sing cell `{1,2}`: the case tree of chart `B1p1`
@@ -32,6 +34,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12NLB1p1
 a kill (`S12GoodP`). 165 nodes: 123 certificates, 42 leaves in the exceptional sets.
 The zero sets of the nonlinear factors of 2 nodes are the lemmas `s12_nl_B1p1_*`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 set_option linter.style.longLine false

@@ -2,13 +2,15 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Base
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF4
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF5
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF6
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF7
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Base
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF4
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF5
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF6
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLCertF7
 
 /-!
 # Sing cell `{0,2}`: the leaves `F2`, `F4`, `F5`, `F6`, `F7` by Theorem RL (`World2S2ZSing02RLLeaf`)
@@ -26,6 +28,8 @@ generated certificates of `World2S2ZSing02RLCert*`: the point does not exist.
 
 When the parameter vanishes the gradient lies on `F1` (`c = 0`, `a = a0 e_{w23} + a1 e_{w13}`).
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

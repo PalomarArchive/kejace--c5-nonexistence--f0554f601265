@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorSetup
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank2AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorSetup
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank2AllDeg
 
 /-!
 # World II, Subcase S2, case (T): `W₁ = 0` outside case (G) without a weight-1 pole line (lane S2U)
@@ -22,6 +24,8 @@ weight-2 value. With `wronskian0 Q = 0` and `wronskian2 Q = 0` it is constant (`
 The remaining step of Corollary 4.2 is Theorem 3 of the dossier (a constant top solve together
 with (LA), (DOM) forces `Q = (X_top − c)·A`); it is not proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

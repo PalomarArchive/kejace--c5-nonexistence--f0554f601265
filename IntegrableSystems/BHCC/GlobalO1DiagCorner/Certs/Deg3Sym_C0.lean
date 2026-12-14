@@ -1,5 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Sym_Base
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Deg3SymFast
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Sym_Base
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Deg3SymFast
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg3Sym
 

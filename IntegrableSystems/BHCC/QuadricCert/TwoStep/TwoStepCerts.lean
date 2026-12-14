@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepJetEngine
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepJetEngine
 
 /-!
 # Six pure-kernel second-jet realization certificates for the two-step split branch
@@ -11,6 +13,8 @@ the explicit sparse `ℤ[p, q, k]`-linear combination of 17–48 vanishing `twoS
 equals `D * p * q * k * ∑_{|v|=2} H_{v, 15}` with a positive integer `D`.
 Verified purely in the Lean kernel by `decide +kernel` (zero `native_decide`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.TwoStep
 

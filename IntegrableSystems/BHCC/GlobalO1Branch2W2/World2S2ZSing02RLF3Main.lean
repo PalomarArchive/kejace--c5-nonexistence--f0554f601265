@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLMultiSplit
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLMultiSplit
 
 /-!
 # Sing cell `{0,2}`: Theorem RL with the shared slots `w01, l2, l3` and Lemma U
@@ -21,6 +23,8 @@ onto target faces `0`, `2`; the faces `1`, `3`, `4`.
   `span (e*_Sig)`; `{0,2}`: `span (e*_Sig, λ)`), the column identities
   `λ ∘ J₂ = λ ∘ J₀ + κ e*_l2 ∘ J₀` (`κ ≠ 0`) and the test CII on face `3`: `False`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

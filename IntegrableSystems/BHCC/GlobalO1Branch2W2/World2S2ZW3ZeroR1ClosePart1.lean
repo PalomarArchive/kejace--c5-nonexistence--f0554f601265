@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMasterCore
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMoves
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Final
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMasterCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMoves
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Final
 
 /-!
 # R1 Exclusion Part 1: Alive Slice Structure, Normal Form on `u = s`, and Pre-Specialization `U₁`
@@ -22,6 +24,8 @@ Astra audit §6) directly from `SingData Q`, `hw3`, `KleinZero Q`, and `IsGlobal
 5. `r1_bL0_u1_hS_zero`: pre-specialization collapse on `U₁` (`e₁` free) cancelling `(α, β)` before
    setting `e₁ = s`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 

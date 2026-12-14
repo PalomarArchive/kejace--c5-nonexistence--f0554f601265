@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2
 
 /-!
 # World II, stratum `(1,1)`: the second-order part of `botTopDisc` (lane N11H, step 1)
@@ -19,6 +21,8 @@ Step (1) of the plan for `HypN11PiFacetDegAt` (`World2N1N1BoundaryR1Main`), §15
   This is (F2) of 13.1 in the form `c(m) N²`: the Hessian of `botTopDisc` at `midProf m` is
   `2 c(m) (e_{v₁} − e_{v₂})^{⊗2}`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

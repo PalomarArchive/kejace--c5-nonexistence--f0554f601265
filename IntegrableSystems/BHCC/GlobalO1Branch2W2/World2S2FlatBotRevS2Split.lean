@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1Close
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanishRevS2`: Exact Reduction to `DoublePoleVanish` (`World2S2FlatBotRevS2Split`)
@@ -24,6 +26,8 @@ Exports:
    - Unconditional weight-1 gradient vanishing on both `Q` and `R` (`G_R[W₁] = 0`, `G_Q[W₁] = 0`),
    - Exact `revPoleProf` vanishing for both `Q` and `R`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

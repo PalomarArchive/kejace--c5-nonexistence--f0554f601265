@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusJetBridge
-import IntegrableSystems.BHCC.ConstBgAllDeg.HighDegCertData
+module
+
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusJetBridge
+public import IntegrableSystems.BHCC.ConstBgAllDeg.HighDegCertData
 
 /-!
 # Complete All-Torus High-Degree Injectivity (`d ≥ 5`, ALL `r ∈ (Kˣ)⁴`)
@@ -27,6 +29,8 @@ Proof architecture (100% weight-independent, zero matrices, zero case splits on 
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConstBgAllDeg
 

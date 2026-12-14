@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Boundary
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Boundary
 
 /-!
 # World II, stratum `(1,1)`, boundary pairs: the algebraic step for `n₀ = 3` (lane L4s)
@@ -8,6 +10,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Boundary
 (`docs/conjectures/o1-branch2-world2.md`, §15.5) are the mirror images of C1, C3 of the pair
 `(0,1)`. Kernel-checked; no statement about `HypWorldIIN11` is proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

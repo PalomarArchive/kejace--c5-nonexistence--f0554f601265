@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Prime
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Closure
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Prime
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Closure
 
 /-!
 # Unconditional N12 Closure for the `Sing {1}` `{c0, c1, g1}` VAN Class
@@ -19,6 +21,8 @@ This module completes Step 7b of the N12 bootstrap:
    fed into `n12_false_of_usable` to yield the unconditional contradiction
    `n12_false_unconditional`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 

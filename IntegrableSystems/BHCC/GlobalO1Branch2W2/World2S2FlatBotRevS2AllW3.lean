@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1b
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Split
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1b
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Split
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Complete Exclusion of All-Four-`W₃` Nonvanishing (`World2S2FlatBotRevS2AllW3`)
@@ -17,6 +19,8 @@ Main theorems exported:
   (`Q ↔ complementPoly Q`), BOTH `R := complementPoly Q` AND `Q` each have at least one vanishing
   weight-3 lower gradient!
 -/
+
+@[expose] public section
 
 noncomputable section
 

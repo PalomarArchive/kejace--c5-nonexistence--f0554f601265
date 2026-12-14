@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDischarge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDischarge
 
 /-!
 # The 4-of-5 Multiaffine Nullspace Theorem (`Nullspace4of5`)
@@ -13,6 +15,8 @@ This module proves unconditionally over **ANY infinite field `K`** (arbitrary ch
   `(Z_{j.succAbove 0}(u), ..., Z_{j.succAbove 3}(u))` for all `j ≠ skip` (4 of the 5 upper faces),
   then **`F = 0`**!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

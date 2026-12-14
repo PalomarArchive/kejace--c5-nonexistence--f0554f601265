@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly12
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Type
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly12
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Type
 
 /-!
 # O1 Sing cell `{0,2}`: reduction to the exceptional locus `F1 ∪ … ∪ F7` (`O1OpenAssembly02Sing`)
@@ -35,6 +37,8 @@ one-face stratum open) is in `docs/conjectures/o1-sing02-close.md`, sections 10-
 * `not_isBHCCPoly_of_open_cells12_sing02_residual`: `not_isBHCCPoly_of_open_cells12` with `h02`
   replaced by these seven statements.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

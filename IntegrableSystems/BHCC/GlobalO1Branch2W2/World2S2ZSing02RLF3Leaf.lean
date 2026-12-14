@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Base
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLF3Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLF3Cert
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Base
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLF3Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLF3Cert
 
 /-!
 # Sing cell `{0,2}`: the leaf `F3` by Theorem RL with three shared slots and Lemma U
@@ -18,6 +20,8 @@ point does not exist. When `a1 = 0` the gradient lies on `F1` (`c = 0`, `a = 0`)
 * `rl02_F3_core`: the leaf for the explicit gradient `rl02Nu 0 0 0 0 0 a1 0 (-a1) 0 0 g0 (-g0)`.
 * `rl02_F3_pt`: `F3` with `a1 ≠ 0` has no nondegenerate point.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Consistent5Cross
-import IntegrableSystems.BHCC.CoefficientNormalForm
+module
+
+public import IntegrableSystems.BHCC.Consistent5Cross
+public import IntegrableSystems.BHCC.CoefficientNormalForm
 
 /-!
 # Base change of original five-cube consistency
@@ -9,6 +11,8 @@ commute with field embeddings. This permits formal-series extensions without
 assuming consistency over the extension field as an additional hypothesis.
 The argument adapts the eight-vertex base-change interface in `CubeTypeFiniteField`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.BaseChange4
 

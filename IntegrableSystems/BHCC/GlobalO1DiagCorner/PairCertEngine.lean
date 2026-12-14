@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairJetBridge
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairHighDeg
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.W10Data
-import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
-import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
-import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairJetBridge
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairHighDeg
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.W10Data
+public import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
+public import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
 
 /-!
 # Pure-Kernel `ZMod 3` Pair Certificate Verification Engine (`r = (1, 1, 1, 1)`)
@@ -20,6 +22,8 @@ verification engine for ALL 12 mod-3 certificate blocks at the diagonal corner `
 All monomial evaluations use a 16-step bit-sliced evaluator (`evalMonomsBS`), and all sparse
 degree-5 `δ_±` rows use a depth-16 index trie (`IdxTrie`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertEngine
 

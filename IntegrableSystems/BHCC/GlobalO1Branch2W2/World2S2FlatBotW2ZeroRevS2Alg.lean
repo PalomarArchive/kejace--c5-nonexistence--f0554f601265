@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroBase
 
 /-!
 # World II, Subcase S2, `FlatPropBotW2Zero`: Algebraic Proportionality Engine (`World2S2FlatBotW2ZeroRevS2Alg`)
@@ -28,6 +30,8 @@ associated upper 4-tuples `w5Vec p q u k = (q5Val p q u (k.succAbove m))_{m : Fi
    `P = 0`, and the `ε^{4d+1}` shifted cross equation `u_i * S_sl(w_i) * P(w_j) = u_j * S_sl(w_j) * P(w_i)`
    forces `S_sl = 0`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

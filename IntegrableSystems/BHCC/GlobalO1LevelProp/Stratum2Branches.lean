@@ -1,5 +1,7 @@
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Reduce
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Reduce
 
 /-!
 # Stratum 2 (`(1, 1)`-Proportional) Branch 1 & Branch 2b Complete Reduction (`d ≤ 16`)
@@ -23,6 +25,8 @@ This module completes the polynomial-curve and Taylor classification of Stratum 
    - `|supp(L_A)| = 2` + `L_A ∣ Q_H` ⇒ `F_B ∥ F_A` or Branch 2a `F_A = (X_{i₀}-X_{i₁}) G_A, F_B = (X_{i₀}-X_{i₁}) G_B`
      or Branch 2b (`β_A ≠ 0`), which is closed unconditionally via the `r = 3` cubic curve!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

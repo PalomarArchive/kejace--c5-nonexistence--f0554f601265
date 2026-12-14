@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlpha
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlpha
 
 /-!
 # The regularity cascade: Theorem M, abstract form (`World2S2ZSing03RegM`)
@@ -21,6 +23,8 @@ two or three, and a third face `i1` has image the hyperplane `h = 0`.
 
 `regM_false` is the resulting contradiction.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

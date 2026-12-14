@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Boundary
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.BalancedExclusion
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Boundary
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.BalancedExclusion
 
 /-!
 # World II, stratum `(1,1)`: the Π-facet at slot `0` or `3` excludes the stratum (lane L4s-facet)
@@ -35,6 +37,8 @@ data: bottom `x₀`, weight 1 `x₁`, weight 2 `x₂`, ten free weight-3 values 
 3. On a layered profile `B α = β A` (`allDegDisc Q = 0`); comparing coefficients in the bottom
    value gives `α² · botTopDisc = 0` on the weight-1-equal profiles, and `α ≠ 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -1163,7 +1167,7 @@ theorem botTopDisc_eq_zero_of_wtOneEq_of_piFacet [CharZero K] {Q : MvPolynomial 
   · exact botTopDisc_eq_zero_of_cfg (f₀ := 0) (Or.inl ⟨h, rfl⟩) hMA hcross hα hΔ hH hPi
   · exact botTopDisc_eq_zero_of_cfg (f₀ := 4) (Or.inr ⟨h, rfl⟩) hMA hcross hα hΔ hH hPi
 
-private theorem hypN11WtOneEq_of_03 [IsAlgClosed K] [CharZero K] {n₀ : Fin 4}
+theorem hypN11WtOneEq_of_03 [IsAlgClosed K] [CharZero K] {n₀ : Fin 4}
     (h03 : n₀ = 0 ∨ n₀ = 3) (n₀' : Fin 4) : HypN11WtOneEqOfPiFacetAt K n₀ n₀' := by
   intro Q hQ hα hΔ _ _ hreg _ hn₀ hother _ _ hPi
   have : Infinite K := Infinite.of_injective (Nat.cast : ℕ → K) Nat.cast_injective

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetVanishAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetVanishAllDeg
 
 /-!
 # All-Degree Closure of Strict 3D-Facet Collapse for `|N| = 3` (`d ≤ 16`)
@@ -34,6 +36,8 @@ to `False` for every `AllDegCandidate P` of arbitrary degree `d ≤ 16` over an 
    - `not_hFacet_of_card_N_eq_three`: unified unconditional `False` for EVERY `m₀ : Fin 4` with
      `∀ n ≠ m₀, clearedGradY P (lagW3 n) ≠ 0`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

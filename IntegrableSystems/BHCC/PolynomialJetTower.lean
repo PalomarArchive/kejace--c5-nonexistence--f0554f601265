@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.PolynomialSeriesCompletion
-import IntegrableSystems.Algebra.PolynomialJetTower
+module
+
+public import IntegrableSystems.BHCC.PolynomialSeriesCompletion
+public import IntegrableSystems.Algebra.PolynomialJetTower
 
 /-!
 # The all-order O1 jet tower follows from original consistency
@@ -11,6 +13,8 @@ root these agree. The forcing is computed from the
 strict lower-order prefix. This justifies the order-by-order algebraic method,
 without asserting that any selected finite packets suffice for consistency.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

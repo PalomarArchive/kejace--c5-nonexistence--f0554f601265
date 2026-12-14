@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.QuadricCert.Defs
-import IntegrableSystems.BHCC.QuadricCert.PolyReflect
-import IntegrableSystems.BHCC.PolynomialJetTower
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Defs
+public import IntegrableSystems.BHCC.QuadricCert.PolyReflect
+public import IntegrableSystems.BHCC.PolynomialJetTower
 
 /-!
 # Exact second-, third-, and fourth-jet extraction engine for normalized O1 quadrics
@@ -17,6 +19,8 @@ pure-kernel symbolic evaluators:
   (exact fourth-jet discrepancy at the all-zero Segre point `r = 0`), with `fourthJetZeroSq2`
   extracting `2 e_a^2 e_b e_c`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert
 

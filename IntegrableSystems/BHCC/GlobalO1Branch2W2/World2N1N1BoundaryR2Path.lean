@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Hess
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Hess
 
 /-!
 # World II, stratum `(1,1)`: second-order paths (lane N11H, step 2)
@@ -12,6 +14,8 @@ Step (2) of the plan for `HypN11PiFacetDegAt` (`World2N1N1BoundaryR1Main`), §15
 * `coeff_path2R2_eq_eval_homogPartBT`: the order-`k` coefficient along a line is the degree-`k`
   part of the shifted polynomial at `σ`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

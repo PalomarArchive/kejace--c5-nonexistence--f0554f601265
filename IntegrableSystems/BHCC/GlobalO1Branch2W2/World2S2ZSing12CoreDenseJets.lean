@@ -1,9 +1,14 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLayer
-import Mathlib.Algebra.Polynomial.Homogenize
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLayer
+public import Mathlib.Algebra.Polynomial.Homogenize
 
 /-! Dense-open graph evaluations give generic normal jets and fourth-power divisibility.
 
 The open set is the nonvanishing locus of an explicit nonzero polynomial. -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core
 

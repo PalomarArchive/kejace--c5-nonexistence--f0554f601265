@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBridge
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFin10
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcLam1Ge3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcLam1R2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBridge
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFin10
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcLam1Ge3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcLam1R2
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: the two statements of polynomial algebra in characteristic zero
@@ -26,6 +28,8 @@ Proof (draft 2 of the round, with the middle face `3` only).
 3. `r = 2`: `lowEta_eq_of_lam1_r2` (the exact pole-path identity for the faces `0`, `4` and partial
    fractions) and `eq_zero_of_lowEta_eq` exclude them.
 -/
+
+@[expose] public section
 
 noncomputable section
 

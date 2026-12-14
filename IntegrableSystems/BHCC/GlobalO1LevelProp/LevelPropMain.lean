@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.ExactTopPropExclude
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.ExactTopPropExclude
 
 /-!
 # O1 Branch II Subcase II.1 — Proportional & One-Sided Vanishing Strata Exclusion (`LevelPropMain.lean`)
@@ -19,6 +21,8 @@ And exports the combined reduction theorems directly from `allDegCandidate_level
 reducing EVERY `AllDegCandidate P` / `IsBHCCPoly P` on the 4D Level Ideal (`layerPoly P = 0`)
 unconditionally to Stratum 5c (`topA ≡ 0 ∧ topB ≡ 0`, i.e., `P ∈ I_{1,2}`)!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

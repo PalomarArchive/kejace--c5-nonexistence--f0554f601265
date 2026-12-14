@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.BalancedExclusion
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.BalancedExclusion
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2AllDeg
 
 /-!
 # World II Subcase S2: blow-up at pole triples (lane L7f)
@@ -26,6 +28,8 @@ Here it is stated for a single pole triple:
 Third split of S2: `hypWorldIIS2_of_pole_split`, from `HypWorldIIS2PoleIndep` and
 `HypWorldIIS2PoleProp`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

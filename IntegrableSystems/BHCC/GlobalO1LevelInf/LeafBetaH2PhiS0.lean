@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.JetProportional
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaLemma9
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaCaseBEmpty
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.JetProportional
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaLemma9
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaCaseBEmpty
 
 /-!
 # Leaf `(β)`, Hypothesis `H₂` (`y₀` dead on `S₁`): unconditional reductions (`LeafBetaH2PhiS0`)
@@ -19,6 +21,8 @@ field `K` of arbitrary characteristic:
    identically on `Λ₂₃ = H₂₃ ∩ {y₀ = y₁ = f(b, u₂)}`:
    `clearTwoSlots pairCollapse23 (w3Sub 0) (w3Sub 1) α₂₃ β₂₃ R = 0` for `R ∈ {topASub P, topBSub P}`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

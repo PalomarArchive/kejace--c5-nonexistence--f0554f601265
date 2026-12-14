@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`, `ρ = -1`: the elimination certificate for the third derivatives
@@ -16,6 +18,8 @@ do not edit by hand.
 the 120 rows, over any commutative ring without zero divisors of characteristic zero; every step is a
 `linear_combination` with integer coefficients followed by cancelling a positive integer (`cancel_n`).
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

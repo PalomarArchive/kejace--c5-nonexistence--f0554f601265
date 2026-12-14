@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksGeo
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksGeo
 
 /-!
 # Concrete local chart and solved pair-01 lift
@@ -11,6 +13,8 @@ Source-only continuation. No Lean process has been run. The declarations in this
 are uncompiled proof drafts; the exact algebra and coordinate checks are separate.
 The final consumers use these bodies without geometric availability hypotheses.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000
@@ -91,23 +95,31 @@ theorem lowerVec4_zero_code (m : Fin 5) (v : Vertex 4) :
 theorem lowerA4_eq_aeval {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q)
     (m : Fin 5) :
     lowerA4 (polyFn Q) m = (aeval (R := K)) (lowerVec4 (0 : InitRing K) m) (pderiv top4V Q) := by
-  have ht (c : InitRing K) : lowerVec4 c m = update (lowerVec4 (0 : InitRing K) m) top4V c := by
-    funext v
-    by_cases hv : v = top4V
-    · subst v
-      simp [lowerVec4, weight_insertNth_false_top]
-    · have hw : weight (Fin.insertNth m false v) < 4 := by
-        have h : ∀ (m : Fin 5) (v : Vertex 4), v ≠ top4V →
-            weight (Fin.insertNth m false v) < 4 := by decide
-        exact h m v hv
-      simp [lowerVec4, hw, hv]
-  calc
-    lowerA4 (polyFn Q) m =
-        homog4 (polyFn Q) (update (lowerVec4 (0 : InitRing K) m) top4V 1) 1 -
-          homog4 (polyFn Q) (update (lowerVec4 (0 : InitRing K) m) top4V 0) 1 := by
-      rw [← ht 1, ← ht 0]
-      rfl
-    _ = (aeval (R := K)) (lowerVec4 (0 : InitRing K) m) (pderiv top4V Q) := homog4_slope_eq_eval₂ hMA _
+  refine MvPolynomial.funext fun b ↦ ?_
+  rw [eval_lowerA4 (multiAffine4_polyFn hMA)]
+  have hev : eval b ((aeval (R := K)) (lowerVec4 (0 : InitRing K) m) (pderiv top4V Q)) =
+      eval (lower4 b m) (pderiv top4V Q) := by
+    have hcomp : ∀ P : MvPolynomial (Vertex 4) K,
+        eval b ((aeval (R := K)) (lowerVec4 (0 : InitRing K) m) P) =
+          eval (fun v ↦ eval b (lowerVec4 (0 : InitRing K) m v)) P := by
+      intro P
+      induction P using MvPolynomial.induction_on with
+      | C a => simp
+      | add p q hp hq => simp only [map_add, hp, hq]
+      | mul_X p i ih => simp only [map_mul, aeval_X, eval_X, ih]
+    rw [hcomp]
+    refine congrArg (fun f ↦ eval f (pderiv top4V Q)) (funext fun v ↦ ?_)
+    simp only [lowerVec4, lower4, ext0]
+    split_ifs <;> simp
+  rw [hev]
+  unfold slope4 polyFn
+  have h1 := congrArg (eval (update (lower4 b m) top4V 1))
+    (eq_killVarBT_add_X_mul_pderiv (hMA top4V))
+  simp only [map_add, map_mul, eval_X, update_self, eval_killVarBT, update_idem,
+    one_mul] at h1
+  rw [h1, add_sub_cancel_left]
+  exact eval₂_eq_of_degreeOf_zero_bt (RingHom.id K) (degreeOf_pderiv_self_eq_zero_bt (hMA top4V))
+    (fun w hw ↦ by simp [hw])
 
 /-- The polynomial lower constant is the actual top-zero coefficient. -/
 theorem lowerB4_eq_aeval {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q)

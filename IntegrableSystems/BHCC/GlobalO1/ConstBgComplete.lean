@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1.GlobalMain
-import IntegrableSystems.BHCC.SignCornersAllDeg.Main
-import IntegrableSystems.BHCC.ConstBgAllDeg.OpenTorusMain
-import IntegrableSystems.BHCC.ZeroGradAllDeg.ZeroGradMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.GlobalMain
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Main
+public import IntegrableSystems.BHCC.ConstBgAllDeg.OpenTorusMain
+public import IntegrableSystems.BHCC.ZeroGradAllDeg.ZeroGradMain
 
 /-!
 # Complete All-Degree Regular Constant-Background Exclusion for O1 (`d ≤ 16`)
@@ -25,6 +27,8 @@ As an immediate corollary, we discharge the `RegConstRootExclusionHyp K` interfa
 `GlobalO1.global_o1_master_reduction`, obtaining the **unconditional** global O1 reduction
 `global_o1_unconditional_reduction` for every `IsBHCCPoly P` of arbitrary degree `d ≤ 16`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.BilinearPencil
-import IntegrableSystems.BHCC.PotentialRank
+module
+
+public import IntegrableSystems.BHCC.BilinearPencil
+public import IntegrableSystems.BHCC.PotentialRank
 
 /-!
 # Edge-section pencils from finite minor conditions
@@ -7,6 +9,8 @@ import IntegrableSystems.BHCC.PotentialRank
 The section criterion uses only fixed-size field tuples. Its pencil has bilinear generators,
 including a nonzero first generator suitable for a rational-potential denominator.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

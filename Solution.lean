@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1.O1Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1Main
 
 /-!
 # Comparator solution for Problem O1

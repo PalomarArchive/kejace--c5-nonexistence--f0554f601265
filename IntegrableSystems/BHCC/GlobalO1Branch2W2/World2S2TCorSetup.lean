@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TRank
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthGlobal
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TRank
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthGlobal
 
 /-!
 # World II, Subcase S2, case (T): set-up for Corollary 4.2 (lane S2U)
@@ -21,6 +23,8 @@ Corollary 4.2 of `docs/conjectures/o1-s2-top-s2t.md` that the tools `World2S2TFi
 * conversions between `poleZ`, `topProfile`, `layeredGradA`/`layeredGradB` and the layer
   polynomials `allDegA`, `allDegB`, `α`, `β`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

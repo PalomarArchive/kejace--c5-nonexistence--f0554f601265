@@ -1,7 +1,9 @@
-import IntegrableSystems.Classification.SymmetricOctic
-import IntegrableSystems.Classification.CubeTypeCertificates
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+module
+
+public import IntegrableSystems.Classification.SymmetricOctic
+public import IntegrableSystems.Classification.CubeTypeCertificates
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-!
 # Bridges toward Conjecture S8: star necessity and low-order roots
@@ -45,6 +47,8 @@ for `GenericAgree` as defined, over an algebraically closed field of characteris
 closed, characteristic `0`), and two-power normal forms generically agree. Generic agreement
 of the tangent branch, the S8 iff, and BHCC are not addressed here.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.CubeType.SymmetricOctic
 
@@ -212,15 +216,15 @@ private theorem sum_eq_hv : ∀ (k : ℕ) (β : ℕ → A) (n d : Fin k → A),
       simp [card_map]; ring
 
 /-- The coefficient vector extended by zero to `ℕ`. -/
-private def extend (a : Fin 9 → A) (k : ℕ) : A := if h : k < 9 then a ⟨k, h⟩ else 0
+def _p_Classification_SymmetricOcticBridges_extend (a : Fin 9 → A) (k : ℕ) : A := if h : k < 9 then a ⟨k, h⟩ else 0
 
 private theorem homogVal_eq_hv (a : Fin 9 → A) (n d : Fin 8 → A) :
-    homogVal a n d = hv 8 (extend a) n d := by
+    homogVal a n d = hv 8 (_p_Classification_SymmetricOcticBridges_extend a) n d := by
   rw [← sum_eq_hv, homogVal]
   refine sum_congr rfl fun S _ ↦ ?_
   have hS : S.card < 9 := Nat.lt_succ_of_le (by simpa using S.card_le_univ)
   congr 1
-  · simp only [extend, hS, ↓reduceDIte]; rfl
+  · simp only [_p_Classification_SymmetricOcticBridges_extend, hS, ↓reduceDIte]; rfl
   · rw [prod_ite, filter_mem_eq_inter, univ_inter]
     congr 1
     rw [compl_eq_univ_sdiff]
@@ -384,14 +388,14 @@ private theorem star_lowerB :
     lowerBVal α (starCoords t) = ![(starN α).eval t, (starN α).eval t, (starN α).eval t, 0] := by
   ext ℓ
   fin_cases ℓ <;>
-    simp [lowerBVal, homogVal_eq_hv, hv, extend, lowerVecVal, starCoords, starN, h0, h1, h2] <;>
+    simp [lowerBVal, homogVal_eq_hv, hv, _p_Classification_SymmetricOcticBridges_extend, lowerVecVal, starCoords, starN, h0, h1, h2] <;>
     ring
 
 private theorem star_lowerA :
     lowerAVal α (starCoords t) = ![(starD α).eval t, (starD α).eval t, (starD α).eval t, 1] := by
   ext ℓ
   fin_cases ℓ <;>
-    simp [lowerAVal, lowerBVal, homogVal_eq_hv, hv, extend, lowerVecVal, starCoords, starD,
+    simp [lowerAVal, lowerBVal, homogVal_eq_hv, hv, _p_Classification_SymmetricOcticBridges_extend, lowerVecVal, starCoords, starD,
       h0, h1, h2] <;>
     ring
 
@@ -403,7 +407,7 @@ theorem crossPoly_star :
   rw [eval_crossPoly_equation]
   simp only [crossVal, upperBVal, upperAVal, upperNVal, upperDVal, star_lowerB α h0 h1 h2,
     star_lowerA α h0 h1 h2, homogVal_eq_hv]
-  simp [hv, extend, starCoords, h0, h1, h2]
+  simp [hv, _p_Classification_SymmetricOcticBridges_extend, starCoords, h0, h1, h2]
   simp only [starH, starL, starM, starE, Polynomial.eval_sub, Polynomial.eval_add,
     Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X,
     Fin.sum_univ_eight, sum_range_succ, sum_range_zero, Polynomial.eval_ofNat]
@@ -593,31 +597,31 @@ def puncturedCoords : Fin 11 → K := ![1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 private theorem elem_crossVal_two :
     crossVal (elem 2 : Fin 9 → K) puncturedCoords 0 1 = -1000188 := by
   simp [crossVal, upperBVal, upperAVal, upperNVal, upperDVal, lowerAVal, lowerBVal,
-    homogVal_eq_hv, hv, extend, elem, lowerVecVal, puncturedCoords]
+    homogVal_eq_hv, hv, _p_Classification_SymmetricOcticBridges_extend, elem, lowerVecVal, puncturedCoords]
   norm_num
 
 private theorem elem_crossVal_three :
     crossVal (elem 3 : Fin 9 → K) puncturedCoords 0 1 = -218662500 := by
   simp [crossVal, upperBVal, upperAVal, upperNVal, upperDVal, lowerAVal, lowerBVal,
-    homogVal_eq_hv, hv, extend, elem, lowerVecVal, puncturedCoords]
+    homogVal_eq_hv, hv, _p_Classification_SymmetricOcticBridges_extend, elem, lowerVecVal, puncturedCoords]
   norm_num
 
 private theorem elem_crossVal_four :
     crossVal (elem 4 : Fin 9 → K) puncturedCoords 0 1 = -434109375 := by
   simp [crossVal, upperBVal, upperAVal, upperNVal, upperDVal, lowerAVal, lowerBVal,
-    homogVal_eq_hv, hv, extend, elem, lowerVecVal, puncturedCoords]
+    homogVal_eq_hv, hv, _p_Classification_SymmetricOcticBridges_extend, elem, lowerVecVal, puncturedCoords]
   norm_num
 
 private theorem elem_crossVal_five :
     crossVal (elem 5 : Fin 9 → K) puncturedCoords 0 1 = -9501786 := by
   simp [crossVal, upperBVal, upperAVal, upperNVal, upperDVal, lowerAVal, lowerBVal,
-    homogVal_eq_hv, hv, extend, elem, lowerVecVal, puncturedCoords]
+    homogVal_eq_hv, hv, _p_Classification_SymmetricOcticBridges_extend, elem, lowerVecVal, puncturedCoords]
   norm_num
 
 private theorem elem_crossVal_six :
     crossVal (elem 6 : Fin 9 → K) puncturedCoords 0 1 = -1029 := by
   simp [crossVal, upperBVal, upperAVal, upperNVal, upperDVal, lowerAVal, lowerBVal,
-    homogVal_eq_hv, hv, extend, elem, lowerVecVal, puncturedCoords]
+    homogVal_eq_hv, hv, _p_Classification_SymmetricOcticBridges_extend, elem, lowerVecVal, puncturedCoords]
   norm_num
 
 /-- **Elementary cross values at the punctured datum**: `c₀₁(e_m, v₀)` for `m = 2, …, 6`
@@ -686,16 +690,16 @@ def GaugeRel (a b c d : A) (α α' : Fin 9 → A) : Prop :=
 
 /-- Translation `transl(r, α)_k = ∑_j C(8-k, j) r^j α_{k+j}`. -/
 def transl (r : A) (α : Fin 9 → A) : Fin 9 → A :=
-  fun k ↦ ∑ j ∈ range (8 - (k : ℕ) + 1), ((8 - (k : ℕ)).choose j : A) * (r ^ j * extend α (k + j))
+  fun k ↦ ∑ j ∈ range (8 - (k : ℕ) + 1), ((8 - (k : ℕ)).choose j : A) * (r ^ j * _p_Classification_SymmetricOcticBridges_extend α (k + j))
 
 /-- Shear `shear(c, α)_k = ∑_i C(k, i) c^(k-i) α_i`. -/
 def shear (c : A) (α : Fin 9 → A) : Fin 9 → A :=
-  fun k ↦ ∑ i ∈ range ((k : ℕ) + 1), ((k : ℕ).choose i : A) * (c ^ ((k : ℕ) - i) * extend α i)
+  fun k ↦ ∑ i ∈ range ((k : ℕ) + 1), ((k : ℕ).choose i : A) * (c ^ ((k : ℕ) - i) * _p_Classification_SymmetricOcticBridges_extend α i)
 
 private theorem extend_card (α : Fin 9 → A) (S : Finset (Fin 8)) :
-    extend α S.card = α (cardIdx S) := by
+    _p_Classification_SymmetricOcticBridges_extend α S.card = α (cardIdx S) := by
   have hS : S.card < 9 := Nat.lt_succ_of_le (by simpa using S.card_le_univ)
-  simp only [extend, hS, ↓reduceDIte]; rfl
+  simp only [_p_Classification_SymmetricOcticBridges_extend, hS, ↓reduceDIte]; rfl
 
 /-- **Translation of the numerators**: `homogVal α (n + r e, e) = homogVal (transl r α) (n, e)`. -/
 theorem homogVal_transl (r : A) (α : Fin 9 → A) (n e : Fin 8 → A) :
@@ -733,8 +737,8 @@ theorem homogVal_transl (r : A) (α : Fin 9 → A) (n e : Fin 8 → A) :
   rw [← sum_mul]
   congr 1
   rw [sum_nbij' (fun S ↦ S \ T) (fun U ↦ T ∪ U) (t := Tᶜ.powerset)
-      (g := fun U ↦ extend α (T.card + U.card) * r ^ U.card)]
-  · rw [sum_powerset_apply_card (fun m ↦ extend α (T.card + m) * r ^ m), card_compl,
+      (g := fun U ↦ _p_Classification_SymmetricOcticBridges_extend α (T.card + U.card) * r ^ U.card)]
+  · rw [sum_powerset_apply_card (fun m ↦ _p_Classification_SymmetricOcticBridges_extend α (T.card + m) * r ^ m), card_compl,
       Fintype.card_fin, transl]
     simp only [cardIdx, nsmul_eq_mul]
     refine sum_congr rfl fun j _ ↦ ?_
@@ -781,7 +785,7 @@ private theorem rev_shear (c : A) (α : Fin 9 → A) :
     (fun k ↦ shear c α k.rev) = transl c (fun k ↦ α k.rev) := by
   ext k
   fin_cases k <;>
-    simp [shear, transl, extend, sum_range_succ, Fin.rev] <;> norm_num [Nat.choose] <;> ring
+    simp [shear, transl, _p_Classification_SymmetricOcticBridges_extend, sum_range_succ, Fin.rev] <;> norm_num [Nat.choose] <;> ring
 
 /-- **Translation is a gauge**: `GaugeRel 1 r 0 1 α (transl r α)`. -/
 theorem gaugeRel_transl (r : A) (α : Fin 9 → A) : GaugeRel 1 r 0 1 α (transl r α) := by
@@ -802,14 +806,14 @@ noncomputable def diagPoly (α : Fin 9 → A) : Polynomial A :=
 
 /-- `transl(r, α)₀ = q_α(r)`. -/
 theorem transl_zero (r : A) (α : Fin 9 → A) : transl r α 0 = (diagPoly α).eval r := by
-  simp [transl, diagPoly, Fin.sum_univ_succ, sum_range_succ, extend]
+  simp [transl, diagPoly, Fin.sum_univ_succ, sum_range_succ, _p_Classification_SymmetricOcticBridges_extend]
   ring
 
 /-- The three lowest shear values. -/
 theorem shear_low (c : A) (α : Fin 9 → A) :
     shear c α 0 = α 0 ∧ shear c α 1 = α 1 + c * α 0 ∧
       shear c α 2 = α 2 + 2 * c * α 1 + c ^ 2 * α 0 := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp [shear, sum_range_succ, extend] <;> ring
+  refine ⟨?_, ?_, ?_⟩ <;> simp [shear, sum_range_succ, _p_Classification_SymmetricOcticBridges_extend] <;> ring
 
 end Gauge
 
@@ -1098,7 +1102,7 @@ theorem catalecticant_transl (r : K) (α : Fin 9 → K) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_succ, translMat, catalecticant, transl, sum_range_succ,
-      extend] <;> norm_num [Nat.choose] <;> ring
+      _p_Classification_SymmetricOcticBridges_extend] <;> norm_num [Nat.choose] <;> ring
 
 /-- **Catalecticant of a shear**: `Cat(shear(c, α)) = L₃(c) Cat(α) L₇(c)ᵀ`. -/
 theorem catalecticant_shear (c : K) (α : Fin 9 → K) :
@@ -1106,17 +1110,17 @@ theorem catalecticant_shear (c : K) (α : Fin 9 → K) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_succ, shearMat, catalecticant, shear, sum_range_succ,
-      extend] <;> norm_num [Nat.choose] <;> ring
+      _p_Classification_SymmetricOcticBridges_extend] <;> norm_num [Nat.choose] <;> ring
 
 /-- `transl(-r, ·)` inverts `transl(r, ·)`. -/
 theorem transl_neg_transl (r : K) (α : Fin 9 → K) : transl (-r) (transl r α) = α := by
   ext k
-  fin_cases k <;> simp [transl, sum_range_succ, extend] <;> norm_num [Nat.choose] <;> ring
+  fin_cases k <;> simp [transl, sum_range_succ, _p_Classification_SymmetricOcticBridges_extend] <;> norm_num [Nat.choose] <;> ring
 
 /-- `shear(-c, ·)` inverts `shear(c, ·)`. -/
 theorem shear_neg_shear (c : K) (α : Fin 9 → K) : shear (-c) (shear c α) = α := by
   ext k
-  fin_cases k <;> simp [shear, sum_range_succ, extend] <;> norm_num [Nat.choose] <;> ring
+  fin_cases k <;> simp [shear, sum_range_succ, _p_Classification_SymmetricOcticBridges_extend] <;> norm_num [Nat.choose] <;> ring
 
 private theorem rank_catalecticant_transl_le (r : K) (α : Fin 9 → K) :
     (catalecticant (transl r α)).rank ≤ (catalecticant α).rank := by
@@ -1431,28 +1435,28 @@ def tangentCoeff (κ u u' w w' : A) : Fin 9 → A :=
 theorem transl_twoPowerVec (r a b u u' w w' : A) :
     transl r (twoPowerVec a b u u' w w') = twoPowerVec a b u (u' + r * u) w (w' + r * w) := by
   ext k
-  fin_cases k <;> simp [transl, twoPowerVec, sum_range_succ, extend] <;> norm_num [Nat.choose] <;>
+  fin_cases k <;> simp [transl, twoPowerVec, sum_range_succ, _p_Classification_SymmetricOcticBridges_extend] <;> norm_num [Nat.choose] <;>
     ring
 
 /-- **Shear of a two-power vector**: `(u, u') ↦ (u + c u', u')`, `(w, w') ↦ (w + c w', w')`. -/
 theorem shear_twoPowerVec (c a b u u' w w' : A) :
     shear c (twoPowerVec a b u u' w w') = twoPowerVec a b (u + c * u') u' (w + c * w') w' := by
   ext k
-  fin_cases k <;> simp [shear, twoPowerVec, sum_range_succ, extend] <;> norm_num [Nat.choose] <;>
+  fin_cases k <;> simp [shear, twoPowerVec, sum_range_succ, _p_Classification_SymmetricOcticBridges_extend] <;> norm_num [Nat.choose] <;>
     ring
 
 /-- **Translation of a tangent vector**: `(u, u') ↦ (u, u' + r u)`, `(w, w') ↦ (w, w' + r w)`. -/
 theorem transl_tangentCoeff (r κ u u' w w' : A) :
     transl r (tangentCoeff κ u u' w w') = tangentCoeff κ u (u' + r * u) w (w' + r * w) := by
   ext k
-  fin_cases k <;> simp [transl, tangentCoeff, sum_range_succ, extend] <;> norm_num [Nat.choose] <;>
+  fin_cases k <;> simp [transl, tangentCoeff, sum_range_succ, _p_Classification_SymmetricOcticBridges_extend] <;> norm_num [Nat.choose] <;>
     ring
 
 /-- **Shear of a tangent vector**: `(u, u') ↦ (u + c u', u')`, `(w, w') ↦ (w + c w', w')`. -/
 theorem shear_tangentCoeff (c κ u u' w w' : A) :
     shear c (tangentCoeff κ u u' w w') = tangentCoeff κ (u + c * u') u' (w + c * w') w' := by
   ext k
-  fin_cases k <;> simp [shear, tangentCoeff, sum_range_succ, extend] <;> norm_num [Nat.choose] <;>
+  fin_cases k <;> simp [shear, tangentCoeff, sum_range_succ, _p_Classification_SymmetricOcticBridges_extend] <;> norm_num [Nat.choose] <;>
     ring
 
 /-- Scalars on a two-power vector. -/

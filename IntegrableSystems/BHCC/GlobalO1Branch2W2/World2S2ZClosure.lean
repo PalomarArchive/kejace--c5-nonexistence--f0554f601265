@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZStrong
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZStrong
+public import Mathlib.LinearAlgebra.Span.Basic
 
 /-!
 # World II, Subcase S2: Iterated kernel-image closure and codimension-1 multiaffinity kill
@@ -24,6 +26,8 @@ slope-order-1 hypothesis):
   `v u ≠ 0` for every `u ≠ top4V`), then multiaffinity of `Q` forces `topAt c' Q = 0` (`False` for
   an `AllDegCandidate`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

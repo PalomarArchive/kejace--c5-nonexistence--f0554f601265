@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly02Sing
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLLeaf
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly02Sing
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLLeaf
 
 /-!
 # O1 Sing cell `{0,2}`: the residual types `F2`, `F4`, `F5`, `F6`, `F7` from `F1`
@@ -16,6 +18,8 @@ the gradient lies on `F1` there. So each of these five residual statements follo
 `O1Sing02F1`, and the Sing cell `{0,2}` follows from `O1Sing02F1` and `O1Sing02F3`
 (`o1SingCell02_of_F1_F3`). `F1` and `F3` stay open.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part1
 
 /-!
 # World II Subcase S2 (`G ≡ 0`, `Q ∈ J_c`) with `topB(Q) = 0`: Part 1b (Theorem 3 Shared Sweep Engine & Step 3.1)
@@ -18,6 +20,8 @@ Pure-kernel formalization of the shared Step 3.1(3)/3.2B(3) sweep engine and Ste
 Steps 3.2A, 3.2B, and top-level Theorem 3 (`not_dvd_y1_and_not_dvd_y2_Bhat`) follow in
 `World2S2JcTopB0Part1c.lean`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseIIb1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseIIb1
 
 /-!
 # Theorem N01 — Case (ii-b) Part 2: Case (ii-b-2) (`F3_{s₀} ≠ 0`) and Unconditional `not_van01`
@@ -19,6 +21,8 @@ This module finishes Theorem N01 unconditionally:
 3. Assembles **`theorem not_van01`** unconditionally combining `Step0` + `CaseI` + `CaseIIa` +
    `CaseIIb1` + `CaseIIb2`!
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 6400000
 noncomputable section

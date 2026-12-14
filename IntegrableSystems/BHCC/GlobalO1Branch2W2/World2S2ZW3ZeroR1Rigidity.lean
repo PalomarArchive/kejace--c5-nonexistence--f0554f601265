@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlg
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Cert
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlg
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Cert
 
 /-!
 # Rational rigidity from face cross identities
@@ -11,6 +13,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Cert
 All rational identities are expressed as polynomial cross identities with a nonzero denominator.
 No evaluation or cancellation at a common zero of the upper pair is used.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.W3Zero

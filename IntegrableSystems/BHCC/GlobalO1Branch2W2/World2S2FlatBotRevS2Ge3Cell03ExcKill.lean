@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Cubic
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Cubic
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Main
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: semi-invariants that do not involve one of the slots `w23`, `l1`, `l2`
@@ -22,6 +24,8 @@ zero, and Euler's identity gives `P = c` or `P = c λ₁` (`const_or_lam1_of_kil
 The block after `GENERATED` is written by `scripts/cas/o1-cell03-exc-lean/gen_kill.py`, which also
 checks every step exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

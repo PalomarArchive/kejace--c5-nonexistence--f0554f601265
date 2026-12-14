@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCascade
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCascade
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # The regularity cascade: invariant multiaffine forms (`World2S2ZSing03RegAlpha`)
@@ -20,6 +22,8 @@ general position, has degree at most one (characteristic zero).
 * `eq_zero_of_frame2`, `eq_zero_of_frame3`: the form is zero if its degree is at least two.
 * `prime_linForm`: a nonzero linear form is prime; `linForm_dvd_iff_vanish`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

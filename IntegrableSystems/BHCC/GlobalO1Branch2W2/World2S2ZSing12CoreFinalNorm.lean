@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinalGeo
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreCharacters
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreOrder
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinalGeo
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreCharacters
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreOrder
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
 
 /-!
 # Sing `{1,2}` Core: `g₁ ≠ 0` Scaling Normalization, Tangent Linearization, and Order Bounds
@@ -28,6 +30,8 @@ core character collapse (`World2S2ZSing12CoreCharacters`) and order bounds
    - `sing12_core_const_phi_order_ge_five`: if additionally `phi.p = Polynomial.C c₀ * phi.q`,
      then `C c₀ * centerA Q x + centerB Q x ∈ idealOfVars (Fin 15) K ^ 5`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

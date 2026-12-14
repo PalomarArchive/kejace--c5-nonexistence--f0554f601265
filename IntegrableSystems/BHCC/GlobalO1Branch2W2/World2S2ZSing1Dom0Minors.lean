@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1PolarKill
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCascade
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1PolarKill
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCascade
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # `O1SingCell1` (`Dom = ∅`): `s₀`-Aliveness, All 19 Rank-6 Minors, Dominance & Iterative Closures (`World2S2ZSing1Dom0Minors`)
@@ -35,6 +37,8 @@ Establishes the complete linear-algebraic and polynomial-dominance infrastructur
    - `notMem_vars_of_dead_slot_coprime`, `notMem_vars_of_multiaffine_mul_mem_vars`, `mem_vars_of_vanish_of_del_dom`.
    - Exact iterative closures for arbitrary `(p, q)` (`p = 0` covering `core` & `w02`; `p ≠ 0` covering `w01` & `cancel`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlot
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlot
 
 /-!
 # World II: the slot principle for weight-2 perturbations (lane L7i)
@@ -28,6 +30,8 @@ For a World II polynomial (`Δ = 0`, `W₀(REV P) = 0`, all cross polynomials ze
 * `hypWorldIIS2_of_slot_split`: `HypWorldIIS2` follows from `HypWorldIIS2FifthSing`,
   `HypWorldIIS2SlotOne`, `HypWorldIIS2SlotTwo`. All three are open.
 -/
+
+@[expose] public section
 
 noncomputable section
 

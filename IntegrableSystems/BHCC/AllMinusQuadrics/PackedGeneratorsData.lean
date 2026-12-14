@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.Data
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Data
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

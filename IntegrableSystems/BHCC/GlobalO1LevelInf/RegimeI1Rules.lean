@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.C0Engines
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Crux
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.C0Engines
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Crux
 
 /-!
 # Regime `I₁`: the `α`-rule (`RegimeI1Rules`, O1 lane L8u)
@@ -27,6 +29,8 @@ Setting: an `AllDegCandidate P` in Regime `I₁`, placement `diagCollapse5` (low
 `false_of_alphaData` is this template. Five instances kill `w₀₁` (upper `4`), `w₀₂`, `w₀₃`
 (upper `1`), `w₁₃`, `y₂` (upper `2`); `hypRegimeI1AlphaRule` assembles them.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

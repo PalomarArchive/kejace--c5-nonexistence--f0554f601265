@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatOrder2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatOrder2
 
 /-!
 # World II, Subcase S2, case (A), proportional stratum: blow-up along `x₀ + ε²` (lane S2Y)
@@ -25,6 +27,8 @@ explicit integer witnesses show that it has full rank whenever `(D₁, D₂) ≠
 * `hypWorldIIS2FifthFlatProp_of_top_of_bot`: `HypWorldIIS2FifthTop K →
   HypWorldIIS2FifthFlatPropBot K → HypWorldIIS2FifthFlatProp K`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

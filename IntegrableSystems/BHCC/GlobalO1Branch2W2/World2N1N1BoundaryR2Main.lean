@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair03
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair32
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair02
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair31
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair03
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair32
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair02
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair31
 
 /-!
 # World II, stratum `(1,1)`: the second-order residuals discharged (lane N11H)
@@ -14,6 +16,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Pair31
 * **`hypWorldIIN11_of_pureLag12`**: `HypWorldIIN11 K` follows from `HypN11UpperPureLagAt K 1 2`
   alone.
 -/
+
+@[expose] public section
 
 noncomputable section
 

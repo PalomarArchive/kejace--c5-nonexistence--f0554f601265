@@ -1,8 +1,13 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreHyperplane
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLowDegree
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreQuadratic
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreHyperplane
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLowDegree
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreQuadratic
 
 /-! Order bounds from the two zero pullbacks and the actual graph tangent restrictions. -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core
 open MvPolynomial

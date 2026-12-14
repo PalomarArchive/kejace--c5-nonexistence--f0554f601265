@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegHomogLimit
-import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
-import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
-import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
-import IntegrableSystems.BHCC.LayeredBackground
-import IntegrableSystems.BHCC.PolynomialSeriesCompletion
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegHomogLimit
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
+public import IntegrableSystems.BHCC.LayeredBackground
+public import IntegrableSystems.BHCC.PolynomialSeriesCompletion
 
 /-!
 # Core definitions for the unique projective diagonal corner `r = (1, 1, 1, 1)` pair tower
@@ -20,6 +22,8 @@ Defines:
 4. `pairDefectPlus`, `antiPoly`, `symDefectPlus`, `antiDefectPlus`, and the exact antipodal
    splitting theorem `pairDefectPlus_eq_zero_iff_sym_anti`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner
 

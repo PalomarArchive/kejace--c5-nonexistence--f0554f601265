@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ZeroGradAllDeg.ProperZeroEngine
+module
+
+public import IntegrableSystems.BHCC.ZeroGradAllDeg.ProperZeroEngine
 
 /-!
 # Proper-Zero Strata Exclusion: Orbits with `|Z| ∈ {1, 2}` (`ProperZeroOrbits12.lean`)
@@ -11,6 +13,8 @@ Each orbit proves the inductive step (`n ≥ 2`):
 under `IH(n) : ∀ m, 1 ≤ m → m < n → ∀ v, ¬inSZ Z v → (phiPart P m).degreeOf v = 0`,
 we obtain `∀ v, ¬inSZ Z v → (phiPart P n).degreeOf v = 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ZeroGradAllDeg
 

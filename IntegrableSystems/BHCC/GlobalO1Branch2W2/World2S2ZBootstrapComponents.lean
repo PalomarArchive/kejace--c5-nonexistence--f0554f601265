@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapCore
-import Mathlib.Data.ENat.SuccOrder
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapCore
+public import Mathlib.Data.ENat.SuccOrder
 
 /-!
 # Algebraic component comparison for the N12 bootstrap
@@ -13,6 +15,9 @@ pair. Any propagated prime contained in it and still containing the pair is equa
 it. The actual image primes, their containments, and their heights must be constructed
 separately; this module makes none of those geometric existence assertions.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Bootstrap
 open MvPolynomial

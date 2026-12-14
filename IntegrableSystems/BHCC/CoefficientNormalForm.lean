@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.AdmissibleGeneric
-import IntegrableSystems.BHCC.FiniteCoefficients
-import IntegrableSystems.BHCC.Consistent5Cross
+module
+
+public import IntegrableSystems.BHCC.AdmissibleGeneric
+public import IntegrableSystems.BHCC.FiniteCoefficients
+public import IntegrableSystems.BHCC.Consistent5Cross
 
 /-!
 # Autonomous scalar BHCC in finite coefficient coordinates
@@ -8,6 +10,8 @@ import IntegrableSystems.BHCC.Consistent5Cross
 An exact normal form for the original predicate. The general E1 clause is retained explicitly;
 this file is not yet a complete finite field-language encoding or a decision procedure.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

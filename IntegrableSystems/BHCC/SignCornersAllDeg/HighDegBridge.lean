@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.LinearFaces
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusHighDeg
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.LinearFaces
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusHighDeg
 
 /-!
 # High-Degree (`d ≥ 5`) Sign-Corner Injectivity Bridge
@@ -11,6 +13,8 @@ that `defectSign s F = 0` implies `F = 0` for every homogeneous squarefree polyn
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg
 

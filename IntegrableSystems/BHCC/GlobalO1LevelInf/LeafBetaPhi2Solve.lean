@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2Upper
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2Upper
 
 /-!
 # The solve on `S₁^{(1)}` in Stratum 5c with `y₀` alive on `S₁` (O1 lane BETA)
@@ -27,6 +29,8 @@ The hypothesis "`y₁` alive on `H₁₃`" is derivable in the closure model
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

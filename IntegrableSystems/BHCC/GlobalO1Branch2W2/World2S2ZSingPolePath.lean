@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2RevDuality
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2RevDuality
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
 
 /-!
 # World II, Subcase S2, `Sing`: Universal `poleW0` Self-Duality & `polePath` Engine (`World2S2ZSingPolePath`)
@@ -36,6 +38,8 @@ Provides the completely unconditional (zero-genericity, zero-`hvanQ`/`hvanR`, ze
    - `partial_frac_sum_eq_zero_of_pole`: 1-variable partial-fraction pole-separation lemma extracting
      the residue sum over every equivalence class `{m | c m = c m₀}`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

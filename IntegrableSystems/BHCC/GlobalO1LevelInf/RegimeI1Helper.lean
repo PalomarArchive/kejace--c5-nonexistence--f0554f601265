@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDischarge
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Order2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDischarge
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Order2
 
 /-!
 # Foundations for Regime `I₁` Closure (`RegimeI1Helper`)
@@ -19,6 +21,8 @@ arbitrary degree `d ≤ 16`) the core algebraic machinery for **Regime `I₁`** 
    `W₁(Q₅) = x₁ + ε · u`: for EVERY `i, j : Fin 5`, whenever `A1_k ≠ 0` for all `k : Fin 5`,
    `A(upper_i^0) * B(upper_j^0) = B(upper_i^0) * A(upper_j^0)` where `Z_k = -B1_k / A1_k`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

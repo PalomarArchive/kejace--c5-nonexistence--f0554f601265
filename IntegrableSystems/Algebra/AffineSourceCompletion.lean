@@ -1,8 +1,10 @@
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Tactic
+module
+
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Tactic
 
 /-!
 # Formal completion for an affine source stencil
@@ -12,6 +14,8 @@ The two-stage incidence maps are explicit. Rational agreement over the fraction 
 formal agreement on precisely the original pivot chart, and completion preserves solutions
 modulo any ideal, hence every already valid coefficient. No cube dimension is fixed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,14 @@
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Bank
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Bank
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0
 
 open IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3
 
-private def sub0 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
+def _p_Chart0_Init7_sub0 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
   (560, (0, 1, 3, 12)),
   (561, (0, 2, 3, 19)),
   (562, (1, 4, 6, 9)),
@@ -25,9 +29,9 @@ private def sub0 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 16000000 in
-private theorem sub0_ok : checkInitChunk bank sub0 = true := by decide +kernel
+private theorem sub0_ok : checkInitChunk bank _p_Chart0_Init7_sub0 = true := by decide +kernel
 
-private def sub1 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
+def _p_Chart0_Init7_sub1 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
   (576, (1, 0, 1, 2)),
   (577, (1, 0, 1, 3)),
   (578, (2, 0, 1, 8)),
@@ -48,9 +52,9 @@ private def sub1 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 16000000 in
-private theorem sub1_ok : checkInitChunk bank sub1 = true := by decide +kernel
+private theorem sub1_ok : checkInitChunk bank _p_Chart0_Init7_sub1 = true := by decide +kernel
 
-private def sub2 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
+def _p_Chart0_Init7_sub2 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
   (592, (1, 0, 8, 10)),
   (593, (3, 0, 4, 19)),
   (594, (2, 3, 5, 6)),
@@ -67,9 +71,9 @@ private def sub2 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := [
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 16000000 in
-private theorem sub2_ok : checkInitChunk bank sub2 = true := by decide +kernel
+private theorem sub2_ok : checkInitChunk bank _p_Chart0_Init7_sub2 = true := by decide +kernel
 
-def initChunk7 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := sub0 ++ sub1 ++ sub2
+def initChunk7 : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26) := _p_Chart0_Init7_sub0 ++ _p_Chart0_Init7_sub1 ++ _p_Chart0_Init7_sub2
 
 theorem init7_ok : checkInitChunk bank initChunk7 = true := by
   unfold initChunk7 checkInitChunk

@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PairAlgebra
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2Cascade
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorTransfer
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Hess
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PairAlgebra
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2Cascade
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorTransfer
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Hess
 
 /-!
 # The face-zero route to the `r ≥ 2` DPV ratio lemma
@@ -52,6 +54,8 @@ for the directions `{1, 2, 3}` plus `FaceZeroRigid`, both at generic `x`, give `
 and exclude DPV at `r ≥ 2`. This complements `false_of_pairDom` (which needs face `0` dominant)
 and `false_of_dpvR2FiveFaceRankJoint`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

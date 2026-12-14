@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepNormalForm
-import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepJetEngine
-import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepCerts
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepNormalForm
+public import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepJetEngine
+public import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepCerts
 
 /-!
 # Complete `TWO` theorem (`QuadricTwoStepHyp`)
@@ -16,6 +18,8 @@ zero, combining:
 3. The six pure-kernel `decide +kernel` realization certificates (`TwoStepCerts.lean`),
    excluding `k ≠ 0` uniformly across all six masks.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.TwoStep
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.ParityQuadLinear
-import IntegrableSystems.BHCC.AffineExclusion
-import IntegrableSystems.Classification.LinearAugmentedConsistency
+module
+
+public import IntegrableSystems.BHCC.ParityQuadLinear
+public import IntegrableSystems.BHCC.AffineExclusion
+public import IntegrableSystems.Classification.LinearAugmentedConsistency
 
 /-!
 # Five-cube obstruction for the full symmetric quadratic family
@@ -10,6 +12,8 @@ vertices. A two-parameter packet gives a nonzero original cleared cross whenever
 `a ≠ 0`. The affine survivors are classified and fail repaired BHCC. This is a
 classification of the stated family, not an exhaustion theorem for a symmetry class.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

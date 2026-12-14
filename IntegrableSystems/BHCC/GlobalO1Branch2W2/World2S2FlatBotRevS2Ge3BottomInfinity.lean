@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PairAlgebra
-import IntegrableSystems.BHCC.Consistent5Cross
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PairAlgebra
+public import IntegrableSystems.BHCC.Consistent5Cross
 
 /-!
 # The bottom at infinity (LO-R3-3) and Theorem C∞ (LO-R3-4)
@@ -64,6 +66,8 @@ The open inputs are `InfFaceDominant` and `InfCommonField`. The round certifies 
 global `InfCommonField` (the Lie criterion itself and its APPLICATION to actual DPV jets) is not
 formalized. The value of `r = globalMinOrderBT` plays no role in the implication proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -262,7 +266,7 @@ private theorem evT_one_slot (a : InitialData 4 K) (v : Vertex 4) :
   · subst hv; simp [eBot, Polynomial.coeff_one]
   · simp [eBot, hv]
 
-private theorem evT_homog4_lowerVec4 (a : InitialData 4 K) {c : 𝓡}
+theorem evT_homog4_lowerVec4 (a : InitialData 4 K) {c : 𝓡}
     (hc : evT a c = Polynomial.C (eval a c)) (m : Fin 5) :
     (evT a (homog4 Q (lowerVec4 c m) 1)).natDegree ≤ 1 ∧
       (evT a (homog4 Q (lowerVec4 c m) 1)).coeff 1 =
@@ -346,7 +350,7 @@ private theorem evT_upperD4 (a : InitialData 4 K) {c : 𝓡}
   · exact evT_lowerA4 (Q := Q) a (missCoord (Fin.insertNth i true v))
   · rw [hc]; simp
 
-private theorem evT_upper (a : InitialData 4 K) {c c' : 𝓡}
+theorem evT_upper (a : InitialData 4 K) {c c' : 𝓡}
     (hc : evT a c = Polynomial.C (eval a c)) (hc' : evT a c' = Polynomial.C (eval a c'))
     (i : Fin 5) :
     (evT a (homog4 Q (upperN4 Q c i) (upperD4 Q c' i))).natDegree ≤ ∑ v, eUp i v ∧

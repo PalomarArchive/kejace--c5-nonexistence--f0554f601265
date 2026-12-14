@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.MobiusPolynomialPair
-import IntegrableSystems.BHCC.PotentialPencilLift
+module
+
+public import IntegrableSystems.BHCC.MobiusPolynomialPair
+public import IntegrableSystems.BHCC.PotentialPencilLift
 
 /-!
 # Transport of original potential lifts to the identity gauge
@@ -8,6 +10,8 @@ Transport composes the arbitrary rational potentials with the forward Möbius ma
 An actual retained solution certifies that the cleared witness remains generic on
 an irreducible equation's original hypersurface.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

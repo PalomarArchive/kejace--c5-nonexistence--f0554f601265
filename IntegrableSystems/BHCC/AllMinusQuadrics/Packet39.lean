@@ -1,10 +1,14 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Upper
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower0
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower1
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower2
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower3
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower4
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Output39
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Upper
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower0
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower1
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower2
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower3
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Lower4
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Output39
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

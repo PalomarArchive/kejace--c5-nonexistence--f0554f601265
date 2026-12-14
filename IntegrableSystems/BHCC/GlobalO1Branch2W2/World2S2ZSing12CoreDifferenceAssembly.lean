@@ -1,11 +1,16 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreCoordinates
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree4
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree5
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreCoordinates
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree4
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDifferenceDegree5
 
 /-! Actual MA_r(W) intersection with the symmetric tangent ideal, and eigen kills. -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core
 open MvPolynomial Matrix

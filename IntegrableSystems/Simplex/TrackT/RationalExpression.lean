@@ -1,6 +1,8 @@
-import IntegrableSystems.Simplex.TrackT.PolynomialDifferentialTetrahedron
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Algebra.Group.Commute.Units
+module
+
+public import IntegrableSystems.Simplex.TrackT.PolynomialDifferentialTetrahedron
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Algebra.Group.Commute.Units
 
 /-!
 # Rational expressions with guards that retain every inverse
@@ -10,6 +12,8 @@ all original inverse operations, including denominators removed by cancellation.
 uses the inverse of units in a commutative ring, so it applies to dual numbers without any
 field structure on them.
 -/
+
+@[expose] public section
 
 noncomputable section
 

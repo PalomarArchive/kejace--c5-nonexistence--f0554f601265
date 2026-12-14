@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingRes
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56Pt
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingRes
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56Pt
 
 /-!
 # O1 Sing cell `{0,3}`: the leaves `E5`, `E6` at `ρ = ±1` (`O1OpenAssembly03SingPins`)
@@ -22,6 +24,8 @@ The four residual statements `O1Sing03E5Plus`, `O1Sing03E5Minus`, `O1Sing03E6Plu
 hypotheses are the pins `O1Sing03E1PinAny`, `O1Sing03E3Plus`, `O1Sing03E3Minus`. The other twelve
 open cells stay as hypotheses.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

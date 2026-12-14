@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1Alg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1Alg
 
 /-!
 # World II, Subcase S2, `Sing`: Complete Unconditional Closure of `{0, 2, 3}` & `{0, 1, 3}` (`World2S2ZSparsePartialW3N1Close`)
@@ -38,6 +40,8 @@ on Open Input #2 (`SingData Q`) — with ZERO genericity, ZERO `layBPerturb`, an
    - Also exports `false_of_sing_w3SuppEq_023`, `exists_s2GZeroNorm_of_sing_w3SuppEq_013`, and
      `false_of_sing_w3SuppEq_013` (via `revDirPoly`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

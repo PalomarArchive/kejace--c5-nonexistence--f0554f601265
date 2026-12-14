@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.C0Engines
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.C0Engines
 
 /-!
 # A sweep engine for parametrised profiles (`GraphPlacementEngine`, O1 lane L8w)
@@ -17,6 +19,8 @@ the tools for that case. Nothing here depends on `P`.
 * `infinite_image_of_slice`: the infinitely-many-values hypothesis from a nonconstant univariate
   slice `-B/A`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

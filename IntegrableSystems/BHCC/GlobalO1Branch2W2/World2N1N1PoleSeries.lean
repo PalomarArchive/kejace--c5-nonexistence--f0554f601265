@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2Main
 
 /-!
 # The 5-cube cross identity along a formal path through pole base points (lane N11J)
@@ -27,6 +29,8 @@ top-slope homogenization with `eval₂ C f (pderiv top4V P)` (polynomial identit
 pointwise by `homog4_one`, then `MvPolynomial.funext` over the infinite field `K`); cancel the
 nonzero scale factors in the domain `K⟦X⟧`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

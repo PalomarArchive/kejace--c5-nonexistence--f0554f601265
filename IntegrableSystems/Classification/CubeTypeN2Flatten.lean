@@ -1,6 +1,8 @@
-import IntegrableSystems.Classification.CubeTypeN2Support
-import IntegrableSystems.Classification.CubeTypeN2Symmetry
-import Mathlib.Algebra.MvPolynomial.PDeriv
+module
+
+public import IntegrableSystems.Classification.CubeTypeN2Support
+public import IntegrableSystems.Classification.CubeTypeN2Symmetry
+public import Mathlib.Algebra.MvPolynomial.PDeriv
 
 /-!
 # N2 support: the flattening exclusion
@@ -27,6 +29,8 @@ over an infinite field (blueprint chapter `Classification_CubeTypeN2Flatten`).
 Scope: exclusion of these supports over infinite fields for irreducible multi-affine `R` only.
 The support conjecture `{1, …, 7}` stays open. Not an N2 classification, not O2, not BHCC.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.CubeType
 
@@ -168,7 +172,7 @@ theorem plane_eq_of_mul_eq {i j : σ} {α β γ δ : MvPolynomial σ K}
 /-- A `K`-linear combination of bi-affine polynomials in `X_i, X_j` is bi-affine. -/
 theorem PlaneMA.lin {i j : σ} {α β : MvPolynomial σ K} (hα : PlaneMA i j α)
     (hβ : PlaneMA i j β) (a b : K) : PlaneMA i j (C a * α + C b * β) := by
-  have hv : ∀ (c : K) (p : MvPolynomial σ K), (C c * p).vars ⊆ p.vars := fun c p ↦
+  have hv : ∀ (_p_Classification_CubeTypeN2Flatten_c : K) (p : MvPolynomial σ K), (C _p_Classification_CubeTypeN2Flatten_c * p).vars ⊆ p.vars := fun _p_Classification_CubeTypeN2Flatten_c p ↦
     (vars_mul _ _).trans (by simp)
   refine ⟨(vars_add_subset _ _).trans
     (Finset.union_subset ((hv a α).trans hα.1) ((hv b β).trans hβ.1)), ?_, ?_⟩
@@ -206,7 +210,7 @@ variable {K : Type*} [Field K]
 `X_w`, and only to degree one. -/
 private theorem degreeOf_sum_C_mul_prod_le {w : Fin 8} (g : Fin 8 → MvPolynomial (Fin 8) K)
     (hg : ∀ v, (g v).degreeOf w ≤ if v = w then 1 else 0) (T : Finset (Finset (Fin 8)))
-    (c : Finset (Fin 8) → K) : (∑ s ∈ T, C (c s) * ∏ v ∈ s, g v).degreeOf w ≤ 1 := by
+    (_p_Classification_CubeTypeN2Flatten_c : Finset (Fin 8) → K) : (∑ s ∈ T, C (_p_Classification_CubeTypeN2Flatten_c s) * ∏ v ∈ s, g v).degreeOf w ≤ 1 := by
   refine (degreeOf_sum_le _ _ _).trans (Finset.sup_le fun s _ ↦ ?_)
   refine (degreeOf_C_mul_le _ _ _).trans ((degreeOf_prod_le _ _ _).trans ?_)
   refine (Finset.sum_le_sum fun v _ ↦ hg v).trans ?_
@@ -241,8 +245,8 @@ theorem eval_aeval_eq {σ τ : Type*} (g : σ → MvPolynomial τ K) (x : τ →
   exact eval₂Hom_bind₁ (RingHom.id K) x g P
 
 private theorem aeval_update_seven_of_not_mem {P : MvPolynomial (Fin 8) K}
-    (hP : (7 : Fin 8) ∉ P.vars) (c : MvPolynomial (Fin 8) K) :
-    aeval (update (X : Fin 8 → MvPolynomial (Fin 8) K) 7 c) P = P := by
+    (hP : (7 : Fin 8) ∉ P.vars) (_p_Classification_CubeTypeN2Flatten_c : MvPolynomial (Fin 8) K) :
+    aeval (update (X : Fin 8 → MvPolynomial (Fin 8) K) 7 _p_Classification_CubeTypeN2Flatten_c) P = P := by
   conv_rhs => rw [← aeval_X_left_apply P]
   rw [aeval_def, aeval_def]
   refine eval₂_congr _ _ _ fun {i} {d} hi hd ↦ ?_
@@ -264,8 +268,8 @@ def slopePoly (R : MvPolynomial (Fin 8) K) : MvPolynomial (Fin 8) K :=
 def constPoly (R : MvPolynomial (Fin 8) K) : MvPolynomial (Fin 8) K :=
   aeval (update (X : Fin 8 → MvPolynomial (Fin 8) K) 7 0) R
 
-private theorem eval_update_X (x : Fin 8 → K) (c : K) :
-    (fun k ↦ eval x (update (X : Fin 8 → MvPolynomial (Fin 8) K) 7 (C c) k)) = update x 7 c := by
+private theorem eval_update_X (x : Fin 8 → K) (_p_Classification_CubeTypeN2Flatten_c : K) :
+    (fun k ↦ eval x (update (X : Fin 8 → MvPolynomial (Fin 8) K) 7 (C _p_Classification_CubeTypeN2Flatten_c) k)) = update x 7 _p_Classification_CubeTypeN2Flatten_c := by
   funext k
   by_cases hk : k = 7
   · subst hk; simp
@@ -484,7 +488,7 @@ def upperDet (R : MvPolynomial (Fin 8) K) (i : Fin 4) : MvPolynomial (Fin 11) K 
     upperSplit R (splitA₁ R 6) i * upperSplit R (splitB₀ R 6) i
 
 /-- **Evaluation of a cleared upper value**: with the three entering lower slopes nonzero,
-`eval z P̃ᵢ = cᵢ(z) * P(Uᵢ[7 ↦ 0])`, `cᵢ` the product of those slopes. -/
+`eval z P̃ᵢ = _p_Classification_CubeTypeN2Flatten_cᵢ(z) * P(Uᵢ[7 ↦ 0])`, `_p_Classification_CubeTypeN2Flatten_cᵢ` the product of those slopes. -/
 theorem eval_upperSplit {R P : MvPolynomial (Fin 8) K} (hR : PolyMA R) (hP : PolyMA P)
     (z : Fin 11 → K) (i : Fin 4)
     (hreg : ∀ k, slope (evalP R) ((initialOfCoords z).lowerFace (upperLow i k)) ≠ 0) :
@@ -508,7 +512,7 @@ theorem eval_upperSplit {R P : MvPolynomial (Fin 8) K} (hR : PolyMA R) (hP : Pol
         initialOfCoords, solve, mul_div_cancel₀]
 
 /-- **Evaluation of the cleared upper determinant**: with the three entering lower slopes
-nonzero, `eval z Ũᵢ = cᵢ(z)² D₆(Uᵢ(z))`. -/
+nonzero, `eval z Ũᵢ = _p_Classification_CubeTypeN2Flatten_cᵢ(z)² D₆(Uᵢ(z))`. -/
 theorem eval_upperDet {R : MvPolynomial (Fin 8) K} (hR : PolyMA R) (z : Fin 11 → K) (i : Fin 4)
     (hreg : ∀ k, slope (evalP R) ((initialOfCoords z).lowerFace (upperLow i k)) ≠ 0) :
     eval z (upperDet R i) =
@@ -579,22 +583,22 @@ theorem infinite_update_eval_ne_zero [Infinite K] {g : MvPolynomial (Fin 11) K} 
   simpa [Set.compl_def] using this
 
 /-- **Good-locus argument**: if `D` vanishes at every face whose positions in `S` are read off,
-through an injective `c`, from a non-root of a nonzero `H`, then `D = 0` (infinite field).
+through an injective `_p_Classification_CubeTypeN2Flatten_c`, from a non-root of a nonzero `H`, then `D = 0` (infinite field).
 Generalizes the private fixed-position version of the N2 support module. -/
 theorem eq_zero_of_forall_eval_comp [Infinite K] {D : MvPolynomial (Fin 8) K}
-    {H : MvPolynomial (Fin 11) K} (hH : H ≠ 0) (S : Finset (Fin 8)) {c : Fin 8 → Fin 11}
-    (hc : Injective c)
-    (h : ∀ z, eval z H ≠ 0 → ∀ p : Fin 8 → K, (∀ i ∈ S, p i = z (c i)) → eval p D = 0) :
+    {H : MvPolynomial (Fin 11) K} (hH : H ≠ 0) (S : Finset (Fin 8)) {_p_Classification_CubeTypeN2Flatten_c : Fin 8 → Fin 11}
+    (hc : Injective _p_Classification_CubeTypeN2Flatten_c)
+    (h : ∀ z, eval z H ≠ 0 → ∀ p : Fin 8 → K, (∀ i ∈ S, p i = z (_p_Classification_CubeTypeN2Flatten_c i)) → eval p D = 0) :
     D = 0 := by
   by_contra hD
   obtain ⟨p, hp⟩ := exists_eval_ne_zero_iff.mpr hD
-  set σ : Fin 8 → MvPolynomial (Fin 11) K := fun i ↦ if i ∈ S then X (c i) else C (p i) with hσ
+  set σ : Fin 8 → MvPolynomial (Fin 11) K := fun i ↦ if i ∈ S then X (_p_Classification_CubeTypeN2Flatten_c i) else C (p i) with hσ
   have hg : aeval σ D ≠ 0 := by
     intro h0
     apply hp
-    have := eval_aeval_eq σ (fun j ↦ p (invFun c j)) D
+    have := eval_aeval_eq σ (fun j ↦ p (invFun _p_Classification_CubeTypeN2Flatten_c j)) D
     rw [h0, map_zero] at this
-    have hpe : (fun i ↦ eval (fun j ↦ p (invFun c j)) (σ i)) = p := by
+    have hpe : (fun i ↦ eval (fun j ↦ p (invFun _p_Classification_CubeTypeN2Flatten_c j)) (σ i)) = p := by
       funext i
       by_cases hi : i ∈ S <;> simp [hσ, hi, leftInverse_invFun hc i]
     rw [hpe] at this
@@ -605,19 +609,19 @@ theorem eq_zero_of_forall_eval_comp [Infinite K] {D : MvPolynomial (Fin 8) K}
   rw [eval_aeval_eq]
   exact h z (left_ne_zero_of_mul hz) _ fun i hi ↦ by simp [hσ, hi]
 
-/-- Evaluation of a renamed polynomial at `z` is evaluation at any face agreeing with `z ∘ c` on
+/-- Evaluation of a renamed polynomial at `z` is evaluation at any face agreeing with `z ∘ _p_Classification_CubeTypeN2Flatten_c` on
 the variables. -/
-theorem eval_rename_of_eq {c : Fin 8 → Fin 11} {P : MvPolynomial (Fin 8) K} {z : Fin 11 → K}
-    {L : Fin 8 → K} (h : ∀ v ∈ P.vars, z (c v) = L v) : eval z (rename c P) = eval L P := by
+theorem eval_rename_of_eq {_p_Classification_CubeTypeN2Flatten_c : Fin 8 → Fin 11} {P : MvPolynomial (Fin 8) K} {z : Fin 11 → K}
+    {L : Fin 8 → K} (h : ∀ v ∈ P.vars, z (_p_Classification_CubeTypeN2Flatten_c v) = L v) : eval z (rename _p_Classification_CubeTypeN2Flatten_c P) = eval L P := by
   rw [eval_rename]
   exact evalP_congr_vars (P := P) h
 
 /-- Renaming along an injective map keeps a polynomial nonzero. -/
-theorem rename_ne_zero_of_injective {c : Fin 8 → Fin 11} (hc : Injective c)
-    {P : MvPolynomial (Fin 8) K} (hP : P ≠ 0) : rename c P ≠ 0 := by
+theorem rename_ne_zero_of_injective {_p_Classification_CubeTypeN2Flatten_c : Fin 8 → Fin 11} (hc : Injective _p_Classification_CubeTypeN2Flatten_c)
+    {P : MvPolynomial (Fin 8) K} (hP : P ≠ 0) : rename _p_Classification_CubeTypeN2Flatten_c P ≠ 0 := by
   intro h0
   apply hP
-  apply rename_injective c hc
+  apply rename_injective _p_Classification_CubeTypeN2Flatten_c hc
   rw [h0, map_zero]
 
 /-- The split determinant of an irreducible multi-affine `R` with `deg₇ R = 1` at a variable
@@ -633,11 +637,11 @@ theorem splitDet_ne_zero {R : MvPolynomial (Fin 8) K} (hirr : Irreducible R) (hR
 theorem mem_vars_splitDet {R : MvPolynomial (Fin 8) K} {t v : Fin 8}
     (hv : v ∈ (splitA₀ R t * splitB₁ R t - splitA₁ R t * splitB₀ R t).vars) :
     v ≠ t ∧ v ≠ 7 ∧ v ∈ R.vars := by
-  obtain ⟨a, b, c, d⟩ := vars_split_subset (R := R) (t := t)
+  obtain ⟨a, b, _p_Classification_CubeTypeN2Flatten_c, d⟩ := vars_split_subset (R := R) (t := t)
   have hsub := (vars_sub_subset (p := splitA₀ R t * splitB₁ R t)
     (q := splitA₁ R t * splitB₀ R t)).trans (Finset.union_subset
       ((vars_mul _ _).trans (Finset.union_subset a d))
-      ((vars_mul _ _).trans (Finset.union_subset b c))) hv
+      ((vars_mul _ _).trans (Finset.union_subset b _p_Classification_CubeTypeN2Flatten_c))) hv
   simp only [Finset.mem_erase] at hsub
   exact ⟨hsub.2.1, hsub.1, hsub.2.2⟩
 
@@ -654,24 +658,24 @@ variable {K : Type*} [Field K]
 private def readVec (R : MvPolynomial (Fin 8) K) (m : Fin 11) (z : Fin 11 → K) : Fin 8 → K :=
   face 0 (z 5) (z m) 0 ((initialOfCoords z).x₁₂₃ (evalP R)) ((initialOfCoords z).x₁₂₄ (evalP R)) 0
 
-private def c₁₂₃' : Fin 8 → Fin 11 := ![0, 1, 2, 3, 5, 6, 8, 4]
+def _p_Classification_CubeTypeN2Flatten_c₁₂₃' : Fin 8 → Fin 11 := ![0, 1, 2, 3, 5, 6, 8, 4]
 
-private def c₁₂₄' : Fin 8 → Fin 11 := ![0, 1, 2, 4, 5, 7, 9, 3]
+def _p_Classification_CubeTypeN2Flatten_c₁₂₄' : Fin 8 → Fin 11 := ![0, 1, 2, 4, 5, 7, 9, 3]
 
 private theorem eval_rename_c₁₂₃' {P : MvPolynomial (Fin 8) K} (hP : (7 : Fin 8) ∉ P.vars)
-    (z : Fin 11 → K) : eval z (rename c₁₂₃' P) = eval (initialOfCoords z).faceLower₁₂₃ P := by
+    (z : Fin 11 → K) : eval z (rename _p_Classification_CubeTypeN2Flatten_c₁₂₃' P) = eval (initialOfCoords z).faceLower₁₂₃ P := by
   refine eval_rename_of_eq fun v hv ↦ ?_
   fin_cases v
   all_goals first
-    | (simp [c₁₂₃', Initial.faceLower₁₂₃, face, initialOfCoords]; done)
+    | (simp [_p_Classification_CubeTypeN2Flatten_c₁₂₃', Initial.faceLower₁₂₃, face, initialOfCoords]; done)
     | exact absurd hv hP
 
 private theorem eval_rename_c₁₂₄' {P : MvPolynomial (Fin 8) K} (hP : (7 : Fin 8) ∉ P.vars)
-    (z : Fin 11 → K) : eval z (rename c₁₂₄' P) = eval (initialOfCoords z).faceLower₁₂₄ P := by
+    (z : Fin 11 → K) : eval z (rename _p_Classification_CubeTypeN2Flatten_c₁₂₄' P) = eval (initialOfCoords z).faceLower₁₂₄ P := by
   refine eval_rename_of_eq fun v hv ↦ ?_
   fin_cases v
   all_goals first
-    | (simp [c₁₂₄', Initial.faceLower₁₂₄, face, initialOfCoords]; done)
+    | (simp [_p_Classification_CubeTypeN2Flatten_c₁₂₄', Initial.faceLower₁₂₄, face, initialOfCoords]; done)
     | exact absurd hv hP
 
 set_option maxHeartbeats 800000 in
@@ -679,8 +683,8 @@ set_option maxHeartbeats 800000 in
 datum. -/
 private theorem upper_core [Infinite K] {R : MvPolynomial (Fin 8) K} (hirr : Irreducible R)
     (hR : PolyMA R) (h : GenericAgree (evalP R)) (hvars : R.vars ⊆ {1, 2, 4, 5, 6, 7})
-    (h2 : (2 : Fin 8) ∈ R.vars) (h6 : (6 : Fin 8) ∈ R.vars) {m : Fin 11} {c : Fin 8 → Fin 11}
-    (hc : Injective c) (hc1 : c 1 = 5) (hc2 : c 2 = m) (hm2 : m ≠ 2) (hm9 : m ≠ 9)
+    (h2 : (2 : Fin 8) ∈ R.vars) (h6 : (6 : Fin 8) ∈ R.vars) {m : Fin 11} {_p_Classification_CubeTypeN2Flatten_c : Fin 8 → Fin 11}
+    (hc : Injective _p_Classification_CubeTypeN2Flatten_c) (hc1 : _p_Classification_CubeTypeN2Flatten_c 1 = 5) (hc2 : _p_Classification_CubeTypeN2Flatten_c 2 = m) (hm2 : m ≠ 2) (hm9 : m ≠ 9)
     (step1 : ∀ z, (initialOfCoords z).EightSlopeRegular (evalP R) →
       eval (readVec R m z) (splitA₀ R 6 * splitB₁ R 6 - splitA₁ R 6 * splitB₀ R 6) = 0) :
     False := by
@@ -727,7 +731,7 @@ private theorem upper_core [Infinite K] {R : MvPolynomial (Fin 8) K} (hirr : Irr
     · rw [← hV]
       exact step1 _ hs
   -- Stage II: vary `x₂`; `w₁` sweeps out the line.
-  set H := regPoly (evalP R) * rename c₁₂₄' D * rename c₁₂₃' D₂ with hH_def
+  set H := regPoly (evalP R) * rename _p_Classification_CubeTypeN2Flatten_c₁₂₄' D * rename _p_Classification_CubeTypeN2Flatten_c₁₂₃' D₂ with hH_def
   have hgood : ∀ z, eval z H ≠ 0 → (initialOfCoords z).EightSlopeRegular (evalP R) ∧
       eval (initialOfCoords z).faceLower₁₂₄ D ≠ 0 ∧
         eval (initialOfCoords z).faceLower₁₂₃ D₂ ≠ 0 := by
@@ -817,9 +821,9 @@ theorem upperDet_ne_zero [Infinite K] {R : MvPolynomial (Fin 8) K} (hirr : Irred
       | exact absurd rfl hv7
       | exact absurd hvR' (by decide)
       | simp
-  refine ⟨fun h0 ↦ upper_core hirr hR h hvars h2 h6 (m := 6) (c := ![0, 5, 6, 1, 2, 3, 4, 7])
+  refine ⟨fun h0 ↦ upper_core hirr hR h hvars h2 h6 (m := 6) (_p_Classification_CubeTypeN2Flatten_c := ![0, 5, 6, 1, 2, 3, 4, 7])
       (by decide) rfl rfl (by decide) (by decide) fun z hz ↦ ?_,
-    fun h0 ↦ upper_core hirr hR h hvars h2 h6 (m := 8) (c := ![0, 5, 8, 1, 2, 3, 4, 7])
+    fun h0 ↦ upper_core hirr hR h hvars h2 h6 (m := 8) (_p_Classification_CubeTypeN2Flatten_c := ![0, 5, 8, 1, 2, 3, 4, 7])
       (by decide) rfl rfl (by decide) (by decide) fun z hz ↦ ?_⟩
   · rw [hread 0 6 z fun v hv ↦ ?_]
     · exact key 0 h0 z hz
@@ -1122,13 +1126,13 @@ noncomputable section PencilAll
 
 variable {K : Type*} [Field K]
 
-/-- Substitution of the face `z ∘ c` with plane entries `p` into a polynomial on `Fin 8`. -/
-private def facePoly (c : Fin 8 → Fin 11) (p : K × K) (Q : MvPolynomial (Fin 8) K) :
+/-- Substitution of the face `z ∘ _p_Classification_CubeTypeN2Flatten_c` with plane entries `p` into a polynomial on `Fin 8`. -/
+private def facePoly (_p_Classification_CubeTypeN2Flatten_c : Fin 8 → Fin 11) (p : K × K) (Q : MvPolynomial (Fin 8) K) :
     MvPolynomial (Fin 11) K :=
-  aeval (fun k : Fin 8 ↦ if k = 2 then C p.1 else if k = 6 then C p.2 else X (c k)) Q
+  aeval (fun k : Fin 8 ↦ if k = 2 then C p.1 else if k = 6 then C p.2 else X (_p_Classification_CubeTypeN2Flatten_c k)) Q
 
-private theorem eval_facePoly (c : Fin 8 → Fin 11) (p : K × K) (Q : MvPolynomial (Fin 8) K)
-    (z : Fin 11 → K) : eval z (facePoly c p Q) = eval (planePt (z ∘ c) p) Q := by
+private theorem eval_facePoly (_p_Classification_CubeTypeN2Flatten_c : Fin 8 → Fin 11) (p : K × K) (Q : MvPolynomial (Fin 8) K)
+    (z : Fin 11 → K) : eval z (facePoly _p_Classification_CubeTypeN2Flatten_c p Q) = eval (planePt (z ∘ _p_Classification_CubeTypeN2Flatten_c) p) Q := by
   rw [facePoly, eval_aeval_eq]
   refine congrArg (fun x ↦ eval x Q) (funext fun k ↦ ?_)
   by_cases h6 : k = 6
@@ -1137,34 +1141,34 @@ private theorem eval_facePoly (c : Fin 8 → Fin 11) (p : K × K) (Q : MvPolynom
   · subst h2; simp [planePt]
   · simp [planePt, h2, h6]
 
-/-- The plane kernel of the face `z ∘ c` as a polynomial in `z`. -/
-private def kernPoly (R : MvPolynomial (Fin 8) K) (c : Fin 8 → Fin 11) (p p' : K × K) :
+/-- The plane kernel of the face `z ∘ _p_Classification_CubeTypeN2Flatten_c` as a polynomial in `z`. -/
+private def kernPoly (R : MvPolynomial (Fin 8) K) (_p_Classification_CubeTypeN2Flatten_c : Fin 8 → Fin 11) (p p' : K × K) :
     MvPolynomial (Fin 11) K :=
-  facePoly c p (slopePoly R) * facePoly c p' (constPoly R) -
-    facePoly c p (constPoly R) * facePoly c p' (slopePoly R)
+  facePoly _p_Classification_CubeTypeN2Flatten_c p (slopePoly R) * facePoly _p_Classification_CubeTypeN2Flatten_c p' (constPoly R) -
+    facePoly _p_Classification_CubeTypeN2Flatten_c p (constPoly R) * facePoly _p_Classification_CubeTypeN2Flatten_c p' (slopePoly R)
 
-private theorem eval_kernPoly (R : MvPolynomial (Fin 8) K) (c : Fin 8 → Fin 11) (p p' : K × K)
-    (z : Fin 11 → K) : eval z (kernPoly R c p p') = kern R (z ∘ c) p p' := by
+private theorem eval_kernPoly (R : MvPolynomial (Fin 8) K) (_p_Classification_CubeTypeN2Flatten_c : Fin 8 → Fin 11) (p p' : K × K)
+    (z : Fin 11 → K) : eval z (kernPoly R _p_Classification_CubeTypeN2Flatten_c p p') = kern R (z ∘ _p_Classification_CubeTypeN2Flatten_c) p p' := by
   simp only [kernPoly, map_sub, map_mul, eval_facePoly, eval_slopePoly, eval_constPoly, kern]
 
-private def c₁₃₄' : Fin 8 → Fin 11 := ![0, 1, 3, 4, 6, 7, 10, 2]
+def _p_Classification_CubeTypeN2Flatten_c₁₃₄' : Fin 8 → Fin 11 := ![0, 1, 3, 4, 6, 7, 10, 2]
 
-private def c₂₃₄' : Fin 8 → Fin 11 := ![0, 2, 3, 4, 8, 9, 10, 1]
+def _p_Classification_CubeTypeN2Flatten_c₂₃₄' : Fin 8 → Fin 11 := ![0, 2, 3, 4, 8, 9, 10, 1]
 
 private theorem eval_rename_c₁₃₄' {P : MvPolynomial (Fin 8) K} (hP : (7 : Fin 8) ∉ P.vars)
-    (z : Fin 11 → K) : eval z (rename c₁₃₄' P) = eval (initialOfCoords z).faceLower₁₃₄ P := by
+    (z : Fin 11 → K) : eval z (rename _p_Classification_CubeTypeN2Flatten_c₁₃₄' P) = eval (initialOfCoords z).faceLower₁₃₄ P := by
   refine eval_rename_of_eq fun v hv ↦ ?_
   fin_cases v
   all_goals first
-    | (simp [c₁₃₄', Initial.faceLower₁₃₄, face, initialOfCoords]; done)
+    | (simp [_p_Classification_CubeTypeN2Flatten_c₁₃₄', Initial.faceLower₁₃₄, face, initialOfCoords]; done)
     | exact absurd hv hP
 
 private theorem eval_rename_c₂₃₄' {P : MvPolynomial (Fin 8) K} (hP : (7 : Fin 8) ∉ P.vars)
-    (z : Fin 11 → K) : eval z (rename c₂₃₄' P) = eval (initialOfCoords z).faceLower₂₃₄ P := by
+    (z : Fin 11 → K) : eval z (rename _p_Classification_CubeTypeN2Flatten_c₂₃₄' P) = eval (initialOfCoords z).faceLower₂₃₄ P := by
   refine eval_rename_of_eq fun v hv ↦ ?_
   fin_cases v
   all_goals first
-    | (simp [c₂₃₄', Initial.faceLower₂₃₄, face, initialOfCoords]; done)
+    | (simp [_p_Classification_CubeTypeN2Flatten_c₂₃₄', Initial.faceLower₂₃₄, face, initialOfCoords]; done)
     | exact absurd hv hP
 
 set_option maxHeartbeats 800000 in
@@ -1202,9 +1206,9 @@ theorem kern_cross [Infinite K] {R : MvPolynomial (Fin 8) K} (hirr : Irreducible
       | exact absurd rfl hv7
       | exact absurd hv' (by decide)
   set H := regPoly (evalP R) *
-    rename c₁₃₄' (splitA₀ R 2 * splitB₁ R 2 - splitA₁ R 2 * splitB₀ R 2) *
-    rename c₁₃₄' (splitA₀ R 6 * splitB₁ R 6 - splitA₁ R 6 * splitB₀ R 6) *
-    rename c₂₃₄' (splitA₀ R 6 * splitB₁ R 6 - splitA₁ R 6 * splitB₀ R 6) *
+    rename _p_Classification_CubeTypeN2Flatten_c₁₃₄' (splitA₀ R 2 * splitB₁ R 2 - splitA₁ R 2 * splitB₀ R 2) *
+    rename _p_Classification_CubeTypeN2Flatten_c₁₃₄' (splitA₀ R 6 * splitB₁ R 6 - splitA₁ R 6 * splitB₀ R 6) *
+    rename _p_Classification_CubeTypeN2Flatten_c₂₃₄' (splitA₀ R 6 * splitB₁ R 6 - splitA₁ R 6 * splitB₀ R 6) *
     upperDet R 0 * upperDet R 1 with hH_def
   have hH : H ≠ 0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
@@ -1212,8 +1216,8 @@ theorem kern_cross [Infinite K] {R : MvPolynomial (Fin 8) K} (hirr : Irreducible
       (rename_ne_zero_of_injective (by decide) hD₂))
       (rename_ne_zero_of_injective (by decide) hD₆))
       (rename_ne_zero_of_injective (by decide) hD₆)) hU₀) hU₁
-  have hΦ : kernPoly R c₁₃₄' s s' * kernPoly R c₂₃₄' t t' -
-      kernPoly R c₁₃₄' t t' * kernPoly R c₂₃₄' s s' = 0 := by
+  have hΦ : kernPoly R _p_Classification_CubeTypeN2Flatten_c₁₃₄' s s' * kernPoly R _p_Classification_CubeTypeN2Flatten_c₂₃₄' t t' -
+      kernPoly R _p_Classification_CubeTypeN2Flatten_c₁₃₄' t t' * kernPoly R _p_Classification_CubeTypeN2Flatten_c₂₃₄' s s' = 0 := by
     refine eq_zero_of_eval_eq_zero_on_nonzero_locus hH fun z hz ↦ ?_
     rw [hH_def] at hz
     simp only [map_mul, ne_eq, mul_eq_zero, not_or] at hz
@@ -1223,26 +1227,26 @@ theorem kern_cross [Infinite K] {R : MvPolynomial (Fin 8) K} (hirr : Irreducible
     rw [eval_rename_c₂₃₄' hD₆7] at hz6'
     have key := kern_cross_of_good hR h h3 ((eval_regPoly_ne_zero_iff hQ z).mp hzr) hz2 hz6 hz6'
       hz0 hz1 s s' t t'
-    have hk1 : ∀ r r' : K × K, kern R (z ∘ c₁₃₄') r r' =
+    have hk1 : ∀ r r' : K × K, kern R (z ∘ _p_Classification_CubeTypeN2Flatten_c₁₃₄') r r' =
         kern R (initialOfCoords z).faceLower₁₃₄ r r' :=
-      hcongr _ _ (by simp [c₁₃₄', Initial.faceLower₁₃₄, face, initialOfCoords])
-        (by simp [c₁₃₄', Initial.faceLower₁₃₄, face, initialOfCoords])
-        (by simp [c₁₃₄', Initial.faceLower₁₃₄, face, initialOfCoords])
-    have hk2 : ∀ r r' : K × K, kern R (z ∘ c₂₃₄') r r' =
+      hcongr _ _ (by simp [_p_Classification_CubeTypeN2Flatten_c₁₃₄', Initial.faceLower₁₃₄, face, initialOfCoords])
+        (by simp [_p_Classification_CubeTypeN2Flatten_c₁₃₄', Initial.faceLower₁₃₄, face, initialOfCoords])
+        (by simp [_p_Classification_CubeTypeN2Flatten_c₁₃₄', Initial.faceLower₁₃₄, face, initialOfCoords])
+    have hk2 : ∀ r r' : K × K, kern R (z ∘ _p_Classification_CubeTypeN2Flatten_c₂₃₄') r r' =
         kern R (initialOfCoords z).faceLower₂₃₄ r r' :=
-      hcongr _ _ (by simp [c₂₃₄', Initial.faceLower₂₃₄, face, initialOfCoords])
-        (by simp [c₂₃₄', Initial.faceLower₂₃₄, face, initialOfCoords])
-        (by simp [c₂₃₄', Initial.faceLower₂₃₄, face, initialOfCoords])
+      hcongr _ _ (by simp [_p_Classification_CubeTypeN2Flatten_c₂₃₄', Initial.faceLower₂₃₄, face, initialOfCoords])
+        (by simp [_p_Classification_CubeTypeN2Flatten_c₂₃₄', Initial.faceLower₂₃₄, face, initialOfCoords])
+        (by simp [_p_Classification_CubeTypeN2Flatten_c₂₃₄', Initial.faceLower₂₃₄, face, initialOfCoords])
     simp only [map_sub, map_mul, eval_kernPoly, hk1, hk2]
     linear_combination key
   set z₀ : Fin 11 → K := fun j ↦ if j = 1 then f 1 else if j = 6 then f 4 else if j = 7 then f 5
     else if j = 2 then g 1 else if j = 8 then g 4 else if j = 9 then g 5 else 0 with hz₀
   have := congrArg (MvPolynomial.eval z₀) hΦ
   simp only [map_sub, map_mul, map_zero, eval_kernPoly] at this
-  have hk1 : ∀ r r' : K × K, kern R (z₀ ∘ c₁₃₄') r r' = kern R f r r' :=
-    hcongr _ _ (by simp [hz₀, c₁₃₄']) (by simp [hz₀, c₁₃₄']) (by simp [hz₀, c₁₃₄'])
-  have hk2 : ∀ r r' : K × K, kern R (z₀ ∘ c₂₃₄') r r' = kern R g r r' :=
-    hcongr _ _ (by simp [hz₀, c₂₃₄']) (by simp [hz₀, c₂₃₄']) (by simp [hz₀, c₂₃₄'])
+  have hk1 : ∀ r r' : K × K, kern R (z₀ ∘ _p_Classification_CubeTypeN2Flatten_c₁₃₄') r r' = kern R f r r' :=
+    hcongr _ _ (by simp [hz₀, _p_Classification_CubeTypeN2Flatten_c₁₃₄']) (by simp [hz₀, _p_Classification_CubeTypeN2Flatten_c₁₃₄']) (by simp [hz₀, _p_Classification_CubeTypeN2Flatten_c₁₃₄'])
+  have hk2 : ∀ r r' : K × K, kern R (z₀ ∘ _p_Classification_CubeTypeN2Flatten_c₂₃₄') r r' = kern R g r r' :=
+    hcongr _ _ (by simp [hz₀, _p_Classification_CubeTypeN2Flatten_c₂₃₄']) (by simp [hz₀, _p_Classification_CubeTypeN2Flatten_c₂₃₄']) (by simp [hz₀, _p_Classification_CubeTypeN2Flatten_c₂₃₄'])
   simp only [hk1, hk2] at this
   linear_combination this
 
@@ -1328,7 +1332,7 @@ theorem not_genericAgree_of_flatten [Infinite K] {R : MvPolynomial (Fin 8) K}
     rw [h0, map_zero, update_eq_self] at this
     exact hg₀ this.symm
   obtain ⟨hU₀, -⟩ := upperDet_ne_zero hirr hR h hvars h2 h6
-  set H := regPoly (evalP R) * rename c₁₃₄' D₁ * upperDet R 0 * δ 6 * δ 8 with hH_def
+  set H := regPoly (evalP R) * rename _p_Classification_CubeTypeN2Flatten_c₁₃₄' D₁ * upperDet R 0 * δ 6 * δ 8 with hH_def
   have hH : H ≠ 0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero ((genericAgree_iff hQ).mp h).1
       (rename_ne_zero_of_injective (by decide) hD₁)) hU₀) (hδ0 6)) (hδ0 8)

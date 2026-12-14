@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Van
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Van
 
 /-!
 # Carrier domain, same-component propagation, height-one lower prime, and unconditional Theorem N12
@@ -20,6 +22,9 @@ This module completes Steps 4, 5, and 6 of the N12 bootstrap:
    and `P_low` vanishes at `s₀`, and closes `False` via `n12_no_common_prime_of_restriction`.
 4. Exports the unconditional Theorem N12: `not_van12_of_c0_c1_g1_nonparallel` and `n12_link12_nonzero`.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 800000
 set_option maxRecDepth 4000
 noncomputable section

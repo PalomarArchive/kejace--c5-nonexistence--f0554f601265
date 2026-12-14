@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2BotTopDisc
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0Complete
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2BotTopDisc
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0Complete
 
 /-!
 # World II (`W₀(Q) = 0 ∧ W₀(REV Q) = 0`) — Conditional Master Assembly (`d ≤ 16`)
@@ -35,6 +37,8 @@ Main exports:
 * `not_worldII_S2_of_isBHCCPoly_of_open` (shape `hWorldII_S2`, from `HypWorldIIS2`),
 * `allDegDisc_ne_zero_of_isBHCCPoly_of_level_and_worldII_open` (plugged into Branch2Main).
 -/
+
+@[expose] public section
 
 noncomputable section
 

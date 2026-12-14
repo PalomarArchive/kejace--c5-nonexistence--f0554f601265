@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.QuadricCert.Defs
-import IntegrableSystems.BHCC.QuadricCert.PolyReflect
-import IntegrableSystems.BHCC.QuadricCert.JetEngine
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Defs
+public import IntegrableSystems.BHCC.QuadricCert.PolyReflect
+public import IntegrableSystems.BHCC.QuadricCert.JetEngine
 
 /-!
 # Cached pure-kernel jet evaluators and O(log N) trie SLP checker for O1 Torus certificates
@@ -14,6 +16,8 @@ Eliminates the quadratic/recomputation bottlenecks when running large pure-kerne
    short-circuit empty polynomials;
 3. Fixed-depth binary-trie `RowTrie` giving O(log N) lookup and insertion in `fastSlpTargetsOk`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.Torus
 
@@ -760,7 +764,7 @@ section TrieSoundness
 
 variable {K : Type*} [CommRing K]
 
-private def RowTrie.AllZero (c h : ℕ → K) : RowTrie → Prop
+def RowTrie.AllZero (c h : ℕ → K) : RowTrie → Prop
   | .empty => True
   | .node v l r => linEval c h v = 0 ∧ l.AllZero c h ∧ r.AllZero c h
 

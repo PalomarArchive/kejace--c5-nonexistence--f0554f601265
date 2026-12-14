@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPeel
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPolarity
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPeel
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPolarity
 
 /-!
 # World II, Subcase S2, `Q ∈ J_c`: Zero-Preserving Möbius Gauge & Step 2–3 Reductions (`World2S2JcZeroMobius`)
@@ -25,6 +27,8 @@ Over ANY infinite field `K` (no `[CharZero K]` needed):
    faces to output `c₀`, whence either `(pderiv top4V P)|_{W_3 = c₀} = 0` or there exists `d : K`
    such that **`∀ w, (∀ q : Fin 4, w (lagW3 q) = c₀) → eval w (topAt d P) = 0`**!
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -367,7 +371,7 @@ theorem exists_zeroMobius_avoid_vanish [Infinite K] {P : MvPolynomial (Vertex 4)
 
 /-! ### 2. `s = 4` Step 2: `X bot4V ∣ topAt c₀ P` from `lagW3`-Independence on `{bot4V = 0}` -/
 
-private def initWt1 (i : Fin 5) : InitialVertex 4 :=
+def initWt1 (i : Fin 5) : InitialVertex 4 :=
   ⟨fun k : Fin 5 ↦ decide (k = i), by revert i; decide⟩
 
 private theorem ins_true_bot4V_eq_initWt1 (i : Fin 5) :

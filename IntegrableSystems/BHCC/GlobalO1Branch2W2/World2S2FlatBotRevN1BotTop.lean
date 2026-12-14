@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1GradY
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Hess
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagTheta
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1GradY
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Hess
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagTheta
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanishRevN1`: `botTopDisc (REV Q)` Support & Order-1 Zero-Sum Law (`World2S2FlatBotRevN1BotTop`)
@@ -23,6 +25,8 @@ to pin down the exact structure of `botTopDisc R` (`R := complementPoly Q`) alon
 4. **`eval_poleW0_pderiv_eq_zero_of_revN1_r2`**: when `2 ≤ globalMinOrderBT hR`, the entire pole
    gradient `eval (poleW0 R x) (pderiv v R)` vanishes for ALL `v : Vertex 4`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

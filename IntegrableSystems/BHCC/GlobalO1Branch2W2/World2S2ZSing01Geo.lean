@@ -2,15 +2,20 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01US
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GeoChart1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GeoL3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01US
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GeoChart1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GeoL3
 
 /-! # Unconditional two-anchor geometry for singular support `{0,1}`
 
 The reduced common family has units on faces zero and one. The three required
 nonlinear symmetric helper links use face zero and invert only `normG Q x 0`.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 open MvPolynomial IntegrableSystems.Cube

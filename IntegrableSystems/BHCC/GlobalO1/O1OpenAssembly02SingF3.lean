@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly02SingRL
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLF3Leaf
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly02SingRL
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLF3Leaf
 
 /-!
 # O1 Sing cell `{0,2}`: the residual type `F3` from `F1` (`O1OpenAssembly02SingF3`)
@@ -14,6 +16,8 @@ parameter `a1` is nonzero. If `a1` vanishes at every nondegenerate point, the gr
 there (`c = 0`, `a = 0`). So `O1Sing02F3` follows from `O1Sing02F1`, and with
 `o1SingCell02_of_F1_F3` the Sing cell `{0,2}` follows from `O1Sing02F1` alone. `F1` stays open.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

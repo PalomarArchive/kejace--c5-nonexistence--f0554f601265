@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparsePartialW3N0Close
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparsePartialW3N1Close
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparsePartialW3N0Close
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparsePartialW3N1Close
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
 
 /-!
 # World II, Subcase S2, `Sing`: Complete Closure of ALL `|W₃| ≥ 3` Supports (`World2S2ZSingW3Ge3Close`)
@@ -37,6 +39,8 @@ Closes **100% of ALL `|W₃| ≥ 3` supports** on `SingData Q` (pure kernel
    dispatches all five `|W₃| ≥ 3` supports `{0, 1, 2, 3}`, `{1, 2, 3}`, `{0, 1, 2}`, `{0, 2, 3}`,
    `{0, 1, 3}` on `SingData Q` modulo ONLY Lane `J_c` (`∀ Q', S2GZeroNorm Q' → False`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

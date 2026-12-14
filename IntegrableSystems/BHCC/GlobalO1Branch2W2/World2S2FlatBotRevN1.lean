@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2RevDuality
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2RevDuality
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanish`: `REV` Pole-Vanishing & `|N(REV Q)| = 1` Facet Collapse (`World2S2FlatBotRevN1`)
@@ -30,6 +32,8 @@ Establishes the exact algebraic consequences of `topA Q x₀ x₁ x₂ = 0 ∧ t
      and EVERY `w : Vertex 4` with `w n₀ = false` and `w ≠ bot4V`:
      `eval (topProfile x₀ x₁ x₂ y z) (pderiv w Q) = 0`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,12 +2,14 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMoves
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMoves
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-!
 # Unconditional R2 Exclusion (`World2S2ZW3ZeroR2Close`)
@@ -22,6 +24,8 @@ without assuming `g ≠ 0` or a four-private-lag chart:
 3. Arbitrary-order transfer + `r2_onto` + `r2_full_closure` + `RegCascade.reg_false_of_order`
    yields unconditional `false_of_w3Zero_R2` and `false_of_isGlobalR2`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 
@@ -70,7 +74,7 @@ theorem isGraded_C_C (c : K) : IsGraded (PowerSeries.C (C c : MvPolynomial σ K)
   · subst h; exact MvPolynomial.isHomogeneous_C σ c
   · exact MvPolynomial.isHomogeneous_zero σ K n
 
-private theorem coeff_C_mul_X (p : MvPolynomial σ K) (n : ℕ) :
+theorem coeff_C_mul_X (p : MvPolynomial σ K) (n : ℕ) :
     PowerSeries.coeff n (PowerSeries.C p * PowerSeries.X) = if n = 1 then p else 0 := by
   rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
   split_ifs <;> simp
@@ -208,7 +212,7 @@ theorem pullSer_mul [Fintype τ] (M : σ → τ → K) (f g : Ser σ K) :
     pullSer M (f * g) = pullSer M f * pullSer M g :=
   map_mul (PowerSeries.map (RegCascade.pull M).toRingHom) f g
 
-private theorem isHomogeneous_pull_r2 [Fintype τ] (M : σ → τ → K) {P : MvPolynomial σ K} {n : ℕ}
+theorem isHomogeneous_pull_r2 [Fintype τ] (M : σ → τ → K) {P : MvPolynomial σ K} {n : ℕ}
     (hP : P.IsHomogeneous n) : (RegCascade.pull M P).IsHomogeneous n := by
   classical
   rw [P.as_sum, map_sum]
@@ -1224,12 +1228,12 @@ end BezoutElim
 
 /-! ## Section 3: Cleared Factors, Symmetric Restriction, Local Unit & L1 for `SingData` -/
 
-private abbrev InitRingR2 (K : Type*) [Field K] := MvPolynomial (InitialVertex 4) K
+abbrev InitRingR2 (K : Type*) [Field K] := MvPolynomial (InitialVertex 4) K
 
-private abbrev hatA_r2 (Q : MvPolynomial (Vertex 4) K) (c : Fin 5) : InitRingR2 K :=
+abbrev hatA_r2 (Q : MvPolynomial (Vertex 4) K) (c : Fin 5) : InitRingR2 K :=
   upperA4 (polyFn Q) c
 
-private abbrev hatB_r2 (Q : MvPolynomial (Vertex 4) K) (c : Fin 5) : InitRingR2 K :=
+abbrev hatB_r2 (Q : MvPolynomial (Vertex 4) K) (c : Fin 5) : InitRingR2 K :=
   upperB4 (polyFn Q) c
 
 private def taylorR2 (y0 : InitialData 4 K) : InitRingR2 K →ₐ[K] Ser (Vertex 5) K :=
@@ -1839,19 +1843,19 @@ theorem anchor_unit_of_onto [CharZero K] [IsAlgClosed K] {Q : MvPolynomial (Vert
 
 /-! ### Adjacent symmetric restriction (`deltaMap`) and Rank-14 L1 Nonvanishing -/
 
-private def swapVertexR2 (c : Fin 4) (v : Vertex 5) : Vertex 5 :=
+def swapVertexR2 (c : Fin 4) (v : Vertex 5) : Vertex 5 :=
   fun k ↦ v ((Equiv.swap c.castSucc c.succ) k)
 
-private def deltaVertexR2 (c : Fin 4) (v : Vertex 5) : Vertex 5 :=
+def deltaVertexR2 (c : Fin 4) (v : Vertex 5) : Vertex 5 :=
   if v c.castSucc = true ∧ v c.succ = false then swapVertexR2 c v else v
 
-private theorem weight_deltaVertexR2 :
+theorem weight_deltaVertexR2 :
     ∀ c : Fin 4, ∀ v : Vertex 5, weight (deltaVertexR2 c v) = weight v := by decide
 
-private def deltaRepR2 (c : Fin 4) (M : InitialVertex 4) : InitialVertex 4 :=
+def deltaRepR2 (c : Fin 4) (M : InitialVertex 4) : InitialVertex 4 :=
   ⟨deltaVertexR2 c M.1, by rw [weight_deltaVertexR2]; exact M.2⟩
 
-private def deltaMapR2 (c : Fin 4) : InitRingR2 K →ₐ[K] InitRingR2 K := rename (deltaRepR2 c)
+def deltaMapR2 (c : Fin 4) : InitRingR2 K →ₐ[K] InitRingR2 K := rename (deltaRepR2 c)
 
 private def lowerCodeR2 (m : Fin 5) (v : Vertex 4) : Option (InitialVertex 4) :=
   if h : weight (Fin.insertNth m false v) < 4 then some ⟨_, h⟩ else none
@@ -1898,12 +1902,13 @@ private theorem delta_lowerB_pair_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) :
 
 private theorem delta_lowerA_pair_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) :
     deltaMapR2 c (lowerA4 Q c.castSucc) = deltaMapR2 c (lowerA4 Q c.succ) := by
-  have hh : deltaMapR2 c (homog4 Q (lowerVec4 (1 : InitRingR2 K) c.castSucc) 1) =
-      deltaMapR2 c (homog4 Q (lowerVec4 (1 : InitRingR2 K) c.succ) 1) := by
-    rw [map_homog_r2, map_homog_r2]; congr 1
-    funext v; rw [delta_lowerVec_r2, delta_lowerVec_r2, lowerCode_pair_r2]
-  change deltaMapR2 c (_ - lowerB4 Q c.castSucc) = deltaMapR2 c (_ - lowerB4 Q c.succ)
-  rw [map_sub, map_sub, hh, delta_lowerB_pair_r2]
+  unfold lowerA4
+  rw [map_sub, map_sub, delta_lowerB_pair_r2]
+  refine congrArg (· - deltaMapR2 c (lowerB4 Q c.succ)) ?_
+  rw [map_homog_r2, map_homog_r2]
+  refine congrArg (fun f ↦ homog4 Q f (fun v ↦ deltaMapR2 c ((1 : Vertex 4 → InitRingR2 K) v))) ?_
+  funext v
+  rw [delta_lowerVec_r2, delta_lowerVec_r2, lowerCode_pair_r2]
 
 private theorem delta_upperN_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) (t : InitRingR2 K)
     (m : Fin 5) (v : Vertex 4) :

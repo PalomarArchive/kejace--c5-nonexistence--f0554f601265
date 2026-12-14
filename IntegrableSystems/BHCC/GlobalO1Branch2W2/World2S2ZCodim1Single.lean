@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZReduction
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZReduction
 
 /-!
 # World II, Subcase S2: Codimension-1 Single-Coordinate `E_∞(S)` Exclusion (`World2S2ZCodim1Single`)
@@ -27,6 +29,8 @@ coordinate `u ≠ top4V` with `∀ i ∈ S, ∀ j ∈ S, Fin.insertNth i true u 
    `S2ZClosureBlocked` with the single-coordinate codimension-1 exclusion, together with strictly
    narrower residuals `HypWorldIIS2FifthSingStrong` and `HypWorldIIS2FifthFlatPropBotStrong`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

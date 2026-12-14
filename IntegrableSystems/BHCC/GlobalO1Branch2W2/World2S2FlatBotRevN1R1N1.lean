@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagR1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagR1
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanishRevN1`: Exclusion of `r = 1` at `n₀ = 1, 2` & Complete `r = 1` Closure (`World2S2FlatBotRevN1R1N1`)
@@ -23,6 +25,8 @@ completing the **100% exclusion of `r = 1` across ALL FOUR `n₀ ∈ {0, 1, 2, 3
    hence the entire pole gradient `eval (poleW0 (REV Q) x) (pderiv v (REV Q)) = 0` for ALL `v`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
@@ -42,13 +46,13 @@ variable {K : Type*} [Field K]
 
 /-! ### 1. Universal `a + b ≠ 0` Rigidity at `n₀ = 1` -/
 
-private def v02_n1 : V4 := vx4 [0,2]
-private def v03_n1 : V4 := vx4 [0,3]
-private def v23_n1 : V4 := vx4 [2,3]
+def _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 : V4 := vx4 [0,2]
+def _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 : V4 := vx4 [0,3]
+def _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 : V4 := vx4 [2,3]
 
 /-- The 3-term zero-sum linear form on `{02, 03, 23}` for `n₀ = 1`. -/
 def nn3 (a b : K) (i : Fin 5) (η : V5 → K) : K :=
-  a * η (lo i v02_n1) + b * η (lo i v03_n1) - (a + b) * η (lo i v23_n1)
+  a * η (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1) + b * η (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1) - (a + b) * η (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1)
 
 def thL3 (a b lam : K) (i : Fin 5) (η : V5 → K) : K := lam * nn3 a b i η
 
@@ -59,14 +63,14 @@ def PhiL3 (a b : K) (j : Fin 5) (e : K × (V5 → K)) : V4 → K := phiL3 a b e.
 
 /-- `nn3 a b i` is invariant under `shift · W` for ALL `(a, b)`. -/
 def featFree3 (i : Fin 5) (W : Finset V5) : Prop :=
-  (lo i v02_n1 ∈ W ↔ lo i v03_n1 ∈ W) ∧ (lo i v03_n1 ∈ W ↔ lo i v23_n1 ∈ W)
+  (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∈ W ↔ lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ∈ W) ∧ (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ∈ W ↔ lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ∈ W)
 
 instance (i : Fin 5) (W : Finset V5) : Decidable (featFree3 i W) := by
   unfold featFree3; infer_instance
 
 /-- `nn3 a b i` shifts by `±(a + b) t` under `shift · W` (nonzero for ALL `a + b ≠ 0`). -/
 def featMove3 (i : Fin 5) (W : Finset V5) : Prop :=
-  (lo i v02_n1 ∈ W ↔ lo i v03_n1 ∈ W) ∧ ¬ (lo i v02_n1 ∈ W ↔ lo i v23_n1 ∈ W)
+  (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∈ W ↔ lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ∈ W) ∧ ¬ (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∈ W ↔ lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ∈ W)
 
 instance (i : Fin 5) (W : Finset V5) : Decidable (featMove3 i W) := by
   unfold featMove3; infer_instance
@@ -90,12 +94,12 @@ private theorem nn3_shift_of_featFree3 (a b : K) {i : Fin 5} {W : Finset V5}
     nn3 a b i (shift η W t) = nn3 a b i η := by
   unfold featFree3 at h
   unfold nn3 shift
-  by_cases h1 : lo i v02_n1 ∈ W
-  · have h2 : lo i v03_n1 ∈ W := h.1.mp h1
-    have h3 : lo i v23_n1 ∈ W := h.2.mp h2
+  by_cases h1 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∈ W
+  · have h2 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ∈ W := h.1.mp h1
+    have h3 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ∈ W := h.2.mp h2
     simp only [h1, h2, h3, ite_true]; ring
-  · have h2 : lo i v03_n1 ∉ W := fun hc ↦ h1 (h.1.mpr hc)
-    have h3 : lo i v23_n1 ∉ W := fun hc ↦ h2 (h.2.mpr hc)
+  · have h2 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ∉ W := fun hc ↦ h1 (h.1.mpr hc)
+    have h3 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ∉ W := fun hc ↦ h2 (h.2.mpr hc)
     simp only [h1, h2, h3, ite_false]; ring
 
 private theorem phiL3_shift_of_slotFix3 (a b lam : K) {j : Fin 5} {W : Finset V5} {v : V4}
@@ -121,15 +125,15 @@ private theorem phiL3_shift_image_infinite {a b lam : K} (hab : a + b ≠ 0) (hl
     unfold featMove3 at hmv
     unfold thL3 nn3 at h
     set i := j.succAbove (lagIdx u)
-    by_cases h1 : lo i v02_n1 ∈ W
-    · have h2 : lo i v03_n1 ∈ W := hmv.1.mp h1
-      have h3 : lo i v23_n1 ∉ W := fun hc ↦ hmv.2 ⟨fun _ ↦ hc, fun _ ↦ h1⟩
+    by_cases h1 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∈ W
+    · have h2 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ∈ W := hmv.1.mp h1
+      have h3 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ∉ W := fun hc ↦ hmv.2 ⟨fun _ ↦ hc, fun _ ↦ h1⟩
       rw [shift_of_mem η t₁ h1, shift_of_mem η t₂ h1, shift_of_mem η t₁ h2, shift_of_mem η t₂ h2,
         shift_of_not_mem η t₁ h3, shift_of_not_mem η t₂ h3] at h
       have hdiff : lam * (a + b) * (t₁ - t₂) = 0 := by linear_combination h
       exact sub_eq_zero.mp ((mul_eq_zero.mp hdiff).resolve_left (mul_ne_zero hl hab))
-    · have h2 : lo i v03_n1 ∉ W := fun hc ↦ h1 (hmv.1.mpr hc)
-      have h3 : lo i v23_n1 ∈ W := by
+    · have h2 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ∉ W := fun hc ↦ h1 (hmv.1.mpr hc)
+      have h3 : lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ∈ W := by
         by_contra hc; exact hmv.2 ⟨fun h' ↦ absurd h' h1, fun h' ↦ absurd h' hc⟩
       rw [shift_of_not_mem η t₁ h1, shift_of_not_mem η t₂ h1, shift_of_not_mem η t₁ h2,
         shift_of_not_mem η t₂ h2, shift_of_mem η t₁ h3, shift_of_mem η t₂ h3] at h
@@ -167,26 +171,26 @@ private theorem depOn_erase_shift3 [Infinite K] {a b : K} (hab : a + b ≠ 0)
 
 /-! #### The compensating curve for `vx4 [1,2,3]` on `(1, 0)` -/
 
-private def cAnc3 (x : V5) : Option (V5 × V5) :=
+def cAnc3 (x : V5) : Option (V5 × V5) :=
   if x = vx5 [3,4] then some (vx5 [0,3], vx5 [0,4])
   else if x = vx5 [2,4] then some (vx5 [0,2], vx5 [0,4])
   else if x = vx5 [2,3] then some (vx5 [0,2], vx5 [0,3])
   else none
 
-private def cEta3 (a b s : K) (η : V5 → K) (x : V5) : K :=
+def cEta3 (a b s : K) (η : V5 → K) (x : V5) : K :=
   match cAnc3 x with
   | some (p, q) =>
     let avg := (a * η p + b * η q) / (a + b)
     avg - (avg - η x) / s
   | none => η x
 
-private def slotCurve3 (j : Fin 5) (v : V4) : Prop :=
+def slotCurve3 (j : Fin 5) (v : V4) : Prop :=
   if v = top4V then True
   else if Cube.weight v = 3 then
-    cAnc3 (lo (j.succAbove (lagIdx v)) v23_n1) =
-        some (lo (j.succAbove (lagIdx v)) v02_n1, lo (j.succAbove (lagIdx v)) v03_n1) ∧
-      cAnc3 (lo (j.succAbove (lagIdx v)) v02_n1) = none ∧
-      cAnc3 (lo (j.succAbove (lagIdx v)) v03_n1) = none
+    cAnc3 (lo (j.succAbove (lagIdx v)) _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1) =
+        some (lo (j.succAbove (lagIdx v)) _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1, lo (j.succAbove (lagIdx v)) _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1) ∧
+      cAnc3 (lo (j.succAbove (lagIdx v)) _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1) = none ∧
+      cAnc3 (lo (j.succAbove (lagIdx v)) _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1) = none
   else cAnc3 (up j v) = none
 
 instance (j : Fin 5) (v : V4) : Decidable (slotCurve3 j v) := by
@@ -252,9 +256,9 @@ private theorem curve_step3 [Infinite K] {a b : K} (hab : a + b ≠ 0)
         (by decide) (by decide) (by decide)
     rw [hmt]
     unfold thL3 nn3
-    have h13 : lo 0 v02_n1 = vx5 [1,3] := by decide
-    have h14 : lo 0 v03_n1 = vx5 [1,4] := by decide
-    have h34 : lo 0 v23_n1 = vx5 [3,4] := by decide
+    have h13 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [1,3] := by decide
+    have h14 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [1,4] := by decide
+    have h34 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 = vx5 [3,4] := by decide
     rw [h13, h14, h34]
     have h13n : cAnc3 (vx5 [1,3]) = none := by decide
     have h14n : cAnc3 (vx5 [1,4]) = none := by decide
@@ -361,7 +365,7 @@ theorem rigid_n1_sum_ne_zero [Infinite K] {a b : K} (hab : a + b ≠ 0)
 /-! ### 2. Elementary Multiaffine Rigidity for `a + b = 0` (`{02, 03}`) at `n₀ = 1` -/
 
 /-- The `{02, 03}` linear form `η(lo i 02) - η(lo i 03)`. -/
-def nn0203 (i : Fin 5) (η : V5 → K) : K := η (lo i v02_n1) - η (lo i v03_n1)
+def nn0203 (i : Fin 5) (η : V5 → K) : K := η (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1) - η (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1)
 
 def phiL0203 (lam : K) (j : Fin 5) (η : V5 → K) : V4 → K :=
   PoleJetGood.mt (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) j η
@@ -461,24 +465,24 @@ private theorem phiL0203_liftFace2 (y : V4 → K) (htop : y top4V = 0)
         revert v hw3; decide
       rcases hcases with rfl | rfl | rfl | rfl
       · have h1 : (2 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0 := by decide
-        have hlo1 : lo 0 v02_n1 = vx5 [1,3] := by decide
-        have hlo2 : lo 0 v03_n1 = vx5 [1,4] := by decide
+        have hlo1 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [1,3] := by decide
+        have hlo2 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [1,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace2
         rw [ite_eq_right (by decide), ite_eq_left rfl,
           ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide),
           ite_eq_right (by decide), sub_zero]
       · have h1 : (2 : Fin 5).succAbove (lagIdx (vx4 [0,2,3])) = 1 := by decide
-        have hlo1 : lo 1 v02_n1 = vx5 [0,3] := by decide
-        have hlo2 : lo 1 v03_n1 = vx5 [0,4] := by decide
+        have hlo1 : lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] := by decide
+        have hlo2 : lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace2
         rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide),
           ite_eq_left rfl, ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left rfl]
         ring
       · have h1 : (2 : Fin 5).succAbove (lagIdx (vx4 [0,1,3])) = 3 := by decide
-        have hlo1 : lo 3 v02_n1 = vx5 [0,2] := by decide
-        have hlo2 : lo 3 v03_n1 = vx5 [0,4] := by decide
+        have hlo1 : lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] := by decide
+        have hlo2 : lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace2
         have hrem : Fin.removeNth 2 (vx5 [0,2]) = vx4 [0] := by decide
@@ -486,8 +490,8 @@ private theorem phiL0203_liftFace2 (y : V4 → K) (htop : y top4V = 0)
           ite_eq_left rfl]
         ring
       · have h1 : (2 : Fin 5).succAbove (lagIdx (vx4 [0,1,2])) = 4 := by decide
-        have hlo1 : lo 4 v02_n1 = vx5 [0,2] := by decide
-        have hlo2 : lo 4 v03_n1 = vx5 [0,3] := by decide
+        have hlo1 : lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] := by decide
+        have hlo2 : lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,3] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace2
         have hrem : Fin.removeNth 2 (vx5 [0,2]) = vx4 [0] := by decide
@@ -523,16 +527,16 @@ private theorem phiL0203_liftFace4 (y : V4 → K) (htop : y top4V = 0)
         revert v hw3; decide
       rcases hcases with rfl | rfl | rfl | rfl
       · have h1 : (4 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0 := by decide
-        have hlo1 : lo 0 v02_n1 = vx5 [1,3] := by decide
-        have hlo2 : lo 0 v03_n1 = vx5 [1,4] := by decide
+        have hlo1 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [1,3] := by decide
+        have hlo2 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [1,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace4
         have hrem : Fin.removeNth 4 (vx5 [1,4]) = vx4 [1] := by decide
         rw [ite_eq_right (by decide), ite_eq_left rfl, ite_eq_left (by decide), hrem]
         ring
       · have h1 : (4 : Fin 5).succAbove (lagIdx (vx4 [0,2,3])) = 1 := by decide
-        have hlo1 : lo 1 v02_n1 = vx5 [0,3] := by decide
-        have hlo2 : lo 1 v03_n1 = vx5 [0,4] := by decide
+        have hlo1 : lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] := by decide
+        have hlo2 : lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace4
         have hrem : Fin.removeNth 4 (vx5 [0,4]) = vx4 [0] := by decide
@@ -540,8 +544,8 @@ private theorem phiL0203_liftFace4 (y : V4 → K) (htop : y top4V = 0)
           ite_eq_left (by decide), hrem]
         ring
       · have h1 : (4 : Fin 5).succAbove (lagIdx (vx4 [0,1,3])) = 2 := by decide
-        have hlo1 : lo 2 v02_n1 = vx5 [0,3] := by decide
-        have hlo2 : lo 2 v03_n1 = vx5 [0,4] := by decide
+        have hlo1 : lo 2 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] := by decide
+        have hlo2 : lo 2 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace4
         have hrem : Fin.removeNth 4 (vx5 [0,4]) = vx4 [0] := by decide
@@ -549,8 +553,8 @@ private theorem phiL0203_liftFace4 (y : V4 → K) (htop : y top4V = 0)
           ite_eq_left (by decide), hrem, hH2]
         ring
       · have h1 : (4 : Fin 5).succAbove (lagIdx (vx4 [0,1,2])) = 3 := by decide
-        have hlo1 : lo 3 v02_n1 = vx5 [0,2] := by decide
-        have hlo2 : lo 3 v03_n1 = vx5 [0,4] := by decide
+        have hlo1 : lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] := by decide
+        have hlo2 : lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace4
         have hrem : Fin.removeNth 4 (vx5 [0,4]) = vx4 [0] := by decide
@@ -562,13 +566,13 @@ private theorem phiL0203_liftFace4 (y : V4 → K) (htop : y top4V = 0)
       have hsame : (Fin.insertNth 4 true v : V5) 4 = true := by simp
       rw [ite_eq_left hsame, Fin.removeNth_insertNth]
 
-private def featFree0203 (i : Fin 5) (W : Finset V5) : Prop :=
-  (lo i v02_n1 ∈ W ↔ lo i v03_n1 ∈ W)
+def featFree0203 (i : Fin 5) (W : Finset V5) : Prop :=
+  (lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∈ W ↔ lo i _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ∈ W)
 
 instance (i : Fin 5) (W : Finset V5) : Decidable (featFree0203 i W) := by
   unfold featFree0203; infer_instance
 
-private def slotFix0203 (j : Fin 5) (W : Finset V5) (v : V4) : Prop :=
+def slotFix0203 (j : Fin 5) (W : Finset V5) (v : V4) : Prop :=
   if v = top4V then True else if Cube.weight v = 3 then featFree0203 (j.succAbove (lagIdx v)) W
   else up j v ∉ W
 
@@ -584,7 +588,7 @@ private theorem phiL0203_shift_of_slotFix (lam : K) {j : Fin 5} {W : Finset V5} 
   split_ifs at h ⊢ with h1 h2
   · rfl
   · unfold featFree0203 at h; unfold nn0203 shift
-    by_cases hm : lo (j.succAbove (lagIdx v)) v02_n1 ∈ W
+    by_cases hm : lo (j.succAbove (lagIdx v)) _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∈ W
     · simp [hm, h.mp hm]
     · simp [hm, (not_congr h).mp hm]
   · exact shift_of_not_mem η t h
@@ -691,22 +695,22 @@ private theorem phiL0203_liftFace1Off23 (y : V4 → K) (htop : y top4V = 0)
         revert v hw3; decide
       rcases hcases with rfl | rfl | rfl | rfl
       · have h1 : (1 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0 := by decide
-        have hlo1 : lo 0 v02_n1 = vx5 [1,3] := by decide
-        have hlo2 : lo 0 v03_n1 = vx5 [1,4] := by decide
+        have hlo1 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [1,3] := by decide
+        have hlo2 : lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [1,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace1Off23
         rw [ite_eq_left rfl, ite_eq_right (by decide), ite_eq_left rfl, sub_zero]
       · have h1 : (1 : Fin 5).succAbove (lagIdx (vx4 [0,2,3])) = 2 := by decide
-        have hlo1 : lo 2 v02_n1 = vx5 [0,3] := by decide
-        have hlo2 : lo 2 v03_n1 = vx5 [0,4] := by decide
+        have hlo1 : lo 2 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] := by decide
+        have hlo2 : lo 2 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace1Off23
         rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide),
           ite_eq_left rfl, ite_eq_right (by decide), ite_eq_right (by decide),
           ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide), sub_zero]
       · have h1 : (1 : Fin 5).succAbove (lagIdx (vx4 [0,1,3])) = 3 := by decide
-        have hlo1 : lo 3 v02_n1 = vx5 [0,2] := by decide
-        have hlo2 : lo 3 v03_n1 = vx5 [0,4] := by decide
+        have hlo1 : lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] := by decide
+        have hlo2 : lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace1Off23
         rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide),
@@ -714,8 +718,8 @@ private theorem phiL0203_liftFace1Off23 (y : V4 → K) (htop : y top4V = 0)
           ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide),
           ite_eq_right (by decide), sub_zero]
       · have h1 : (1 : Fin 5).succAbove (lagIdx (vx4 [0,1,2])) = 4 := by decide
-        have hlo1 : lo 4 v02_n1 = vx5 [0,2] := by decide
-        have hlo2 : lo 4 v03_n1 = vx5 [0,3] := by decide
+        have hlo1 : lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] := by decide
+        have hlo2 : lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,3] := by decide
         rw [h1, hlo1, hlo2]
         unfold liftFace1Off23
         rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_right (by decide),
@@ -857,12 +861,12 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [0,1,3])) = 3),
         mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [0,2,3])) = 1)]
       unfold nn0203
-      have ha : lo 4 v02_n1 = vx5 [0,2] := by decide
-      have hb : lo 4 v03_n1 = vx5 [0,3] := by decide
-      have hc : lo 3 v02_n1 = vx5 [0,2] := by decide
-      have hd : lo 3 v03_n1 = vx5 [0,4] := by decide
-      have he : lo 1 v02_n1 = vx5 [0,3] := by decide
-      have hf : lo 1 v03_n1 = vx5 [0,4] := by decide
+      have ha : lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] := by decide
+      have hb : lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,3] := by decide
+      have hc : lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] := by decide
+      have hd : lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
+      have he : lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] := by decide
+      have hf : lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] := by decide
       rw [ha, hb, hc, hd, he, hf]; ring
     rw [h4, hinv 1 _ 4 2 (by decide), h2, h23_H1 _ h2_top h2_H1 t, ← hinv 1 _ 4 2 (by decide),
       phiL0203_liftFace4 y hy hH2]
@@ -880,7 +884,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 1 _ (by decide) (by decide) (by decide : (1 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0),
           mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 1 _ (by decide) (by decide) (by decide : (1 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0)]
         unfold nn0203
-        rw [show lo 0 v02_n1 = vx5 [1,3] by decide, show lo 0 v03_n1 = vx5 [1,4] by decide,
+        rw [show lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [1,3] by decide, show lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [1,4] by decide,
           shift_of_mem _ t (by decide), shift_of_not_mem _ t (by decide)]
         ring
       · rw [update_of_ne hvu, phiL0203_shift_of_slotFix 1
@@ -909,7 +913,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 4 _ (by decide) (by decide) (by decide : (4 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0),
           mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 4 _ (by decide) (by decide) (by decide : (4 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0)]
         unfold nn0203
-        rw [show lo 0 v02_n1 = vx5 [1,3] by decide, show lo 0 v03_n1 = vx5 [1,4] by decide,
+        rw [show lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [1,3] by decide, show lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [1,4] by decide,
           shift_of_mem _ t (by decide), shift_of_not_mem _ t (by decide)]
         ring
       · rw [update_of_ne hvu, phiL0203_shift_of_slotFix 1
@@ -923,7 +927,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0),
           mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [1,2,3])) = 0)]
         unfold nn0203
-        rw [show lo 0 v02_n1 = vx5 [1,3] by decide, show lo 0 v03_n1 = vx5 [1,4] by decide,
+        rw [show lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [1,3] by decide, show lo 0 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [1,4] by decide,
           shift_of_mem _ t (by decide), shift_of_not_mem _ t (by decide)]
         ring
       · rw [update_of_ne hvu, phiL0203_shift_of_slotFix 1
@@ -937,9 +941,9 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [0,1,3])) = 3),
         mt_of_wt3 (fun e ↦ e) (fun i η ↦ (1 : K) * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [0,2,3])) = 1)]
       unfold nn0203
-      rw [show lo 4 v02_n1 = vx5 [0,2] by decide, show lo 4 v03_n1 = vx5 [0,3] by decide,
-        show lo 3 v02_n1 = vx5 [0,2] by decide, show lo 3 v03_n1 = vx5 [0,4] by decide,
-        show lo 1 v02_n1 = vx5 [0,3] by decide, show lo 1 v03_n1 = vx5 [0,4] by decide]; ring
+      rw [show lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] by decide, show lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,3] by decide,
+        show lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] by decide, show lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide,
+        show lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] by decide, show lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide]; ring
     rw [h4, hinv 1 _ 4 2 (by decide), h2, h123_H1 _ h2_top h2_H1 t, ← hinv 1 _ 4 2 (by decide),
       phiL0203_liftFace4 y hy hH2]
   -- Step 3: Now `F` depends ONLY on the 4 variables `S4 := {0, 012, 013, 023}`!
@@ -1003,7 +1007,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 4 _ (by decide) (by decide) (by decide : (4 : Fin 5).succAbove (lagIdx (vx4 [0,1,2])) = 3)]
         unfold nn0203
-        rw [show lo 3 v02_n1 = vx5 [0,2] by decide, show lo 3 v03_n1 = vx5 [0,4] by decide]
+        rw [show lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] by decide, show lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left rfl, ite_eq_left rfl]
         field_simp [hlam]; ring
@@ -1012,7 +1016,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 4 _ (by decide) (by decide) (by decide : (4 : Fin 5).succAbove (lagIdx (vx4 [0,1,3])) = 2)]
         unfold nn0203
-        rw [show lo 2 v02_n1 = vx5 [0,3] by decide, show lo 2 v03_n1 = vx5 [0,4] by decide]
+        rw [show lo 2 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] by decide, show lo 2 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_left rfl, ite_eq_left rfl]
         field_simp [hlam]; ring
@@ -1022,7 +1026,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 4 _ (by decide) (by decide) (by decide : (4 : Fin 5).succAbove (lagIdx (vx4 [0,2,3])) = 1)]
         unfold nn0203
-        rw [show lo 1 v02_n1 = vx5 [0,3] by decide, show lo 1 v03_n1 = vx5 [0,4] by decide]
+        rw [show lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] by decide, show lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_left rfl, ite_eq_left rfl]
         field_simp [hlam]; ring
@@ -1038,7 +1042,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 3 _ (by decide) (by decide) (by decide : (3 : Fin 5).succAbove (lagIdx (vx4 [0,1,2])) = 4)]
         unfold nn0203
-        rw [show lo 4 v02_n1 = vx5 [0,2] by decide, show lo 4 v03_n1 = vx5 [0,3] by decide]
+        rw [show lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] by decide, show lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,3] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left rfl,
           ite_eq_right (by decide), ite_eq_left rfl]
@@ -1048,7 +1052,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 3 _ (by decide) (by decide) (by decide : (3 : Fin 5).succAbove (lagIdx (vx4 [0,1,3])) = 2)]
         unfold nn0203
-        rw [show lo 2 v02_n1 = vx5 [0,3] by decide, show lo 2 v03_n1 = vx5 [0,4] by decide]
+        rw [show lo 2 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] by decide, show lo 2 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_left rfl, ite_eq_left rfl]
         field_simp [hlam]; ring
@@ -1058,7 +1062,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 3 _ (by decide) (by decide) (by decide : (3 : Fin 5).succAbove (lagIdx (vx4 [0,2,3])) = 1)]
         unfold nn0203
-        rw [show lo 1 v02_n1 = vx5 [0,3] by decide, show lo 1 v03_n1 = vx5 [0,4] by decide]
+        rw [show lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] by decide, show lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_left rfl, ite_eq_left rfl]
         field_simp [hlam]; ring
@@ -1075,7 +1079,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [0,1,2])) = 4)]
         unfold nn0203
-        rw [show lo 4 v02_n1 = vx5 [0,2] by decide, show lo 4 v03_n1 = vx5 [0,3] by decide]
+        rw [show lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] by decide, show lo 4 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,3] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left rfl,
           ite_eq_right (by decide), ite_eq_left rfl]
@@ -1085,7 +1089,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [0,1,3])) = 3)]
         unfold nn0203
-        rw [show lo 3 v02_n1 = vx5 [0,2] by decide, show lo 3 v03_n1 = vx5 [0,4] by decide]
+        rw [show lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,2] by decide, show lo 3 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_right (by decide), ite_eq_left rfl, ite_eq_left rfl]
         field_simp [hlam]; ring
@@ -1095,7 +1099,7 @@ theorem rigid_n1_02_03 [CharZero K] (F : MvPolynomial V4 K)
         unfold phiL0203
         rw [mt_of_wt3 (fun e ↦ e) (fun i η ↦ lam * nn0203 i η) 2 _ (by decide) (by decide) (by decide : (2 : Fin 5).succAbove (lagIdx (vx4 [0,2,3])) = 1)]
         unfold nn0203
-        rw [show lo 1 v02_n1 = vx5 [0,3] by decide, show lo 1 v03_n1 = vx5 [0,4] by decide]
+        rw [show lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 = vx5 [0,3] by decide, show lo 1 _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 = vx5 [0,4] by decide]
         dsimp only [η]
         rw [ite_eq_right (by decide), ite_eq_left rfl, ite_eq_left rfl]
         field_simp [hlam]; ring
@@ -1307,7 +1311,7 @@ private theorem degreeOf_wPart_homogPart_le (W : Finset (Vertex 4)) (D k : ℕ)
 
 private theorem w2_n0_one_filter :
     Finset.univ.filter (fun v : Vertex 4 ↦ Cube.weight v = 2 ∧ v (1 : Fin 4) = false) =
-      {v02_n1, v03_n1, v23_n1} := by
+      {_p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1, _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1, _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1} := by
   decide
 
 /-- **General `n₀ = 1` Order-1 Pure-Lag Theorem:** for ANY nonzero zero-sum gradient
@@ -1319,7 +1323,7 @@ theorem defY_eq_zero_of_n1_shape [Infinite K] [CharZero K] {P : MvPolynomial (Ve
     (hAY : MvPolynomial.eval (oneStepProfY P x 0) (pderiv top4V P) ≠ 0)
     (a b : K) (hab_nz : a ≠ 0 ∨ b ≠ 0)
     (hgrad : ∀ v, v ≠ top4V → MvPolynomial.eval (midProf (midTriple x)) (pderiv v (botTopDisc P)) =
-      if v = v02_n1 then a else if v = v03_n1 then b else if v = v23_n1 then -(a + b) else 0) :
+      if v = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 then a else if v = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 then b else if v = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 then -(a + b) else 0) :
     defY P (oneStepProfY P x 0) (lagW3 1) = 0 := by
   classical
   by_contra hne
@@ -1346,25 +1350,25 @@ theorem defY_eq_zero_of_n1_shape [Infinite K] [CharZero K] {P : MvPolynomial (Ve
   have hL1 : ∀ η m, lin L1 η m = κ * nn3 a b m η := by
     intro η m
     have hw : ∀ w : Vertex 4, w ≠ top4V → L1 w =
-        -(if w = v02_n1 then a else if w = v03_n1 then b else if w = v23_n1 then -(a + b) else 0) / α ^ 2 := by
+        -(if w = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 then a else if w = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 then b else if w = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 then -(a + b) else 0) / α ^ 2 := by
       intro w hwt
       have h := alpha_mul_pderiv_W0 hMA hΔ hα w
       rw [hgrad w hwt] at h
       simp only [L1]
       field_simp [hα]
       linear_combination -h
-    have hsub : ({v02_n1, v03_n1, v23_n1} : Finset (Vertex 4)) ⊆ Finset.univ := Finset.subset_univ _
+    have hsub : ({_p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1, _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1, _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1} : Finset (Vertex 4)) ⊆ Finset.univ := Finset.subset_univ _
     simp only [lin]
     rw [← Finset.sum_subset hsub]
-    · simp only [Finset.sum_insert (by decide : v02_n1 ∉ ({v03_n1, v23_n1} : Finset (Vertex 4))),
-        Finset.sum_pair (by decide : v03_n1 ≠ v23_n1)]
-      have ht02 : v02_n1 ≠ top4V := by decide
-      have ht03 : v03_n1 ≠ top4V := by decide
-      have ht23 : v23_n1 ≠ top4V := by decide
+    · simp only [Finset.sum_insert (by decide : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∉ ({_p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1, _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1} : Finset (Vertex 4))),
+        Finset.sum_pair (by decide : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ≠ _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1)]
+      have ht02 : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ≠ top4V := by decide
+      have ht03 : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ≠ top4V := by decide
+      have ht23 : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ≠ top4V := by decide
       rw [ite_eq_right ht02, ite_eq_right ht03, ite_eq_right ht23,
         hw _ ht02, hw _ ht03, hw _ ht23,
-        ite_eq_left rfl, ite_eq_right (by decide : v03_n1 ≠ v02_n1), ite_eq_left rfl,
-        ite_eq_right (by decide : v23_n1 ≠ v02_n1), ite_eq_right (by decide : v23_n1 ≠ v03_n1),
+        ite_eq_left rfl, ite_eq_right (by decide : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ≠ _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1), ite_eq_left rfl,
+        ite_eq_right (by decide : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ≠ _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1), ite_eq_right (by decide : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 ≠ _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1),
         ite_eq_left rfl, nn3, hκ]
       simp only [PoleJetGood.lo]
       field_simp [hα]
@@ -1589,17 +1593,17 @@ theorem false_of_revN1_n0_one_r1 [IsAlgClosed K] [CharZero K]
   have hH1 := hDp _ hDpx
   rw [hr1] at hH1
   set m := midTriple x
-  set a : K := MvPolynomial.eval (midProf m) (pderiv v02_n1 (botTopDisc R))
-  set b : K := MvPolynomial.eval (midProf m) (pderiv v03_n1 (botTopDisc R))
+  set a : K := MvPolynomial.eval (midProf m) (pderiv _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 (botTopDisc R))
+  set b : K := MvPolynomial.eval (midProf m) (pderiv _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 (botTopDisc R))
   have hsum := homogPartBT_one_botTopDisc_w2_zeroSum_of_revN1 hQ hα hΔ hW0 hW0R hα1 hA1 hB1
     htopAB hregR hn₀ hother m
   rw [w2_n0_one_filter] at hsum
-  simp only [Finset.sum_insert (by decide : v02_n1 ∉ ({v03_n1, v23_n1} : Finset (Vertex 4))),
-    Finset.sum_pair (by decide : v03_n1 ≠ v23_n1)] at hsum
-  have hv23_eq : MvPolynomial.eval (midProf m) (pderiv v23_n1 (botTopDisc R)) = -(a + b) := by
+  simp only [Finset.sum_insert (by decide : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 ∉ ({_p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1, _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1} : Finset (Vertex 4))),
+    Finset.sum_pair (by decide : _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 ≠ _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1)] at hsum
+  have hv23_eq : MvPolynomial.eval (midProf m) (pderiv _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 (botTopDisc R)) = -(a + b) := by
     linear_combination hsum
   have hgrad : ∀ v, v ≠ top4V → MvPolynomial.eval (midProf m) (pderiv v (botTopDisc R)) =
-      if v = v02_n1 then a else if v = v03_n1 then b else if v = v23_n1 then -(a + b) else 0 := by
+      if v = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1 then a else if v = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1 then b else if v = _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1 then -(a + b) else 0 := by
     intro v _
     split_ifs with h1 h2 h3
     · rw [h1]
@@ -1607,7 +1611,7 @@ theorem false_of_revN1_n0_one_r1 [IsAlgClosed K] [CharZero K]
     · rw [h3]; exact hv23_eq
     · refine pderiv_botTopDisc_midProf_eq_zero_of_revN1 hQ hα hΔ hW0 hW0R hα1 hA1 hB1
         htopAB hregR hn₀ hother m v (not_w2_n0_disj_r1n1 1 v fun hv ↦ ?_)
-      have hmem : v ∈ ({v02_n1, v03_n1, v23_n1} : Finset (Vertex 4)) := by
+      have hmem : v ∈ ({_p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v02_n1, _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v03_n1, _p_GlobalO1Branch2W2_World2S2FlatBotRevN1R1N1_v23_n1} : Finset (Vertex 4)) := by
         rw [← w2_n0_one_filter]; exact Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv⟩
       simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
       rcases hmem with rfl | rfl | rfl

@@ -1,9 +1,13 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreSixBasis
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreClosureDimension
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreEigen0Degree5
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreEigen3Degree5
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreSixBasis
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreClosureDimension
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreEigen0Degree5
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreEigen3Degree5
 
 /-! Squarefree difference-basis identification on the actual symmetric tangent. -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 10000
@@ -21,7 +25,7 @@ private theorem eval_rawForm5 (a : Fin 6 → K) (y : Fin 6 → K) :
     Finsupp.prod_fintype, Fin.sum_univ_succ, Fin.prod_univ_succ, Finsupp.single_apply]
   <;> ring
 
-private def fold0_5 : Fin 6 → Fin 4 := ![0, 1, 1, 2, 2, 3]
+def fold0_5 : Fin 6 → Fin 4 := ![0, 1, 1, 2, 2, 3]
 
 /-- Every multiaffine degree-5 form on the six slots which vanishes on the symmetric
  tangent belongs to the saved difference basis. -/
@@ -315,7 +319,7 @@ theorem difference_basis0_5 [CharZero K] {P : MvPolynomial (Fin 6) K}
 
 #print axioms difference_basis0_5
 
-private def fold3_5 : Fin 6 → Fin 4 := ![0, 0, 1, 2, 3, 3]
+def fold3_5 : Fin 6 → Fin 4 := ![0, 0, 1, 2, 3, 3]
 
 /-- Every multiaffine degree-5 form on the six slots which vanishes on the symmetric
  tangent belongs to the saved difference basis. -/

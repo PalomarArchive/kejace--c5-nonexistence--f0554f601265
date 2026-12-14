@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3PairTranscendence
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2Survivors
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3PairTranscendence
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2Survivors
 
 /-!
 # The DPV cell `{0,3}` at infinity: dominance of the faces `0` and `4`, and three closures
@@ -36,6 +38,8 @@ nonzero. No hypothesis on the `W₂` gradients is used, so everything here appli
 
 The cell is **not** closed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

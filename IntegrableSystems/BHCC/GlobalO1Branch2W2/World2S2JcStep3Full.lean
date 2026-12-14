@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcStep3Base
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcStep3S4
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcStep3Base
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcStep3S4
 
 /-!
 # World II, Subcase S2, `G ≡ 0` (`Q ∈ J_c`): Complete `s = 4` Step 1→2→3 Chain (`World2S2JcStep3Full`)
@@ -27,6 +29,8 @@ Completes the pure-kernel arbitrary-characteristic (`[Field K] [Infinite K]`) `s
    `k_hit = 2` (since `Z` misses `U_2`, `L_0`, and `L_1` completely!), leaving ONLY codimension-2
    vanishing `{bot4V = 0, singV 0 = 0}`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Jc
 

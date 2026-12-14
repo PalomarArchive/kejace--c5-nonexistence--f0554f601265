@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
-import IntegrableSystems.BHCC.Quadric.ZeroLayerDivisor
-import IntegrableSystems.BHCC.Quadric.ZeroLayerPole
-import IntegrableSystems.BHCC.Quadric.ZeroLayerFullTriple
+module
+
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerDivisor
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerPole
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerFullTriple
 
 /-!
 # Z2 (Part 2): Final zero-layer exclusion (`layerPoly P ≠ 0`)
@@ -10,6 +12,8 @@ Formalization of `docs/conjectures/o1-zero-layer-final-exclusion.md`:
 over a characteristic-zero field `K`, an irreducible, full-support, consistent multiaffine
 quadric `P` cannot have `layerPoly P = 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

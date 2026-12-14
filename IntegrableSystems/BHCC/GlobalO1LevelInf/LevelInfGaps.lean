@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDischarge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDischarge
 
 /-!
 # Stratum 5c (`(∞, ∞)`): exact reduction to four open statements (`LevelInfGaps`)
@@ -25,6 +27,8 @@ The case `w1DiagAlpha P = 0` of Leaf `(α)` reduces to `w1DiagAlpha ≠ 0` for `
 `complementPoly P`) is justified by `allDegCandidate_invertPoly` and
 `allDegCandidate_complementPoly`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

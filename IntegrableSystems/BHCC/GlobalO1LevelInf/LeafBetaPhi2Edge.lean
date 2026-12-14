@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2Solve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2Solve
 
 /-!
 # The placement `φ₂`: uppers `3, 4` are degenerate (O1 lane BETA)
@@ -18,6 +20,8 @@ this is "`A = B = 0` on `Λ₁₃ = H₁₃ ∩ {y₀ = y₂ = g(b, u₁, w₁�
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

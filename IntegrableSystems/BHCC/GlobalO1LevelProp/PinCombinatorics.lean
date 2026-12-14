@@ -1,7 +1,9 @@
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.List.Basic
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Data.List.Basic
 
 /-!
 # 100%-Sound Ultra-Minimal Pure-Kernel Pin Combinatorics (`PinCombinatorics.lean`)
@@ -15,6 +17,8 @@ Proves 100%-sound UNSAT certificates for the **4** pin-combinatorics configurati
 4. `auditB_hC4_K2`: `K2(01, y0=y1)`, `∀ p, ¬ Z p 3`, `∃ p, Z p 0`, plus unconditional `blowS0Ext`
    on slot `2` at `k0 ∈ {0, 1, 4}` (ZERO `Ind`/`Deg`/slot-2 classification needed!).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp.PinComb
 

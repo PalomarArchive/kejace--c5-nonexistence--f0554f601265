@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotDichotomy
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2Collapse
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotDichotomy
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2Collapse
 
 /-!
 # World II, Subcase S2: Universal `REV`-Duality Trichotomy & `|N(REV Q)| = 2` Kill (`World2S2RevDuality`)
@@ -30,6 +32,8 @@ This module establishes the universal `REV` (`complementPoly`) classification fo
    Exact reduction of `HypWorldIIS2FifthFlatPropBotPoleVanish` to ONLY the two surviving `REV`
    strata (`REV Q ∈ S2` and `|N(REV Q)| = 1`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

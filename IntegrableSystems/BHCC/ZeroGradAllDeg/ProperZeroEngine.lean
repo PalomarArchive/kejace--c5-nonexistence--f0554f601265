@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ZeroGradAllDeg.AllZeroCornerAllDeg
+module
+
+public import IntegrableSystems.BHCC.ZeroGradAllDeg.AllZeroCornerAllDeg
 
 /-!
 # Shared Inductive Engine for Proper-Zero Strata (`ProperZeroEngine.lean`)
@@ -21,6 +23,8 @@ proper-zero stratum `Z = {k : Fin 4 | r k = 0}` (`1 ≤ |Z| ≤ 3`) under the in
 6. `phiPart_order_2n_sub_1_indep` & `eval_order_2n_sub_1_diff`: exact order-`(2n - 1)`
    unused-variable independence for `|Z| = 3` strata.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ZeroGradAllDeg
 

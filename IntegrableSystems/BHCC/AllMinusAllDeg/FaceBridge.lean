@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
-import IntegrableSystems.BHCC.AllMinusAllDeg.HarmonicSpace
-import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
-import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
-import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
+public import IntegrableSystems.BHCC.AllMinusAllDeg.HarmonicSpace
+public import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
+public import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
 
 /-!
 # Bridge between computable integer face evaluations and algebraic `LinearFaces` / `HarmonicSpace` / `JetBridge`
@@ -16,6 +18,8 @@ Connects:
 3. `BlockVerify.defectSymPairsZ` and `defectF0Z` to `HarmonicSpace.actRev4`/`actAnti4`,
    `pairProdPoly`, and `F0_deg4`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
 

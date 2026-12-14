@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinalNorm
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDenseJets
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLayerDegrees
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinalNorm
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreDenseJets
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLayerDegrees
 
 /-!
 # Unconditional `Sing {1,2}` Core Elimination Theorem
@@ -30,6 +32,8 @@ double-VAN condition (`deltaMap 1` and `deltaMap 2` vanishing on `hatA Q d, hatB
 * `false_of_sing12_core_not_links12_23`: equivalent wrapper formulated via negated `LINK(12)` and
   `LINK(23)` existential predicates.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

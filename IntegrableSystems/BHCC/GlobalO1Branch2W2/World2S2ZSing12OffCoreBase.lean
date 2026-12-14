@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLink
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLink
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLBase
 
 /-!
 # Off-Core Infrastructure for `Sing {1,2}` Closure
@@ -25,6 +27,8 @@ This module provides the shared, reusable machinery to close all 14 off-core res
 5. **General VAN-surjectivity kill** (`s12_false_of_van_surj`) and **`⟨l₁, l₂⟩` unipotent-shear
    kill** (`s12_false_of_l1l2_shear`), closing all 13 non-R branches across all degrees `r ≥ 1`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

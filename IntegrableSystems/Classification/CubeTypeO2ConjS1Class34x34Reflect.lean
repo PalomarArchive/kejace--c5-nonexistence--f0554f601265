@@ -1,6 +1,8 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Data.Int.Cast.Lemmas
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Data.Int.Cast.Lemmas
+public import Mathlib.Tactic.Abel
 
 /-!
 # Sparse delta-encoded integer reflection for `Class34x34`
@@ -10,6 +12,8 @@ standard axioms only) over any ring `K`: given a matrix stored as delta-encoded 
 columns `cols`, if every extracted row evaluates to `0` at monomial vector `M : Nat → K`
 and `checkCols ws cols ts = true` (proved by `rfl`), then `evalTargets M ts 0 = 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.CubeType.O2ConjS1.Class34x34
 

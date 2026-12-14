@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertDispatch
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertDispatch
 
 /-!
 # Sing cell `{0,3}`: dual closure certificates (`World2S2ZSing03Dual`)
@@ -25,6 +27,8 @@ upper face `i` through its column forms `s03Col U ν i col = ∑ r, U r * tauMat
 A certificate proves `∀ U ∈ W, P U = 0` for fifteen linear forms `P` (one ring identity per step,
 linear in `U`), and then `U = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

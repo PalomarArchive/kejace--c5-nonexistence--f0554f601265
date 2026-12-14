@@ -1,7 +1,11 @@
-import IntegrableSystems.Algebra.PolynomialJetChunks
-import IntegrableSystems.BHCC.SparseJetCertificate
+module
+
+public import IntegrableSystems.Algebra.PolynomialJetChunks
+public import IntegrableSystems.BHCC.SparseJetCertificate
 
 /-! Assemble finite six-face certificates from independent quotient identities. -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

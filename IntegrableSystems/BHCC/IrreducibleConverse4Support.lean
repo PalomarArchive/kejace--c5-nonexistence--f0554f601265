@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.IrreducibleConverse4
-import IntegrableSystems.Classification.CubeTypeN2Flatten
-import IntegrableSystems.Classification.CubeTypeN2Residual
+module
+
+public import IntegrableSystems.BHCC.IrreducibleConverse4
+public import IntegrableSystems.Classification.CubeTypeN2Flatten
+public import IntegrableSystems.Classification.CubeTypeN2Residual
 
 /-!
 # The irreducible converse for every support
@@ -26,6 +28,8 @@ depends on the top has `regPoly4 (polyFn P) ≠ 0`.
 Scope: a bridge for irreducible multiaffine `P` over an infinite field; not a BHCC result.
 Reducible `P` are excluded (`counterQ` is `Consistent5` but not `GenericAgree4`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

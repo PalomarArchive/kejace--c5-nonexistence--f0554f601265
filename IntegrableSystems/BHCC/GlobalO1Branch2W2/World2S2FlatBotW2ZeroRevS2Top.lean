@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevN1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevS2Alg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevN1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevS2Alg
 
 /-!
 # World II, Subcase S2, `FlatPropBotW2Zero`: Complete `TopPropAt (REV Q)`, `Sing(REV Q)`, and `G_R[W₃] = 0` (`World2S2FlatBotW2ZeroRevS2Top`)
@@ -34,6 +36,8 @@ and `R := complementPoly Q ∈ S2`):
    - **`eval_splitProfX_rev_pderiv_w3_eq_zero_of_topPropAt`**: `G_R[W₃] = 0` at every regular
      layered point of `R`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

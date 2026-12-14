@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.NotSolveIndep
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.NotSolveIndep
 
 /-!
 # All-Degree Reduction of Stratum 2 (`(1,1)`-prop) to Exact Weight-3 Proportionality (`d ≤ 16`)
@@ -26,6 +28,8 @@ characteristic-zero field `K` satisfying `layerPoly P = 0` and lying in Stratum 
      - `L_{A,2} = 0`, `supp(a') = {i₀, i₁}`, `(b_A, b_B) ≠ (0, 0)` (1-line pole residue of `z_j^{(2)}` at `ε⁴`),
      - `L_{A,2} = 0`, `supp(a') = {i₀, i₁}`, `b_A = b_B = 0` (excluded directly by `not_deg1_factor_nonconst`!).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0StepA
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0StepA
 
 /-!
 # World II `|N| = 0` Complete Closure (All Degrees `d ≤ 16`)
@@ -17,6 +19,8 @@ World II in arbitrary degree `d ≤ 16` over any algebraically closed characteri
    - `H1 + H2 + H3 ⇒ H4` (`B_top(x₀, w₁, w₂, x₃) = 0`),
    - `H1 + H2 + H3 + H4 ⇒ killVarBT top4V Q = 0 ⇒ False` (contradicting `FullSupport Q`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

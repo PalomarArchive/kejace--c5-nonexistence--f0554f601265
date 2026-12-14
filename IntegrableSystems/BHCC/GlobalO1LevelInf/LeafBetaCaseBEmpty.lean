@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi3
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaBlock0
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi3
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaBlock0
 
 /-!
 # Leaf `(β)` Case B empty: `y₀` is dead on `S₁` in Stratum 5c (`LeafBetaCaseBEmpty`)
@@ -20,6 +22,8 @@ of `LeafBetaBlock0.gapLeafBeta_of_block0_of_y0Dead` completely over any infinite
 * Combining with `LeafBetaBlock0.not_block0Zero` yields **`stratum5c_y0_dead_on_s1`** and
   **`gapLeafBeta_of_y0Dead`**.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

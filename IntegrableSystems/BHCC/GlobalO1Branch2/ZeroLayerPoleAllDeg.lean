@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
-import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
 
 /-!
 # All-degree zero-top-layer pole blowup & top-5 rigidity (`allDegA P = 0 ∧ allDegB P ≠ 0`, `d ≤ 16`)
@@ -39,6 +41,8 @@ This module attacks **Subcase II.2** (`allDegA P = 0 ∧ allDegB P ≠ 0`) of Br
      linear in `W`!), forces `b^{(4)} = b^{(3)} = b^{(2)} = 0` AND `b^{(1)} = c • a^{(1)}`
      (hence `∑_{|S|=1} b_S = 0` and `deg_{x₃}(B) = 0`)!
 -/
+
+@[expose] public section
 
 noncomputable section
 

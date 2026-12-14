@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3FibreLemma
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3FibreLemma
 
 /-!
 # Pair transcendence (PT) for the cell `{1,2,3}`, `r ≥ 3`, in derivation form
@@ -73,6 +75,8 @@ LO-G10 is the library theorem `infFaceDominant_of_w3SuppEq_123`.
 * For LO-G11, the hypothesis `∃ a, InfGood a ∧ disc(Ψ_0(a)) ≠ 0` (dominance of `Ψ_0` suffices,
   `false_of_ttWr_singV0_of_dominant`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

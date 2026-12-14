@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R2Rigid
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R2Rigid
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanishRevN1`: Unified `r ≥ 2` Setup & Exclusion (`World2S2FlatBotRevN1R2Setup`)
@@ -8,6 +10,8 @@ of `World2S2FlatBotRevN1R2Rigid` directly from `xShift0 R x s` (`s = 1` and `s =
 combines them with `rigid_revN1_r2_n0_zero`, `rigid_revN1_r2_n0_one`, and `revDirPoly` transport
 to prove **`false_of_revN1_r2`** for **ALL `n₀ : Fin 4`** and **ALL `r ≥ 2`**!
 -/
+
+@[expose] public section
 
 noncomputable section
 

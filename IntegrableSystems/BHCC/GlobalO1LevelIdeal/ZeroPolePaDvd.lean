@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPolePaNotDvd
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPolePaNotDvd
 
 /-!
 # Branch 2 (`pa ∣ qb`) Killers for Stratum `(1, 2)` (Zero Regime)
@@ -16,6 +18,8 @@ At the canonical good face `k₀ ∈ {0, 2, 4}` for each of the 6 ordered pairs 
 3. Together with `zeroTopCoeff_sum_w2_eq_zero` (the row-sum constraint `∑ s, CB {s} {m} = 0`),
    this gives a uniform, denominator-free exclusion of ALL four subcases (`Z1`, `Z1w2`, `Z3b`, `Z2/Z3a`)!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Phi23
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Phi23
 
 /-!
 # Unconditional `T₀`-Möbius Reduction and `H₂₃` (`Λ'`) Factorization (`LeafBetaH2T0Mobius`)
@@ -20,6 +22,8 @@ Subcase I / Subcase II dichotomy for the Möbius reduction, with no `revDirPoly`
 3. **`eval_h23_lambdaPrime_eq`**: Pointwise evaluation formula for `M_A, M_B` on
    `Λ' = H₂₃ ∩ {y₀ = -β₂₃ / α₂₃}`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
@@ -676,15 +680,15 @@ theorem classAnc_mobius_and_t0_factor [Infinite K] {P : MvPolynomial (Vertex 4) 
 
 /-! ## 3. `H₂₃` (`Λ'`) factorization `(M_A, M_B)` -/
 
-private def swapW12U2Fun (v : NonTop4) : NonTop4 :=
+def _p_GlobalO1LevelInf_LeafBetaH2T0Mobius_swapW12U2Fun (v : NonTop4) : NonTop4 :=
   if v = w2Sub 1 2 (by decide) then w1Sub 2
   else if v = w1Sub 2 then w2Sub 1 2 (by decide)
   else v
 
 /-- Involution swapping `w2Sub 1 2` (`W`) and `w1Sub 2` (`u₂`). -/
 def swapW12U2Equiv : NonTop4 ≃ NonTop4 where
-  toFun := swapW12U2Fun
-  invFun := swapW12U2Fun
+  toFun := _p_GlobalO1LevelInf_LeafBetaH2T0Mobius_swapW12U2Fun
+  invFun := _p_GlobalO1LevelInf_LeafBetaH2T0Mobius_swapW12U2Fun
   left_inv := by decide
   right_inv := by decide
 

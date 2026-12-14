@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResPole
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE47
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFin10
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03PoleKill
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResPole
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE47
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFin10
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03PoleKill
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBridge
 
 /-!
 # Sing cell `{0,3}`: the core `c = a = 0` at a generic point (`World2S2ZSing03ResCore`)
@@ -27,6 +29,8 @@ classifies the ratio of the leading forms as `c`, `c λ₁` or `1 / (c λ₁)` w
 * `s03_core_pt`: the core at a point with `Dr ≠ 0` and some nonzero pole coefficient is impossible,
   given `ExcFin10 (g3 / g0)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

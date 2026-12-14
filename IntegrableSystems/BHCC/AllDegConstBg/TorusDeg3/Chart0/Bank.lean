@@ -1,18 +1,22 @@
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N0
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N1
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N2
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N3
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N4
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N5
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N6
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N7
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N8
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N9
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N10
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N11
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N12
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N13
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N14
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N0
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N1
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N2
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N3
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N4
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N5
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N6
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N7
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N8
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N9
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N10
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N11
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N12
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N13
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.N14
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0
 

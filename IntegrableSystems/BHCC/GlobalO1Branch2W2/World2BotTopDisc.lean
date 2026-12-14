@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepBotTopDiscAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2SmallNSetup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepBotTopDiscAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2SmallNSetup
 
 /-!
 # Bottom-Top Discriminant `REV`-Duality Exclusions for World II (`|N| ∈ {1, 2}`, All Degrees `d ≤ 16`)
@@ -32,6 +34,8 @@ pole expansion), this module proves the universal `botTopDisc` support classific
      then `n₀ ≠ n₀'` and `Δ_P` is supported strictly on the 2 weight-2 vertices
      `{v : weight v = 2 ∧ v n₀ = false ∧ v n₀' = true}`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

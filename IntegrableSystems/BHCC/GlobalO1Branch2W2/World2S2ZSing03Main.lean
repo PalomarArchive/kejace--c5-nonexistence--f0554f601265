@@ -2,14 +2,16 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ4
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ5
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ5c
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ6
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ7
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ8
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ4
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ5
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ5c
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ6
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ7
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03TreeZ8
 
 /-!
 # Sing cell `{0,3}`: the gradient lies in the exceptional locus (`World2S2ZSing03Main`)
@@ -24,6 +26,8 @@ The exceptional dichotomy of `docs/conjectures/o1-sing03-close.md` (sections 4 a
 * `singData_two03_exc`: for `SingData Q` with `W₃` support `{0,3}`, the normalized gradient at every
   nondegenerate `x` lies in `E1 ∪ … ∪ E7` (a full closure contradicts `SingData.hS2Z`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 

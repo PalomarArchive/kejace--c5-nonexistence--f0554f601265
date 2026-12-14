@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagCore
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleSeries
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Tools
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleSeries
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Tools
 
 /-!
 # World II, stratum `(1,1)`, pair `(1,2)`: first-order lower solves at a layered pole point
@@ -20,6 +22,8 @@ the lower solve `−qB/qA` (`docs/conjectures/o1-branch2-world2.md`, §13.2, cas
 
 Everything is kernel-checked; no hypothesis of the O1 chain is discharged here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

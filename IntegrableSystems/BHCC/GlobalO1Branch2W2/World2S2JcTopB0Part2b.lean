@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part2
 
 /-!
 # Global O1 Branch 2 World 2: `Jc topB = 0` Elimination — Part 2b (Shared Part-4 Helpers & Case 4A)
@@ -16,6 +18,8 @@ Cases 4B and 4C (`World2S2JcTopB0Part3.lean`):
 
 ZERO `sorry`, ZERO `admit`, ZERO `native_decide`, ZERO imports of `BranchIIb`/`LevelInfStratum5c`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 

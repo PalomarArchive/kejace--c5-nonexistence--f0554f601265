@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.VandermondeKill
-import IntegrableSystems.BHCC.GlobalO1LevelProp.PinCombinatorics
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.VandermondeKill
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.PinCombinatorics
 
 /-!
 # Indeterminate Blowup Engine & 4 Master Pin-Combinatorics Exclusions (`IndetBlowup.lean`)
@@ -18,6 +20,8 @@ to prove 4 unconditional all-degree (`d ≤ 16`) exclusions for any `AllDegCandi
 Together with `TriangularBlowup.lean` (for order-1 `ExactTopProp`) and `permPoly σ P`,
 these 4 theorems completely close Strata 1, 2, 5a, and 5b of `layerPoly P = 0`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 
@@ -4366,6 +4370,7 @@ private lemma exists_eval_ne_zero_of_nonconst_rat [Infinite K]
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_zero] at h0 h1
   apply hnc; linear_combination pβ.eval 1 * h0 - pβ.eval 0 * h1
 
+set_option maxHeartbeats 800000 in
 /-- **100%-Sound 3-Way `w2l_split` (`w2l_split_of_sub_dvd`)**:
 For ANY `p : Fin 21` (`p.1 < 6`), `m mp : Fin 4` (`m ≠ mp`) with `TopAPartner P m mp`,
 `∀ x₀ x₁ x₂ y, y m = y mp → eval y (topA P x₀ x₁ x₂) = 0`, and `q_valid` on all 4 slots:
@@ -5570,7 +5575,7 @@ lemma auditBHyp_of_config [CharZero K] {P : MvPolynomial (Vertex 4) K}
 
 /-- Helper: if `∀ x₀ x₁ x₂, pderiv m (topA P x₀ x₁ x₂) = 0`, wait: `ExactYOf` is ONLY used in `w2lSplit` where
 `cfg.w2lPartner m = some mp`, so we can restrict `ExactY` to `fun p m mp ↦ cfg.w2lPartner m = some mp ∧ ExactYOf P p m mp`! -/
-private def ExactYW2L (cfg : Config) (P : MvPolynomial (Vertex 4) K) (p : Fin 21) (m mp : Fin 4) : Prop :=
+def ExactYW2L (cfg : Config) (P : MvPolynomial (Vertex 4) K) (p : Fin 21) (m mp : Fin 4) : Prop :=
   (cfg.w2lPartner m = some mp ∨ cfg.w2lPartner mp = some m) ∧ ExactYOf P p m mp
 
 /-- Even cleaner builder: passes `ExactYW2L cfg P`, so ZERO extra `hex_part` hypothesis is needed! -/

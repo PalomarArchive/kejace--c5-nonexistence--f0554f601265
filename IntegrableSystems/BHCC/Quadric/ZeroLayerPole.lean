@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
-import IntegrableSystems.BHCC.Quadric.ZeroLayerJacobian
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
+module
+
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerJacobian
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 /-!
 # Z1: Zero-layer exclusion when `layerA P = 0`, `layerB P ≠ 0`, and `r ≠ 0`
@@ -10,6 +12,8 @@ Formalization of `docs/conjectures/o1-zero-layer-reciprocal-reduction.md` and
 over a characteristic-zero field `K`, an irreducible, full-support, consistent multiaffine
 quadric `P` cannot satisfy `layerA P = 0`, `layerB P ≠ 0`, and `∃ n, rCoeff P n ≠ 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

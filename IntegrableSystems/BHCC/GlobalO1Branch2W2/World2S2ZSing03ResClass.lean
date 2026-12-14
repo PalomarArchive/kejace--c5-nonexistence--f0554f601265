@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03PoleKill
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE4Comb
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03PoleKill
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE4Comb
 
 /-!
 # Sing cell `{0,3}`: the pole classes without the `W₁` sum, and the shape of `D` (`ResClass`)
@@ -27,6 +29,8 @@ Two results for the Sing cell `{0,3}` (`docs/conjectures/o1-sing03-close.md`, se
   under the `midProf` translations and with `D(z_0) = D(z_1)`, `D(z_3) = D(z_4)`, is
   `[X (singV 1) ^ r] D · (X (singV 1) - X (singV 2)) ^ r`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -126,21 +130,21 @@ theorem hp_zero_of_B (hp : Vertex 4 → K) {m m' : Fin 5}
   rw [(hkey _ hw2).1 h3]
   exact (hkey _ (hM _ hw2 h3)).2 (hstop w hw h1 h2 h3)
 
-private theorem rc_stop04 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V) → shC 0 4 w →
+theorem rc_stop04 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V) → shC 0 4 w →
     shC 0 4 (shV 0 4 w) → shC 0 4 (shV 0 4 (shV 0 4 w)) →
     ¬ shC 0 4 (shV 0 4 (shV 0 4 (shV 0 4 w))) := by decide
 
-private theorem rc_M03 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V ∧ w ≠ singV 3) → shC 0 3 w →
+theorem rc_M03 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V ∧ w ≠ singV 3) → shC 0 3 w →
     (shV 0 3 w ≠ bot4V ∧ shV 0 3 w ≠ top4V ∧ shV 0 3 w ≠ singV 3) := by decide
 
-private theorem rc_stop03 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V ∧ w ≠ singV 3) → shC 0 3 w →
+theorem rc_stop03 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V ∧ w ≠ singV 3) → shC 0 3 w →
     shC 0 3 (shV 0 3 w) → shC 0 3 (shV 0 3 (shV 0 3 w)) →
     ¬ shC 0 3 (shV 0 3 (shV 0 3 (shV 0 3 w))) := by decide
 
-private theorem rc_M14 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V ∧ w ≠ singV 0) → shC 1 4 w →
+theorem rc_M14 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V ∧ w ≠ singV 0) → shC 1 4 w →
     (shV 1 4 w ≠ bot4V ∧ shV 1 4 w ≠ top4V ∧ shV 1 4 w ≠ singV 0) := by decide
 
-private theorem rc_stop14 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V ∧ w ≠ singV 0) → shC 1 4 w →
+theorem rc_stop14 : ∀ w : Vertex 4, (w ≠ bot4V ∧ w ≠ top4V ∧ w ≠ singV 0) → shC 1 4 w →
     shC 1 4 (shV 1 4 w) → shC 1 4 (shV 1 4 (shV 1 4 w)) →
     ¬ shC 1 4 (shV 1 4 (shV 1 4 (shV 1 4 w))) := by decide
 

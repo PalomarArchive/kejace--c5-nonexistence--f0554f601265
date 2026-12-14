@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZA10SemiInvEngine
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TFirstOrder
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZA10SemiInvEngine
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TFirstOrder
 
 /-!
 # World II, Subcase S2, `DoublePoleVanishPartialW3` (`r ≥ 2`): Base `S₁₄` + Theorem 9 Engines
@@ -19,6 +21,8 @@ Sections 1–4 of the unified `r ≥ 2` engine:
 3. Universal `K₄` Squarefree Theorem on `{1, 2, 3}` Face 0 (Theorem 3a'', `eq_zero_of_I0_W3_ord2_123`).
 4. Universal `inv₁(all5) ≤ 1` Decoupling (Theorem 9, `inv1_all5_decouple` + specializations).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,12 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroDual
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2BoundaryGlobal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthGlobal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Defect
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoBase
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroDual
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2BoundaryGlobal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthGlobal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Defect
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoBase
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Unified `r ≥ 2` Across ALL Nonempty `W₃`-Supports (`World2S2FlatBotRevS2PartialW3R1Uniform`)
@@ -23,6 +25,8 @@ proof of the single uniform `r = 1` exclusion theorem (**Theorem 1** of
   `{0, 1}`, `{0}`, `{1}` — and by `Q ↔ complementPoly Q` duality yielding `2 ≤ globalMinOrderBT`
   on BOTH sides `Q` and `R`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

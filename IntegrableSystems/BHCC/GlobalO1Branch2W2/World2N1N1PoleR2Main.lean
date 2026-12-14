@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Defect
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2LayerSum
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLag12
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1GoodExt
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Defect
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2LayerSum
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLag12
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1GoodExt
 
 /-!
 # World II, stratum `(1,1)`: the case `r ≥ 2` of the pair `(1,2)` is empty (lane N11K)
@@ -21,6 +23,8 @@ the pole shape with `W₂(REV Q)(m)/α` and `W₂(Q)(m)/α`, nonzero for generic
 (`wronskian2_ne_zero_and_gradX_ne_zero_of_N1`). At a common generic `m` all hypotheses of
 `false_of_poleR2` (`World2N1N1PoleR2Defect`) hold.
 -/
+
+@[expose] public section
 
 noncomputable section
 

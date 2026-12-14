@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ParityQuad
+module
+
+public import IntegrableSystems.BHCC.ParityQuad
 
 /-!
 # Exact consistency classification of parity-sum quadrics
@@ -8,6 +10,8 @@ is consistent in characteristic zero exactly when `a = 0`, `b ≠ 0` and `c² = 
 The constant `d` is unrestricted. Sufficiency holds over every field and on all
 initial data. These affine survivors do not supply an essentially nonlinear BHCC rule.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

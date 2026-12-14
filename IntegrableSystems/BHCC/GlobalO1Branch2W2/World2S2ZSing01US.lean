@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly01Sing
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSheetN
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksChart
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksL3Cert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCert
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly01Sing
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSheetN
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksChart
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksL3Cert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCert
 
 /-!
 # Sing {0,1}: two-anchor and two-form consumers, conditional drafts
@@ -25,6 +27,9 @@ Its alternative endpoint still requires twelve exceptional polynomial bounds;
 it does not discharge `Sing01ClassificationAvailable`. The existing signatures
 below therefore retain that hypothesis. See `DESIGN_01_CLASSIFY.md` for the gap.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 open MvPolynomial Function Matrix IntegrableSystems.Cube

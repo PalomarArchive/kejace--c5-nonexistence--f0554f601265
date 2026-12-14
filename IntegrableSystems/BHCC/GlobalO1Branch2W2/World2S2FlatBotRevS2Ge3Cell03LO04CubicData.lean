@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Theorem LO-04, cell `{0,3}`: the rows of the cubic elimination (generated data)
@@ -14,6 +16,8 @@ Definitions only. `E<n>_<j> r t` is the row `E(p, j)` of
 `World2S2FlatBotRevS2Ge3Cell03LO04Cubic`: for the orbit point `p` number `n` (of `orbit_steps(8)` in
 `common.py`) it says `Σ_{a<b, a,b ≠ j} p_a p_b t (sort (j,a,b)) = 0`, with `ρ` replaced by `r`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

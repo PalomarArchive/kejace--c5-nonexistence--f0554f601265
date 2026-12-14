@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCore11
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Type
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCore11
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Type
 
 /-!
 # Unconditional Closure of All 15 Exceptional Leaves of `Sing {1,2}`
@@ -18,6 +20,8 @@ This module combines:
 to prove all 15 maximal residual leaves of `E12` impossible (`sing12_Z4a_false` .. `sing12_Z11105_false`),
 and assembles `sing12_exc_false` via `s12_singData_two12_single_type` (`World2S2ZSing12Type`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

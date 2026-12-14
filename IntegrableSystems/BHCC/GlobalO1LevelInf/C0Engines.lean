@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Sweeps
-import IntegrableSystems.BHCC.GlobalO1LevelInf.S1NVIndet
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Sweeps
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.S1NVIndet
 
 /-!
 # Engines for the `c₀` step with free parameters (`C0Engines`, O1 lane L8u)
@@ -22,6 +24,8 @@ General tools for the Level-`∞` arguments of lanes L8s and L8t
   profile for every value `c₀`.
 * `lowerZ_update_of_wronskian_eq_zero`: a dead slot does not move the top of a lower face.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

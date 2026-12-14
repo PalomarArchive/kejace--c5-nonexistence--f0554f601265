@@ -1,9 +1,13 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_Base
+module
 
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_C0
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_C3
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_C6
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_C9
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_Base
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_C0
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_C3
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_C6
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP_C9
+
+@[expose] public section
 
 -- Check the packed certificates sequentially to bound peak memory.
 set_option Elab.async false
@@ -38,7 +42,7 @@ def allChunks : List (List (List Int × List (Nat × Nat × Nat))) := [chunk0, c
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 4000000 in
-theorem cov_ok : checkChunkCoverage N allChunks = true := rfl
+theorem cov_ok : checkChunkCoverage N allChunks = true := by decide +kernel
 
 theorem allChunks_ok : ∀ ch ∈ allChunks, checkPointChunk N0 negR negA pms flipMask (buildTables bGroups) ch = true := by
   intro ch hch

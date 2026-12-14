@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZQuotientGroup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZQuotientGroup
 
 /-!
 # World II, Subcase S2: Quotient-Group Invariant Hyperplane Kill & `W₁`-Only Collapse (`World2S2ZQuotientKill`)
@@ -28,6 +30,8 @@ Wires `World2S2ZQuotientGroup` into the full S2Z codimension-1 elimination engin
      hyperplane `{e | e top4V = 0 ∧ e bot4V - ∑ r, (g r)⁻¹ * e (lagW3 r) = 0}`, yielding
      `false_of_w1Only_nonRootOfUnity`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

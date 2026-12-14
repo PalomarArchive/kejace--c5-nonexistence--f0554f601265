@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaFinal
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RatJacobian
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaFinal
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RatJacobian
 
 /-!
 # Leaf `(α)` Global Zariski Dichotomy, `invertPoly` Transport, and `V(Ω₆)` Tanh Dominance
@@ -28,6 +30,8 @@ This module builds directly on `LeafAlphaFinal`, `LeafAlphaClose`, and `RatJacob
    Over `[CharZero K]`, any multiaffine `F : MvPolynomial (Fin 6) K` vanishing on the 5-parameter
    rational locus `w_{ab} = (s_a + s_b)/(1 + c s_a s_b)` is divisible by `omega6Poly`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -1,10 +1,12 @@
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
-import IntegrableSystems.BHCC.Quadric.DiscriminantConst
-import IntegrableSystems.BHCC.Quadric.DiscriminantLinear
-import IntegrableSystems.BHCC.Quadric.DiscriminantIrred
-import IntegrableSystems.BHCC.Quadric.DiscriminantSquare
-import IntegrableSystems.BHCC.Quadric.DiscriminantZeroDistinct
-import IntegrableSystems.BHCC.Quadric.DiscriminantDistinct
+module
+
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+public import IntegrableSystems.BHCC.Quadric.DiscriminantConst
+public import IntegrableSystems.BHCC.Quadric.DiscriminantLinear
+public import IntegrableSystems.BHCC.Quadric.DiscriminantIrred
+public import IntegrableSystems.BHCC.Quadric.DiscriminantSquare
+public import IntegrableSystems.BHCC.Quadric.DiscriminantZeroDistinct
+public import IntegrableSystems.BHCC.Quadric.DiscriminantDistinct
 
 /-!
 # Nonzero Hamming-Layer Discriminant Branch for Quadratic O1 Classification
@@ -25,6 +27,8 @@ closed field of characteristic zero:
   - `layerAlpha P ≠ 0`: excluded by
     `DiscriminantDistinct.false_of_alpha_ne_zero_distinct`
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

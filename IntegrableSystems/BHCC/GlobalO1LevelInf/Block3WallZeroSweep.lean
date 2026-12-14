@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3Wall
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3Wall
 
 /-!
 # Skip sweep with a non-injective upper initial part (`Block3WallZeroSweep`)
@@ -13,6 +15,8 @@ collapse `c : NonTop4 → NonTop4` of the local coordinates of `upper r` through
 cleared `A` and `B` of `upper r` both vanish, then `W` at the skipped slot vanishes on the locus `c`.
 The proofs are those of `Block3NonvanishCore`, with only the final lifting step changed.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

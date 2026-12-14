@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafWallZero
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafWallZero
 
 /-!
 # Slot facts on `T₀` and `H₂₃` for every `AllDegCandidate` (`LeafPairFacts`)
@@ -12,6 +14,8 @@ engines of `RegimeI1CruxY0`, now unconditional:
 
 These are inputs for Leaf `(β)` (see `docs/conjectures/o1-level-inf-leaf.md`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml (v0.4): https://github.com/mathlib-initiative/formalization.yaml
+
+version: "v0.4"
+
+project:
+  name: "Four-dimensional scalar lattice equations consistent around the five-cube: nonexistence of essential equations"
+  description: >-
+    Lean 4 / Mathlib formalization proving unconditionally that over any
+    algebraically closed field K of characteristic zero, no autonomous scalar
+    polynomial equation P in K[X_v : v in {0,1}^4] on the sixteen vertices of
+    the four-cube is essentially five-cube consistent (EC_5), answering
+    Bobenko's Problem 14 negatively for autonomous scalar polynomial equations
+    without assuming cube symmetry, any a priori degree bound, or a regular
+    constant background. Essential five-cube consistency requires absolute
+    irreducibility, generic unique solvability at every vertex, five-cube
+    consistency on an inhabited principal open set, and two essentiality
+    clauses (E1-edge and E3-core) excluding rational edge-potential lifts and
+    disguised linearizations. The proof combines automatic multiaffinity
+    (degree <= 16), all-degree exclusion of regular constant backgrounds,
+    Hamming-layer reduction to the split-layer regime, corner-reversal duality,
+    and complete elimination of all ten direction-reversal orbits of the
+    singular weight-3 gradient support.
+  authors: ["Kristoffer Josefsson"]
+  responsible_maintainers: ["Kristoffer Josefsson"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["nlin.SI", "math.AG"]
+  msc2020: ["39A36", "37K10", "37K60", "14Q99", "68V20"]
+
+sources:
+  - title: "Four-dimensional scalar lattice equations consistent around the five-cube: nonexistence of essential equations"
+    authors: ["Kristoffer Josefsson"]
+    id: "paper/o1-bhcc.tex (this repository)"
+    type: "original-proof"
+    location: "Theorem 1.1"
+    relationship: "other"
+    note: >-
+      The formalization and companion manuscript were developed together;
+      Theorem 1.1 is stated formally as IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly
+      in Challenge.lean.
+    author_endorsement: "participated"
+  - title: "Discrete Differential Geometry (Oberwolfach Report 20/2008): Problem 14"
+    authors: ["Alexander I. Bobenko"]
+    id: "doi:10.4171/OWR/2008/20"
+    type: "article"
+    location: "Problem 14"
+    relationship: "background"
+    note: >-
+      Poses the existence problem for multidimensional consistency of scalar
+      lattice equations in dimension four and above.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete unconditional proof of the main theorem (Theorem 1.1:
+    IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly) and every supporting lemma
+    and proposition proved in paper/o1-bhcc.tex over any algebraically closed
+    field of characteristic zero. Zero sorry, zero custom axioms, and zero
+    trusted external evaluation (no native_decide). Non-autonomous, multifield,
+    non-cubic, multivalued, and positive-characteristic extensions are outside
+    the theorem's hypotheses and remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly"
+      file: "IntegrableSystems/BHCC/GlobalO1/O1Main.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus", "Claude Fable", "GPT Codex / Astra"]
+      framework: "Claude Code, Codex, Antigravity, Archon"
+      tool_setup: >-
+        AI agents wrote Lean 4 proofs directly against the Lean 4.36.0 compiler
+        and Mathlib, with Singular/msolve/FLINT used externally only to discover
+        algebraic elimination routes and finite-field/rational witness data
+        subsequently checked inside Lean's kernel.
+      cost:
+        wall_time: "several weeks"
+        spend_usd: "subscription-based"
+        hardware: "local workstation (40-core, 250 GB RAM)"
+      prompting_notes: "Iterative mathematical discovery, cross-family proof review, and modular Lean 4 formalization."
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics, proof strategy, and Lean 4 formalization were developed
+    with AI assistance; all mathematical claims in Challenge.lean are verified
+    purely by Lean's kernel and independent secondary kernels via Comparator.
+
+fidelity:
+  divergences: >-
+    The internal Lean predicate name IsBHCCPoly corresponds to "essential
+    five-cube consistency (EC_5)" in paper/o1-bhcc.tex. All hypotheses
+    (AbsIrreducible, AdmissibleData, GenericIn, Consistent5, E1Edge, E3Core)
+    match Definition 2.1 of the manuscript verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Kristoffer Josefsson"]
+  notes: >-
+    Challenge.lean states IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly and all
+    supporting definitions importing only Mathlib. lake comparator
+    (comparator.json) checks Solution.lean against Challenge.lean using Lean's
+    kernel together with NanoDa and con-ron under standard axioms only.
+
+alignment:
+  namespace: "IntegrableSystems.BHCC"
+  statements:
+    - source: "Theorem 1.1 (Unconditional nonexistence of EC_5 polynomials)"
+      lean: "IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly"
+      module: "IntegrableSystems.BHCC.GlobalO1.O1Main"
+      status: "proved"
+      note: "Exact match to Theorem 1.1 of paper/o1-bhcc.tex."
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. Statement and axiom verification uses lake
+  comparator (leanprover/comparator) with NanoDa and con-ron.

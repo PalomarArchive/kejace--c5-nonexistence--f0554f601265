@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.Consistent5Cross
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.Consistent5Cross
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # Shared setup for the one-step shifted-product exclusion (`ONE`)
@@ -24,6 +26,8 @@ This module establishes the common infrastructure for excluding `IsOneStepLayerF
 * The constant-gradient normal form `P = A * D + N` and shifted expansion
   `P(y + V, τ + W) = Ahat(V) W + Q(V)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric.OneStep
 

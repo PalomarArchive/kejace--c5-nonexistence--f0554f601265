@@ -2,13 +2,17 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Tab
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Tab
 
 /-!
 # Sing cell `{1,2}`: dual closure certificates, chart `B1p1`, part 16
 
 Data and uniform proofs only.
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 set_option linter.style.longLine false

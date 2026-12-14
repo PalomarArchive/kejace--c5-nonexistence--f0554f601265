@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResE12
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegSer
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCascade
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResE12
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegSer
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCascade
 
 /-!
 # Sing cell `{0,3}`: Theorem R at a degenerate upper layered point (`World2S2ZSing03RegMain`)
@@ -24,6 +26,8 @@ The bridge from the abstract regularity cascade (`World2S2ZSing03RegCascade`) to
 * `sing_false_of_dualSpan_line` (**Theorem R for the Sing cell**, objective 14.6 (4)): two onto
   faces `0`, `4` with invariance closure of codimension at most one are impossible.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

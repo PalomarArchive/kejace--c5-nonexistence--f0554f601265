@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VSmallAEngine
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VAltTriples
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorResidual
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VSmallAEngine
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VAltTriples
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorResidual
 
 /-!
 # World II, S2, case (T): Complete Closure of `HypWorldIIS2FifthTopPoleLine` (`World2S2VPoleLineClose`)
@@ -27,6 +29,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorResidual
    Combines `two_nz_a_cofinite_kill` (`|supp(a)| ≥ 2`) and `small_a_cofinite_kill` (`|supp(a)| ≤ 1`)
    into `false_of_cofinite_pointwise_kill`, discharging `HypWorldIIS2FifthTopPoleLine K` unconditionally!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Two02R1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Two02R1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
 
 /-!
 # World II (`S₂`, `flatBot`, `revS₂`) `DegW3` — `Tg = {0, 2}` Orbit `r = 1` Main Closure
@@ -20,6 +22,8 @@ Combines:
   choosing `s* ≠ 0` so `w ∈ Im(tau_3(s*))` with `eval w L ≠ 0` and `a₀(s*) ≠ 0`, fed into
   `false_of_caseC_02_of_L3_ne`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

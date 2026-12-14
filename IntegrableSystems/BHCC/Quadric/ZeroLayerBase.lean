@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.IrreducibleConverse4Support
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.IrreducibleConverse4Support
 
 /-!
 # Shared infrastructure for zero-layer exclusions (`Z0`, `Z1`, `Z2`)
@@ -14,6 +16,8 @@ This module provides:
    quadric in the 26-variable ring `MvPolynomial (Cube.InitialVertex 4) K`.
 5. The five-row high-coordinate matrix kernel classification (`highKernel_cases`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Theta
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Theta
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Self-Duality, `P1PolyV4` & Dual `Dr` Annihilation (`World2S2FlatBotRevS2DegW3OneTwoDualDr`)
@@ -35,6 +37,8 @@ annihilation machinery for `|supp(G_R[W₃])| ∈ {1, 2}` inside `HypWorldIIS2Do
      `eval (lowEta η q.castSucc) Dr = eval (lowEta η q.succ) Dr` in one shot whenever `g q ≠ 0`!
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
@@ -53,13 +57,13 @@ variable {K : Type*} [Field K]
 
 /-! ### Section 1: Self-Duality of `DoublePoleVanishData` & Layered-Diagonal Vanishing of `Dr` -/
 
-private theorem allDegAlpha_rev_ne_dd {Q : MvPolynomial (Vertex 4) K}
+theorem allDegAlpha_rev_ne_dd {Q : MvPolynomial (Vertex 4) K}
     (hα : allDegAlpha Q ≠ 0) : allDegAlpha (complementPoly Q) ≠ 0 := by
   intro h0
   rw [allDegAlpha_complementPoly] at h0
   exact hα (MvPolynomial.rename_injective Fin.rev Fin.rev_injective (h0.trans (map_zero _).symm))
 
-private theorem allDegDisc_rev_dd {Q : MvPolynomial (Vertex 4) K}
+theorem allDegDisc_rev_dd {Q : MvPolynomial (Vertex 4) K}
     (hΔ : allDegDisc Q = 0) : allDegDisc (complementPoly Q) = 0 := by
   unfold allDegDisc at hΔ ⊢
   rw [allDegAlpha_complementPoly, allDegBeta_complementPoly, allDegGamma_complementPoly,

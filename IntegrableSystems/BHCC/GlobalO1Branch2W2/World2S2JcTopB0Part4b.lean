@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part4a
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part4a
 
 /-!
 # World II Subcase S2 (`G ≡ 0`, `Q ∈ J_c`) with `topB(Q) = 0`: Part 4b (Step 4.4 & Main Theorem)
@@ -24,6 +26,8 @@ over **every infinite field `K` of arbitrary characteristic**:
 
 ZERO `sorry`, ZERO `admit`, ZERO `native_decide`, ZERO imports of `BranchIIb`/`LevelInfStratum5c`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 

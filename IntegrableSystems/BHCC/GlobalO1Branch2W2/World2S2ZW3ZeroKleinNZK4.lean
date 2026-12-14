@@ -2,11 +2,15 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZCore
 
 /-!
 # Theorem B (`Klein ≢ 0` Exclusion): Weighted Degree `k_B = 4` Cross-Kill
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.W3Zero.KleinNZ
 

@@ -2,9 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Bridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Bridge
 
 /-! Diagonal changes of coordinates for the local `Sing {1}` problem. -/
+
+@[expose] public section
 
 set_option autoImplicit false
 

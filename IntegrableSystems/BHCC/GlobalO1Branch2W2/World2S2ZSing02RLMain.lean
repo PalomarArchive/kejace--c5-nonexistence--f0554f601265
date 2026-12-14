@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLClose
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLClose
 
 /-!
 # Sing cell `{0,2}`: Theorem RL at a nondegenerate point (`World2S2ZSing02RLMain`)
@@ -22,6 +24,8 @@ The bridge from `RegCascade.rl_split_false` (`World2S2ZRegRLClose`) to the Sing 
   hyperplane (Theorem R), and if it is not, the closure with sources `Dom` is `ker e*_l3 ∩ ker λ`
   and the tests CII and CI hold on face `4`: `False`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

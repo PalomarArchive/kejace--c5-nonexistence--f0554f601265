@@ -1,25 +1,27 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
-import IntegrableSystems.BHCC.AllMinusAllDeg.ThirdJet
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_PP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_PM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_MP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_MM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D5_PP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D5_PM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D5_MP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D5_MM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_PP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_PM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_MP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_MM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_PP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_PM
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_MP
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_MM
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
+public import IntegrableSystems.BHCC.AllMinusAllDeg.ThirdJet
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_PP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_PM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_MP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_MM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D5_PP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D5_PM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D5_MP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D5_MM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_PP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_PM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_PM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_MP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D7_MM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_PP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_PM
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_MP
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_MM
 
 /-!
 # All-degree injectivity of `defectEval` for `d ≥ 4`
@@ -31,6 +33,8 @@ Combines the 20 pure-kernel `ZMod 3` `C₂ × C₂` block certificates for degre
 for EVERY `d ≥ 4`, any homogeneous squarefree `F` of degree `d` with `∀ z i, defectEval F z i = 0`
 satisfies `F = 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

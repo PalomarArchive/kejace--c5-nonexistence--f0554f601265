@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Branch3BTripleNV
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Branch3BTripleNV
 
 /-!
 # Regime `I₁` from one weight-2 slot on the triple locus (`RegimeI1TripleWeak`, lane L8s)
@@ -23,6 +25,8 @@ The general statement is the private `not_inRegimeI1_of_sweeps` (any slot and sw
 four placement facts). Its proof is the proof of `not_inRegimeI1_of_tripleNV` with the sweep data as
 parameters.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

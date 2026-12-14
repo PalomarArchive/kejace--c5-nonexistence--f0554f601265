@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2T0Mobius
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2T0Mobius
 
 /-!
 # Complete Pure-Kernel Kill of Subcase I (`H₀ ≠ 0`) and `π(μ)` Dead-Slot Engine (`LeafBetaH2SubcaseIKill`)
@@ -32,6 +34,8 @@ Formalizes the complete pure-kernel elimination of **Subcase I (`H₀ ≠ 0`)** 
    Möbius, `Q₀ ∣ hS`, `T₀` and `H₂₃` factorizations, and `{b, u₁, w₁₂, w₁₃, w₂₃}` dead on `Λ'`
    whenever `MA ≠ 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

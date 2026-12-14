@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNEBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNEBase
 
 /-!
 # Explicit Algebraic Certificates for `O1SingCell1` `Dom ≠ ∅` Closure (`World2S2ZSing1DomNECerts`)
@@ -17,6 +19,8 @@ Gröbner bases and ZERO spurious denominators:
    and B.
 4. **Section 4**: All 9 L3 symmetric lifts and 1 L1 rank-14 lift.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Branches
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Branches
 
 /-!
 # Stratum 2 (`(1, 1)`-Proportional) Complete Reduction: Branch 1 & Branch 2 (`d ≤ 16`)
@@ -16,6 +18,8 @@ This module proves:
    - lies in **Branch 2a** (`topA = (X i₀ - X i₁) * F_A`, `topB = (X i₀ - X i₁) * F_B`, `F_B ∦ F_A`), OR
    - lies in **Branch 2c** (`topA = G * (a + b X q)`, `topB = G * (c + d X q)`, `ad - bc ≠ 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 
@@ -562,6 +566,7 @@ private theorem omit_extend_of_det3 (a : Fin 4 → K) (j₀ j : Fin 5) (hj : j �
     simp only [m5Lin, hfu]; exact hu₀
   · obtain ⟨r, rfl⟩ := hrows_cov i hi hij; exact hrows r
 
+set_option maxHeartbeats 800000 in
 /-- **Branch 1 (`L_A ∤ Q_B`) for Alternating `a = c * (1, -1, 1, -1)`** via `proportional_of_two_zero_slot_04`! -/
 theorem branch1_alt [CharZero K] {P : MvPolynomial (Vertex 4) K}
     (hMA : IsMultiAffine P) (hcross : ∀ i k : Fin 5, crossPoly4 (polyFn P) i k = 0)
@@ -1112,6 +1117,7 @@ theorem branch1_adj_engine [Infinite K] {P : MvPolynomial (Vertex 4) K}
   simp only [map_sub, map_mul, eval_rename]
   exact sub_eq_zero.mpr hc
 
+set_option maxHeartbeats 2000000 in
 /-- **Complete Branch 1 Theorem (`branch1_top_proportional`)**:
 For ANY multiaffine `P` with `crossPoly4 = 0`, `layerPoly P = 0`, and `(x₀, x₁, x₂, x₃)` where
 `diagTaylor1Vec x₃ (topA P) ≠ 0`, `diagTaylor1Vec x₃ (topB P) = 0`, `d1_A(t) ∥ d1_B(t)`, and

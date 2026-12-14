@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Sigma
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2ZeroOne
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Sigma
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2ZeroOne
 
 /-!
 # World II, stratum `(1,1)`, pair `(0,1)`, case `r = 2`, `β = 0`: the slot statements (lane N11H)
@@ -8,6 +10,8 @@ The case `β′ ≡ 0` (`DA v₁ = 0`): every lower face blows up along directio
 vertices, and the slot statements follow from `σ`-families (`World2N1N1BoundaryR2Sigma`) with the
 scale `T` of `τ = T e_bot` chosen by `exists_T_det_ne_zero` (Lemma 15.8 of the dossier, `e = 2`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

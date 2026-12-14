@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCoreBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Final
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR2Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCoreBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Final
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR2Close
 
 /-!
 # Shared Infrastructure for `O1SingCell1` `Dom ≠ ∅` Closure (`World2S2ZSing1DomNEBase`)
@@ -23,6 +25,8 @@ Provides the general algebraic consumers used across all six `Dom ≠ ∅` cases
    `pair : Fin 4` and ALL disjoint helper faces `d : Fin 5` (`d ≠ pair.castSucc`, `d ≠ pair.succ`),
    plus its `g₁`-scaled version.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 

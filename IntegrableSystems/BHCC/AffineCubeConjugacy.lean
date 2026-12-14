@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Spec
-import Mathlib.Algebra.MvPolynomial.Monad
+module
+
+public import IntegrableSystems.BHCC.Spec
+public import Mathlib.Algebra.MvPolynomial.Monad
 
 /-!
 # Affine conjugacy on the five-cube
@@ -10,6 +12,8 @@ when it takes every ordered face equation to a nonzero multiple of the same
 new autonomous rule. The face identities are explicit hypotheses; arbitrary
 vertex changes do not preserve autonomous consistency by themselves.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AffineCubeConjugacy
 

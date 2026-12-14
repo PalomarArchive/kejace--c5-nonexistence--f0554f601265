@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Base
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLF3Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02F1Cert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSheet
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Base
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02RLF3Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02F1Cert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSheet
 
 /-!
 # Sing cell `{0,2}`: the leaf `F1` with `a0 ≠ 0` by the sheet theorem (`World2S2ZSing02F1Main`)
@@ -20,6 +22,8 @@ If face `3` is usable, Theorem R with sources `{0, 1, 3}` applies (`rlF1_closR3`
 theorem (`RegCascade.sheet_theorem_of_order`) makes the lowest form invariant along `N`; it vanishes on
 `im J₃`, so it is zero. Either way the point does not exist (`rl02_F1_pt`).
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

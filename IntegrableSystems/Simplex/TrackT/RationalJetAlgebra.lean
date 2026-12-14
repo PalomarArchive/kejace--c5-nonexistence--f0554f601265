@@ -1,5 +1,7 @@
-import IntegrableSystems.Simplex.TrackT.RationalDifferentialTetrahedron
-import Mathlib.RingTheory.PowerSeries.Inverse
+module
+
+public import IntegrableSystems.Simplex.TrackT.RationalDifferentialTetrahedron
+public import Mathlib.RingTheory.PowerSeries.Inverse
 
 /-!
 # Rational updates preserve finite formal jets
@@ -9,6 +11,8 @@ preserve equality through any prescribed order, including in positive characteri
 The quotient coefficients satisfy a recursive equation with only the original constant
 denominator as pivot. No factorials or division by the jet order occur.
 -/
+
+@[expose] public section
 
 noncomputable section
 

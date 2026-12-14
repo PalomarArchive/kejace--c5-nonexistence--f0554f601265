@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
 
 /-!
 # World II, Subcase S2: Unified Certificate-Driven `S2Z` / `kerImgClosure` Engine (`World2S2ZCertEngine`)
@@ -49,6 +51,8 @@ single-vertex perturbed basepoints `layBPerturb` (plus arbitrary `hW123` and asy
      * `false_of_s2ZClosureBlockedPerturbed_perturb_sameLift` (`sameLift` on `layBPerturb`),
      * `false_of_coupledKerImgCert_full` (`coupledKerImgClosure` full `15D`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -860,7 +864,7 @@ abbrev SumProgValid (G : Fin 5 → Fin 15 → K) (prog : List (SumStep K)) : Pro
 def kerSumSub (G : Fin 5 → Fin 15 → K) : Submodule K (Fin 26 → K) :=
   ⨆ j : Fin 5, LinearMap.ker (Matrix.mulVecLin (tauMat G j))
 
-private theorem foldl_sumProg_mem (G : Fin 5 → Fin 15 → K) (prog : List (SumStep K))
+theorem foldl_sumProg_mem (G : Fin 5 → Fin 15 → K) (prog : List (SumStep K))
     (acc : List (Fin 26 → K)) (hacc : ∀ v ∈ acc, v ∈ kerSumSub G)
     (hvalid : SumProgValid G prog) :
     ∀ v ∈ prog.foldl (fun acc step ↦

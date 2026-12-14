@@ -1,4 +1,6 @@
-import IntegrableSystems.Classification.LinearAugmentedClassification
+module
+
+public import IntegrableSystems.Classification.LinearAugmentedClassification
 
 /-!
 # Consistency of the pair-plus-linear family: a bounded exclusion
@@ -24,6 +26,8 @@ downstream in `Classification/LinearAugmentedLinear` (`consistent_linear_iff`,
 
 Scope: a bounded exclusion with an explicit datum. No claim about BHCC.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.LinearAugmentedConsistency
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+module
+
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
 
 /-!
 # O1: Distinct affine discriminant factors with nonzero endpoint coupling
@@ -18,6 +20,8 @@ on the ordered four-cube satisfying both forward (`Consistent5 (polyFn P)`) and 
 5. Section 5: Cross association forces constant singleton ratios → §2 contradiction.
 6. Main theorem `false_of_alpha_ne_zero_distinct` by rescaling `P' = C (layerAlpha P)⁻¹ * P`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

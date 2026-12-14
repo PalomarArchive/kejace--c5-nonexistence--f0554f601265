@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRL
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRL
 
 /-!
 # Theorem RL with Lemma P: the tests CII and CI (`World2S2ZRegRLClose`)
@@ -22,6 +24,8 @@ Theorem RL when:
   with sources `Dom ∪ {b}` (closure of codimension at most one); otherwise `rl_close_P` with
   sources `Dom`. Both orders of `A`, `B` are handled.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

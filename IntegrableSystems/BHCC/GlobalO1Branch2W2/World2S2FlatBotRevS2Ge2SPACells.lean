@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2ThmSPA
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2ThmSPA
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
 
 /-!
 # World II, Subcase S2, `DoublePoleVanishPartialW3` (`r ≥ 3`): Theorem SPA applied to cells
@@ -32,6 +34,8 @@ the `W₃`-gradient supports of `complementPoly Q` and of `Q`
   `dpvCell01_of_r_eq_2_of_q0_zero`: the three open cells in the shape used by
   `hypWorldIIS2DoublePoleVanishPartialW3_of_ge2_orbits`, reduced to their remaining parts.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -514,12 +518,12 @@ theorem false_of_spa_end_face [IsAlgClosed K] [CharZero K]
     (fun k hk ↦ homogPartBT_lt_globalMinOrderBT_eq_zero hCR hk _) (hDr_ne_of _ hP_m) j q₀ hsep
     (hej ▸ hsurj_e) hsurj_j
 
-private theorem insertNth_false_eq_singV5_four_spc :
+theorem insertNth_false_eq_singV5_four_spc :
     ∀ (m : Fin 5) (v : Vertex 4),
       (Fin.insertNth m false v : Vertex 5) = singV5 4 ↔ m ≠ 4 ∧ v = singV 3 := by
   decide
 
-private theorem insertNth_false_eq_singV5_zero_spc :
+theorem insertNth_false_eq_singV5_zero_spc :
     ∀ (m : Fin 5) (v : Vertex 4),
       (Fin.insertNth m false v : Vertex 5) = singV5 0 ↔ m ≠ 0 ∧ v = singV 0 := by
   decide

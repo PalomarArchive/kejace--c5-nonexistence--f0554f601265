@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1Close
 
 /-!
 # World II, Subcase S2, `FlatPropBotW2Zero`: Complete `|N(REV Q)| = 1 ∧ Sing` Closure (`World2S2FlatBotW2ZeroRevN1`)
@@ -27,6 +29,8 @@ Eliminates `|N(REV Q)| = 1 ∧ Sing(Q)` across ALL of `HypWorldIIS2FifthFlatProp
    `topA Q ≠ 0` at some `GenericPoleTriple` MUST satisfy `Sing(Q)` AND `REV Q ∈ S2`
    (`clearedAlpha1 R = 0 ∧ clearedA1 R = 0 ∧ clearedB1 R = 0 ∧ S2ZClosureBlockedPerturbed R`)!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Two03Engine
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Two03Engine
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Unconditional `r ≥ 2` on `Tg = {0, 3}` (`World2S2FlatBotRevS2DegW3Two03R1`)
@@ -29,6 +31,8 @@ Pure-kernel (`[propext, Classical.choice, Quot.sound]`, zero `sorry`) closure of
      all 16 pairs (via `revDirPoly` for `star3` and `ZP ∩ T1`) to Orbits 1, 2, 3 and proving
      `2 ≤ globalMinOrderBT hCR` unconditionally!
 -/
+
+@[expose] public section
 
 noncomputable section
 

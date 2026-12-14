@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegDominantShift
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegDominantShift
 
 /-!
 # All-degree diagonal root dichotomy, common inversion, and the Global O1 Bridge
@@ -32,6 +34,8 @@ to the exact residual bi-singular / nonzero-constant diagonal strata:
    diagonal dichotomy, and the all-degree dominant-shift / 4D `Thm12Norm` split (`allDegDisc P ≠ 0`
    vs `allDegDisc P = 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapCore
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinks
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinks
 
 /-!
 # N12: private Jacobian and the algebraic normal obstruction
@@ -12,6 +14,9 @@ These are algebraic parts of Astra's N12 blueprint. This module does not prove
 VAN implies the existence of the common height-one lower-image prime. That requires
 the rational chart, component-preservation, and lower-projection arguments.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Bootstrap

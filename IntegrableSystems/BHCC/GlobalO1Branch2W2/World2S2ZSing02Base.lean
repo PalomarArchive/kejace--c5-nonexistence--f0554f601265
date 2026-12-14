@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Dual
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Dual
 
 /-!
 # Sing cell `{0,2}`: the gradient vector `s02Nu`, the exceptional sets and `S02GoodP`
@@ -15,6 +17,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Dual
   (`SingKill`: K1 or K3 in dual form, `World2S2ZSing02Dual`).
 * `s02GoodP_of_smul`: `S02GoodP` at `D • p` with `D ≠ 0` gives `S02GoodP` at `p`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 

@@ -1,20 +1,24 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_Base
+module
 
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C0
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C2
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C4
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C6
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C8
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C10
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C12
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C14
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C16
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C18
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C20
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C22
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C24
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C26
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C28
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_Base
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C0
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C2
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C4
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C6
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C8
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C10
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C12
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C14
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C16
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C18
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C20
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C22
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C24
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C26
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.Deg3_C28
+
+@[expose] public section
 
 -- Check the packed certificates sequentially to bound peak memory.
 set_option Elab.async false

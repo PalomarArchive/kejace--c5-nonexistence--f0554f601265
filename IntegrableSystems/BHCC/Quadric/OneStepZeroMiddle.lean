@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.Quadric.OneStepSetup
-import IntegrableSystems.BHCC.Quadric.OneStepDeficient
-import IntegrableSystems.BHCC.Quadric.OneStepSparse
+module
+
+public import IntegrableSystems.BHCC.Quadric.OneStepSetup
+public import IntegrableSystems.BHCC.Quadric.OneStepDeficient
+public import IntegrableSystems.BHCC.Quadric.OneStepSparse
 
 /-!
 # Excluding zero middle coefficients and covering the eight sparse templates
@@ -16,6 +18,8 @@ second-order factorization `QOneStep P a b c d i = LOneStep P a b c d i * F`:
    `revDirPoly P` has `(g, h)` matching one of the eight sparse templates
    `(gTemplate t a c d, hTemplate s a c d)` and invokes `not_sparse_template`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric.OneStep
 

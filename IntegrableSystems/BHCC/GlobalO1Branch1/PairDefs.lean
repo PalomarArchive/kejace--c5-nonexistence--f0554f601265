@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1.GlobalMain
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3Engine
-import IntegrableSystems.BHCC.PolynomialSeriesCompletion
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.GlobalMain
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3Engine
+public import IntegrableSystems.BHCC.PolynomialSeriesCompletion
 
 /-!
 # Branch I Pair Definitions & Formal Power-Series Completions (`PairDefs`)
@@ -22,6 +24,8 @@ Provides the foundational interface for closing Branch I (`allDegDisc P ≠ 0`) 
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 
@@ -88,10 +92,9 @@ theorem linSolTorus_unique {r : Fin 4 → K} {x : Fin 32 → K}
     intro j
     have hf := hlow j
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (15 : Fin 16)), segreGrad_top, one_mul] at hf
-    unfold L1
     have hrest : ∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15, segreGrad r v * x (insertBit v j false) =
-        ∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15, segreGrad r v *
-          match initIdxOpt (insertBit v j false) with | some a => e a | none => 0 := by
+        -L1 r e j := by
+      rw [L1, neg_neg]
       refine Finset.sum_congr rfl fun v hv ↦ ?_
       obtain ⟨idx, hidx⟩ := Option.isSome_iff_exists.mp (lower_of_ne_top' j v (Finset.ne_of_mem_erase hv))
       have hbit := (initIdxOpt_some_iff _ _).mp hidx
@@ -152,15 +155,13 @@ theorem linSolTorus_lower_face (r : Fin 4 → K) (e : Fin 26 → K) (j : Fin 5) 
     unfold linSolTorus z1Val
     rw [hnone, ite_eq_right hne, hmiss]
   rw [h15]
-  unfold L1
   have hrest : ∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15,
-      segreGrad r v * linSolTorus r e (insertBit v j false) =
-      ∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15, segreGrad r v *
-        match initIdxOpt (insertBit v j false) with | some a => e a | none => 0 := by
+      segreGrad r v * linSolTorus r e (insertBit v j false) = -L1 r e j := by
+    rw [L1, neg_neg]
     refine Finset.sum_congr rfl fun v hv ↦ ?_
     obtain ⟨idx, hidx⟩ := Option.isSome_iff_exists.mp (lower_of_ne_top' j v (Finset.ne_of_mem_erase hv))
     rw [hidx, ← (initIdxOpt_some_iff _ _).mp hidx, linSolTorus_init]
-  rw [hrest]; exact neg_add_cancel _
+  rw [hrest]; exact add_neg_cancel _
 
 theorem linSolTorus_upper0_face (r : Fin 4 → K) (e : Fin 26 → K) :
     ∑ v : Fin 16, segreGrad r v * linSolTorus r e (insertBit v 0 true) = 0 := by

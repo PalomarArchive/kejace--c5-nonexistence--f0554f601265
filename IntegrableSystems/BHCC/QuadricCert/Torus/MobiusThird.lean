@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.QuadricCert.Torus.TorusCommon
-import IntegrableSystems.BHCC.SymmetricQuad
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Torus.TorusCommon
+public import IntegrableSystems.BHCC.SymmetricQuad
 
 /-!
 # Third-jet exclusion of the Möbius Hessian direction on the nonzero torus
@@ -14,6 +16,8 @@ Given `h k = κ * (g_u + g_v)` with `∀ i, r i ≠ 0` and `Consistent5 (polyFn 
 4. At `r = (1, 1, 1, 1)`, `polyFn (quadPoly r h) = symmetricQuad (2 * κ) 1 0`, so
    `symmetricQuad_quadraticCoeff_eq_zero_of_consistent5` forces `κ = 0`, contradiction.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.Torus
 

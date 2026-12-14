@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapHeight
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapComponents
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksFinal
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapHeight
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapComponents
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksFinal
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # Theorem N01, Step 0: Full Support `(F1)`, `Δ₀₁`, and Lemma 0 (`F = F(b, s₀, w₀₁, l₀)`)
@@ -20,6 +22,8 @@ Establishes the algebraic foundations for Theorem N01:
    it admits a globally reduced 4-variable fraction `RF / SF` with `SF` nonzero at the layered
    point and, when `g₀ + g₁ ≠ 0`, `fracDeriv 3 (RF / SF) ≠ 0` (`F_{l₀} ≠ 0`).
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000
@@ -85,7 +89,7 @@ private theorem fracDeriv_X_n01 {σ : Type*} [Fintype σ] [DecidableEq σ] (u v 
   rw [fracDeriv_algebraMap, pderiv_X]
   by_cases h : u = v <;> simp [h]
 
-private theorem pderiv_regPsi_zero (P : MvPolynomial (Vertex 4) K) (r : Fin 15) :
+theorem pderiv_regPsi_zero (P : MvPolynomial (Vertex 4) K) (r : Fin 15) :
     pderiv r (regPsi (0 : Vertex 4 → K) P) = regPsi (0 : Vertex 4 → K) (pderiv (v4Low r) P) := by
   induction P using MvPolynomial.induction_on with
   | C a => simp [regPsi]
@@ -180,7 +184,7 @@ theorem isRelPrime_n01A15_n01B15 [Infinite K] {Q : MvPolynomial (Vertex 4) K}
   have hu15 := hu4.map (regPsi (0 : Vertex 4 → K))
   rwa [hren] at hu15
 
-private theorem regPsi_zero_degreeOf_le (P : MvPolynomial (Vertex 4) K) (r : Fin 15) :
+theorem regPsi_zero_degreeOf_le (P : MvPolynomial (Vertex 4) K) (r : Fin 15) :
     (regPsi (0 : Vertex 4 → K) P).degreeOf r ≤ P.degreeOf (v4Low r) := by
   classical
   rw [P.as_sum, map_sum]

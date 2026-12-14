@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.Branch2Main
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepAllOrderDivAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepKernelClassAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.Branch2Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepAllOrderDivAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepKernelClassAllDeg
 
 /-!
 # World II (`W₀(Q) = 0 ∧ W₀(REV Q) = 0`) Structural Foundation (`d ≤ 16`)
@@ -39,6 +41,8 @@ This module establishes the unconditional all-degree (`d ≤ 16`) structural fou
      and `|N| = 1` orbit `{3}`, the magic face `i₀` has `¬ HasLeftKernelK g i₀` via a `4 × 4`
      nonzero diagonal triple block!
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -1035,7 +1039,7 @@ private theorem wStarInitW2_apply_true_other (i j k : Fin 5) (hij : i ≠ j) (hk
     (wStarInitW2 i j hij).val k = true := by
   simp [wStarInitW2, hki, hkj]
 
-private def posDrop5 (i j : Fin 5) (hij : i ≠ j) : Fin 4 :=
+def posDrop5 (i j : Fin 5) (hij : i ≠ j) : Fin 4 :=
   ⟨if i.val < j.val then i.val else i.val - 1, by
     have := i.isLt; have := j.isLt; have : i.val ≠ j.val := Fin.val_ne_of_ne hij
     split_ifs <;> omega⟩

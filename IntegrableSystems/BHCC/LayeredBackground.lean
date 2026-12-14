@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.PolynomialJetTower
-import IntegrableSystems.Cube.CountingCompletion
+module
+
+public import IntegrableSystems.BHCC.PolynomialJetTower
+public import IntegrableSystems.Cube.CountingCompletion
 
 /-!
 # Explicit nonconstant backgrounds from Hamming-weight layers
@@ -11,6 +13,8 @@ regular background for any multiaffine rule. This does not prove that either
 guard is achievable for an arbitrary rule, or that agreement on this special
 four-parameter set implies five-cube consistency.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.LayeredBackground
 

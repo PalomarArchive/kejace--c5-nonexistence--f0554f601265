@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2Boundary
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotN
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2Boundary
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotN
 
 /-!
 # World II: the boundary slots 0 and 3 in global form (lane L7i)
@@ -16,6 +18,8 @@ generic pole family, and their consequences for the facet invariants.
   with `splitRegPoly P ≠ 0` and `clearedGradY P (lagW3 0) ≠ 0` (resp. `lagW3 3`) the slot
   alternative is excluded. For the boundary pairs of the stratum `(1,1)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

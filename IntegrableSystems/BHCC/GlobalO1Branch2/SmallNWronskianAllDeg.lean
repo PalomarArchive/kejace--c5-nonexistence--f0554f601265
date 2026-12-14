@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetCloseN3AllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.PoleEscapeAllDeg
-import IntegrableSystems.BHCC.GlobalO1.ConstBgComplete
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetCloseN3AllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.PoleEscapeAllDeg
+public import IntegrableSystems.BHCC.GlobalO1.ConstBgComplete
 
 /-!
 # All-Degree `|N| ≤ 2` Wronskian Hierarchy, `ConstBgComplete` Obstructions, and `hShiftUnified` Dichotomy (`d ≤ 16`)
@@ -33,6 +35,8 @@ nonzero-layer regimes (`hFacetSmallN` with `|N| ≤ 2`, and `hShiftUnified` with
      allDegDisc P = 0 ∧ clearedAlpha1 P ≠ 0 ∧ clearedA1 P = 0 → W 0 ≠ 0` (`φ` genuinely depends
      on `x₁`, inverted by `x₁ = -γ(x₂, x₃, x₄) / α(x₂, x₃, x₄)`!).
 -/
+
+@[expose] public section
 
 noncomputable section
 

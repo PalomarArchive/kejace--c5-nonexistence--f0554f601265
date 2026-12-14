@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell123Inf
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3CMRigidity
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell123Inf
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3CMRigidity
 
 /-!
 # Copy classes: Theorem K and Corollary SH (LO-CC1, LO-CC2, LO-CC4)
@@ -53,6 +55,8 @@ with `α_k(0) = u0 b_k + r0 l_k` and `β_k(0) = -α_k(0) h_k + s0 b_k l_k`. The 
 divided by `λ³` gives, at `λ = 0`, `G_ij = s0 (b_i l_i α_j(0) - b_j l_j α_i(0)) = 0`
 (`sh_leading_cross`). An explicit `δ` with `α_i(0) = 0`, `b_i l_i ≠ 0`, `α_j(0) = 1` contradicts it.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -498,7 +502,7 @@ private theorem cc_e_inj : ∀ (k m : Fin 5),
     (Fin.insertNth k true bot4V : Vertex 5) = Fin.insertNth m true bot4V → k = m := by
   decide
 
-private theorem cc_weight_lt {w : Vertex 4} (hw : Cube.weight w ≤ 2) (k : Fin 5) :
+theorem cc_weight_lt {w : Vertex 4} (hw : Cube.weight w ≤ 2) (k : Fin 5) :
     Cube.weight (Fin.insertNth k true w : Vertex 5) < 4 := by
   rw [c123_weight_insertNth_true]; omega
 

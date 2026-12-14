@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffTransfer
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TRank
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffTransfer
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TRank
 
 /-!
 # World II, S2, case (T): the rank condition on a pole line (lane S2V)
@@ -33,6 +35,8 @@ there (`scripts/cas/o1-s2v/results/s2v-offfamily-constrained.txt`), and the rank
 use pair and triple coordinates (`homogPart_upLimB_eq_zero` allows this). This module is kept as
 the exact record of that computation; it is not a step of a proof.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Branch3BTripleNV
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Branch3BTripleNV
 
 /-!
 # Leaf `(β)` and Stratum 5c from Wronskian nonvanishing on `S₁` (`LeafBetaS1NV`)
@@ -22,6 +24,8 @@ Proof: the kernel-checked `wronskian_S1_dir1_dir3_of_dir0_ne_zero` (module `Leaf
 lemma with `S₀` on lower `0`, lowers `1, …, 4` on `S₁`) says that in Stratum 5c, `W_{lagW3 0} ≢ 0` on
 `S₁` forces `W_{lagW3 1} ≡ 0` and `W_{lagW3 3} ≡ 0` on `S₁`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

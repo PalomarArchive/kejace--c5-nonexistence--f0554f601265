@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1B2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1B2
 
 /-!
 # Leaf `(β)`, `H₂`, Class `(A-const)`, Branch `(II'b)`, Subcase 2B-2 — Phase 2C (`Step1B3`)
@@ -8,6 +10,8 @@ zero `sorry` / `admit` / `native_decide`) of **Subcase `4B-4c`** (`f₁₀ = g�
 `g₀₁ ≠ 0 → False`), following the pure-specialization Round-4 proof, yielding
 **`AllZeroHyp.f01_eq_zero`** and **`AllZeroHyp.g01_eq_zero`**.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

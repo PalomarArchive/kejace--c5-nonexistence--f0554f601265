@@ -1,20 +1,22 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDagEngine
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_3D
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_2D_L0
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_2D_L1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_2D_R0
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_111t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_tt11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_tt1t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_m111t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_1m11t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_1t11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_1t1t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_1m111
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_m1m111
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_m11m11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_m1m1m11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_1111
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDagEngine
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_3D
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_2D_L0
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_2D_L1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_2D_R0
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_111t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_tt11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_tt1t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_m111t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_1m11t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_1t11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_1D_1t1t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_1m111
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_m1m111
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_m11m11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_m1m1m11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D4_0D_1111
 
 /-!
 # Complete All-Torus Degree-4 Pair Injectivity (`pair_deg4_injective`, ALL `r ∈ (Kˣ)⁴`)
@@ -35,6 +37,8 @@ Covering architecture (16 tiny pure-kernel `NodeBank` certificates, `max_terms �
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 

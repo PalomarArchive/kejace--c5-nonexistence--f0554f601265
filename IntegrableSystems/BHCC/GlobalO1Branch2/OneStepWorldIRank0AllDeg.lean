@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank1Zero4AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank1Zero4AllDeg
 
 /-!
 # World I Rank-0 Exclusion & Complete World I Closure (`AllDegCandidate`, `d ≤ 16`)
@@ -30,6 +32,8 @@ characteristic-zero field `K`:
   (all degrees `d ≤ 16`, `[CharZero K]`).
 - **`not_worldI_of_isBHCCPoly`**: immediate specialization to `IsBHCCPoly P`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

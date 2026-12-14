@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
 
 /-!
 # Unconditional Exclusion of Leaf `(γ)` and Sharp `S₁` Wronskian Collapse (`d ≤ 16`)
@@ -14,6 +16,8 @@ and Universal `c₀`-Miracle from `IndetElim.lean` over ANY infinite field `K` t
    For EVERY `AllDegCandidate P` in Stratum 5c (`topA P ≡ 0 ∧ topB P ≡ 0`), whenever `W₀(P)` is
    nonzero on `S₁`, BOTH `W₁(P)` AND `W₃(P)` vanish identically on `S₁`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

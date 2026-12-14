@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepBotTopDiscAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepBotTopDiscAllDeg
 
 /-!
 # World II, stratum `(1,1)`: the pure-lag defect of a top solve (lane N11J)
@@ -27,6 +29,8 @@ vanishes identically iff the top solve depends only on the coordinate `q` near `
 
 Everything is kernel-checked.
 -/
+
+@[expose] public section
 
 noncomputable section
 

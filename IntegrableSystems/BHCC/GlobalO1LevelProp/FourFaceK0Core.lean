@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceBlowup
-import IntegrableSystems.BHCC.GlobalO1LevelProp.Fw1CrossKill
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceBlowup
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.Fw1CrossKill
 
 /-!
 # Master 4-Face Blowup Core & Engine at `k_up = 0` (`FourFaceK0Core.lean`)
@@ -8,6 +10,8 @@ Zero `sorry`, zero `native_decide`, zero custom axioms!
 Combines the modular polynomial nonvanishing lemmas in `FourFaceBlowup.lean` to prove
 `fourFace_k0_core` and `fourFace_k0_engine` for all degrees `d ≤ 16`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 
@@ -98,14 +102,14 @@ private lemma succAbove_succ_zero (r : Fin 4) : r.succ.succAbove 0 = 0 := by rev
 private lemma succAbove_succ_ne_zero (r m : Fin 4) (hm : m ≠ 0) :
     r.succ.succAbove m = (r.succAbove ⟨m.1 - 1, by omega⟩).succ := by revert r m hm; decide
 
-private def up0OfZK0 (isStage2 : Bool) (g : Fin 24 → K) (z : Fin 4 → K) : Vertex 4 → K := fun v ↦
+def up0OfZK0 (isStage2 : Bool) (g : Fin 24 → K) (z : Fin 4 → K) : Vertex 4 → K := fun v ↦
   if Cube.weight v = 0 then g 1
   else if Cube.weight v = 1 then gE0K0 isStage2 g (lagW1Idx v)
   else if Cube.weight v = 2 then gWK0 g (lagW2Idx v)
   else if Cube.weight v = 3 then z (lagW3Idx v)
   else 0
 
-private noncomputable def upRSubK0 (P : MvPolynomial (Vertex 4) K) (isStage2 : Bool) (r_kill : Fin 4)
+noncomputable def upRSubK0 (P : MvPolynomial (Vertex 4) K) (isStage2 : Bool) (r_kill : Fin 4)
     (g : Fin 24 → K) (z0_val : K) : Vertex 4 → MvPolynomial (Fin 4) K := fun v ↦
   if hv : Cube.weight (Fin.insertNth r_kill.succ true v) < 4 then
     let w5 : Cube.InitialVertex 4 := ⟨Fin.insertNth r_kill.succ true v, hv⟩

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.LevelIdealMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.LevelIdealMain
 
 /-!
 # Four-Block Unique Cubic Rigidity (`Ω₆`) in 6 Weight-2 Variables
@@ -16,6 +18,8 @@ Stratum 5c (`P|_{S₁^(m)} = 0` for all `m : Fin 4`):
 3. **`omega6Poly_ne_zero`**, **`eval_omega6Poly_pair01_ne_zero`**, and **`omega6Poly_inv`**:
    `omega6Poly ≠ 0`, `omega6Poly` does NOT vanish on `w 0 = w 1`, and `(∏ i, w i) * Ω₆(w⁻¹) = -Ω₆(w)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

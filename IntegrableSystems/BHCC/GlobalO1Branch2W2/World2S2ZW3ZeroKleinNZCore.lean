@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcCloseKillW3Ne0
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcCloseKillW3Ne0
 
 /-!
 # Theorem B (`Klein ≢ 0` Exclusion): Core Star-Parametrization & Weighted Cross-Kill Infrastructure
@@ -12,6 +14,8 @@ in a dedicated namespace, plus the refactored `ratio_indep_y_of_span_two_w3_le1`
 both generic good centers and the two `c₂ = 0` exceptional forms `E₁, E₂` share the exact same
 `β = 0` elimination without duplication.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.W3Zero.KleinNZ
 

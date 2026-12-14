@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfHypRevTypes
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfHypRevTypes
 
 /-!
 # Wronskian transport between collapse loci of one 4-cube (`Block3WallTransport`)
@@ -32,6 +34,8 @@ Each conclusion contradicts a complementary-slot fact (`not_wronskianZeroOnPair_
 `not_wronskianZeroOnPair_w02_w03`, `not_wronskianZeroOnPair_w01_w03`). Nothing is assumed beyond
 `AllDegCandidate P` over an infinite field.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

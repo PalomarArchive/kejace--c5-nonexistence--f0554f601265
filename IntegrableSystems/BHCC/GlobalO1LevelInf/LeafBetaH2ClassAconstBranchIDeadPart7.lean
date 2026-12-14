@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDeadPart6
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDeadPart6
 
 /-!
 # Branch `(I-dead)`, Part 7: Case 3c direct-coordinate and linear-factor elimination
@@ -6,6 +8,8 @@ import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDeadP
 Sequential dependency part of `LeafBetaH2ClassAconstBranchIDead`.
 Shared implementation helpers live in `LeafBetaH2ClassAconstBranchIDeadInternal`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

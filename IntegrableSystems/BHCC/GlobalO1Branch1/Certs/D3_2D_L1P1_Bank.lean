@@ -1,7 +1,11 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_BankA
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_BankB
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_BankC
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_BankD
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_BankA
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_BankB
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_BankC
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_BankD
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1
 

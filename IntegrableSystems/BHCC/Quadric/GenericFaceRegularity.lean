@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.IrreducibleConverse4Support
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.IrreducibleConverse4Support
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 /-!
 # Generic face regularity and corner reversal (`REV`)
@@ -35,6 +37,8 @@ In particular, `QuadricCandidate P → QuadricCandidate (complementPoly P)`.
    for all `i`. Combined with `regPoly4_ne_zero_of_irreducible_top`, this yields
    `GenericAgree4 (polyFn Q)` and hence `Consistent5 (polyFn Q)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

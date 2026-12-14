@@ -1,10 +1,14 @@
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_Base
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C0
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C1
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C2
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C3
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C4
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C5
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_Base
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C0
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C1
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C2
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C3
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C4
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM_C5
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM
 

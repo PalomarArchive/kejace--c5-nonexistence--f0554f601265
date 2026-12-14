@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.BalancedExclusion
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.BalancedExclusion
 
 /-!
 # All-Degree `invertPoly` Duality & Weight-2 Collapse (`d ≤ 16`)
@@ -25,6 +27,8 @@ multiaffine polynomials `P : MvPolynomial (Vertex 4) K` satisfying `crossPoly4 =
    10 free weight-3 variables, forcing the 6-variable weight-2 restrictions `midB P x₁ x₂ c`
    and `midA P x₁ x₂ c` to be **identically proportional** via a 3-step shift on `Fin 6`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

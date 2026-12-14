@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffPath
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPairs
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffPath
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPairs
 
 /-!
 # World II, S2, case (T): the transfer step at blown-up general base data (lane S2V)
@@ -17,6 +19,8 @@ direction). With a pole line in direction `0` and `b = a⁰(s)` (the weight-1 va
 `scripts/cas/o1-s2v/` shows that the bottom and weight-1 block alone has rank 5 off one explicit
 hypersurface, so `hsolve` holds for all pairs with directions supported there.
 -/
+
+@[expose] public section
 
 noncomputable section
 

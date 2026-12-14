@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly02SingF3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02F1Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly02SingF3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02F1Main
 
 /-!
 # O1 Sing cell `{0,2}`: `F1` reduced to `Z1` by the sheet theorem (`O1OpenAssembly02SingF1`)
@@ -23,6 +25,8 @@ method applies (section 13 of the note).
   `O1Sing02Z1`. The count of open cells stays twelve: the cell `{0,2}` is replaced by the
   smaller statement `O1Sing02Z1`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

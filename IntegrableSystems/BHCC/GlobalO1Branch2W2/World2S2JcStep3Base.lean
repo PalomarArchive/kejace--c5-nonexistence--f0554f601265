@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcZeroMobius
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcZeroMobius
 
 /-!
 # World II, Subcase S2, `Q ∈ J_c`: Step 3 Collapse & `X bot4V ∣ topAt c₀ P` Elimination (`World2S2JcStep3Base`)
@@ -24,6 +26,8 @@ Over ANY infinite field `K` (no `[CharZero K]` needed):
      slots dead!) and moves only `bot4V` in `U_0`, forcing `W_{bot4V}|_{singV 0 = 0} = 0`, contradiction!
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Jc
@@ -46,10 +50,10 @@ variable {K : Type*} [Field K]
 private def bot5V : InitialVertex 4 :=
   ⟨fun _ : Fin 5 ↦ false, by decide⟩
 
-private def initWt1' (i : Fin 5) : InitialVertex 4 :=
+def initWt1' (i : Fin 5) : InitialVertex 4 :=
   ⟨fun k : Fin 5 ↦ decide (k = i), by revert i; decide⟩
 
-private def initWt2' (i j : Fin 5) : InitialVertex 4 :=
+def initWt2' (i j : Fin 5) : InitialVertex 4 :=
   ⟨fun k : Fin 5 ↦ decide (k = i ∨ k = j), by revert i j; decide⟩
 
 private def edge5' (i j : Fin 5) (hij : i ≠ j := by decide) : InitialVertex 4 :=

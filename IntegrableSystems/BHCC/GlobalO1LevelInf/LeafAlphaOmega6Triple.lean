@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaClose
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaClose
 
 /-!
 # Pure-Kernel `Ω₆` Triple-Pole Cancellation & Free-`W₁` Leaf `(α)` Wronskian (`d ≤ 16`)
@@ -27,6 +29,8 @@ Leaf `(α)` closure:
    and `lowerA4 k ≠ 0` (`k ≠ j₀`), BOTH
    `A(up j₀) * W_{Y_{dIdx i j₀}}(P)(up i) = 0` AND `B(up j₀) * W_{Y_{dIdx i j₀}}(P)(up i) = 0`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

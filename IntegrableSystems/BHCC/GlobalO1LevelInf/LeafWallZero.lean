@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.JetProportional
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZero
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.JetProportional
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZero
 
 /-!
 # `Wall(0)` for every `AllDegCandidate` (`LeafWallZero`)
@@ -26,6 +28,8 @@ kernel-checked here, for every `AllDegCandidate` (no Regime hypothesis):
 * `hypTripleNVLow : HypTripleNVLow K`: the same for `revDirPoly P`.
 * `rename_blk0_wronskian_y0_ne`: `Wall(0)` holds for every `AllDegCandidate`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

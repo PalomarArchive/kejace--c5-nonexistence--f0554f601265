@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.MultiaffineFactor
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.Nullstellensatz
+module
+
+public import IntegrableSystems.BHCC.MultiaffineFactor
+public import Mathlib.Combinatorics.Nullstellensatz
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.RingTheory.Nullstellensatz
 
 /-!
 # The irreducibility condition of ABS 2012, Definition 1
@@ -28,6 +30,8 @@ Consistent5 or E1-edge. The geometric reading via the Nullstellensatz is
 
 No result here is a BHCC solution.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

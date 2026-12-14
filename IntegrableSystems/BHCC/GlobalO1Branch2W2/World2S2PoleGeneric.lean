@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PoleBlowup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PoleBlowup
 
 /-!
 # World II: the independent pole stratum is empty at generic pole triples (lane L7g)
@@ -27,6 +29,8 @@ Consequence for the split of lane L7f (`hypWorldIIS2_of_pole_split`): the residu
 `HypWorldIIS2PoleIndep` is needed only at pole triples `(x₀, x₁, x₂)` with
 `α(x₁, x₂, ·) ≡ 0` (`HypWorldIIS2PoleIndepExc`, `hypWorldIIS2_of_pole_split_exc`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingRTot
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingE1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResE12
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResExc
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingRTot
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingE1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResE12
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResExc
 
 /-!
 # O1 Sing cell `{0,3}`: the residual statements after the class step (`O1OpenAssembly03SingRes`)
@@ -28,6 +30,8 @@ Section 12 of `docs/conjectures/o1-sing03-close.md` in Lean, as far as it is for
   hypotheses are `O1Sing03E1PinAny`, `O1Sing03E5Plus`, `E3Plus`, `E3Minus`, `E5Minus`, `E6Plus`,
   `E6Minus`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

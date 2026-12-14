@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepNormalForm
-import IntegrableSystems.BHCC.QuadricCert.JetEngine
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepNormalForm
+public import IntegrableSystems.BHCC.QuadricCert.JetEngine
 
 /-!
 # Nonconstant second-jet extraction engine for two-step split quadratic layers
@@ -14,6 +16,8 @@ For any consistent multiaffine quadric `P` on the two-step normal form `(m, p, q
   in variables `0 = p, 1 = q, 2 = k`, with master soundness `linEval_twoStepJetRow_eq_zero`
   via 4-point Vandermonde at `t = 1, 2, 3, 4` (using `CharZero K`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.TwoStep
 

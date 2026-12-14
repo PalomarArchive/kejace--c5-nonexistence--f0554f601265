@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepAllOrderDivAllDeg
-import IntegrableSystems.BHCC.Quadric.OneStepDeficient
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepAllOrderDivAllDeg
+public import IntegrableSystems.BHCC.Quadric.OneStepDeficient
 
 /-!
 # Pure Linear-Algebra Classification of `HasLeftKernelK` (`d ≤ 16`)
@@ -25,6 +27,8 @@ satisfying `∀ i : Fin 5, HasLeftKernelK g i` (with ZERO `IsQuadric` hypothesis
    (`∀ v : Vertex 4, weight v = 2 → g v = 0`) and `g` is either `g_zeta` or has at most two
    nonzero singletons!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2ZeroOneMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2ZeroOneMain
 
 /-!
 # World II, stratum `(1,1)`: pair-independent helpers for the second-order slot statements
@@ -7,6 +9,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2ZeroOneMain
 Generic versions of the `(0,1)`-specific helpers of `World2N1N1BoundaryR2ZeroOne`, used by the
 modules for the pairs `(0,3)`, `(3,2)`, `(0,2)`, `(3,1)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

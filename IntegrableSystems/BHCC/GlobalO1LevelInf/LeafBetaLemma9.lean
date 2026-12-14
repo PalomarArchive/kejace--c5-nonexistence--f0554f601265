@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaUFD
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaUFD
 
 /-!
 # Lemma 9: First two degree reductions and `b, U`-free `Λ₁₃` (`LeafBetaLemma9`)
@@ -12,6 +14,8 @@ Formalizes Lemma 9 of `docs/research/rounds/o1-leaf-beta-caseb-empty-20261201/dr
   and exports the `b, U`-free `H₁₃` graph identity `clearTwoSlots h13Collapse (w3Sub 0) (w3Sub 2) α₁₃ β₁₃ R = 0`
   for `R ∈ {topASub P, topBSub P}` ready for `LeafBetaPhi3`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
@@ -376,7 +380,7 @@ def shiftS1GraphFun (v : NonTop4) : NonTop4 :=
   else if v = bSub then w3Sub 0
   else v
 
-private def shiftS1GraphInv (v : NonTop4) : NonTop4 :=
+def _p_GlobalO1LevelInf_LeafBetaLemma9_shiftS1GraphInv (v : NonTop4) : NonTop4 :=
   if v = bSub then w1Sub 1
   else if v = w1Sub 1 then w2Sub 1 2 (by decide)
   else if v = w2Sub 1 2 (by decide) then w3Sub 0
@@ -385,7 +389,7 @@ private def shiftS1GraphInv (v : NonTop4) : NonTop4 :=
 
 def shiftS1GraphEquiv : NonTop4 ≃ NonTop4 where
   toFun := shiftS1GraphFun
-  invFun := shiftS1GraphInv
+  invFun := _p_GlobalO1LevelInf_LeafBetaLemma9_shiftS1GraphInv
   left_inv := by decide
   right_inv := by decide
 

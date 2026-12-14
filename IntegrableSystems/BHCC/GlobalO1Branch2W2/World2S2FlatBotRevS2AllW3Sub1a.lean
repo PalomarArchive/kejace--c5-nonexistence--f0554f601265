@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZQuotientKill
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZQuotientKill
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish` Case 1a: `W₂ ∪ W₃` Surjectivity, `H_9` Generation & Full/14D Closure (`World2S2FlatBotRevS2AllW3Sub1a`)
@@ -24,6 +26,8 @@ Proves:
      `{e | e top4V = 0 ∧ ∑ r, uCov15 g c r * e r = 0}`, where `uCov15 g c r ≠ 0` for EVERY
      `r ∈ W₁ ∪ W₂ ∪ W₃` (`r ≠ bot4V ∧ r ≠ top4V`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

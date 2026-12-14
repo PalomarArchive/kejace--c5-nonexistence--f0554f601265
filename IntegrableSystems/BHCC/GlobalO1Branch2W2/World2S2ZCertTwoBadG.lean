@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo03
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo02
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo01
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo12
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo03
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo02
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo01
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo12
 
 /-!
 # World II, Subcase S2, `Sing`: Unconditional `|W₃| = 2` Closure (`World2S2ZCertTwoBadG`)
@@ -33,6 +35,8 @@ from the `|W₃| = 2` canonical orbits (`{0, 1}`, `{1, 2}`, `{0, 2}`, `{0, 3}`),
 
 Pure kernel `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

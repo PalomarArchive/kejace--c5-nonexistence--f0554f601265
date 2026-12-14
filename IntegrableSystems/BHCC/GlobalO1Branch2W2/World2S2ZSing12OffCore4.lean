@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCoreZ
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCoreZ
 
 /-!
 # Off-Core Closure for `Sing {1,2}`: Leaves `Z4a`, `Z4b`, `Z4c`, and `N1`
@@ -19,6 +21,8 @@ Notice: NO `L1` or `L3` link certificate is needed here! Since `Dom = {1, 2}` al
 `s12_false_of_van_surj_torus` (face `b = 3`) and `G 3 ≠ 0` via `s12_reg_false_of_closure_torus`
 (or `s12_false_of_l1l2_shear_torus` on `N1` at `ρ = -1`).
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

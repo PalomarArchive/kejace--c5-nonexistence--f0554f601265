@@ -1,9 +1,14 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreBridge
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GeoChart1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreBridge
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GeoChart1
 
 /-! The genuine localized chart at face two, its anchor unit, and Taylor data.
 
 The pair-34 helper remains explicit in the final constructor below. -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core
 open MvPolynomial IntegrableSystems.Cube

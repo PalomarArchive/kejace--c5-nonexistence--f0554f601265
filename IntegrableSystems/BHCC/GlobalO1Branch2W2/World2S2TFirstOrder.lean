@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Defect
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Defect
 
 /-!
 # World II, Subcase S2, case (T): the first-order identity at blown-up layered zeros (lane S2T)
@@ -43,6 +45,8 @@ slopes are nonzero, the bottom terms vanish too, and the identity involves only 
 gradient of `Q` along the collapsed locus. The second-order data of the lower faces (the
 `ε`-coefficients of the lower solves) do not enter.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP_Base
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP_Base
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP
 

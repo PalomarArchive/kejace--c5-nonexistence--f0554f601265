@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.AffineCubeConjugacy
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.AffineCubeConjugacy
 
 /-!
 # Equal-gradient layered conjugacy (`CONJ`)
@@ -12,6 +14,8 @@ the invertible coordinate-wise affine change
 again a `QuadricCandidate`, has a regular constant root at `0`, and satisfies
 `IsAffine Q → IsAffine P`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

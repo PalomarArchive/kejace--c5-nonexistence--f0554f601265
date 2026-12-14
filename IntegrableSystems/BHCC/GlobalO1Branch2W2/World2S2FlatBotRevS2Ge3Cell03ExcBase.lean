@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Bridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Bridge
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`, exceptional `ρ`: shared definitions
@@ -21,6 +23,8 @@ middle face `3` only).
   `M₃`, or `H`, `L` both free of one of the slots `w23`, `l1`, `l2`, is `(c, 1)`, `(c λ₁, 1)` or
   `(1, c λ₁)` up to a common scalar.
 -/
+
+@[expose] public section
 
 noncomputable section
 

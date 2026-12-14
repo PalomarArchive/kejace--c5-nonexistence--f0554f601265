@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK2Blowup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK2Blowup
 
 /-!
 # Case II of `k_up = 2`: `k₁ = 0 ∧ 1 ≤ k₂` (`FourFaceK2ZeroPos.lean`)
@@ -15,6 +17,8 @@ Compare `upper_2` (`(z_0(d_0), z_1(d_1), z_3(d_2), z_4(d_3))`) against `upper_3`
 (`(z_0(d_0), z_1(d_1), z_2(d_0), z_4(d_3))`, completely independent of `d_2`!) at `d_2 = 1` vs `d_2 = 2`:
 this forces `W₂(upper_2) = 0` on the unpinned 4-cube, contradicting `not_omegaZeroOnPin_empty`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

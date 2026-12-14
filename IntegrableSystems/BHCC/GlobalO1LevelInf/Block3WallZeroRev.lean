@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZero
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfHypRevTypes
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaTripleNV
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZero
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfHypRevTypes
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaTripleNV
 
 /-!
 # `HypTripleNV` gives `HypTripleNVLow` (`Block3WallZeroRev`)
@@ -10,6 +12,8 @@ Direction reversal maps `T₀ = {x₀₁₀₀ = x₀₀₁₀ = x₀₀₀₁}`
 `revDirPoly P`, is `HypTripleNVLow` for `P`. With `Block3WallZero`:
 `hypBlock3WallZero_of_tripleNV : HypN3SharedNV K → HypTripleNV K → HypBlock3WallZero K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

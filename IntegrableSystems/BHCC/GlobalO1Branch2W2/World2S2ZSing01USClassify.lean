@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01US
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01US
 
 /-!
 # Translation propagation and the multiaffine pivot section
@@ -11,6 +13,8 @@ Source-only proof drafts: Lean and Lake have deliberately not been run.
 This module supplies the general algebra preceding the finite coefficient calculation.
 It does not yet supply `Sing01ClassificationAvailable`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -1040,7 +1044,7 @@ private theorem s01US_dispatch_Z11_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z11_b1 a0 c2 g0 g1 hn0 hn1 hn2 hn3 hn4
 
-private theorem s01US_dispatch_Z11_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z11_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 c1 c2 g0 g1 : K) (hnorm : ν = (s01Nu (((-1) * c1) + ((-1) * c2)) c1 c2 0 a0 0 0 0 0 0 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by
@@ -1607,7 +1611,7 @@ private theorem s01US_dispatch_Z12_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z12_b1 a0 a2 c2 g1 hn0 hn1 hn2 hn3 hn4
 
-private theorem s01US_dispatch_Z12_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z12_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 a2 c2 g0 g1 : K) (hnorm : ν = (s01Nu 0 ((-1) * c2) c2 0 a0 0 a2 0 0 0 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by
@@ -2075,7 +2079,7 @@ private theorem s01US_dispatch_Z13_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z13_b1 a0 a4 c1 g1 hn0 hn1 hn2 hn3
 
-private theorem s01US_dispatch_Z13_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z13_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 a4 c1 g0 g1 : K) (hnorm : ν = (s01Nu ((-1) * c1) c1 0 0 a0 0 ((-1) * a4) 0 a4 0 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by
@@ -2551,7 +2555,7 @@ private theorem s01US_dispatch_Z14_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z14_b1 a0 a4 c2 g1 hn0 hn1 hn2 hn3
 
-private theorem s01US_dispatch_Z14_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z14_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 a4 c2 g0 g1 : K) (hnorm : ν = (s01Nu ((-1) * c2) 0 c2 0 a0 0 0 0 a4 0 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by
@@ -3027,7 +3031,7 @@ private theorem s01US_dispatch_Z16_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z16_b1 a0 a5 c2 g1 hn0 hn1 hn2 hn3
 
-private theorem s01US_dispatch_Z16_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z16_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 a5 c2 g0 g1 : K) (hnorm : ν = (s01Nu 0 ((-1) * c2) c2 0 a0 0 0 0 ((-1) * a5) a5 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by
@@ -3272,7 +3276,7 @@ private theorem s01US_dispatch_Z17_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z17_b1 a0 a5 g1 hn0 hn1 hn2 hn3
 
-private theorem s01US_dispatch_Z17_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z17_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 a5 g0 g1 : K) (hnorm : ν = (s01Nu 0 0 0 0 a0 0 a5 0 ((-1) * a5) a5 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by
@@ -3748,7 +3752,7 @@ private theorem s01US_dispatch_Z18_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z18_b1 a0 a5 c1 g1 hn0 hn1 hn2 hn3
 
-private theorem s01US_dispatch_Z18_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z18_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 a5 c1 g0 g1 : K) (hnorm : ν = (s01Nu ((-1) * c1) c1 0 0 a0 0 0 0 0 a5 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by
@@ -4546,7 +4550,7 @@ private theorem s01US_dispatch_Z32_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z32_b1 a0 a4 c1 g1 hn0 hn1 hn2 hn3 hn4
 
-private theorem s01US_dispatch_Z32_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z32_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 a3 a4 c1 g1 : K) (hnorm : ν = (s01Nu ((-1) * c1) c1 0 0 a0 ((-1) * a3) ((-1) * a4) a3 a4 0 ((-1) * g1) g1))
     (hn0 : g1 ≠ 0) : F ν := by
@@ -5023,7 +5027,7 @@ private theorem s01US_dispatch_Z35_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z35_b1 a0 a5 g1 hn0 hn1 hn2 hn3
 
-private theorem s01US_dispatch_Z35_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z35_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 a3 a5 g1 : K) (hnorm : ν = (s01Nu 0 0 0 0 a0 ((-1) * a3) a5 a3 ((-1) * a5) a5 ((-1) * g1) g1))
     (hn0 : g1 ≠ 0) : F ν := by
@@ -5220,7 +5224,7 @@ private theorem s01US_dispatch_Z311_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z311_b1 a0 g0 g1 hn0 hn1 hn2
 
-private theorem s01US_dispatch_Z311_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z311_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 c3 g0 g1 : K) (hnorm : ν = (s01Nu 0 0 ((-1) * c3) c3 a0 0 0 0 0 0 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by
@@ -5546,7 +5550,7 @@ private theorem s01US_dispatch_Z344_b1 (F : (Fin 15 → K) → Prop)
   rw [hnorm]
   exact H.Z344_b1 g0 g1 t hn0 hn1 hn2 hn3 hn4
 
-private theorem s01US_dispatch_Z344_b0 (F : (Fin 15 → K) → Prop)
+theorem s01US_dispatch_Z344_b0 (F : (Fin 15 → K) → Prop)
     (H : Sing01ChartHandlers F) (ν : Fin 15 → K)
     (a0 g0 g1 t : K) (hnorm : ν = (s01Nu 0 0 0 0 a0 (g0 * t) 0 (g1 * t) 0 0 g0 g1))
     (hn0 : g0 ≠ 0) (hn1 : g1 ≠ 0) : F ν := by

@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusBlockVerify
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusBlockVerify
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_MP
 

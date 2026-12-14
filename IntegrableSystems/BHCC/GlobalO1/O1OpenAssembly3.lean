@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly4
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZ
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKlein0Final
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly4
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZ
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKlein0Final
 
 /-!
 # O1 open-cell assembly with `W₃ = 0` discharged (`O1OpenAssembly3`)
@@ -19,6 +21,8 @@ This discharges `O1SingCellW3ZeroNonzero` unconditionally, reducing unrestricted
 (`¬ IsBHCCPoly P` over `[Field K] [IsAlgClosed K] [CharZero K]`) to **three** open cells:
 `O1SingCell12`, `O1SingCell0`, `O1SingCell1`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

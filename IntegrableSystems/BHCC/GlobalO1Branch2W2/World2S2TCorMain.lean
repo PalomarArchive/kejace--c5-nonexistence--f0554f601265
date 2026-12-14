@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorTransfer
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2SmallNSetup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorTransfer
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2SmallNSetup
 
 /-!
 # World II, Subcase S2, case (T): Corollary 4.2 of the S2T dossier (lane S2U)
@@ -22,6 +24,8 @@ Proof (Theorems 2 and 3 of `docs/conjectures/o1-s2-top-s2t.md`):
 
 The weight-1 fact is a hypothesis here (it is kernel-checked only for `REV Q`, L7h §3).
 -/
+
+@[expose] public section
 
 noncomputable section
 

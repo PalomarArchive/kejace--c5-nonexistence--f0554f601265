@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly5
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01Geo
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USBounds
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly5
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01Geo
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USBounds
 
 /-!
 # O1 open-cell assembly with Sing `{0,1}` discharged (`O1OpenAssembly4`)
@@ -14,6 +16,8 @@ Combines `not_isBHCCPoly_of_open_cells5` with the unconditional Sing `{0,1}` clo
 and `O1DPVCell01`), leaving **four** open cells:
 `O1SingCell12`, `O1SingCell0`, `O1SingCell1`, `O1SingCellW3ZeroNonzero`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

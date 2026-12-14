@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRL
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRL
 
 /-!
 # Theorem RL for several shared slots, and Lemma U (`World2S2ZRegRLMulti`)
@@ -33,6 +35,8 @@ its numerator; a hypothesis `hU` (Lemma U, or the trivial case `W = span (e*_Sig
   `L ∈ K[X_Sig]`.
 * `rl_multi_split_false`: the scenario split over three non-onto faces used on the leaf `F3`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

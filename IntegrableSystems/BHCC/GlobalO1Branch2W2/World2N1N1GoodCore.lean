@@ -1,7 +1,9 @@
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Tactic
-import IntegrableSystems.Cube.Basic
+module
+
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Tactic
+public import IntegrableSystems.Cube.Basic
 
 /-!
 # World II, stratum `(1,1)`, lane L4t: the engine for Lemma 13.2 (`docs/conjectures/o1-branch2-world2.md`, §13.5)
@@ -30,6 +32,8 @@ shape-independent engine.
 
 Everything is kernel-checked; there are no hypotheses beyond those stated.
 -/
+
+@[expose] public section
 
 noncomputable section
 

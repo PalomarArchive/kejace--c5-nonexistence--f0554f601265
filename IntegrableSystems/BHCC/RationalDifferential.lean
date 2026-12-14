@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.PolynomialTangency
-import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+module
+
+public import IntegrableSystems.BHCC.PolynomialTangency
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-!
 # Zero differential of a rational polynomial quotient
@@ -7,6 +9,8 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 The characteristic-zero algebraic step needed to make the potential-fibre tangent field
 nonzero. Numerators and denominators need not initially be relatively prime.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.RationalDifferential
 

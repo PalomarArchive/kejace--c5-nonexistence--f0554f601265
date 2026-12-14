@@ -1,5 +1,7 @@
-import IntegrableSystems.Algebra.AffineSourceCompletion
-import IntegrableSystems.BHCC.Top4
+module
+
+public import IntegrableSystems.Algebra.AffineSourceCompletion
+public import IntegrableSystems.BHCC.Top4
 
 /-!
 # Formal completion on the actual BHCC five-cube
@@ -8,6 +10,8 @@ A sixteen-point face polynomial affine in its top is specified by two polynomial
 its other fifteen vertices. Its five-cube stencil has the actual 26 initial sites,
 five lower corners and one top. All ten original solving pivots are retained.
 -/
+
+@[expose] public section
 
 noncomputable section
 

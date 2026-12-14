@@ -1,3 +1,6 @@
+module
+
+
 /-!
 # Explicit 11-dimensional integral kernel basis for the all-minus second jet
 
@@ -5,6 +8,8 @@ Extracted from `scripts/cas/o1-jets/results/allminus-square-certificates.json`.
 All mathematical properties (`HBasisZ[a][free[b]] = δ_{ab}`, `∑ m_a H_a = M`, and
 annihilation by the degree-2/3 operators on the certificate rows) are kernel-verified.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Data
 

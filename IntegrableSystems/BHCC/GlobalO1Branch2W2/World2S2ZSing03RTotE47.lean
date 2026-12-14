@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotCert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE4Comb
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Type
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotCert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE4Comb
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Type
 
 /-!
 # Sing cell `{0,3}`: the residual types `E4` and `E7` at a point with `a1 ≠ 0` (`World2S2ZSing03RTotE47`)
@@ -24,6 +26,8 @@ polynomial (`exists_nonzero_poly_homogPartBT_globalMinOrder`).
 * `s03_E7_pt`: type `E7`. The (R-tot) with `s03E7Lam` is
   `2 Dr(z 0) - 3 Dr(z 1) + 2 Dr(z 2) - 3 Dr(z 3) + 2 Dr(z 4) = 0`, and `rt7_eq_zero` gives `Dr = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

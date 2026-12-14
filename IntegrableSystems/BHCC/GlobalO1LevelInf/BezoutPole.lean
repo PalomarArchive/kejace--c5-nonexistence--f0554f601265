@@ -1,9 +1,11 @@
-import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.MvPolynomial.Basic
+module
+
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
+public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.MvPolynomial.Basic
 
 /-!
 # The 6-Line Bézout Unbounded-Pole Theorem over Any UFD
@@ -28,6 +30,8 @@ for arbitrary-degree BHCC polynomials in Stratum 5c:
   If `N M : Polynomial R` with `¬ p ∣ M.coeff 0`, then the formal power series quotient
   `z(t) = N(t) / M(t)` automatically exists in `ℕ → FractionRing R` and has NO `p`-pole!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

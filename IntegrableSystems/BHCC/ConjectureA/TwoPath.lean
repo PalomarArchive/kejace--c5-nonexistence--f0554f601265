@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ConjectureA.ForwardMobius
+module
+
+public import IntegrableSystems.BHCC.ConjectureA.ForwardMobius
 
 /-!
 # Single-Equality Two-Path Killer Theorem for Conjecture A
@@ -18,6 +20,8 @@ This file proves the core exclusion engine for Conjecture A over ANY infinite fi
 * `not_consistent5_facetSplit_061012`: resolves the reversed facet-split subspace
   `H = {0, 6, 10, 12}` by coordinate-reversal symmetry.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConjectureA
 

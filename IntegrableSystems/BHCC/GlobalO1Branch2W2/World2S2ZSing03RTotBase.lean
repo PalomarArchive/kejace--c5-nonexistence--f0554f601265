@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingTwo03Close
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Dual
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingTwo03Close
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Dual
 
 /-!
 # Sing cell `{0,3}`: the total relation (R-tot) from a codimension-one closure (`World2S2ZSing03RTotBase`)
@@ -28,6 +30,8 @@ of `World2S2ZSing03Dual`.
   `dr_sum_eq_of_mul_linFormV`); the private helpers of that module are repeated here with the suffix
   `_RT`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -87,7 +91,7 @@ private theorem insertNth_bool_inj_RT (m : Fin 5) (b : Bool) :
   have := congrArg (Fin.removeNth m) h
   simpa [Fin.removeNth_insertNth] using this
 
-private theorem eval_smul_of_isHomogeneous_RT {σ : Type*} {P : MvPolynomial σ K} {d : ℕ}
+theorem eval_smul_of_isHomogeneous_RT {σ : Type*} {P : MvPolynomial σ K} {d : ℕ}
     (hP : P.IsHomogeneous d) (t : K) (w : σ → K) :
     eval (t • w) P = t ^ d * eval w P := by
   rw [MvPolynomial.eval_eq, MvPolynomial.eval_eq, Finset.mul_sum]

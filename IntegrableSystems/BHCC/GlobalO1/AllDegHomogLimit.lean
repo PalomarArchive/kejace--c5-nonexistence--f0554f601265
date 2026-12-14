@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegDiagRoot
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegDiagRoot
 
 /-!
 # All-degree homogeneous scaling limits & projective 3-torus normalization
@@ -23,6 +25,8 @@ theorems for `Consistent5` multiaffine polynomials:
      whenever `regPoly4 ≠ 0` for the leading homogeneous part, that homogeneous part itself
      satisfies original `Consistent5`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

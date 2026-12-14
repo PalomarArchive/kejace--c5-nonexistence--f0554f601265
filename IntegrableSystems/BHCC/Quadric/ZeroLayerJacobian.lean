@@ -1,11 +1,13 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import IntegrableSystems.Classification.CubeTypeCertificates
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import IntegrableSystems.Classification.CubeTypeCertificates
 
 /-!
 # Rado transversal theorem and Jacobian algebraic-independence criterion
@@ -23,6 +25,8 @@ dimension theorem in characteristic zero without projective geometry or algebrai
    linearly independent at some point `v`, then the ratios `-b_i(X) / a_i(X)` are algebraically
    independent over `E` in `FractionRing (MvPolynomial σ E)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

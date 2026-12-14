@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Low
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Low
 
 /-!
 # Theorem LO-04 for the DPV cell `{0,3}`, `a = 0`, on the ten slots, from `NoHighSemiInv`
@@ -17,6 +19,8 @@ divides `L(M u)`; both quotients are constants since `M` is invertible and prese
 two, and the classification of the semi-invariants of degree one and two (`…Cell03LO04Low`) settles
 the nine pairs of degrees.
 -/
+
+@[expose] public section
 
 noncomputable section
 

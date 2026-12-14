@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
 
 /-!
 # R2: exact onto and full-closure certificates
@@ -11,6 +13,8 @@ Both charts in Astra's certificate are retained: c nonzero and c zero. Targets a
 all five source faces are required. This module does not assert the missing local-unit and
 arbitrary-order usability bridge from SingData.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 2400000
 

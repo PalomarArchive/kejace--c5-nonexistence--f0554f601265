@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.EdgeControl
+module
+
+public import IntegrableSystems.BHCC.EdgeControl
 
 /-!
 # E1-edge by fibre escape: a general criterion
@@ -23,6 +25,8 @@ Scope: these are criteria. They prove `E1Edge` for no new equation, prove no `Co
 are not BHCC results. The E1 scope is the full specification (arbitrary relation `R`, arbitrary
 rational potentials `φ_w`); bilinearity is a hypothesis on `Q` only. `Spec` is not modified.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 
@@ -261,25 +265,25 @@ theorem finite_common_zeros {c c' : Fin 4 → K} (hc : bilDet c ≠ 0) (hc' : �
 
 omit [Field K] in
 /-- The coefficient matrix `[[c₀, c₁], [c₂, c₃]]`. -/
-private def bilMat (c : Fin 4 → K) : Matrix (Fin 2) (Fin 2) K := !![c 0, c 1; c 2, c 3]
+def _p_BHCC_FibreEscape_bilMat (c : Fin 4 → K) : Matrix (Fin 2) (Fin 2) K := !![c 0, c 1; c 2, c 3]
 
 omit [Field K] in
 /-- The coefficient vector of a `2 × 2` matrix. -/
-private def bilVec (D : Matrix (Fin 2) (Fin 2) K) : Fin 4 → K := ![D 0 0, D 0 1, D 1 0, D 1 1]
+def _p_BHCC_FibreEscape_bilVec (D : Matrix (Fin 2) (Fin 2) K) : Fin 4 → K := ![D 0 0, D 0 1, D 1 0, D 1 1]
 
 omit [Field K] in
-private theorem bilVec_bilMat (c : Fin 4 → K) : bilVec (bilMat c) = c := by
+private theorem bilVec_bilMat (c : Fin 4 → K) : _p_BHCC_FibreEscape_bilVec (_p_BHCC_FibreEscape_bilMat c) = c := by
   funext k
   fin_cases k <;> rfl
 
 omit [Field K] in
-private theorem bilMat_bilVec (D : Matrix (Fin 2) (Fin 2) K) : bilMat (bilVec D) = D := by
+private theorem bilMat_bilVec (D : Matrix (Fin 2) (Fin 2) K) : _p_BHCC_FibreEscape_bilMat (_p_BHCC_FibreEscape_bilVec D) = D := by
   ext j k
   fin_cases j <;> fin_cases k <;> rfl
 
 /-- The Möbius transform of a coefficient vector: the coefficient vector of `Mᵀ C N`. -/
 def bilMob (M N : GL (Fin 2) K) (c : Fin 4 → K) : Fin 4 → K :=
-  bilVec ((M : Matrix (Fin 2) (Fin 2) K).transpose * bilMat c * (N : Matrix (Fin 2) (Fin 2) K))
+  _p_BHCC_FibreEscape_bilVec ((M : Matrix (Fin 2) (Fin 2) K).transpose * _p_BHCC_FibreEscape_bilMat c * (N : Matrix (Fin 2) (Fin 2) K))
 
 /-- Möbius transport of a bilinear section, with the denominators cleared. -/
 theorem bil_mob {M N : GL (Fin 2) K} {x y : K} (hx : NonPole M x) (hy : NonPole N y)
@@ -294,7 +298,7 @@ theorem bil_mob {M N : GL (Fin 2) K} {x y : K} (hx : NonPole M x) (hy : NonPole 
     have hy' : N 1 0 * y + N 1 1 ≠ 0 := hy
     unfold mob
     field_simp
-  simp only [bil, bilMob, bilVec, bilMat, Matrix.mul_apply, Fin.sum_univ_two,
+  simp only [bil, bilMob, _p_BHCC_FibreEscape_bilVec, _p_BHCC_FibreEscape_bilMat, Matrix.mul_apply, Fin.sum_univ_two,
     Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.cons_val]
   linear_combination (c 0 * mob N y * (N 1 0 * y + N 1 1) + c 1 * (N 1 0 * y + N 1 1)) * e1 +
@@ -304,18 +308,18 @@ theorem bil_mob {M N : GL (Fin 2) K} {x y : K} (hx : NonPole M x) (hy : NonPole 
 theorem bilDet_bilMob (M N : GL (Fin 2) K) (c : Fin 4 → K) :
     bilDet (bilMob M N c) =
       (M : Matrix (Fin 2) (Fin 2) K).det * (N : Matrix (Fin 2) (Fin 2) K).det * bilDet c := by
-  have h : ∀ D : Matrix (Fin 2) (Fin 2) K, bilDet (bilVec D) = D.det := by
+  have h : ∀ D : Matrix (Fin 2) (Fin 2) K, bilDet (_p_BHCC_FibreEscape_bilVec D) = D.det := by
     intro D
     rw [Matrix.det_fin_two]
     rfl
-  have h' : bilDet c = (bilMat c).det := by rw [← h, bilVec_bilMat]
+  have h' : bilDet c = (_p_BHCC_FibreEscape_bilMat c).det := by rw [← h, bilVec_bilMat]
   rw [bilMob, h, h', Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
   ring
 
 /-- `bilMob M N` is linear in the coefficient vector (scalar part). -/
 theorem bilMob_smul (M N : GL (Fin 2) K) (l : K) (c : Fin 4 → K) :
     bilMob M N (l • c) = l • bilMob M N c := by
-  have : bilMat (l • c) = l • bilMat c := by
+  have : _p_BHCC_FibreEscape_bilMat (l • c) = l • _p_BHCC_FibreEscape_bilMat c := by
     ext j k
     fin_cases j <;> fin_cases k <;> rfl
   rw [bilMob, bilMob, this, Matrix.mul_smul, Matrix.smul_mul]
@@ -325,7 +329,7 @@ theorem bilMob_smul (M N : GL (Fin 2) K) (l : K) (c : Fin 4 → K) :
 /-- `bilMob M N` is injective (`M`, `N` invertible). -/
 theorem bilMob_injective (M N : GL (Fin 2) K) : Function.Injective (bilMob M N) := by
   intro c c' h
-  have h1 := congrArg bilMat h
+  have h1 := congrArg _p_BHCC_FibreEscape_bilMat h
   simp only [bilMob, bilMat_bilVec] at h1
   have h2 := congrArg (fun D ↦ ((M⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).transpose * D *
     ((N⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) h1
@@ -446,13 +450,13 @@ theorem e1Edge_of_bilinearEscape [IsAlgClosed K] {Q : (Vertex 4 → K) → K}
 /-! ### Polynomials of degree at most one along an edge are edge-bilinear -/
 
 /-- The unit coefficient vector of the monomial `xᵃ yᵇ` (`a, b ≤ 1`). -/
-private def bvec (a b : ℕ) : Fin 4 → K :=
+def _p_BHCC_FibreEscape_bvec (a b : ℕ) : Fin 4 → K :=
   ![if a = 1 ∧ b = 1 then 1 else 0, if a = 1 ∧ b = 0 then 1 else 0,
     if a = 0 ∧ b = 1 then 1 else 0, if a = 0 ∧ b = 0 then 1 else 0]
 
 private theorem bil_bvec {a b : ℕ} (ha : a ≤ 1) (hb : b ≤ 1) (x y : K) :
-    bil (bvec a b) x y = x ^ a * y ^ b := by
-  interval_cases a <;> interval_cases b <;> simp [bil, bvec]
+    bil (_p_BHCC_FibreEscape_bvec a b) x y = x ^ a * y ^ b := by
+  interval_cases a <;> interval_cases b <;> simp [bil, _p_BHCC_FibreEscape_bvec]
 
 private theorem bil_sum {ι : Type*} (s : Finset ι) (F : ι → Fin 4 → K) (x y : K) :
     bil (∑ j ∈ s, F j) x y = ∑ j ∈ s, bil (F j) x y := by
@@ -468,7 +472,7 @@ contributes its coefficient times its off-edge part at `u`, placed at its edge e
 noncomputable def edgeCoeffs (i : Fin 4) (w : Vertex 3) (P : MvPolynomial (Vertex 4) K)
     (u : Vertex 4 → K) : Fin 4 → K :=
   ∑ m ∈ P.support, (P.coeff m * ∏ v, if v = Fin.insertNth i false w ∨ v = Fin.insertNth i true w
-    then 1 else u v ^ m v) • bvec (m (Fin.insertNth i false w)) (m (Fin.insertNth i true w))
+    then 1 else u v ^ m v) • _p_BHCC_FibreEscape_bvec (m (Fin.insertNth i false w)) (m (Fin.insertNth i true w))
 
 /-- A polynomial of degree at most one in each of the two edge variables is edge-bilinear, with
 coefficients `edgeCoeffs` (optional milestone F; a hypothesis-supplier for `BilinearEscape`). -/

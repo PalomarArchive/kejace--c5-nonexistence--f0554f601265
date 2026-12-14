@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegDefs
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegDefs
 
 /-!
 # Arbitrary-degree Hamming-layer decomposition (`d ≤ 16`)
@@ -21,6 +23,8 @@ constant term `allDegB ∈ K[x₀, x₁, x₂, x₃]`, and the layer discriminan
   of the top and bottom derivatives on Hamming layers;
 * `allDegAlpha_complementPoly`, ..., `allDegDisc_complementPoly`: exact `REV` symmetries.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

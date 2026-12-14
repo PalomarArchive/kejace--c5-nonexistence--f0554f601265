@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Delta
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfGaps
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Delta
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfGaps
 
 /-!
 # Regime `I₁`: reduction of `GapRegimeI1` to two named open statements (`RegimeI1Close`)
@@ -33,6 +35,8 @@ Jacobian ranks for *randomly chosen* coefficient polynomials, not for the ratio 
 degenerate locus where the determinant vanishes, which is exactly what `HypRegimeI1Branch3B`
 must rule out. They are evidence, not a proof.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

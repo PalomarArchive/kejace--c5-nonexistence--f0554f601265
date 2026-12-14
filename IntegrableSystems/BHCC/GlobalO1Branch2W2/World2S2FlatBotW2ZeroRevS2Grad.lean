@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevS2Top
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPeel
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevS2Top
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPeel
 
 /-!
 # World II, Subcase S2, `FlatPropBotW2Zero`: Unconditional Closure of `topA Q ≠ 0` via the 15D `B_i` Subspace (`World2S2FlatBotW2ZeroRevS2Grad`)
@@ -33,6 +35,8 @@ pure-algebraic `11 × 11` multiaffine Jacobian chain-rule theorem:
    5 valid values of `r₂` kills the single remaining fixed weight-1 coordinate `y i' = r₂`, forcing
    `topA Q c₀ t r₃ = 0` for all `t : K` — contradicting `htopA_ne`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

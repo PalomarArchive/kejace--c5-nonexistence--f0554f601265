@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Boundary
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Boundary
 
 /-!
 # World II, stratum `(1,1)`, boundary pairs: the slot principle (lane L4s)
@@ -14,6 +16,8 @@ Kernel-checked algebra for the shorter proof of Theorem 15.5 of
   depend on slot `1`, does not depend on slot `3` on the plane `u₀ = u₁`, and does not depend on
   slot `2` on the line `u₀ = u₁`, `u₃ = φ`, then it depends only on slot `0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

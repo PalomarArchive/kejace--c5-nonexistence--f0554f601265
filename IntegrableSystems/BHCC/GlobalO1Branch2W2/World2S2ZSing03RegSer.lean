@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZStrong
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZStrong
 
 /-!
 # Upper-face series with polynomial `ε`-coefficients (regular case)
@@ -15,6 +17,8 @@ the lower solve `-B / A` exists over `R`.
 * `constantCoeff_regUpSer`, `coeff_one_regUpSer`: the coefficients of order `0` and `1`.
 * `regUpSer_cross`: the cross identity between `killVarBT top4V Q` and `pderiv top4V Q`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

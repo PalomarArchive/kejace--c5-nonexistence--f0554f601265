@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafGammaAndI1
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaClosure
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafGammaAndI1
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaClosure
 
 /-!
 # Pure-Kernel Analysis of Regime `I₁` (`P|_{W₁ = x₁⁴} = 0`, All Degrees `d ≤ 16`)
@@ -21,6 +23,8 @@ field `K`:
    weight-3 Wronskians of `Q` vanish identically on `{W₂ = x₂⁶}`, hence `(topASub Q, topBSub Q)`
    are identically proportional in `y = (y₀, y₁, y₂, y₃)` on `{W₂ = x₂⁶}`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

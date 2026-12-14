@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegLayer
-import IntegrableSystems.BHCC.GlobalO1.AllDegConjugacy
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegLayer
+public import IntegrableSystems.BHCC.GlobalO1.AllDegConjugacy
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
 
 /-!
 # All-degree dominant layer shift (`d ≤ 16`) and 4D `Thm12Norm` (Universal Segre Pair Normalization)
@@ -34,6 +36,8 @@ for the dominant shift!):
    `IsMultiAffine`, `totalDegree`, and `E1Edge`) such that `P_lo(0) = P_up(0) = 0` and
    **both** `P_lo` and `P_up` share the **exact same Segre gradient** `segreGrad r` at `0`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

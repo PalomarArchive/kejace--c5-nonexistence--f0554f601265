@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import IntegrableSystems.BHCC.Spec
-import IntegrableSystems.BHCC.GenericUniqueSolvability
-import IntegrableSystems.BHCC.AffineCubeConjugacy
-import IntegrableSystems.BHCC.Top4
-import Mathlib.Algebra.CharZero.Infinite
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import IntegrableSystems.BHCC.Spec
+public import IntegrableSystems.BHCC.GenericUniqueSolvability
+public import IntegrableSystems.BHCC.AffineCubeConjugacy
+public import IntegrableSystems.BHCC.Top4
+public import Mathlib.Algebra.CharZero.Infinite
 
 /-!
 # E1-edge exclusion for `mobiusTransform t (Qκ κ)` and BHCC consequence
@@ -18,6 +20,8 @@ Proves:
   alternating-background classification, no `IsBHCCPoly` polynomial over an algebraically closed
   characteristic-zero field has a constant root with gradient a nonzero multiple of `g4`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

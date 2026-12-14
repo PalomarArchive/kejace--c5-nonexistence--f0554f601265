@@ -1,11 +1,13 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.AllZeroCorner
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.BottomObstructions
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ1A
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ1B
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ2A
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ2B
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ2C
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ3
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.AllZeroCorner
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.BottomObstructions
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ1A
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ1B
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ2A
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ2B
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ2C
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ChartsZ3
 
 /-!
 # Main zero-gradient quadric exclusions (`all_zero_corner_false` and `proper_zero_chart_false`)
@@ -15,6 +17,8 @@ Combines:
 * `proper_zero_chart_false`: 26 closed proper-zero guarded SLP chart certificates +
   14 single-monomial third-jet bottom obstructions.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroCharts
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallEngine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallEngine
 
 /-!
 # `P ≡ 0` on `Block3(0)` forces both pair-index slots to vanish on `N₃` (`Block3WallC0`)
@@ -20,6 +22,8 @@ and with `Block3WallEngine`: `not_wronskianZeroOnPair_N3_slot1`, `not_wronskianZ
 (`NV(N₃, lagW3 1)` and `NV(N₃, lagW3 2)` for every `AllDegCandidate P` over an infinite field), and
 `block3_topAB_ne` (`A` and `B` do not both vanish on `Block3(0)`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

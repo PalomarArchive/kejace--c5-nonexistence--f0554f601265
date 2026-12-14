@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56Loc
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56Comb
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResE12
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56Loc
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56Comb
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResE12
 
 /-!
 # Sing cell `{0,3}`: the leaves `E5`, `E6` at `ρ = ±1` at a generic point (`World2S2ZSing03E56Pt`)
@@ -23,6 +25,8 @@ coefficient for `E5` at `ρ = 1`) each leaf is impossible:
   `s03P6Lam`) gives `2 Dr(z 0) - Dr(z 1) + Dr(z 3) - 2 Dr(z 4) = 0`, and `rt6_eq_zero` gives
   `Dr = 0`.
 -/
+
+@[expose] public section
 
 set_option linter.style.longLine false
 set_option linter.unusedSectionVars false

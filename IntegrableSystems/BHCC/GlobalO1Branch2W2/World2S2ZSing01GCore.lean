@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01Tab
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02F1Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01Tab
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02F1Main
 
 /-!
 # Sing cell `{0,1}`: the sheet theorem at a nondegenerate point, certificate form (`World2S2ZSing01GCore`)
@@ -22,6 +24,8 @@ Then the point does not exist (`RegCascade.sheet_split_false`).
 * `sheetG_false`: the sheet theorem with Theorem R at a nondegenerate Sing point, from the data above.
 * `S01Sw23`: the stratum `c = 0`, `a = a0 e_{w23}` (`S_w23` of section 12.3).
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

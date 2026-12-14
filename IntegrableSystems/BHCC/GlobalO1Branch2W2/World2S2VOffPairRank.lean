@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffRank
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffRank
 
 /-!
 # World II, S2, case (T): pair-coordinate rank condition on a pole line (lane S2V)
@@ -21,6 +23,8 @@ is nonzero.
 * `homogPart_upLimB_eq_zero_of_poleLineDet`: direct specialization of `homogPart_upLimB_eq_zero`
   using `poleLineAdj Q b ζ` (connectedness of the 5-vertex graph of nonzero `5 × 5` determinants).
 -/
+
+@[expose] public section
 
 noncomputable section
 

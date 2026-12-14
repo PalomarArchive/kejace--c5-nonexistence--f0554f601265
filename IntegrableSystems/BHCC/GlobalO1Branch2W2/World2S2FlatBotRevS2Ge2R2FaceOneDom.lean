@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2X0Cascade
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FiveFaceModel
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2BotTopDisc
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2X0Cascade
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FiveFaceModel
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2BotTopDisc
 
 /-!
 # (D1) for face `1`: the open input `FaceOneDom` (objective LO-1)
@@ -60,6 +62,8 @@ and the slot `m = 0` needs another private variable; that case is not treated he
   (in particular in the cell `W3SuppEq Q {1,2,3}`) is excluded if `FourFaceRatio` (P2') holds at
   generic `x`; `FaceOneDom` is no longer an input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

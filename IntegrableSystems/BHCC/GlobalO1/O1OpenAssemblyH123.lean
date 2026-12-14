@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingW3Ge3Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingW3Ge3Close
 
 /-!
 # O1 open-cell assembly with the Sing cell `{1,2,3}` discharged (`O1OpenAssemblyH123`)
@@ -13,6 +15,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingW3Ge3Close
 `CertHole0Locus` certificate nor Lane `J_c`. The corollary `not_isBHCCPoly_of_open_cells14`
 leaves the other fourteen open cells (seven Sing, seven DPV `r ≥ 2`) as hypotheses.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

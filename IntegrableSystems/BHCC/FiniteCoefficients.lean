@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.MultiaffineFactor
+module
+
+public import IntegrableSystems.BHCC.MultiaffineFactor
 
 /-!
 # Finite coefficient coordinates for multiaffine polynomials
@@ -6,6 +8,8 @@ import IntegrableSystems.BHCC.MultiaffineFactor
 The exponent vectors have entries in `Fin 2`. Thus a polynomial in `n` variables has exactly
 `2^n` available coordinates. These are coefficient encodings, not a BHCC classification.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.FiniteCoefficients
 

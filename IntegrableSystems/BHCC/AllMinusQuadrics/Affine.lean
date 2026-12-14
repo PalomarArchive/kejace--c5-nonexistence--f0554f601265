@@ -1,8 +1,12 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.Data
-import IntegrableSystems.Algebra.PolynomialJetChunks
-import IntegrableSystems.BHCC.AffineExclusion
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Data
+public import IntegrableSystems.Algebra.PolynomialJetChunks
+public import IntegrableSystems.BHCC.AffineExclusion
 
 /-! The zero-parameter survivor of the explicit all-minus family is affine. -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

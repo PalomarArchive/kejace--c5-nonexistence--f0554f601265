@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.JetBridge
-import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
-import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
-import IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
-import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.JetBridge
+public import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
+public import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+public import IntegrableSystems.BHCC.AllMinusAllDeg.FaceBridge
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
 
 /-!
 # Pure-kernel `ZMod 3` block & degree-2 verification bridge for all mixed sign corners
@@ -25,6 +27,8 @@ and extends it with:
 4. Algebraic bridge lemmas connecting `antiBasisVec`, `symBasisVec`, `F0_deg4Sign`, and monomial
    pairs `X a * X b` directly to `defectSign (maskToSign sMask)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg.BlockVerify
 

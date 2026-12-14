@@ -1,22 +1,24 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.Branch1Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2RevPoleAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPoleLineClose
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Split
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroClose
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafHLevel
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIIKill
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDead
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbPart1
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbClose
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertDispatch
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparsePartialW3N1Close
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcClose
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb03
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Branch1Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2RevPoleAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPoleLineClose
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Split
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroClose
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafHLevel
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIIKill
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDead
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbPart1
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbClose
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertDispatch
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparsePartialW3N1Close
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcClose
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb03
 
 /-!
 # O1 Top-Level Assembly over the Currently Open Inputs (`O1OpenAssembly`)
@@ -61,6 +63,8 @@ exactly **two** open inputs (`not_isBHCCPoly_of_open2`), using only committed th
   (`false_of_w3SuppEq_023_r_ge_2`), and DPV `{0,3}` with some `W₂` gradient of `complementPoly Q`
   nonzero (`false_of_w3SuppEq_03_a_ne_zero_r_ge_2`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

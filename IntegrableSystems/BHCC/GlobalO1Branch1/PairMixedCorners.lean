@@ -1,12 +1,14 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg4
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg3Engine
-import IntegrableSystems.BHCC.SignCornersAllDeg.Defs
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_11m11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_m1111
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_1m1m11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_m11m11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_m1m111
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg4
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg3Engine
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Defs
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_11m11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_m1111
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_1m1m11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_m11m11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_C_m1m111
 
 /-!
 # Complete Exclusion of ALL 7 Mixed Projective Sign Corners (`PairMixedCorners`)
@@ -29,6 +31,8 @@ Proves unconditionally over any algebraically closed field `K` of characteristic
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 

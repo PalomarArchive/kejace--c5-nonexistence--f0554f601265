@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Tactic
+module
+
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Tactic
 
 /-!
 # Universal denominator clearing for polynomial evaluation on fractions
@@ -10,6 +12,8 @@ Every polynomial expression there has a representative whose denominator is
 a power of the product of the original input denominators. Specialization
 requires only that those denominators become units.
 -/
+
+@[expose] public section
 
 noncomputable section
 

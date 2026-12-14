@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
-import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
-import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
-import IntegrableSystems.BHCC.AllDegConstBg.PlusHighDeg
-import IntegrableSystems.BHCC.AllDegConstBg.PlusE1Exclusion
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusHighDeg
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusE1Exclusion
 
 /-!
 # All-degree all-plus (`r = (1, 1, 1, 1)`) regular constant background classification and E1 exclusion
@@ -19,6 +21,8 @@ Final unconditional, kernel-checked assembly of O1 Tier 2 Target A:
 
 Zero `sorry`, zero `admit`, zero `native_decide`; axioms strictly `⊆ {propext, Classical.choice, Quot.sound}`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPolePaDvdB2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPolePaDvdB2
 
 /-!
 # Perturbation Killers for `IsPRedNorm` & `IsPRedRemNorm` (`(0, 1)` & `(2, 3)` via `revPoly`)
@@ -29,6 +31,8 @@ This module kills the two remaining Branch-2 (`pa ∣ qb`) factorized `B₂` bac
    `layerPoly = 0`, `crossPoly4 = 0`, and maps `(2, 3), c` + `IsPRedNorm 2 3` / `IsPRedRemNorm 2 3`
    EXACTLY to `(0, 1), -c` + `IsPRedNorm 0 1` / `IsPRedRemNorm 0 1`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 
@@ -475,6 +479,7 @@ theorem faceG_two_eq_mul_of_fac01 {CB : Finset (Fin 6) → Finset (Fin 4) → K}
   linear_combination -(lam * c ^ 2 * (u6 0 ^ 2 * hs0 + u6 1 ^ 2 * hs1 + u6 2 ^ 2 * hs2 +
     u6 3 ^ 2 * hs3 + u6 4 ^ 2 * hs4 + u6 5 ^ 2 * hs5))
 
+set_option maxHeartbeats 800000 in
 /-- **Master `t¹`-Perturbation Cross-Equation Theorem (`predKill_t1_cross_eq`)**:
 For any multiaffine `P` with `crossPoly4 = 0`, `layerPoly P = 0`, `(0, 1)` linear cancellation
 `qbPoly4 p₁ p₂ = C (-c) * (X 0 - X 1) * paPoly4 a`, factorized `B₂` (`CB` with `(hq, hr)`),

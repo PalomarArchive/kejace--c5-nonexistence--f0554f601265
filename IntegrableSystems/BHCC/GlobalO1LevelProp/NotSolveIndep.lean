@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.LevelIdealMain
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.LevelIdealMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
 
 /-!
 # Single-Vertex Solve Non-Independence & Exact Boxed Golden Difference Identity (`d ≤ 16`)
@@ -33,6 +35,8 @@ Subcase II.1 (`layerPoly P = 0`):
    quotient `F_B / F_A` in the remaining two variables, the exact same Boxed Golden
    Difference engine yields `False` in all degrees `d ≤ 16`!
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -1738,7 +1742,7 @@ theorem boxed_natTrailingDegree_contra
     omega
 
 /-- Helper: `m₁ < m₂ : Fin 4` gives `k₁ = m₁.castSucc ≠ m₂.succ = k₂` with exact slot & edge incidence. -/
-private theorem castSucc_ne_succ_of_lt {m₁ m₂ : Fin 4} (hlt : m₁ < m₂) :
+theorem castSucc_ne_succ_of_lt {m₁ m₂ : Fin 4} (hlt : m₁ < m₂) :
     m₁.castSucc ≠ m₂.succ := by
   revert m₁ m₂ hlt; decide
 

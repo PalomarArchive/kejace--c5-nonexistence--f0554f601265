@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfHypPairTypes
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetExcludeAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfHypPairTypes
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetExcludeAllDeg
 
 /-!
 # Pair-locus Wronskian nonvanishing under direction reversal (`LevelInfHypRevTypes`)
@@ -26,6 +28,8 @@ It also records that `WronskianZeroOnPair` does not depend on the order of the p
 Nothing is assumed beyond `AllDegCandidate P` over an infinite field.
 -/
 
+@[expose] public section
+
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
 open Cube MvPolynomial Function
@@ -42,7 +46,7 @@ section LevelInfHypRevTypes
 
 variable {K : Type*} [Field K]
 
-private theorem revVertex_ne_top4V {v : Vertex 4} (hv : v ≠ top4V) : OneStep.revVertex v ≠ top4V := by
+theorem revVertex_ne_top4V {v : Vertex 4} (hv : v ≠ top4V) : OneStep.revVertex v ≠ top4V := by
   intro h; apply hv
   rw [← OneStep.revVertex_involutive v, h]; decide
 

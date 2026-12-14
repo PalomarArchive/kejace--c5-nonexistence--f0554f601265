@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusHighDeg
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3Engine
+module
+
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusHighDeg
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3Engine
 
 /-!
 # Pure-kernel degree-4 torus engine (`TorusDeg4Engine`)
@@ -20,6 +22,8 @@ multiaffine deformations `F = homogSqPart 4 P` on the entire nonzero Segre 4-tor
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4
 
@@ -49,20 +53,20 @@ set_option maxRecDepth 200000 in
 theorem allQuadsList_length : allQuadsList.length = 1820 := by decide +kernel
 
 /-- O(1) binomial lookup tables for combinatorial ranking of 4-subsets of `0..15`. -/
-private def choose4 : ℕ → ℕ
+def _p_ConstBgAllDeg_TorusDeg4Engine_choose4 : ℕ → ℕ
   | n => if n < 4 then 0 else n * (n - 1) * (n - 2) * (n - 3) / 24
 
-private def choose3 : ℕ → ℕ
+def _p_ConstBgAllDeg_TorusDeg4Engine_choose3 : ℕ → ℕ
   | n => if n < 3 then 0 else n * (n - 1) * (n - 2) / 6
 
-private def choose2 : ℕ → ℕ
+def _p_ConstBgAllDeg_TorusDeg4Engine_choose2 : ℕ → ℕ
   | n => if n < 2 then 0 else n * (n - 1) / 2
 
 /-- O(1) lexicographic rank of a strictly increasing 4-tuple `a < b < c < d` in `0..15`. -/
 def rank4 (a b c d : ℕ) : ℕ :=
-  (1820 - choose4 (16 - a)) +
-  (choose3 (15 - a) - choose3 (16 - b)) +
-  (choose2 (15 - b) - choose2 (16 - c)) +
+  (1820 - _p_ConstBgAllDeg_TorusDeg4Engine_choose4 (16 - a)) +
+  (_p_ConstBgAllDeg_TorusDeg4Engine_choose3 (15 - a) - _p_ConstBgAllDeg_TorusDeg4Engine_choose3 (16 - b)) +
+  (_p_ConstBgAllDeg_TorusDeg4Engine_choose2 (15 - b) - _p_ConstBgAllDeg_TorusDeg4Engine_choose2 (16 - c)) +
   (d - c - 1)
 
 /-- Sort 4 distinct `ℕ`s into strictly increasing order and compute their `rank4`. -/

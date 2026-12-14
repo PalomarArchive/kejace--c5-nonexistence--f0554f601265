@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagTheta
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Good12Zero
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagTheta
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Good12Zero
 
 /-!
 # World II, stratum `(1,1)`, pair `(1,2)`: pure lag when `botTopDisc` has order 1 (lane N11J)
@@ -25,6 +27,8 @@ linear shape, λ free) gives that `H_D` depends only on `y_q`; `H_D` vanishes on
 `botTopDisc_eq_zero_of_defY` (kernel-checked): `Ξ = 0` at a profile with `A(Y) ≠ 0` forces
 `botTopDisc P = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

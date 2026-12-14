@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1HZero
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1HZero
 
 /-!
 # World II, Subcase S2, `Sing {1}`: Theorem 1 & 1C — Global `constG0` / Polar Kill
@@ -45,6 +47,8 @@ across ALL four `Dom = ∅` strata (`w01`, `cancel`, `w02`, `core`).
      `World2S2ZSing1HZero.false_of_sing1_hZero` so `¬ InactiveLagHessZero Q` is not even needed!).
    - Explicit corollaries for `core`, `w02`, `w01`, `cancel`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -3850,7 +3854,7 @@ private theorem s2UpperFin5_vw_eq_wLow : ∀ u : NonTop4,
 Excludes `ConstG0 Q (C s₀) (C p₀)` for ANY `(s₀, p₀) ≠ (0, 0)` (covering BOTH polar `s₀ = 0, p₀ = 1`
 and constant scalar `s₀ = 1, p₀ = k`) under `AllDegCandidate Q`, `SingW3SuppEq Q {1}`, `wronskian0 Q = 0`,
 and `¬ InactiveLagHessZero Q`! -/
-private theorem false_of_const_SP_G0 [CharZero K] {Q : MvPolynomial (Vertex 4) K}
+theorem false_of_const_SP_G0 [CharZero K] {Q : MvPolynomial (Vertex 4) K}
     (hC : AllDegCandidate Q) (hα : allDegAlpha Q ≠ 0) (hΔ : allDegDisc Q = 0)
     (hW0 : wronskian0 Q = 0) (hSupp : SingW3SuppEq Q {1})
     (hH_ne : ¬ InactiveLagHessZero Q)

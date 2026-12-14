@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagR1Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagR1Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Main
 
 /-!
 # World II, stratum `(1,1)`: the residual of `HypWorldIIN11` after lane N11J
@@ -23,6 +25,8 @@ coefficient of the pole lower solves in the shape `th2`, which needs (R1) for `�
 of `∂_bot Q` at the pole point; (R1) for `∇b*` is `layeredGradA_R1_shape_of_degHyp`) and the
 general Hessian identity at the pole point.
 -/
+
+@[expose] public section
 
 noncomputable section
 

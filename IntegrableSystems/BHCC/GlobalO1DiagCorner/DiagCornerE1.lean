@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairDefs
-import IntegrableSystems.BHCC.AllMinusAllDeg.E1Exclusion
-import IntegrableSystems.BHCC.AllDegConstBg.PlusE1Exclusion
-import IntegrableSystems.BHCC.Spec
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairDefs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.E1Exclusion
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusE1Exclusion
+public import IntegrableSystems.BHCC.Spec
 
 /-!
 # E1-edge exclusion for arbitrary 5-level Möbius transforms `mobiusLevel c (QPlus κ)`
@@ -14,6 +16,8 @@ Generalizes `AllDegConstBg.PlusE1Exclusion` from constant Möbius parameter `t` 
    EVERY irreducible `mobiusLevel c (QPlus κ)` fails `E1Edge` (covering `QPlus κ`, `Qκ κ`,
    the parity-product family `R_μ`, and the odd/even family `Q^odd + λ Q^even` simultaneously!).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner
 

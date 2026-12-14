@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2
 
 /-!
 # World II: the boundary slots `0` and `3` for weight-2 perturbations (lane L7i)
@@ -19,6 +21,8 @@ Unlike slots `1` and `2`, the three Jacobian columns are here three different we
 vertices. The entries of each column are computed by `decide` (lemmas `colM_R_AB_fb`), and the
 `3 × 3` minors by `ring` (lemmas `det_*_fb`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

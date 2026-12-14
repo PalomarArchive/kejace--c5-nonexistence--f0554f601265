@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairDefs
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairHighDegData
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusJetBridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairDefs
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairHighDegData
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusJetBridge
 
 /-!
 # Zero-Matrix Higher-Degree Pair Injectivity (`d ≥ 6`) & Degree-5 Lower-Rule Reduction
@@ -19,6 +21,8 @@ Proves unconditionally over every `[Field K] [CharZero K]` at `r = (1, 1, 1, 1)`
 6. `pair_deg5_trie_sound`: pure-`Bool` MaskTrie verification killing `2428 / 4368` degree-5
    coefficients of `Flo`, leaving only the `1940` surviving 5-subsets for `Deg5Cert`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner
 
@@ -807,11 +811,11 @@ theorem finsetOfMask_maskOf (S : Finset (Vertex 4)) : finsetOfMask (maskOf S) = 
   · intro hv; exact ⟨v, hv, rfl⟩
 
 /-- Fast 4-bit nibble popcount tables encoded as 48-bit GMP `Nat` constants (3 bits per entry). -/
-@[inline] private def pop4 (n : ℕ) : ℕ := (155746543670344 / 8 ^ n) % 8
-@[inline] private def pop4Ax0 (n : ℕ) : ℕ := (79802793198144 / 8 ^ n) % 8
-@[inline] private def pop4Ax1 (n : ℕ) : ℕ := (80411604848640 / 8 ^ n) % 8
+@[inline] def pop4 (n : ℕ) : ℕ := (155746543670344 / 8 ^ n) % 8
+@[inline] def pop4Ax0 (n : ℕ) : ℕ := (79802793198144 / 8 ^ n) % 8
+@[inline] def pop4Ax1 (n : ℕ) : ℕ := (80411604848640 / 8 ^ n) % 8
 
-private def countAx (m ax : ℕ) : ℕ :=
+def _p_GlobalO1DiagCorner_PairHighDeg_countAx (m ax : ℕ) : ℕ :=
   if ax == 0 then
     pop4Ax0 (m % 16) + pop4Ax0 ((m / 16) % 16) + pop4Ax0 ((m / 256) % 16) + pop4Ax0 ((m / 4096) % 16)
   else if ax == 1 then
@@ -821,24 +825,24 @@ private def countAx (m ax : ℕ) : ℕ :=
   else
     pop4 ((m / 256) % 16) + pop4 ((m / 4096) % 16)
 
-@[inline] private def b1 (m p : ℕ) : ℕ := (m / p) % 2
+@[inline] def b1 (m p : ℕ) : ℕ := (m / p) % 2
 
-private def checkS0Rule (m code : ℕ) : Bool :=
-  if code == 0 then Nat.ble 2 (countAx m 2) && Nat.ble 3 (pop4 (m % 16))
-  else if code == 1 then Nat.ble 2 (countAx m 3) && Nat.ble 3 (pop4 (m % 16))
-  else if code == 2 then Nat.ble 2 (countAx m 2) && Nat.ble 3 (pop4 ((m / 256) % 16))
-  else if code == 3 then Nat.ble 2 (countAx m 3) && Nat.ble 3 (pop4 ((m / 16) % 16))
-  else if code == 4 then Nat.ble 2 (countAx m 3) && Nat.ble 3 (b1 m 1 + b1 m 4 + b1 m 16 + b1 m 64)
-  else if code == 5 then Nat.ble 2 (countAx m 3) && Nat.ble 3 (b1 m 2 + b1 m 8 + b1 m 32 + b1 m 128)
-  else if code == 6 then Nat.ble 2 (countAx m 0) && Nat.ble 3 (b1 m 1 + b1 m 4 + b1 m 16 + b1 m 64)
-  else if code == 7 then Nat.ble 2 (countAx m 0) && Nat.ble 3 (b1 m 256 + b1 m 1024 + b1 m 4096 + b1 m 16384)
-  else if code == 8 then Nat.ble 2 (countAx m 0) && Nat.ble 3 (b1 m 1 + b1 m 16 + b1 m 256 + b1 m 4096)
-  else if code == 9 then Nat.ble 2 (countAx m 1) && Nat.ble 3 (b1 m 1 + b1 m 16 + b1 m 256 + b1 m 4096)
-  else if code == 10 then Nat.ble 2 (countAx m 0) && Nat.ble 3 (b1 m 4 + b1 m 64 + b1 m 1024 + b1 m 16384)
-  else if code == 11 then Nat.ble 2 (countAx m 1) && Nat.ble 3 (b1 m 2 + b1 m 32 + b1 m 512 + b1 m 8192)
+def _p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule (m code : ℕ) : Bool :=
+  if code == 0 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 2) && Nat.ble 3 (pop4 (m % 16))
+  else if code == 1 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 3) && Nat.ble 3 (pop4 (m % 16))
+  else if code == 2 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 2) && Nat.ble 3 (pop4 ((m / 256) % 16))
+  else if code == 3 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 3) && Nat.ble 3 (pop4 ((m / 16) % 16))
+  else if code == 4 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 3) && Nat.ble 3 (b1 m 1 + b1 m 4 + b1 m 16 + b1 m 64)
+  else if code == 5 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 3) && Nat.ble 3 (b1 m 2 + b1 m 8 + b1 m 32 + b1 m 128)
+  else if code == 6 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 0) && Nat.ble 3 (b1 m 1 + b1 m 4 + b1 m 16 + b1 m 64)
+  else if code == 7 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 0) && Nat.ble 3 (b1 m 256 + b1 m 1024 + b1 m 4096 + b1 m 16384)
+  else if code == 8 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 0) && Nat.ble 3 (b1 m 1 + b1 m 16 + b1 m 256 + b1 m 4096)
+  else if code == 9 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 1) && Nat.ble 3 (b1 m 1 + b1 m 16 + b1 m 256 + b1 m 4096)
+  else if code == 10 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 0) && Nat.ble 3 (b1 m 4 + b1 m 64 + b1 m 1024 + b1 m 16384)
+  else if code == 11 then Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx m 1) && Nat.ble 3 (b1 m 2 + b1 m 32 + b1 m 512 + b1 m 8192)
   else false
 
-private def qPow (code : ℕ) : List ℕ :=
+def _p_GlobalO1DiagCorner_PairHighDeg_qPow (code : ℕ) : List ℕ :=
   if code == 0 then [1, 2, 4, 8]
   else if code == 1 then [1, 2, 4, 8]
   else if code == 2 then [256, 512, 1024, 2048]
@@ -852,13 +856,13 @@ private def qPow (code : ℕ) : List ℕ :=
   else if code == 10 then [4, 64, 1024, 16384]
   else [2, 32, 512, 8192]
 
-private def qAx (code : ℕ) : ℕ :=
+def _p_GlobalO1DiagCorner_PairHighDeg_qAx (code : ℕ) : ℕ :=
   if code == 0 then 2 else if code == 1 then 3 else if code == 2 then 2
   else if code == 3 then 3 else if code == 4 then 3 else if code == 5 then 3
   else if code == 6 then 0 else if code == 7 then 0 else if code == 8 then 0
   else if code == 9 then 1 else if code == 10 then 0 else 1
 
-private def all16Pow : List ℕ :=
+def _p_GlobalO1DiagCorner_PairHighDeg_all16Pow : List ℕ :=
   [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768]
 
 /-- Read the 4-bit rank (`0..15`) of mask `idx` from a depth-`k` `RTree`. -/
@@ -877,39 +881,39 @@ def rtreeGetEntry : ℕ → RTree → ℕ → ℕ
     if Nat.blt idx (2 ^ (k + 4)) then rtreeGetEntry k l idx else rtreeGetEntry k r (idx - 2 ^ (k + 4))
   | _, _, _ => 15
 
-private def checkLowerWit (root : RTree) (T pu r code : ℕ) : Bool :=
-  Nat.ble 2 (countAx T (qAx code)) &&
-  (qPow code).elem pu &&
-  (qPow code).all fun pw ↦
+def _p_GlobalO1DiagCorner_PairHighDeg_checkLowerWit (root : RTree) (T pu r code : ℕ) : Bool :=
+  Nat.ble 2 (_p_GlobalO1DiagCorner_PairHighDeg_countAx T (_p_GlobalO1DiagCorner_PairHighDeg_qAx code)) &&
+  (_p_GlobalO1DiagCorner_PairHighDeg_qPow code).elem pu &&
+  (_p_GlobalO1DiagCorner_PairHighDeg_qPow code).all fun pw ↦
     pw == pu || (T / pw) % 2 == 1 || Nat.blt (rtreeGetRank 12 root (T + pw)) r
 
-private def checkDeltaWit (root : RTree) (T pu r : ℕ) : Bool :=
-  all16Pow.all fun pw ↦
+def _p_GlobalO1DiagCorner_PairHighDeg_checkDeltaWit (root : RTree) (T pu r : ℕ) : Bool :=
+  _p_GlobalO1DiagCorner_PairHighDeg_all16Pow.all fun pw ↦
     pw == pu || (T / pw) % 2 == 1 || Nat.blt (rtreeGetRank 12 root (T + pw)) r
 
-private def checkEntryVal (root : RTree) (allowDelta requireAll : Bool) (m r u code : ℕ) : Bool :=
-  if r == 0 then checkS0Rule m code
+def _p_GlobalO1DiagCorner_PairHighDeg_checkEntryVal (root : RTree) (allowDelta requireAll : Bool) (m r u code : ℕ) : Bool :=
+  if r == 0 then _p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule m code
   else if Nat.blt r 15 then
     if (m / 2 ^ u) % 2 == 1 then
-      if Nat.blt code 12 then checkLowerWit root (m - 2 ^ u) (2 ^ u) r code
-      else if allowDelta && code == 12 then checkDeltaWit root (m - 2 ^ u) (2 ^ u) r
+      if Nat.blt code 12 then _p_GlobalO1DiagCorner_PairHighDeg_checkLowerWit root (m - 2 ^ u) (2 ^ u) r code
+      else if allowDelta && code == 12 then _p_GlobalO1DiagCorner_PairHighDeg_checkDeltaWit root (m - 2 ^ u) (2 ^ u) r
       else false
     else false
   else !requireAll
 
-private def checkEntry (root : RTree) (allowDelta requireAll : Bool) (m entry : ℕ) : Bool :=
-  checkEntryVal root allowDelta requireAll m (entry % 16) ((entry / 16) % 16) (entry / 256)
+def _p_GlobalO1DiagCorner_PairHighDeg_checkEntry (root : RTree) (allowDelta requireAll : Bool) (m entry : ℕ) : Bool :=
+  _p_GlobalO1DiagCorner_PairHighDeg_checkEntryVal root allowDelta requireAll m (entry % 16) ((entry / 16) % 16) (entry / 256)
 
-private def verifyLeaf (root : RTree) (allowDelta requireAll : Bool) (bits base : ℕ) : ℕ → ℕ → ℕ → Bool
+def _p_GlobalO1DiagCorner_PairHighDeg_verifyLeaf (root : RTree) (allowDelta requireAll : Bool) (bits base : ℕ) : ℕ → ℕ → ℕ → Bool
   | 0, rem, off =>
-    if rem == 0 then checkEntry root allowDelta requireAll (base + off) ((bits / 4096 ^ off) % 4096) else true
+    if rem == 0 then _p_GlobalO1DiagCorner_PairHighDeg_checkEntry root allowDelta requireAll (base + off) ((bits / 4096 ^ off) % 4096) else true
   | k + 1, rem, off =>
-    (if Nat.ble rem k then verifyLeaf root allowDelta requireAll bits base k rem off else true) &&
-    (if Nat.blt 0 rem then verifyLeaf root allowDelta requireAll bits base k (rem - 1) (off + 2 ^ k) else true)
+    (if Nat.ble rem k then _p_GlobalO1DiagCorner_PairHighDeg_verifyLeaf root allowDelta requireAll bits base k rem off else true) &&
+    (if Nat.blt 0 rem then _p_GlobalO1DiagCorner_PairHighDeg_verifyLeaf root allowDelta requireAll bits base k (rem - 1) (off + 2 ^ k) else true)
 
 def verifyRTree (root : RTree) (allowDelta requireAll : Bool) : ℕ → RTree → ℕ → ℕ → Bool
   | _, .all15, _, _ => !requireAll
-  | 0, .leaf bits, rem, base => verifyLeaf root allowDelta requireAll bits base 4 rem 0
+  | 0, .leaf bits, rem, base => _p_GlobalO1DiagCorner_PairHighDeg_verifyLeaf root allowDelta requireAll bits base 4 rem 0
   | k + 1, .node l r, rem, base =>
     (if Nat.ble rem (k + 4) then verifyRTree root allowDelta requireAll k l rem base else true) &&
     (if Nat.blt 0 rem then verifyRTree root allowDelta requireAll k r (rem - 1) (base + 2 ^ (k + 4)) else true)
@@ -986,7 +990,7 @@ private theorem vtx_nibble_ax3 : ∀ k j : Fin 4,
     (vtx ⟨4 * k.val + j.val, by omega⟩ 3 == true) = Nat.ble 2 k.val := by decide +kernel
 
 private theorem countAx_eq_card (m : ℕ) (ax : Fin 4) :
-    countAx m ax.val = ((finsetOfMask m).filter fun v ↦ v ax = true).card := by
+    _p_GlobalO1DiagCorner_PairHighDeg_countAx m ax.val = ((finsetOfMask m).filter fun v ↦ v ax = true).card := by
   have hcard : ((finsetOfMask m).filter fun v ↦ v ax = true).card =
       ((Finset.univ : Finset (Fin 16)).filter fun u ↦ m.testBit u.val && (vtx u ax == true)).card := by
     refine Finset.card_bij (fun v _ ↦ vtxBit v) ?_ ?_ ?_
@@ -1024,27 +1028,27 @@ private theorem countAx_eq_card (m : ℕ) (ax : Fin 4) :
   have hm1 : (m / 16) % 16 = (m / 2 ^ (4 * 1)) % 16 := by norm_num
   have hm2 : (m / 256) % 16 = (m / 2 ^ (4 * 2)) % 16 := by norm_num
   have hm3 : (m / 4096) % 16 = (m / 2 ^ (4 * 3)) % 16 := by norm_num
-  have h0_def : countAx m 0 = pop4Ax0 (m % 16) + pop4Ax0 ((m / 16) % 16) + pop4Ax0 ((m / 256) % 16) + pop4Ax0 ((m / 4096) % 16) := rfl
-  have h1_def : countAx m 1 = pop4Ax1 (m % 16) + pop4Ax1 ((m / 16) % 16) + pop4Ax1 ((m / 256) % 16) + pop4Ax1 ((m / 4096) % 16) := rfl
-  have h2_def : countAx m 2 = pop4 ((m / 16) % 16) + pop4 ((m / 4096) % 16) := rfl
-  have h3_def : countAx m 3 = pop4 ((m / 256) % 16) + pop4 ((m / 4096) % 16) := rfl
+  have h0_def : _p_GlobalO1DiagCorner_PairHighDeg_countAx m 0 = pop4Ax0 (m % 16) + pop4Ax0 ((m / 16) % 16) + pop4Ax0 ((m / 256) % 16) + pop4Ax0 ((m / 4096) % 16) := rfl
+  have h1_def : _p_GlobalO1DiagCorner_PairHighDeg_countAx m 1 = pop4Ax1 (m % 16) + pop4Ax1 ((m / 16) % 16) + pop4Ax1 ((m / 256) % 16) + pop4Ax1 ((m / 4096) % 16) := rfl
+  have h2_def : _p_GlobalO1DiagCorner_PairHighDeg_countAx m 2 = pop4 ((m / 16) % 16) + pop4 ((m / 4096) % 16) := rfl
+  have h3_def : _p_GlobalO1DiagCorner_PairHighDeg_countAx m 3 = pop4 ((m / 256) % 16) + pop4 ((m / 4096) % 16) := rfl
   fin_cases ax
-  · change countAx m 0 = ∑ k : Fin 4, ∑ j : Fin 4, if (m.testBit (4 * k.val + j.val) && (vtx ⟨4 * k.val + j.val, by omega⟩ 0 == true)) = true then 1 else 0
+  · change _p_GlobalO1DiagCorner_PairHighDeg_countAx m 0 = ∑ k : Fin 4, ∑ j : Fin 4, if (m.testBit (4 * k.val + j.val) && (vtx ⟨4 * k.val + j.val, by omega⟩ 0 == true)) = true then 1 else 0
     simp_rw [vtx_nibble_ax0]
     rw [h0_def, hm0, hm1, hm2, hm3, hblk0 0, hblk0 1, hblk0 2, hblk0 3]
     conv_rhs => rw [Fin.sum_univ_four]
     rfl
-  · change countAx m 1 = ∑ k : Fin 4, ∑ j : Fin 4, if (m.testBit (4 * k.val + j.val) && (vtx ⟨4 * k.val + j.val, by omega⟩ 1 == true)) = true then 1 else 0
+  · change _p_GlobalO1DiagCorner_PairHighDeg_countAx m 1 = ∑ k : Fin 4, ∑ j : Fin 4, if (m.testBit (4 * k.val + j.val) && (vtx ⟨4 * k.val + j.val, by omega⟩ 1 == true)) = true then 1 else 0
     simp_rw [vtx_nibble_ax1]
     rw [h1_def, hm0, hm1, hm2, hm3, hblk1 0, hblk1 1, hblk1 2, hblk1 3]
     conv_rhs => rw [Fin.sum_univ_four]
     rfl
-  · change countAx m 2 = ∑ k : Fin 4, ∑ j : Fin 4, if (m.testBit (4 * k.val + j.val) && (vtx ⟨4 * k.val + j.val, by omega⟩ 2 == true)) = true then 1 else 0
+  · change _p_GlobalO1DiagCorner_PairHighDeg_countAx m 2 = ∑ k : Fin 4, ∑ j : Fin 4, if (m.testBit (4 * k.val + j.val) && (vtx ⟨4 * k.val + j.val, by omega⟩ 2 == true)) = true then 1 else 0
     simp_rw [vtx_nibble_ax2]
     rw [h2_def, hm1, hm3, hblk 1, hblk 3]
     conv_rhs => rw [Fin.sum_univ_four]
     simp
-  · change countAx m 3 = ∑ k : Fin 4, ∑ j : Fin 4, if (m.testBit (4 * k.val + j.val) && (vtx ⟨4 * k.val + j.val, by omega⟩ 3 == true)) = true then 1 else 0
+  · change _p_GlobalO1DiagCorner_PairHighDeg_countAx m 3 = ∑ k : Fin 4, ∑ j : Fin 4, if (m.testBit (4 * k.val + j.val) && (vtx ⟨4 * k.val + j.val, by omega⟩ 3 == true)) = true then 1 else 0
     simp_rw [vtx_nibble_ax3]
     rw [h3_def, hm2, hm3, hblk 2, hblk 3]
     conv_rhs => rw [Fin.sum_univ_four]
@@ -1079,7 +1083,7 @@ private theorem qFinset_inter_card (m : ℕ) (idx : Fin 12) :
   simp only [mem_finsetOfMask, vtxBit_vtx, b1_eq_ite_testBit]
   ring
 
-private theorem checkS0Rule_sound {m code : ℕ} (h : checkS0Rule m code = true) :
+private theorem checkS0Rule_sound {m code : ℕ} (h : _p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule m code = true) :
     ∃ idx : Fin 12,
       3 ≤ (finsetOfMask m ∩ (lowerRule idx).qFinset).card ∧
       2 ≤ ((finsetOfMask m \ (lowerRule idx).qFinset).filter fun v ↦
@@ -1096,7 +1100,7 @@ private theorem checkS0Rule_sound {m code : ℕ} (h : checkS0Rule m code = true)
       have := lowerRule_qFinset_disjoint_tAxis idx v hvQ
       rw [ht] at this; exact Bool.noConfusion this
   have hstep (idx : Fin 12)
-      (h1 : 2 ≤ countAx m (lowerRule idx).tAxis.val)
+      (h1 : 2 ≤ _p_GlobalO1DiagCorner_PairHighDeg_countAx m (lowerRule idx).tAxis.val)
       (h2 : 3 ≤ b1 m (2 ^ (lowerRule idx).q0.val) + b1 m (2 ^ (lowerRule idx).q1.val) +
           b1 m (2 ^ (lowerRule idx).q2.val) + b1 m (2 ^ (lowerRule idx).q3.val)) :
       ∃ i : Fin 12,
@@ -1113,20 +1117,20 @@ private theorem checkS0Rule_sound {m code : ℕ} (h : checkS0Rule m code = true)
     simpa [show (2 ^ (4 * 2) : ℕ) = 256 by norm_num] using pop4_nibble_eq_sum_b1 m 2
   rcases Nat.lt_or_ge code 12 with hlt | hge
   · interval_cases code
-    · simp only [checkS0Rule, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq, hp0] at h; exact hstep 0 h.1 h.2
-    · simp only [checkS0Rule, show (1 : ℕ) == 0 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq, hp0] at h; exact hstep 1 h.1 h.2
-    · simp only [checkS0Rule, show (2 : ℕ) == 0 ↔ False by decide, show (2 : ℕ) == 1 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq, hp2] at h; exact hstep 2 h.1 h.2
-    · simp only [checkS0Rule, show (3 : ℕ) == 0 ↔ False by decide, show (3 : ℕ) == 1 ↔ False by decide, show (3 : ℕ) == 2 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq, hp1] at h; exact hstep 3 h.1 h.2
-    · simp only [checkS0Rule, show (4 : ℕ) == 0 ↔ False by decide, show (4 : ℕ) == 1 ↔ False by decide, show (4 : ℕ) == 2 ↔ False by decide, show (4 : ℕ) == 3 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 4 h.1 h.2
-    · simp only [checkS0Rule, show (5 : ℕ) == 0 ↔ False by decide, show (5 : ℕ) == 1 ↔ False by decide, show (5 : ℕ) == 2 ↔ False by decide, show (5 : ℕ) == 3 ↔ False by decide, show (5 : ℕ) == 4 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 5 h.1 h.2
-    · simp only [checkS0Rule, show (6 : ℕ) == 0 ↔ False by decide, show (6 : ℕ) == 1 ↔ False by decide, show (6 : ℕ) == 2 ↔ False by decide, show (6 : ℕ) == 3 ↔ False by decide, show (6 : ℕ) == 4 ↔ False by decide, show (6 : ℕ) == 5 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 6 h.1 h.2
-    · simp only [checkS0Rule, show (7 : ℕ) == 0 ↔ False by decide, show (7 : ℕ) == 1 ↔ False by decide, show (7 : ℕ) == 2 ↔ False by decide, show (7 : ℕ) == 3 ↔ False by decide, show (7 : ℕ) == 4 ↔ False by decide, show (7 : ℕ) == 5 ↔ False by decide, show (7 : ℕ) == 6 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 7 h.1 h.2
-    · simp only [checkS0Rule, show (8 : ℕ) == 0 ↔ False by decide, show (8 : ℕ) == 1 ↔ False by decide, show (8 : ℕ) == 2 ↔ False by decide, show (8 : ℕ) == 3 ↔ False by decide, show (8 : ℕ) == 4 ↔ False by decide, show (8 : ℕ) == 5 ↔ False by decide, show (8 : ℕ) == 6 ↔ False by decide, show (8 : ℕ) == 7 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 8 h.1 h.2
-    · simp only [checkS0Rule, show (9 : ℕ) == 0 ↔ False by decide, show (9 : ℕ) == 1 ↔ False by decide, show (9 : ℕ) == 2 ↔ False by decide, show (9 : ℕ) == 3 ↔ False by decide, show (9 : ℕ) == 4 ↔ False by decide, show (9 : ℕ) == 5 ↔ False by decide, show (9 : ℕ) == 6 ↔ False by decide, show (9 : ℕ) == 7 ↔ False by decide, show (9 : ℕ) == 8 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 9 h.1 h.2
-    · simp only [checkS0Rule, show (10 : ℕ) == 0 ↔ False by decide, show (10 : ℕ) == 1 ↔ False by decide, show (10 : ℕ) == 2 ↔ False by decide, show (10 : ℕ) == 3 ↔ False by decide, show (10 : ℕ) == 4 ↔ False by decide, show (10 : ℕ) == 5 ↔ False by decide, show (10 : ℕ) == 6 ↔ False by decide, show (10 : ℕ) == 7 ↔ False by decide, show (10 : ℕ) == 8 ↔ False by decide, show (10 : ℕ) == 9 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 10 h.1 h.2
-    · simp only [checkS0Rule, show (11 : ℕ) == 0 ↔ False by decide, show (11 : ℕ) == 1 ↔ False by decide, show (11 : ℕ) == 2 ↔ False by decide, show (11 : ℕ) == 3 ↔ False by decide, show (11 : ℕ) == 4 ↔ False by decide, show (11 : ℕ) == 5 ↔ False by decide, show (11 : ℕ) == 6 ↔ False by decide, show (11 : ℕ) == 7 ↔ False by decide, show (11 : ℕ) == 8 ↔ False by decide, show (11 : ℕ) == 9 ↔ False by decide, show (11 : ℕ) == 10 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 11 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq, hp0] at h; exact hstep 0 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (1 : ℕ) == 0 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq, hp0] at h; exact hstep 1 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (2 : ℕ) == 0 ↔ False by decide, show (2 : ℕ) == 1 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq, hp2] at h; exact hstep 2 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (3 : ℕ) == 0 ↔ False by decide, show (3 : ℕ) == 1 ↔ False by decide, show (3 : ℕ) == 2 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq, hp1] at h; exact hstep 3 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (4 : ℕ) == 0 ↔ False by decide, show (4 : ℕ) == 1 ↔ False by decide, show (4 : ℕ) == 2 ↔ False by decide, show (4 : ℕ) == 3 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 4 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (5 : ℕ) == 0 ↔ False by decide, show (5 : ℕ) == 1 ↔ False by decide, show (5 : ℕ) == 2 ↔ False by decide, show (5 : ℕ) == 3 ↔ False by decide, show (5 : ℕ) == 4 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 5 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (6 : ℕ) == 0 ↔ False by decide, show (6 : ℕ) == 1 ↔ False by decide, show (6 : ℕ) == 2 ↔ False by decide, show (6 : ℕ) == 3 ↔ False by decide, show (6 : ℕ) == 4 ↔ False by decide, show (6 : ℕ) == 5 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 6 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (7 : ℕ) == 0 ↔ False by decide, show (7 : ℕ) == 1 ↔ False by decide, show (7 : ℕ) == 2 ↔ False by decide, show (7 : ℕ) == 3 ↔ False by decide, show (7 : ℕ) == 4 ↔ False by decide, show (7 : ℕ) == 5 ↔ False by decide, show (7 : ℕ) == 6 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 7 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (8 : ℕ) == 0 ↔ False by decide, show (8 : ℕ) == 1 ↔ False by decide, show (8 : ℕ) == 2 ↔ False by decide, show (8 : ℕ) == 3 ↔ False by decide, show (8 : ℕ) == 4 ↔ False by decide, show (8 : ℕ) == 5 ↔ False by decide, show (8 : ℕ) == 6 ↔ False by decide, show (8 : ℕ) == 7 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 8 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (9 : ℕ) == 0 ↔ False by decide, show (9 : ℕ) == 1 ↔ False by decide, show (9 : ℕ) == 2 ↔ False by decide, show (9 : ℕ) == 3 ↔ False by decide, show (9 : ℕ) == 4 ↔ False by decide, show (9 : ℕ) == 5 ↔ False by decide, show (9 : ℕ) == 6 ↔ False by decide, show (9 : ℕ) == 7 ↔ False by decide, show (9 : ℕ) == 8 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 9 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (10 : ℕ) == 0 ↔ False by decide, show (10 : ℕ) == 1 ↔ False by decide, show (10 : ℕ) == 2 ↔ False by decide, show (10 : ℕ) == 3 ↔ False by decide, show (10 : ℕ) == 4 ↔ False by decide, show (10 : ℕ) == 5 ↔ False by decide, show (10 : ℕ) == 6 ↔ False by decide, show (10 : ℕ) == 7 ↔ False by decide, show (10 : ℕ) == 8 ↔ False by decide, show (10 : ℕ) == 9 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 10 h.1 h.2
+    · simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, show (11 : ℕ) == 0 ↔ False by decide, show (11 : ℕ) == 1 ↔ False by decide, show (11 : ℕ) == 2 ↔ False by decide, show (11 : ℕ) == 3 ↔ False by decide, show (11 : ℕ) == 4 ↔ False by decide, show (11 : ℕ) == 5 ↔ False by decide, show (11 : ℕ) == 6 ↔ False by decide, show (11 : ℕ) == 7 ↔ False by decide, show (11 : ℕ) == 8 ↔ False by decide, show (11 : ℕ) == 9 ↔ False by decide, show (11 : ℕ) == 10 ↔ False by decide, beq_self_eq_true, ↓reduceIte, Bool.and_eq_true, Nat.ble_eq] at h; exact hstep 11 h.1 h.2
   · have hne (k : ℕ) (hk : k < 12) : (code == k) = false := beq_false_of_ne (by omega)
-    simp only [checkS0Rule, hne 0 (by omega), hne 1 (by omega), hne 2 (by omega), hne 3 (by omega),
+    simp only [_p_GlobalO1DiagCorner_PairHighDeg_checkS0Rule, hne 0 (by omega), hne 1 (by omega), hne 2 (by omega), hne 3 (by omega),
       hne 4 (by omega), hne 5 (by omega), hne 6 (by omega), hne 7 (by omega), hne 8 (by omega),
       hne 9 (by omega), hne 10 (by omega), hne 11 (by omega), Bool.false_eq_true, ↓reduceIte] at h
 
@@ -1195,20 +1199,20 @@ private theorem testBit_sub_pow2_lt {m k j : ℕ} (hle : 2 ^ k ≤ m) (hjk : j <
   rw [htb (m - 2 ^ k), htb m, hmod]
 
 private theorem verifyLeaf_spec (root : RTree) (allowDelta requireAll : Bool) (bits base : ℕ)
-    (k rem off : ℕ) (hchk : verifyLeaf root allowDelta requireAll bits base k rem off = true)
+    (k rem off : ℕ) (hchk : _p_GlobalO1DiagCorner_PairHighDeg_verifyLeaf root allowDelta requireAll bits base k rem off = true)
     (m : ℕ) (hhi : ∀ j, k ≤ j → m.testBit j = off.testBit j)
     (hlo : ∀ j < k, off.testBit j = false)
     (hcnt : ((Finset.range k).filter fun j ↦ m.testBit j).card = rem) :
-    checkEntry root allowDelta requireAll (base + m) ((bits / 4096 ^ m) % 4096) = true := by
+    _p_GlobalO1DiagCorner_PairHighDeg_checkEntry root allowDelta requireAll (base + m) ((bits / 4096 ^ m) % 4096) = true := by
   induction k generalizing rem off with
   | zero =>
     have hrem0 : rem = 0 := by simpa using hcnt.symm
     subst hrem0
     have hmeq : m = off := Nat.eq_of_testBit_eq fun j ↦ hhi j (Nat.zero_le j)
     subst hmeq
-    simpa [verifyLeaf] using hchk
+    simpa [_p_GlobalO1DiagCorner_PairHighDeg_verifyLeaf] using hchk
   | succ k ih =>
-    unfold verifyLeaf at hchk
+    unfold _p_GlobalO1DiagCorner_PairHighDeg_verifyLeaf at hchk
     simp only [Bool.and_eq_true] at hchk
     have hcard_split : ((Finset.range (k + 1)).filter fun j ↦ m.testBit j).card =
         ((Finset.range k).filter fun j ↦ m.testBit j).card + (if m.testBit k then 1 else 0) := by
@@ -1256,10 +1260,10 @@ private theorem verifyRTree_spec (root : RTree) (allowDelta requireAll : Bool) :
       verifyRTree root allowDelta requireAll k sub rem base = true →
       ∀ m : ℕ, m < 2 ^ (k + 4) →
       ((Finset.range (k + 4)).filter fun j ↦ m.testBit j).card = rem →
-      checkEntry root allowDelta requireAll (base + m) (rtreeGetEntry k sub m) = true
+      _p_GlobalO1DiagCorner_PairHighDeg_checkEntry root allowDelta requireAll (base + m) (rtreeGetEntry k sub m) = true
   | 0, .all15, rem, base, hchk, m, _, _ => by
     unfold verifyRTree at hchk
-    simp [rtreeGetEntry, checkEntry, checkEntryVal, hchk]
+    simp [rtreeGetEntry, _p_GlobalO1DiagCorner_PairHighDeg_checkEntry, _p_GlobalO1DiagCorner_PairHighDeg_checkEntryVal, hchk]
   | 0, .leaf bits, rem, base, hchk, m, hm, hcnt => by
     unfold verifyRTree at hchk
     unfold rtreeGetEntry
@@ -1270,7 +1274,7 @@ private theorem verifyRTree_spec (root : RTree) (allowDelta requireAll : Bool) :
   | 0, .node _ _, _, _, hchk, _, _, _ => by simp [verifyRTree] at hchk
   | k + 1, .all15, rem, base, hchk, m, _, _ => by
     unfold verifyRTree at hchk
-    simp [rtreeGetEntry, checkEntry, checkEntryVal, hchk]
+    simp [rtreeGetEntry, _p_GlobalO1DiagCorner_PairHighDeg_checkEntry, _p_GlobalO1DiagCorner_PairHighDeg_checkEntryVal, hchk]
   | k + 1, .leaf _, _, _, hchk, _, _, _ => by simp [verifyRTree] at hchk
   | k + 1, .node l r, rem, base, hchk, m, hm, hcnt => by
     unfold verifyRTree at hchk
@@ -1345,14 +1349,14 @@ private theorem card_range16_eq_card_finsetOfMask (m : ℕ) :
   rfl
 
 private theorem qPow_elem_iff (idx : Fin 12) (v : Fin 16) :
-    (qPow idx.val).elem (2 ^ v.val) = decide (vtx v ∈ (lowerRule idx).qFinset) := by
+    (_p_GlobalO1DiagCorner_PairHighDeg_qPow idx.val).elem (2 ^ v.val) = decide (vtx v ∈ (lowerRule idx).qFinset) := by
   revert idx v; decide +kernel
 
 private theorem qAx_eq_tAxis (idx : Fin 12) :
-    qAx idx.val = (lowerRule idx).tAxis.val := by
+    _p_GlobalO1DiagCorner_PairHighDeg_qAx idx.val = (lowerRule idx).tAxis.val := by
   revert idx; decide +kernel
 
-private theorem all16Pow_mem (v : Fin 16) : 2 ^ v.val ∈ all16Pow := by
+private theorem all16Pow_mem (v : Fin 16) : 2 ^ v.val ∈ _p_GlobalO1DiagCorner_PairHighDeg_all16Pow := by
   revert v; decide +kernel
 
 private theorem verifyRTree_rank_sound {K : Type*} [Field K] [CharZero K]
@@ -1369,11 +1373,11 @@ private theorem verifyRTree_rank_sound {K : Type*} [Field K] [CharZero K]
   induction r using Nat.strong_induction_on with
   | ind r ih =>
     intro hr15 m hm hcard hrank
-    have hchk : checkEntry root allowDelta requireAll m (rtreeGetEntry 12 root m) = true := by
+    have hchk : _p_GlobalO1DiagCorner_PairHighDeg_checkEntry root allowDelta requireAll m (rtreeGetEntry 12 root m) = true := by
       have hcnt : ((Finset.range (12 + 4)).filter fun j ↦ m.testBit j).card = d := by
         rw [show 12 + 4 = 16 by norm_num, card_range16_eq_card_finsetOfMask, hcard]
       simpa using verifyRTree_spec root allowDelta requireAll 12 root d 0 hver m (by norm_num; exact hm) hcnt
-    unfold checkEntry checkEntryVal at hchk
+    unfold _p_GlobalO1DiagCorner_PairHighDeg_checkEntry _p_GlobalO1DiagCorner_PairHighDeg_checkEntryVal at hchk
     rw [← rtreeGetRank_eq_mod, hrank] at hchk
     set u := (rtreeGetEntry 12 root m / 16) % 16
     set code := rtreeGetEntry 12 root m / 256
@@ -1404,7 +1408,7 @@ private theorem verifyRTree_rank_sound {K : Type*} [Field K] [CharZero K]
           rw [mem_finsetOfMask, vtxBit_vtx, hT_tb]; exact Bool.false_ne_true
         have hT_card : (finsetOfMask T).card + 1 = d := by
           rw [hm_ins, Finset.card_insert_of_notMem hu_notT] at hcard; exact hcard
-        unfold checkLowerWit at hchk
+        unfold _p_GlobalO1DiagCorner_PairHighDeg_checkLowerWit at hchk
         simp only [Bool.and_eq_true, Nat.ble_eq, List.all_eq_true, Bool.or_eq_true,
           beq_iff_eq, Nat.blt_eq] at hchk
         obtain ⟨⟨htrig, hu_elem⟩, hall⟩ := hchk
@@ -1426,10 +1430,10 @@ private theorem verifyRTree_rank_sound {K : Type*} [Field K] [CharZero K]
               cases h : T.testBit (vtxBit v).val
               · rfl
               · exact absurd ((mem_finsetOfMask T v).mpr h) hvT
-            have hpw_mem : 2 ^ (vtxBit v).val ∈ qPow code := by
+            have hpw_mem : 2 ^ (vtxBit v).val ∈ _p_GlobalO1DiagCorner_PairHighDeg_qPow code := by
               have h1 := qPow_elem_iff idx (vtxBit v)
               rw [vtx_vtxBit, decide_eq_true hvQ] at h1
-              exact of_decide_eq_true (List.elem_eq_mem (as := qPow code) (a := 2 ^ (vtxBit v).val) ▸ h1)
+              exact of_decide_eq_true (List.elem_eq_mem (as := _p_GlobalO1DiagCorner_PairHighDeg_qPow code) (a := 2 ^ (vtxBit v).val) ▸ h1)
             have hpw_ne : 2 ^ (vtxBit v).val ≠ 2 ^ u := by
               intro hpow
               have heq_val : (vtxBit v).val = u := Nat.pow_right_injective (by norm_num) hpow
@@ -1472,7 +1476,7 @@ private theorem verifyRTree_rank_sound {K : Type*} [Field K] [CharZero K]
           rw [mem_finsetOfMask, vtxBit_vtx, hT_tb]; exact Bool.false_ne_true
         have hT_card : (finsetOfMask T).card + 1 = d := by
           rw [hm_ins, Finset.card_insert_of_notMem hu_notT] at hcard; exact hcard
-        unfold checkDeltaWit at hchk
+        unfold _p_GlobalO1DiagCorner_PairHighDeg_checkDeltaWit at hchk
         simp only [List.all_eq_true, Bool.or_eq_true, beq_iff_eq, Nat.blt_eq] at hchk
         have h0 := hdelta hallow (finsetOfMask T)
         rw [Finset.sum_eq_single (vtx uf)] at h0
@@ -1545,11 +1549,11 @@ private theorem verifyRTree_eq_zero {K : Type*} [Field K] [CharZero K]
   have hm_lt : maskOf S < 65536 := maskOf_lt S
   have hcardM : (finsetOfMask (maskOf S)).card = d := by rw [finsetOfMask_maskOf, hcardS]
   have hrank_lt : rtreeGetRank 12 root (maskOf S) < 15 := by
-    have hchk : checkEntry root allowDelta true (maskOf S) (rtreeGetEntry 12 root (maskOf S)) = true := by
+    have hchk : _p_GlobalO1DiagCorner_PairHighDeg_checkEntry root allowDelta true (maskOf S) (rtreeGetEntry 12 root (maskOf S)) = true := by
       have hcnt : ((Finset.range (12 + 4)).filter fun j ↦ (maskOf S).testBit j).card = d := by
         rw [show 12 + 4 = 16 by norm_num, card_range16_eq_card_finsetOfMask, hcardM]
       simpa using verifyRTree_spec root allowDelta true 12 root d 0 hver (maskOf S) (by norm_num; exact hm_lt) hcnt
-    unfold checkEntry checkEntryVal at hchk
+    unfold _p_GlobalO1DiagCorner_PairHighDeg_checkEntry _p_GlobalO1DiagCorner_PairHighDeg_checkEntryVal at hchk
     rw [← rtreeGetRank_eq_mod] at hchk
     by_contra hge
     have hge' : 15 ≤ rtreeGetRank 12 root (maskOf S) := Nat.le_of_not_lt hge

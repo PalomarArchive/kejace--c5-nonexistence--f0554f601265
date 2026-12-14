@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegHomogLimit
-import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegHomogLimit
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
 
 /-!
 # All-degree weight-3 restriction & 4-variable multiaffine diagonal vanishing order (`r ≤ 2`)
@@ -31,6 +33,8 @@ attacking Branch II Subcase II.1 (`layerPoly P = 0`, the 4D analogue of O2's `Co
    `layerPoly_homogSqPart_eq_zero`, `layerPoly_complementPoly_eq_zero`, and
    `layerPoly_invertPoly_eq_zero`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

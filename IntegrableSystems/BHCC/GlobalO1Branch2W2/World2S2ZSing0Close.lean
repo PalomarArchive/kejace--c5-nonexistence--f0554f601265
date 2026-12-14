@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0OffCore
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseIIb
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0OffCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseIIb
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly
 
 /-!
 # Unconditional Closure of `O1SingCell0` (`Sing {0}`)
@@ -14,6 +16,8 @@ Combines:
 Together these unconditionally prove **`theorem o1SingCell0_uncond : O1SingCell0 K`** over any
 algebraically closed field of characteristic zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

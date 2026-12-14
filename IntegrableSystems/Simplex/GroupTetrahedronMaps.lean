@@ -1,10 +1,12 @@
-import IntegrableSystems.Simplex.RefactorizationPrinciple
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.FinCases
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.Abel
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import IntegrableSystems.Simplex.RefactorizationPrinciple
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # Group-valued tetrahedron maps (Igonin–Konstantinou-Rizos)
@@ -16,6 +18,8 @@ group `G` are tetrahedron maps, together with their local Yang–Baxter systems.
 A tetrahedron map is a simplex-ladder object; nothing here is a scalar lattice equation or a
 statement about BHCC.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.Simplex.GroupTetrahedronMaps
 

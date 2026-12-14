@@ -1,7 +1,11 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM_Base
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM_C0
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM_C1
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM_C2
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM_Base
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM_C0
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM_C1
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM_C2
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Ep.D4_PM
 

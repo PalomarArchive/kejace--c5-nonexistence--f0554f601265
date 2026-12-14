@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcStep3Base
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPolarity
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcStep3Base
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcPolarity
 
 /-!
 # World II, Subcase S2, `G ≡ 0` (`Q ∈ J_c`): Complete `s = 4` Step 1 (Polarity) & Step 1→2→3 Chain
@@ -33,6 +35,8 @@ over arbitrary characteristic `[Field K] [Infinite K]`:
    `mobiusDisc P bot4V = H * killVarBT bot4V A`!).
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Jc
@@ -56,7 +60,7 @@ variable {K : Type u_K} [Field K]
 /-! ### 1. Finite combinatorial helpers for the 4-cube and 5-cube -/
 
 /-- Index `r : Fin 4` of a weight-1 vertex `u : Vertex 4` (`u = singV r`). -/
-private def singVIdx (u : Vertex 4) : Fin 4 :=
+def singVIdx (u : Vertex 4) : Fin 4 :=
   if u = singV 0 then 0
   else if u = singV 1 then 1
   else if u = singV 2 then 2
@@ -103,7 +107,7 @@ private theorem lagW3_missCoord_ins_s4 (i : Fin 5) (q : Fin 4) :
     missCoord (Fin.insertNth i true (lagW3 q) : Vertex 5) = i.succAbove q := by
   revert i q; decide
 
-private theorem wt_ins_false_lt4_s4 (l : Fin 5) (u : Vertex 4) (hu : u ≠ top4V) :
+theorem wt_ins_false_lt4_s4 (l : Fin 5) (u : Vertex 4) (hu : u ≠ top4V) :
     Cube.weight (Fin.insertNth l false u : Vertex 5) < 4 := by
   revert l u hu; decide
 
@@ -145,9 +149,6 @@ private theorem ins_false_rem_s4 (i : Fin 5) (x : Vertex 5) (hx : x i = false) :
     (Fin.insertNth i false (Fin.removeNth i x) : Vertex 5) = x := by
   revert i x hx; decide
 
-private def initWt1' (i : Fin 5) : InitialVertex 4 :=
-  ⟨fun k : Fin 5 ↦ decide (k = i), by revert i; decide⟩
-
 private theorem wt1_false_initWt1_succAbove (j : Fin 5) (r : Fin 4) :
     Cube.weight (initWt1' (j.succAbove r)).1 = 1 ∧ (initWt1' (j.succAbove r)).1 j = false := by
   revert j r; decide
@@ -164,7 +165,7 @@ private theorem initWt1_wt_s4 (k : Fin 5) : Cube.weight (initWt1' k).1 = 1 := by
   revert k; decide
 
 /-- All initial vertices of the 5-cube EXCEPT the 4 weight-1 vertices of lower face `L_j`. -/
-private abbrev NonSing5 (j : Fin 5) : Type :=
+abbrev NonSing5 (j : Fin 5) : Type :=
   {M : InitialVertex 4 // ¬ (Cube.weight M.1 = 1 ∧ M.1 j = false)}
 
 /-- For a weight-1 vertex `M` with `M.1 j = false`, its unique index `r : Fin 4` such that
@@ -182,7 +183,7 @@ private theorem sing5Idx_initWt1_succAbove (j : Fin 5) (r : Fin 4) :
     sing5Idx j (initWt1' (j.succAbove r)) = r := by
   revert j r; decide
 
-private theorem not_wt1_false_of_ins_false_ne_wt1 (j : Fin 5) (u : Vertex 4)
+theorem not_wt1_false_of_ins_false_ne_wt1 (j : Fin 5) (u : Vertex 4)
     (hu_top : u ≠ top4V) (hu_wt1 : Cube.weight u ≠ 1) :
     ¬ (Cube.weight (Fin.insertNth j false u : Vertex 5) = 1 ∧
       (Fin.insertNth j false u : Vertex 5) j = false) := by
@@ -208,7 +209,7 @@ private theorem rename_eq_of_eq_on_vars_s4 {σ τ : Type*} [DecidableEq σ] [Dec
 
 /-! ### 2. Cleared upper-face polynomial `clFullS4` and exact polynomial cross-identity -/
 
-private def lowSubS4 (l : Fin 5) : Vertex 4 → MvPolynomial (InitialVertex 4) K :=
+def lowSubS4 (l : Fin 5) : Vertex 4 → MvPolynomial (InitialVertex 4) K :=
   fun u ↦ if hu : u = top4V then 0 else X ⟨Fin.insertNth l false u, wt_ins_false_lt4_s4 l u hu⟩
 
 private theorem eval_lowSubS4 (l : Fin 5) (b : InitialData 4 K) (Q : MvPolynomial (Vertex 4) K) :
@@ -221,7 +222,7 @@ private theorem eval_lowSubS4 (l : Fin 5) (b : InitialData 4 K) (Q : MvPolynomia
   · rw [dite_eq_right hu, dite_eq_left (wt_ins_false_lt4_s4 l u hu), eval_X]
 
 /-- Full cleared polynomial `(∏_{m ≠ i} A(L_m)) * Q(U_i)` in `MvPolynomial (InitialVertex 4) K`. -/
-private def clFullS4 (P : MvPolynomial (Vertex 4) K) (i : Fin 5)
+def clFullS4 (P : MvPolynomial (Vertex 4) K) (i : Fin 5)
     (Q : MvPolynomial (Vertex 4) K) : MvPolynomial (InitialVertex 4) K :=
   ∑ d ∈ Q.support, C (Q.coeff d) *
     ∏ u : Vertex 4,
@@ -609,7 +610,7 @@ theorem clFullS4_cross [Infinite K] {P : MvPolynomial (Vertex 4) K}
 /-- Split a polynomial `Q : MvPolynomial (Vertex 4) K` (with `Q.degreeOf top4V = 0`) into a
 4-variable polynomial in `MvPolynomial (Fin 4) (FractionRing (MvPolynomial (NonSing5 j) K))`,
 sending `singV r ↦ X r` and every other non-top `u` to `C (ι (X ⟨Fin.insertNth j false u, _⟩))`. -/
-private def splitSing4 (j : Fin 5) (Q : MvPolynomial (Vertex 4) K) :
+def splitSing4 (j : Fin 5) (Q : MvPolynomial (Vertex 4) K) :
     MvPolynomial (Fin 4) (FractionRing (MvPolynomial (NonSing5 j) K)) :=
   let R := MvPolynomial (NonSing5 j) K
   let F := FractionRing R
@@ -772,11 +773,13 @@ theorem coprime_splitSing4_AB [Infinite K] {P : MvPolynomial (Vertex 4) K}
     MvPolynomial.map_injective ι hι_inj
   have hA4_ne : splitSing4 j (pderiv top4V P) ≠ 0 := by
     rw [hsplit_eq _ hA_top]; intro h0
-    have h1 : rename embV (pderiv top4V P) = 0 := eSum.injective (hmap_inj (h0.trans (map_zero _).symm))
+    have h1 : rename embV (pderiv top4V P) = 0 :=
+      eSum.injective ((hmap_inj (h0.trans (map_zero (MvPolynomial.map ι)).symm)).trans (map_zero eSum).symm)
     exact hA_ne (by rw [← hren_left_inv _ hA_top, h1, map_zero])
   have hB4_ne : splitSing4 j (killVarBT top4V P) ≠ 0 := by
     rw [hsplit_eq _ hB_top]; intro h0
-    have h1 : rename embV (killVarBT top4V P) = 0 := eSum.injective (hmap_inj (h0.trans (map_zero _).symm))
+    have h1 : rename embV (killVarBT top4V P) = 0 :=
+      eSum.injective ((hmap_inj (h0.trans (map_zero (MvPolynomial.map ι)).symm)).trans (map_zero eSum).symm)
     exact hB_ne (by rw [← hren_left_inv _ hB_top, h1, map_zero])
   refine ⟨hA4_ne, hB4_ne, ?_⟩
   intro q hqA hqB

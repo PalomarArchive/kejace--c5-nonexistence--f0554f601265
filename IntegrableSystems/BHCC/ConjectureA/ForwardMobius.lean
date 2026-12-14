@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.ConjectureA.Defs
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Basic.Finite.Prod
+module
+
+public import IntegrableSystems.BHCC.ConjectureA.Defs
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Basic.Finite.Prod
 
 /-!
 # Forward triangular Möbius induction on equality hyperplanes
@@ -20,6 +22,8 @@ over any infinite field `K`:
   induction** (4-step and 3-step) avoiding `{A, B}`, proving simultaneous nonvanishing of lower
   slopes, `solveDet4`, and an arbitrary nonzero polynomial test `G` on an upper face.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConjectureA
 

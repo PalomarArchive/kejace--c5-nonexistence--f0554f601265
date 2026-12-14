@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2
 
 /-!
 # World II: slot independence and the weight-3 gradient at regular layered zeros (lane L7i)
@@ -16,6 +18,8 @@ A bridge from the slot statements of `World2S2FifthSlotW2` to the facet-case inv
   vector `G = DA bot · DB − DB bot · DA` vanishes on a star of weight-2 vertices at every generic
   pole point. For the stratum `(1,1)` with `n₀ ∈ {1, 2}`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,13 +2,15 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwoBadG
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertOne0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertOne1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertZero
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwoBadG
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertOne0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertOne1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertZero
 
 /-!
 # World II, Subcase S2, `Sing`: Unified Unconditional Certificate Dispatcher (`World2S2ZCertDispatch`)
@@ -31,6 +33,8 @@ Wires ALL 10 pure-kernel certificate modules across every `W₃` support cardina
 
 Pure kernel `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

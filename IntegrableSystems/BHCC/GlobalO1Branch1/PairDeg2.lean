@@ -1,21 +1,23 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2Engine
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_3D
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_P1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_Q1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_PQ
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_QS
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_11t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_1t1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_1tt
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_t11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_t1t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_tt1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_ttt
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_1m11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_1m1m1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m111
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m11m1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m1m11
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2Engine
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_3D
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_P1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_Q1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_PQ
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_QS
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_11t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_1t1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_1tt
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_t11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_t1t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_tt1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_ttt
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_1m11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_1m1m1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m111
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m11m1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m1m11
 
 /-!
 # Complete Degree-2 Rigidity off the Diagonal Corner (`PairDeg2`)
@@ -34,6 +36,8 @@ Combined with `exists_mobiusLevel6_gaugeFixed`, EVERY consistent pair `(Plo, Pup
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 

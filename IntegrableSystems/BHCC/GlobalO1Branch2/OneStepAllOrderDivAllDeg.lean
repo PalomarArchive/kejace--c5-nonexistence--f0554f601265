@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
 
 /-!
 # All-Order Power-Series Divisibility & Universal `HasLeftKernelK` (`OneStepAllOrderDivAllDeg.lean`)
@@ -24,6 +26,8 @@ clearedB1 P = 0`, covering both **World I** and **World II-B / S2**):
    at EVERY `x : Fin 4 → K` with `α(midTriple x) ≠ 0`, `A(x) ≠ 0`, and `rank(LFormK g h1) ≥ 2`:
    **`∀ i : Fin 5, HasLeftKernelK g i`** holds unconditionally!
 -/
+
+@[expose] public section
 
 noncomputable section
 

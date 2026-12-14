@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: `Tg = {0, 3}` `S = {0, 4}` Linear-Algebra Engine (`World2S2FlatBotRevS2DegW3Two03Engine`)
@@ -29,6 +31,8 @@ engine for `Tg = {0, 3}` (`g 0 ≠ 0`, `g 3 ≠ 0`, `g 1 = g 2 = 0`):
    - `orbit3` (`spec0 + spec3`, `u = ![0, t, -t, -t, t, 0]` when `g 0 ≠ g 3`, or when `g 0 = g 3`
      and `v` has a nonzero `u1`-dot on one of the 6 seeds).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -135,8 +139,8 @@ theorem e10_mem_of_det_ne_zero {U : Submodule K (Vertex 4 → K)}
 /-- The canonical `S = {0, 4}` face pair for `Tg = {0, 3}`. -/
 def S04 : Finset (Fin 5) := {0, 4}
 
-private theorem mem_S04_0 : (0 : Fin 5) ∈ S04 := by decide
-private theorem mem_S04_4 : (4 : Fin 5) ∈ S04 := by decide
+theorem mem_S04_0 : (0 : Fin 5) ∈ S04 := by decide
+theorem mem_S04_4 : (4 : Fin 5) ∈ S04 := by decide
 
 private theorem v4_cases_ne_top_03 (v : Vertex 4) (hv : v ≠ top4V) :
     v = bot4V ∨ (∃ p : Fin 4, v = singV p) ∨ (∃ k : Fin 10, v = w23V k) := by

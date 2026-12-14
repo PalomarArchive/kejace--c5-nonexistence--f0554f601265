@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
-import IntegrableSystems.BHCC.GlobalO1LevelInf.FourBlockCubic
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Omega6PoleKill
-import IntegrableSystems.BHCC.GlobalO1LevelInf.BezoutPole
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.FourBlockCubic
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Omega6PoleKill
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.BezoutPole
 
 /-!
 # Pure-Kernel Exclusion of Leaf `(α)` (`P|_{S₁^(m)} = 0` for all `m`, `P ∉ I₁`) (`d ≤ 16`)
@@ -27,6 +29,8 @@ to prove:
    at 2 distinct values of `W₀` and 2 distinct values of `W₁ 0`!
 -/
 
+@[expose] public section
+
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
 open Cube MvPolynomial Function
@@ -41,7 +45,7 @@ section Omega6Lift
 
 variable {K : Type*} [Field K]
 
-private theorem lagW2_ne_top4V (i : Fin 6) : lagW2 i ≠ top4V := by
+theorem lagW2_ne_top4V (i : Fin 6) : lagW2 i ≠ top4V := by
   revert i; decide
 
 private theorem weight_eq_two_iff (v : Vertex 4) :

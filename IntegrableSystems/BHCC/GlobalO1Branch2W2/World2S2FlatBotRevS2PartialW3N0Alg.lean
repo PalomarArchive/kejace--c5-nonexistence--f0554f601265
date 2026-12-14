@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1b
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1b
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Algebraic Engine for `n₀ = 0` (`World2S2FlatBotRevS2PartialW3N0Alg`)
@@ -31,6 +33,8 @@ assumption!) inside `HypWorldIIS2DoublePoleVanish K`:
 `World2S2FlatBotRevS2PartialW3N0SemiInv.lean`.)
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
@@ -60,7 +64,7 @@ theorem mem_S1N0_iff {i : Fin 5} : i ∈ S1N0 ↔ i = 2 ∨ i = 3 ∨ i = 4 := b
 theorem mem_S1N0_1_iff {i : Fin 5} : i ∈ S1N0_1 ↔ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by
   simp [S1N0_1]
 
-private def e10n0 (k : Fin 10) : Fin 10 → K := Pi.single k (1 : K)
+def e10n0 (k : Fin 10) : Fin 10 → K := Pi.single k (1 : K)
 
 private theorem embed10_neg (v : Fin 10 → K) : embed10 (-v) = -embed10 v := by
   rw [← neg_one_smul K, embed10_smul, neg_one_smul]

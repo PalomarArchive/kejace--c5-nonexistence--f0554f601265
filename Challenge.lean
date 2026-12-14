@@ -1,11 +1,13 @@
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fintype.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 /-!
 # Comparator challenge: Problem O1 (Non-Existence of Multiaffine 4D BHCC Polynomials)
@@ -13,6 +15,8 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 Trusted statements importing ONLY Mathlib, judged by `lake comparator`
 (Lean + NanoDa + `con-ron`) against `Solution.lean`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems
 

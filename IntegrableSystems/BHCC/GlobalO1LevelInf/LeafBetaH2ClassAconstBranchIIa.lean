@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconst
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconst
 
 /-!
 # Leaf `(β)`, Hypothesis `H₂`, Class `(A-const)`: Branch `(II'a)` Kill & Shared 5-Cube Tools
@@ -27,6 +29,8 @@ over **every infinite field `K` of arbitrary characteristic**:
    - Proves `(w₂₃ y₁, w₁₃ y₂, w₁₂ y₃)` pairing of `G` and `A₁` via `a₂₃₄, a₁₃₄, a₁₂₄`, so `G|_{S₁} = 0`
      forces `G|_{T₀} = 0` and hence `W_{y₁}(P)|_{T₀} = 0`, contradicting kernel-checked `tripleAlive_y1`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
 
 /-!
 # World II, Subcase S2 (`r ≥ 2`): Pure-Algebraic Rigidity Backbone (`World2S2FlatBotRevS2Ge2Rigidity`)
@@ -48,6 +50,8 @@ formalization of the core universal algebraic theorems from
    - `ins_false_234_private`, `lowFaceEmbed_234_private_degreeOf`, `lowFaceEmbed_234_three_term_syzygy`,
      and `not_C_mul_pow_of_degreeOf_le_two`: algebraic backbone of Rank-3 Rigidity on `{2, 3, 4}`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

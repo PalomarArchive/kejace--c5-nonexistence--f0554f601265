@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Minors
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Loc
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapComponents
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapHeight
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Minors
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Loc
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapComponents
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapHeight
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # `O1SingCell1` (`Dom = ∅`, `w01` & `cancel`): 1-Step Face-1 Local Chart & Reduced Theorem N12
@@ -27,6 +29,8 @@ this module establishes the fixed-`x` reduced-slice localization and N12 machine
    `same_prime_of_coprime_of_height_two`, height-1 lower prime `P_low` on `L₃`, and
    `normal_parallel_of_common_height_one_prime` against `det [[q, g], [p + q, g]] = -p g ≠ 0`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000
@@ -1240,7 +1244,7 @@ private theorem d0LowVar0_priv_idx : ∀ j : Fin 7, (hj : ¬ j.val < 4) →
       have := (show ∀ t : Fin 7, ¬ t.val < 4 → ¬ (lowVarIdx 0 t).val < 8 by decide) j hj; omega⟩ : Fin 3) =
     ⟨j.val - 4, by omega⟩ := by decide
 
-private theorem d0PrivIdx_of_ge8 : ∀ j : Fin 11, (hj : ¬ j.val < 8) →
+theorem d0PrivIdx_of_ge8 : ∀ j : Fin 11, (hj : ¬ j.val < 8) →
     d0PrivIdx ⟨10 - j.val, by omega⟩ = j := by decide
 
 private theorem d0LowVarSucc_of_ge8 : ∀ j : Fin 11, (hj : ¬ j.val < 8) →

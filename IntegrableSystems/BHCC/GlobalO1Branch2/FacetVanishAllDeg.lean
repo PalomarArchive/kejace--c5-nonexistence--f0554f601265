@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetExcludeAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetExcludeAllDeg
 
 /-!
 # All-degree Off-Facet Vanishing, `x₀`-Proportionality & Minimal-Order `crossPoly4` Engine (`d ≤ 16`)
@@ -18,6 +20,8 @@ This module establishes:
    with `splitProfX P x` on `{v : v 0 = true}`, **`eval u P = 0` IDENTICALLY** (and symmetrically for
    `m₀ = 3, N = {0, 1, 2}` via `revDirPoly`)!
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -435,7 +439,7 @@ theorem homog4_polyFn_one [Infinite K] {A : Type*} [CommRing A] [Algebra K A]
 
 /-- Finite difference of `homog4` in coordinate `a`, packaged as an opaque definition so
 unification never unfolds `homog4`'s `2^16`-term sum. -/
-private def homog4Diff {σ : Type*} (Q : (Vertex 4 → K) → K)
+def homog4Diff {σ : Type*} (Q : (Vertex 4 → K) → K)
     (n d : Vertex 4 → MvPolynomial σ K) (a : Vertex 4) : MvPolynomial σ K :=
   homog4 Q (update n a 1) (update d a 1) - homog4 Q (update n a 0) (update d a 1)
 

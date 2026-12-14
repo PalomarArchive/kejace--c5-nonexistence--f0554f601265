@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaClosure
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaClosure
 
 /-!
 # Pure-Kernel Bézout Unbounded-Pole Engine for Leaf `(α)` (`d ≤ 16`)
@@ -25,6 +27,8 @@ This module connects `BezoutPole` (`not_isCoprime_of_series_no_pole`), `LeafAlph
    The zero-square-root 3-variable multiaffine faithfulness lemma on `(a*b, a*c, b*c)` and the
    exact rank-1 slice `![a, b, c, a*b, a*c, b*c] ∈ V(Ω₆)` used to analyze `p ∣ M₀`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

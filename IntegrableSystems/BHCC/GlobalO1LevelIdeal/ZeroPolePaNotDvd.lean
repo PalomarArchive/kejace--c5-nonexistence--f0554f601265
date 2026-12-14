@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPoleScaling
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPoleScaling
 
 /-!
 # Branch 1 (`pa ∤ qb`) Killers for Stratum `(1, 2)` (Zero Regime)
@@ -15,6 +17,8 @@ excludes ALL subcases of Stratum `(1, 2)` whenever `∀ q : Fin 4, IsActiveSlot 
   weight-2 (`L ≠ 0`), killing `Q₃₃ = Q₂₃ = 0`, then killing ALL `Q₃₃₃ = 0` via the
   next-order (`coeff 3`) equation!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

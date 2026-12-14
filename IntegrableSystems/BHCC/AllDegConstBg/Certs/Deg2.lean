@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusBlockVerify
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusBlockVerify
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.Certs.Deg2
 
@@ -16,11 +20,11 @@ def allChunks : List (List (List Int × List (Nat × Nat × Nat))) := [chunk0]
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 4000000 in
-theorem brows_ok : checkBRowsBound 119 bGroups = true := rfl
+theorem brows_ok : checkBRowsBound 119 bGroups = true := by decide +kernel
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 4000000 in
-theorem cov_ok : checkChunkCoverage 119 allChunks = true := rfl
+theorem cov_ok : checkChunkCoverage 119 allChunks = true := by decide +kernel
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 16000000 in

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertEngine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertEngine
 
 /-!
 # Fast Pure-`Nat` Mod-3 Checker for `Deg3Sym` (`checkDeg3SymFastChunk`)
@@ -12,6 +14,8 @@ Accelerates kernel verification of `Deg3Sym` chunks by ~50x without modifying `P
    so every `Deg3Sym_C*` chunk discharges the exact `checkDeg3SymChunk` theorem required by
    `deg3_sym_and_W10_kill_of_chunks`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner.Deg3SymFast
 

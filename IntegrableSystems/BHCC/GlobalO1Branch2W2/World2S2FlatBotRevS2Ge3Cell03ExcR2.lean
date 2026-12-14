@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcGe3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcGe3
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`, `r = 2`: the exact pole-path identity and the algebraic residual
@@ -22,6 +24,8 @@ The reduction of the cell at `r = 2` and exceptional `ρ` to a statement of poly
 * `false_of_dpv_cell03A0_r2_of_excAlg`: `Cell03ExcR2Alg K` excludes the cell at `r = 2` when `ρ`
   is exceptional (`cell03ExcPoly Q = 0`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

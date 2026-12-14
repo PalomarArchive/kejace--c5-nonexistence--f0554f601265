@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssemblyH123
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03Inf
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssemblyH123
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03Inf
 
 /-!
 # The open DPV cell `{0,3}`, `a = 0`, reduced to two residual Props (`O1OpenAssembly03A0`)
@@ -24,6 +26,8 @@ residual parts, each carrying every kernel-checked restriction of the cell as a 
 `o1DPVCell03A0_of_residual` and `not_isBHCCPoly_of_open_cells14_03A0_residual` are the reductions.
 The number of open cells is unchanged (fourteen); the cell `{0,3}` is split in two sharper parts.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

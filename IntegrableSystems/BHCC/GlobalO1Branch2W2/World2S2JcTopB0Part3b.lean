@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part3a
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part3a
 
 /-!
 # World II Subcase S2 (`G ≡ 0`, `Q ∈ J_c`) with `topB(Q) = 0`: Part 3b (Case 4B `f` Constant & Full `false_of_case4B`)
@@ -18,6 +20,8 @@ Pure-kernel formalization of the remaining half of Section 5.2 (Case 4B-2, `f` c
   with pivots `(k'² x₁² x₂², k' x₁² x₂², k' x₁² x₂², x₁² x₂²)` forcing `B* = 0`
   (`false_of_case4B_const`), and the combined Case 4B elimination theorem **`false_of_case4B`**.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairHighDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairHighDeg
 
 /-!
 # Shared Sparse Polynomial DAG Engine, Symmetries, and `d = 4` Row Builders (`PairDagEngine`)
@@ -19,6 +21,8 @@ Provides the pure-kernel sparse polynomial linear-algebra engine shared by `d = 
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 
@@ -730,14 +734,14 @@ theorem allQuadsList_length : allQuadsList.length = 1820 := by decide +kernel
 def quadOf (k : Fin 1820) : Fin 16 × Fin 16 × Fin 16 × Fin 16 :=
   allQuadsList[k.val]'(by rw [allQuadsList_length]; exact k.isLt)
 
-private def binom4 (n : ℕ) : ℕ := n * (n - 1) * (n - 2) * (n - 3) / 24
-private def binom3 (n : ℕ) : ℕ := n * (n - 1) * (n - 2) / 6
-private def binom2 (n : ℕ) : ℕ := n * (n - 1) / 2
+def _p_GlobalO1Branch1_PairDagEngine_binom4 (n : ℕ) : ℕ := n * (n - 1) * (n - 2) * (n - 3) / 24
+def _p_GlobalO1Branch1_PairDagEngine_binom3 (n : ℕ) : ℕ := n * (n - 1) * (n - 2) / 6
+def _p_GlobalO1Branch1_PairDagEngine_binom2 (n : ℕ) : ℕ := n * (n - 1) / 2
 
 /-- O(1) lexicographic index in `0..1819` of a strictly increasing quadruple `0 ≤ a < b < c < d < 16`. -/
 def quadIdxSorted (a b c d : ℕ) : ℕ :=
-  (1820 - binom4 (16 - a)) + (binom3 (15 - a) - binom3 (16 - b)) +
-  (binom2 (15 - b) - binom2 (16 - c)) + (d - c - 1)
+  (1820 - _p_GlobalO1Branch1_PairDagEngine_binom4 (16 - a)) + (_p_GlobalO1Branch1_PairDagEngine_binom3 (15 - a) - _p_GlobalO1Branch1_PairDagEngine_binom3 (16 - b)) +
+  (_p_GlobalO1Branch1_PairDagEngine_binom2 (15 - b) - _p_GlobalO1Branch1_PairDagEngine_binom2 (16 - c)) + (d - c - 1)
 
 /-- Sort 4 `Fin 16` values into ascending order (4-element sorting network). -/
 def sort4 (a b c d : Fin 16) : Fin 16 × Fin 16 × Fin 16 × Fin 16 :=
@@ -804,17 +808,17 @@ theorem quadOf_quadIdxSorted {a b c d : Fin 16} (hab : a < b) (hbc : b < c) (hcd
       (a1, b1, c1, d1) = (a2, b2, c2, d2) := by
     intro a1 b1 c1 d1 a2 b2 c2 d2 h1 h2 h3 h4 h5 h6 heq
     have hmono_a : ∀ x y : Fin 16, x < y →
-        1820 - binom4 (16 - x.val) + binom3 (15 - x.val) ≤ 1820 - binom4 (16 - y.val) := by decide +kernel
+        1820 - _p_GlobalO1Branch1_PairDagEngine_binom4 (16 - x.val) + _p_GlobalO1Branch1_PairDagEngine_binom3 (15 - x.val) ≤ 1820 - _p_GlobalO1Branch1_PairDagEngine_binom4 (16 - y.val) := by decide +kernel
     have hlt_b : ∀ x y : Fin 16, x < y →
-        (binom3 (15 - x.val) - binom3 (16 - y.val)) + binom2 (15 - y.val) ≤ binom3 (15 - x.val) := by decide +kernel
+        (_p_GlobalO1Branch1_PairDagEngine_binom3 (15 - x.val) - _p_GlobalO1Branch1_PairDagEngine_binom3 (16 - y.val)) + _p_GlobalO1Branch1_PairDagEngine_binom2 (15 - y.val) ≤ _p_GlobalO1Branch1_PairDagEngine_binom3 (15 - x.val) := by decide +kernel
     have hlt_c : ∀ y z w : Fin 16, y < z → z < w →
-        (binom2 (15 - y.val) - binom2 (16 - z.val)) + (w.val - z.val - 1) < binom2 (15 - y.val) := by decide +kernel
+        (_p_GlobalO1Branch1_PairDagEngine_binom2 (15 - y.val) - _p_GlobalO1Branch1_PairDagEngine_binom2 (16 - z.val)) + (w.val - z.val - 1) < _p_GlobalO1Branch1_PairDagEngine_binom2 (15 - y.val) := by decide +kernel
     have hmono_b : ∀ x y1 y2 : Fin 16, x < y1 → y1 < y2 →
-        (binom3 (15 - x.val) - binom3 (16 - y1.val)) + binom2 (15 - y1.val) ≤
-          binom3 (15 - x.val) - binom3 (16 - y2.val) := by decide +kernel
+        (_p_GlobalO1Branch1_PairDagEngine_binom3 (15 - x.val) - _p_GlobalO1Branch1_PairDagEngine_binom3 (16 - y1.val)) + _p_GlobalO1Branch1_PairDagEngine_binom2 (15 - y1.val) ≤
+          _p_GlobalO1Branch1_PairDagEngine_binom3 (15 - x.val) - _p_GlobalO1Branch1_PairDagEngine_binom3 (16 - y2.val) := by decide +kernel
     have hmono_c : ∀ y z1 z2 w1 : Fin 16, y < z1 → z1 < z2 → z1 < w1 →
-        (binom2 (15 - y.val) - binom2 (16 - z1.val)) + (w1.val - z1.val - 1) <
-          binom2 (15 - y.val) - binom2 (16 - z2.val) := by decide +kernel
+        (_p_GlobalO1Branch1_PairDagEngine_binom2 (15 - y.val) - _p_GlobalO1Branch1_PairDagEngine_binom2 (16 - z1.val)) + (w1.val - z1.val - 1) <
+          _p_GlobalO1Branch1_PairDagEngine_binom2 (15 - y.val) - _p_GlobalO1Branch1_PairDagEngine_binom2 (16 - z2.val) := by decide +kernel
     have ha : a1 = a2 := by
       rcases lt_trichotomy a1 a2 with hlt | he | hgt
       · exfalso

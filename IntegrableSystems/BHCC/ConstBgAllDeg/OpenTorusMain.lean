@@ -1,12 +1,14 @@
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg2Mobius
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4Main
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusHighDeg
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Main
-import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart1.Main
-import IntegrableSystems.BHCC.AllMinusAllDeg.FormalConsistencyQ
-import IntegrableSystems.BHCC.AllMinusAllDeg.E1Exclusion
-import IntegrableSystems.BHCC.PolynomialSeriesCompletion
-import IntegrableSystems.BHCC.AffineCubeConjugacy
+module
+
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg2Mobius
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4Main
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusHighDeg
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart0.Main
+public import IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3.Chart1.Main
+public import IntegrableSystems.BHCC.AllMinusAllDeg.FormalConsistencyQ
+public import IntegrableSystems.BHCC.AllMinusAllDeg.E1Exclusion
+public import IntegrableSystems.BHCC.PolynomialSeriesCompletion
+public import IntegrableSystems.BHCC.AffineCubeConjugacy
 
 /-!
 # Complete All-Degree Open-Torus Classification and BHCC Exclusion (`OpenTorusMain`)
@@ -32,6 +34,8 @@ Final unconditional, kernel-checked assembly of O1 Track 3B across the ENTIRE op
 
 Zero `sorry`, zero `admit`, zero `native_decide`; axioms strictly `⊆ {propext, Classical.choice, Quot.sound}`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConstBgAllDeg
 

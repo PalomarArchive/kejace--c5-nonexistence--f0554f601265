@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0AllDeg
 
 /-!
 # Pure-`dy` Star-Constant Classification (`pure_dy_kill_of_P1` & `G_all_faces_class`)
@@ -20,6 +22,8 @@ Both follow from the Taylor-hierarchy reduction (`m₀ ∈ {1, 2, 3}` in `P₀(1
 - `m₀ = 3`: `star_c_class_deg3_ti` (5-dim degree-3 translation-invariant `Q₃`: `L_v ≠ 0` via
   `kill_G_of_one_pair_deg2`, and the unique 1-dim ray `H_cubic` via direct `6×4` Jacobian & `Y01=Y02=Y03=0`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

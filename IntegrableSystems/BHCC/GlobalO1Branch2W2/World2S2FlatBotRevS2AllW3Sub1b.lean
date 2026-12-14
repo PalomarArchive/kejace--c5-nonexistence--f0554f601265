@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish` Case 1b: Multiaffine `Γ`-Semi-Invariant Classification & 3-Line `Dr` Kills (`World2S2FlatBotRevS2AllW3Sub1b`)
@@ -25,6 +27,8 @@ Proves the pure-algebraic core of Case 1b (`W3_only`, `∀ q, g q ≠ 0`, `∑ q
    `(W₁ ∪ W₂) × W₃`!), the order-`(k + a + r - 1)` `Dr`-identities for `P_1`, `P_2`, and `P_2 / P_1`
    each yield `False` via one unified specialization!
 -/
+
+@[expose] public section
 
 noncomputable section
 

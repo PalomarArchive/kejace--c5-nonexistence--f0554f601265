@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPoleLineClose
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotDichotomy
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2RevDuality
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1GradY
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagTheta
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPoleLineClose
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotDichotomy
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2RevDuality
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1GradY
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagTheta
 
 /-!
 # World II, Subcase S2, `FlatPropBotW2Zero`: Base Exclusions & `botTopDisc` Core (`World2S2FlatBotW2ZeroBase`)
@@ -41,6 +43,8 @@ Establishes four unconditional pure-kernel theorems inside `HypWorldIIS2FifthFla
    whereas `D_r` has `degreeOf (singV n₀) = 0`. Therefore `D_r` vanishes identically on all
    purely weight-1 perturbations (`hDr_w2`), for BOTH `topA = 0` and `topA ≠ 0`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

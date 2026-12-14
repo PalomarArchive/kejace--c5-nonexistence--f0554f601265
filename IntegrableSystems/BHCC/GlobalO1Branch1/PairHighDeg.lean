@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairJetBridge
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairHighDegData
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairJetBridge
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairHighDegData
 
 /-!
 # Complete All-Torus Pair High-Degree Injectivity (`d ≥ 5`, ALL `r ∈ (Kˣ)⁴`)
@@ -30,6 +32,8 @@ Proof architecture (100% weight-independent, zero matrices, zero case splits on 
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 

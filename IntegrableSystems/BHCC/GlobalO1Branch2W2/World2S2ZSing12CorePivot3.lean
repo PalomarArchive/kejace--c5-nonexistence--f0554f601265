@@ -2,13 +2,17 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivotCert
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivotCert
 
 /-!
 # Exact eigen coefficient pivots: faces 3, 4
 
 These are coefficient-system theorems, not yet a polynomial eigen-space classification.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 10000

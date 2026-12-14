@@ -1,4 +1,6 @@
-import IntegrableSystems.Simplex.TrackT.RationalTripleCharts
+module
+
+public import IntegrableSystems.Simplex.TrackT.RationalTripleCharts
 
 /-!
 # Rational tetrahedron identities differentiate on their original path charts
@@ -8,6 +10,8 @@ guards at each of the eight actual calls. A scalar tetrahedron identity on this 
 chart over an infinite field transports to the full quotient-rule tangent map, with no
 restrictions on the variations and no field structure on the dual numbers.
 -/
+
+@[expose] public section
 
 noncomputable section
 

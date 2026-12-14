@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNEBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNEBase
 
 /-!
 # Astra's Theorem 4.1 (Finite-Chart Algebraic-Independence NV Links)
@@ -22,6 +24,8 @@ Exports the three unconditional `SingData` link theorems needed for `O1SingCell1
 3. `thm41_link23`: `normA Q x 3 ≠ 0`
    `⇒ deltaMap 2 (hatA Q 2) ≠ 0 ∨ deltaMap 2 (hatB Q 2) ≠ 0`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 

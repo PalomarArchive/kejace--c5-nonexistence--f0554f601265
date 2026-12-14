@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly13
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Type
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly13
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Type
 
 /-!
 # O1 Sing cell `{0,3}`: reduction to nine residual types (`O1OpenAssembly03Sing`)
@@ -34,6 +36,8 @@ status is recorded in `docs/conjectures/o1-sing03-close.md`.
 * `not_isBHCCPoly_of_open_cells12_sing03_residual`: `not_isBHCCPoly_of_open_cells13` with `h03`
   replaced by the nine residual statements.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

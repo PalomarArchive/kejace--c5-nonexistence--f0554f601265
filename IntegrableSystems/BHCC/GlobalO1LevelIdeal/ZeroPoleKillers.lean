@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPolePredKill
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPolePredKill
 
 /-!
 # Complete Unconditional Exclusion of Strata 3 & 4 (`(2, 1)` & `(1, 2)` Asymmetric Pole/Zero)
@@ -19,6 +21,8 @@ This module closes BOTH asymmetric strata of `layerPoly P = 0` across ALL degree
 3. **`crossPoly4_invertPoly_eq_zero_all`** & **`not_pole_regime`**: transfers `not_zero_regime` through
    `invertPoly P` to unconditionally exclude Stratum 3 (`(2, 1)` Asymmetric Pole) for every `AllDegCandidate P`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

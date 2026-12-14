@@ -1,5 +1,7 @@
-import IntegrableSystems.Classification.CubeTypeJetCertificate
-import Mathlib.RingTheory.PowerSeries.Basic
+module
+
+public import IntegrableSystems.Classification.CubeTypeJetCertificate
+public import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
 # Sparse finite packets for original polynomial jet certificates
@@ -9,6 +11,8 @@ cube-type classification. The evaluation below works for arbitrary variable
 types and ordinary polynomial expressions, so it also handles sixteen-vertex
 O1 faces without a homogenized 65,536-term representation.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.PolynomialJetReplay
 

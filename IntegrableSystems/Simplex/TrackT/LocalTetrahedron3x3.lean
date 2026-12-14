@@ -1,5 +1,7 @@
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic
 
 /-!
 # The four local-tetrahedron matrix shapes (Track T3)
@@ -12,6 +14,8 @@ The completeness assertion of Theorem 3.1 is not proved here; the source does no
 an exhaustive classification argument. These are local matrix correspondences, not
 4-simplex maps or scalar lattice consistency statements.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.Simplex.TrackT.LocalTetrahedron3x3
 

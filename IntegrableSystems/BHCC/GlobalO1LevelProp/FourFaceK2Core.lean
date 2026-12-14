@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK2Blowup
-import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK2ZeroPos
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK2Blowup
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK2ZeroPos
 
 /-!
 # Master 4-Face Engine at `k_up = 2` (`FourFaceK2Core.lean`)
@@ -11,6 +13,8 @@ Combines `FourFaceK2Blowup.lean` (Stage 1 / Stage 2 polynomial nonvanishing + `r
 **`fourFace_k2_false`**: NO `AllDegCandidate P` can satisfy
 `topA P x₀ x₁ x₂ = (X 1 - X 2) * HA`, `topB P x₀ x₁ x₂ = (X 1 - X 2) * HB` with `HA(c, c) ≢ 0`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GenericUniqueSolvability
-import IntegrableSystems.BHCC.EdgeControl
+module
+
+public import IntegrableSystems.BHCC.GenericUniqueSolvability
+public import IntegrableSystems.BHCC.EdgeControl
 
 /-!
 # Generic admissible domains for irreducible polynomial equations
@@ -7,6 +9,8 @@ import IntegrableSystems.BHCC.EdgeControl
 Domain bridges for the finite autonomous scalar BHCC programme. The original admissible-data
 and generic-in-solutions definitions are retained.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

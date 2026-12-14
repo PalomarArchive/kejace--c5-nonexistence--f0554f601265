@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingPins
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegE3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingPins
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegE3
 
 /-!
 # O1 Sing cell `{0,3}`: the pins by the regularity cascade (`O1OpenAssembly03SingReg`)
@@ -22,6 +24,8 @@ Section 14 of `docs/conjectures/o1-sing03-close.md` in Lean.
 * `o1SingCell03`: the Sing cell `{0,3}` is closed, with `o1Sing03E5Plus`, `o1Sing03E5Minus`,
   `o1Sing03E6Plus`, `o1Sing03E6Minus` of `O1OpenAssembly03SingPins`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

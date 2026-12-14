@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMoves
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR2Close
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroMoves
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR2Close
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroR1Close
 
 /-!
 # Final Unconditional Exclusion of `W₃ = 0, a ≠ 0, Klein = 0` (`O1SingCellW3ZeroNonzero`)
@@ -18,6 +20,8 @@ Combines:
 4. `false_of_isGlobalR3` (`World2S2ZW3ZeroMoves.lean`, wiring `World2S2ZW3ZeroR3.false_of_w3Zero_R3`):
    unconditional R3 exclusion.
 -/
+
+@[expose] public section
 
 noncomputable section
 

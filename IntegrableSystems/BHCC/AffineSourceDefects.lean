@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.AffineSourceCompletion
-import IntegrableSystems.Algebra.FormalCoefficientComparison
+module
+
+public import IntegrableSystems.BHCC.AffineSourceCompletion
+public import IntegrableSystems.Algebra.FormalCoefficientComparison
 
 /-!
 # Defects inherited from the ten actual five-cube faces
@@ -9,6 +11,8 @@ has zero next defect on a regular approximate five-cube. All 32 sites are retain
 Only five lower and one upper residual must vanish at lower orders. The argument
 uses actual forward agreement and coefficient-preserving source completion.
 -/
+
+@[expose] public section
 
 noncomputable section
 

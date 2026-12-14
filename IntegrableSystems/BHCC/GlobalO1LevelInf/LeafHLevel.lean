@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDiag
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfE1
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfClose
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDiag
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfE1
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfClose
 
 /-!
 # `hLevel` from Leaf `(β)` alone (`LeafHLevel`)
@@ -15,6 +17,8 @@ Leaf `(β)`:
 
 `GapLeafBeta K` is open.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

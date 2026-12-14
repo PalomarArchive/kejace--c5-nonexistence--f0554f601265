@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2Edge
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH13Y2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2Edge
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH13Y2
 
 /-!
 # Projective transfer on `φ₂` and the locus `Λ₁₃` (`LeafBetaPhi2Proj`)
@@ -21,6 +23,8 @@ Discharges the `hA0 : rename phi2Collapse5 (lowerA4 (polyFn P) 0) ≠ 0` hypothe
   unconditional versions of `LeafBetaPhi2Solve` / `LeafBetaPhi2Edge` using `h13Alive_y1`.
 * `stratum5c_phi2_upper3_zero_at`: **`A = B = 0` on `Λ₁₃`, pointwise.**
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

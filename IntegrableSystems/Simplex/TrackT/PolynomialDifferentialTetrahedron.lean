@@ -1,8 +1,10 @@
-import IntegrableSystems.Simplex.TrackT.LinearTetrahedron
-import IntegrableSystems.Simplex.TrackT.SergeevAlpha
-import Mathlib.Algebra.DualNumber
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.MvPolynomial.Monad
+module
+
+public import IntegrableSystems.Simplex.TrackT.LinearTetrahedron
+public import IntegrableSystems.Simplex.TrackT.SergeevAlpha
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Monad
 
 /-!
 # Polynomial tetrahedron identities lift to their full tangent maps
@@ -12,6 +14,8 @@ six-variable polynomial paths. It therefore remains true after evaluation in
 the dual numbers. Dual-number evaluation is exactly the existing tangent map,
 with its moving background and evaluated formal Jacobian.
 -/
+
+@[expose] public section
 
 noncomputable section
 

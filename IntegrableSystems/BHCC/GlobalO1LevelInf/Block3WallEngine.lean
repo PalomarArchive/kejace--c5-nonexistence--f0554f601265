@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallTransport
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallTransport
 
 /-!
 # The lower-placement dichotomy on `Q₅` (`Block3WallEngine`)
@@ -27,6 +29,8 @@ The six instances used by `Block3WallTransport` (rows `D3, D1, D0, E3, E2, E0` o
 * from `W_{013} ≡ 0` on `N₃` (`H_L`): `depOnly_E3_w03`, `depOnly_E3_w13`, `depOnly_E2_w012`,
   `depOnly_E2_w12`, `depOnly_E0_w012`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

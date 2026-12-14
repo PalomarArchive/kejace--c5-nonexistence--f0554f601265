@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
 
 /-!
 # World II, Subcase S2, `Sing`: Certificate-Driven Closure of `{0, 2, 3}` (`World2S2ZCertHole1`)
@@ -17,6 +19,8 @@ In particular, this discharges ALL 767 generic non-`(0, 0)` supports of `{0, 2, 
 `revDirPoly` orbit `{0, 2, 3} ∪ {0, 1, 3}`) in a single compact certificate-driven Lean module
 (pure kernel `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

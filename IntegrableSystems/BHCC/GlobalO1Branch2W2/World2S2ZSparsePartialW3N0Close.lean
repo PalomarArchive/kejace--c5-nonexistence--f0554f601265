@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZA10SemiInvEngine
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N0Alg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZA10SemiInvEngine
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N0Alg
 
 /-!
 # World II, Subcase S2, `Sing`: Complete Unconditional Closure of `{1, 2, 3}` & `{0, 1, 2}` (`World2S2ZSparsePartialW3N0Close`)
@@ -39,6 +41,8 @@ ZERO genericity, ZERO `layBPerturb`, ZERO `DoublePoleVanishData`)!
      Face-1 lifts to close ALL of Cases A, B, and C (`∀ a : Fin 6 → K`) once `c = 0` on `SingData Q`!
    - Transports `{1, 2, 3}` to `{0, 1, 2}` via `revDirPoly`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -6962,7 +6966,7 @@ private theorem eval_eq_zero_of_poly_pow_mul_zero_n0c {σ : Type*} [DecidableEq 
 
 set_option maxHeartbeats 3200000 in
 
-private noncomputable def embLN0 (l : K) : MvPolynomial (Fin 10) K →ₐ[K] MvPolynomial (Vertex 4) K :=
+noncomputable def embLN0 (l : K) : MvPolynomial (Fin 10) K →ₐ[K] MvPolynomial (Vertex 4) K :=
   aeval fun k' : Fin 10 ↦
     if k' = 3 then X (w2V 3) + C l * X (singV 3)
     else if k' = 4 then X (w2V 4) + C l * X (singV 2)
@@ -6975,7 +6979,7 @@ private theorem embLN0_eq (l : K) : embLN0 l = aeval fun k' : Fin 10 ↦
     else if k' = 5 then X (w2V 5) + C l * X (singV 1)
     else (X (w23V k') : MvPolynomial (Vertex 4) K) := rfl
 
-private def zShiftLN0 (l : K) (η : Vertex 5 → K) : Fin 10 → K := ![
+def zShiftLN0 (l : K) (η : Vertex 5 → K) : Fin 10 → K := ![
   η (edgeV 0),
   η (edgeV 1) + l * η (v5Init 15), η (edgeV 2) + l * η (v5Init 14), η (edgeV 3) + l * η (v5Init 13),
   η (edgeV 4) + l * η (v5Init 15), η (edgeV 5) + l * η (v5Init 14), η (edgeV 6) + l * η (v5Init 13),
@@ -8379,7 +8383,7 @@ private theorem n0c_kill_hq0_cancel [CharZero K] {Q : MvPolynomial (Vertex 4) K}
 set_option maxHeartbeats 1200000 in
 /-- Opaque Mode 3 non-constant killer: assembles `hDr_234`, `hpderiv_embL`, `hq0_cancel` (each a separate
 lemma above) and dispatches Branch (ii)/(iii). -/
-private theorem n0_case4_mode3_kill_nonconst [CharZero K] [IsAlgClosed K]
+theorem n0_case4_mode3_kill_nonconst [CharZero K] [IsAlgClosed K]
     {Q : MvPolynomial (Vertex 4) K} {b : InitialData 4 K}
     {a : Fin 6 → K} {g : Fin 4 → K} {l ε : K}
     {H L G H' L' Dr : MvPolynomial (Vertex 4) K} {P_H P_L : MvPolynomial (Fin 10) K}

@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZW3ZeroKleinNZCore
 
 /-!
 # Theorem B (`Klein ≢ 0` Exclusion): General `k_B = 3` (`w3Deg = 1`) Cross-Kill (`World2S2ZW3ZeroKleinNZK3`)
@@ -33,6 +35,8 @@ Pure-algebraic elimination of EVERY weighted-degree-3 form `W_B` with nonzero we
 4. **Section 4 (`ratio_indep_y_of_k3_with_y_general`):**
    Combines all cases into the unconditional `y`-independence theorem for arbitrary `k_B = 3` (`w3Deg = 1`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.W3Zero.KleinNZ
 
@@ -1125,12 +1129,12 @@ theorem exists_yCoeff3_ne_zero_of_pderiv_ne [Infinite K] {W_B : MvPolynomial (Ve
   rw [h1, h0]; simp [hall]
 
 /-- Clean division-free proportionality of a 3-vector `(x, y, z)` to `(v₀, v₁, v₂)`. -/
-private def Prop3 (v₀ v₁ v₂ x y z : K) : Prop :=
+def _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 (v₀ v₁ v₂ x y z : K) : Prop :=
   v₁ * x = v₀ * y ∧ v₂ * x = v₀ * z ∧ v₂ * y = v₁ * z
 
 private theorem prop3_of_ortho {v₀ v₁ v₂ x y z : K}
     (h : ∀ a b c : K, v₀ * a + v₁ * b + v₂ * c = 0 → x * a + y * b + z * c = 0) :
-    Prop3 v₀ v₁ v₂ x y z := by
+    _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 v₀ v₁ v₂ x y z := by
   refine ⟨?_, ?_, ?_⟩
   · have h1 := h v₁ (-v₀) 0 (by ring); linear_combination h1
   · have h2 := h v₂ 0 (-v₀) (by ring); linear_combination h2
@@ -1173,30 +1177,30 @@ def H1Conseq0 (c₁ c₂ : K) (q : Fin 4) (a : Fin 6 → Fin 4 → K) : Prop :=
   ∀ r : Fin 4, r ≠ 0 →
     a 0 r = 0 ∧ a 1 r = 0 ∧ a 2 r = 0 ∧
     match q with
-    | 0 => Prop3 (-(c₁ + c₂)) c₂ c₁ (a 3 r) (a 4 r) (a 5 r)
-    | 1 => Prop3 c₂ (-(c₁ + c₂)) c₁ (a 3 r) (a 4 r) (a 5 r)
-    | 2 => Prop3 c₁ (-(c₁ + c₂)) c₂ (a 3 r) (a 4 r) (a 5 r)
-    | 3 => Prop3 c₁ c₂ (-(c₁ + c₂)) (a 3 r) (a 4 r) (a 5 r)
+    | 0 => _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 (-(c₁ + c₂)) c₂ c₁ (a 3 r) (a 4 r) (a 5 r)
+    | 1 => _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₂ (-(c₁ + c₂)) c₁ (a 3 r) (a 4 r) (a 5 r)
+    | 2 => _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ (-(c₁ + c₂)) c₂ (a 3 r) (a 4 r) (a 5 r)
+    | 3 => _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ c₂ (-(c₁ + c₂)) (a 3 r) (a 4 r) (a 5 r)
 
 def H1Conseq2 (c₁ c₂ : K) (q : Fin 4) (a : Fin 6 → Fin 4 → K) : Prop :=
   match q with
   | 0 => ∀ r : Fin 4, r ≠ 1 → a 0 r = 0 ∧ a 3 r = 0 ∧ a 4 r = 0 ∧
-      Prop3 (-(c₁ + c₂)) c₂ c₁ (a 1 r) (a 2 r) (a 5 r)
+      _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 (-(c₁ + c₂)) c₂ c₁ (a 1 r) (a 2 r) (a 5 r)
   | 1 => ∀ r : Fin 4, r ≠ 1 → a 0 r = 0 ∧ a 3 r = 0 ∧ a 4 r = 0 ∧
-      Prop3 c₂ (-(c₁ + c₂)) c₁ (a 1 r) (a 2 r) (a 5 r)
+      _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₂ (-(c₁ + c₂)) c₁ (a 1 r) (a 2 r) (a 5 r)
   | 2 => ∀ r : Fin 4, r ≠ 2 → a 1 r = 0 ∧ a 3 r = 0 ∧ a 5 r = 0 ∧
-      Prop3 c₁ (-(c₁ + c₂)) c₂ (a 0 r) (a 2 r) (a 4 r)
+      _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ (-(c₁ + c₂)) c₂ (a 0 r) (a 2 r) (a 4 r)
   | 3 => ∀ r : Fin 4, r ≠ 2 → a 1 r = 0 ∧ a 3 r = 0 ∧ a 5 r = 0 ∧
-      Prop3 c₁ c₂ (-(c₁ + c₂)) (a 0 r) (a 2 r) (a 4 r)
+      _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ c₂ (-(c₁ + c₂)) (a 0 r) (a 2 r) (a 4 r)
 
 def H1Conseq4 (c₁ c₂ : K) (q : Fin 4) (a : Fin 6 → Fin 4 → K) : Prop :=
   ∀ r : Fin 4, r ≠ 3 →
     a 2 r = 0 ∧ a 4 r = 0 ∧ a 5 r = 0 ∧
     match q with
-    | 0 => Prop3 (-(c₁ + c₂)) c₂ c₁ (a 0 r) (a 1 r) (a 3 r)
-    | 1 => Prop3 c₂ (-(c₁ + c₂)) c₁ (a 0 r) (a 1 r) (a 3 r)
-    | 2 => Prop3 c₁ (-(c₁ + c₂)) c₂ (a 0 r) (a 1 r) (a 3 r)
-    | 3 => Prop3 c₁ c₂ (-(c₁ + c₂)) (a 0 r) (a 1 r) (a 3 r)
+    | 0 => _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 (-(c₁ + c₂)) c₂ c₁ (a 0 r) (a 1 r) (a 3 r)
+    | 1 => _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₂ (-(c₁ + c₂)) c₁ (a 0 r) (a 1 r) (a 3 r)
+    | 2 => _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ (-(c₁ + c₂)) c₂ (a 0 r) (a 1 r) (a 3 r)
+    | 3 => _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ c₂ (-(c₁ + c₂)) (a 0 r) (a 1 r) (a 3 r)
 
 /-- Master missing-`e` subtraction lemma: given a face `ic.succAbove q` where `m : Fin 6` is absent from
 `faceW2` and appears only in slot `r` of `ζ` with nonzero linear dependence on the 3 present `e`-slots,
@@ -1372,17 +1376,17 @@ theorem h1_fail_ic0 [Infinite K] {c₁ c₂ s : K} (hc : c₁ ≠ 0 ∨ c₂ ≠
   have hnp := nondeg_pair_ne hc
   intro r hr
   have h123 : r = 1 ∨ r = 2 ∨ r = 3 := by fin_cases r <;> simp_all
-  -- Helper: convert `nullPlane c₁ c₂ q` vanishing into `Prop3`!
+  -- Helper: convert `nullPlane c₁ c₂ q` vanishing into `_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3`!
   have htoProp (x y z : K) :
       match q with
       | 0 => (∀ t : Fin 4 → K, nullPlane c₁ c₂ 0 t → x * t 3 + y * t 2 + z * t 1 = 0) →
-          Prop3 (-(c₁ + c₂)) c₂ c₁ x y z
+          _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 (-(c₁ + c₂)) c₂ c₁ x y z
       | 1 => (∀ t : Fin 4 → K, nullPlane c₁ c₂ 1 t → x * t 3 + y * t 2 + z * t 0 = 0) →
-          Prop3 c₂ (-(c₁ + c₂)) c₁ x y z
+          _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₂ (-(c₁ + c₂)) c₁ x y z
       | 2 => (∀ t : Fin 4 → K, nullPlane c₁ c₂ 2 t → x * t 3 + y * t 1 + z * t 0 = 0) →
-          Prop3 c₁ (-(c₁ + c₂)) c₂ x y z
+          _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ (-(c₁ + c₂)) c₂ x y z
       | 3 => (∀ t : Fin 4 → K, nullPlane c₁ c₂ 3 t → x * t 2 + y * t 1 + z * t 0 = 0) →
-          Prop3 c₁ c₂ (-(c₁ + c₂)) x y z := by
+          _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ c₂ (-(c₁ + c₂)) x y z := by
     have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 := fin4_cases q
     rcases hq with rfl | rfl | rfl | rfl
     · exact fun h ↦ prop3_of_ortho fun a b c habc ↦ h ![0, c, b, a] (by simp [nullPlane]; linear_combination habc)
@@ -1551,7 +1555,7 @@ theorem h1_fail_ic2 [Infinite K] {c₁ c₂ s : K} (hc : c₁ ≠ 0 ∨ c₂ ≠
       rw [show (2 : Fin 5).succAbove 0 = 0 by decide, starEtaC_faceW2_eq 2 0 e t ![some (Sum.inl 0), some (Sum.inr 3), some (Sum.inr 2),
         some (Sum.inl 1), some (Sum.inl 2), some (Sum.inr 1)] (by decide), Fin.sum_univ_six]; simp; ring
     have hto (x y z : K) (h : ∀ t, nullPlane c₁ c₂ 0 t → x * t 3 + y * t 2 + z * t 1 = 0) :
-        Prop3 (-(c₁ + c₂)) c₂ c₁ x y z :=
+        _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 (-(c₁ + c₂)) c₂ c₁ x y z :=
       prop3_of_ortho fun a b c habc ↦ h ![0, c, b, a] (by simp [nullPlane]; linear_combination habc)
     rcases hr023 with rfl | rfl | rfl
     · have hex := h1_missing_e_extract (ic := 2) (q := 0) (r := 0) (m := 5) (p₀ := 0) (p₁ := 1) (p₂ := 2)
@@ -1590,7 +1594,7 @@ theorem h1_fail_ic2 [Infinite K] {c₁ c₂ s : K} (hc : c₁ ≠ 0 ∨ c₂ ≠
       rw [show (2 : Fin 5).succAbove 1 = 1 by decide, starEtaC_faceW2_eq 2 1 e t ![some (Sum.inl 0), some (Sum.inr 3), some (Sum.inr 2),
         some (Sum.inl 3), some (Sum.inl 4), some (Sum.inr 0)] (by decide), Fin.sum_univ_six]; simp; ring
     have hto (x y z : K) (h : ∀ t, nullPlane c₁ c₂ 1 t → x * t 3 + y * t 2 + z * t 0 = 0) :
-        Prop3 c₂ (-(c₁ + c₂)) c₁ x y z :=
+        _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₂ (-(c₁ + c₂)) c₁ x y z :=
       prop3_of_ortho fun a b c habc ↦ h ![c, 0, b, a] (by simp [nullPlane]; linear_combination habc)
     rcases hr023 with rfl | rfl | rfl
     · have hex := h1_missing_e_extract (ic := 2) (q := 1) (r := 0) (m := 5) (p₀ := 0) (p₁ := 3) (p₂ := 4)
@@ -1629,7 +1633,7 @@ theorem h1_fail_ic2 [Infinite K] {c₁ c₂ s : K} (hc : c₁ ≠ 0 ∨ c₂ ≠
       rw [show (2 : Fin 5).succAbove 2 = 3 by decide, starEtaC_faceW2_eq 2 3 e t ![some (Sum.inr 3), some (Sum.inl 1), some (Sum.inr 1),
         some (Sum.inl 3), some (Sum.inr 0), some (Sum.inl 5)] (by decide), Fin.sum_univ_six]; simp; ring
     have hto (x y z : K) (h : ∀ t, nullPlane c₁ c₂ 2 t → x * t 3 + y * t 1 + z * t 0 = 0) :
-        Prop3 c₁ (-(c₁ + c₂)) c₂ x y z :=
+        _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ (-(c₁ + c₂)) c₂ x y z :=
       prop3_of_ortho fun a b c habc ↦ h ![c, b, 0, a] (by simp [nullPlane]; linear_combination habc)
     rcases hr013 with rfl | rfl | rfl
     · have hex := h1_missing_e_extract (ic := 2) (q := 2) (r := 0) (m := 4) (p₀ := 1) (p₁ := 3) (p₂ := 5)
@@ -1668,7 +1672,7 @@ theorem h1_fail_ic2 [Infinite K] {c₁ c₂ s : K} (hc : c₁ ≠ 0 ∨ c₂ ≠
       rw [show (2 : Fin 5).succAbove 3 = 4 by decide, starEtaC_faceW2_eq 2 4 e t ![some (Sum.inr 2), some (Sum.inl 2), some (Sum.inr 1),
         some (Sum.inl 4), some (Sum.inr 0), some (Sum.inl 5)] (by decide), Fin.sum_univ_six]; simp; ring
     have hto (x y z : K) (h : ∀ t, nullPlane c₁ c₂ 3 t → x * t 2 + y * t 1 + z * t 0 = 0) :
-        Prop3 c₁ c₂ (-(c₁ + c₂)) x y z :=
+        _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ c₂ (-(c₁ + c₂)) x y z :=
       prop3_of_ortho fun a b c habc ↦ h ![c, b, a, 0] (by simp [nullPlane]; linear_combination habc)
     rcases hr013 with rfl | rfl | rfl
     · have hex := h1_missing_e_extract (ic := 2) (q := 3) (r := 0) (m := 3) (p₀ := 2) (p₁ := 4) (p₂ := 5)
@@ -1716,13 +1720,13 @@ theorem h1_fail_ic4 [Infinite K] {c₁ c₂ s : K} (hc : c₁ ≠ 0 ∨ c₂ ≠
   have htoProp (x y z : K) :
       match q with
       | 0 => (∀ t : Fin 4 → K, nullPlane c₁ c₂ 0 t → x * t 3 + y * t 2 + z * t 1 = 0) →
-          Prop3 (-(c₁ + c₂)) c₂ c₁ x y z
+          _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 (-(c₁ + c₂)) c₂ c₁ x y z
       | 1 => (∀ t : Fin 4 → K, nullPlane c₁ c₂ 1 t → x * t 3 + y * t 2 + z * t 0 = 0) →
-          Prop3 c₂ (-(c₁ + c₂)) c₁ x y z
+          _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₂ (-(c₁ + c₂)) c₁ x y z
       | 2 => (∀ t : Fin 4 → K, nullPlane c₁ c₂ 2 t → x * t 3 + y * t 1 + z * t 0 = 0) →
-          Prop3 c₁ (-(c₁ + c₂)) c₂ x y z
+          _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ (-(c₁ + c₂)) c₂ x y z
       | 3 => (∀ t : Fin 4 → K, nullPlane c₁ c₂ 3 t → x * t 2 + y * t 1 + z * t 0 = 0) →
-          Prop3 c₁ c₂ (-(c₁ + c₂)) x y z := by
+          _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 c₁ c₂ (-(c₁ + c₂)) x y z := by
     have hq : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 := fin4_cases q
     rcases hq with rfl | rfl | rfl | rfl
     · exact fun h ↦ prop3_of_ortho fun a b c habc ↦ h ![0, c, b, a] (by simp [nullPlane]; linear_combination habc)
@@ -1868,19 +1872,19 @@ theorem h1_fail_ic4 [Infinite K] {c₁ c₂ s : K} (hc : c₁ ≠ 0 ∨ c₂ ≠
           simp [topBForm, update]; ring⟩
       exact ⟨hex.1, hex.2.1, hex.2.2.1, htoProp _ _ _ hex.2.2.2⟩
 
-private theorem prop3_kill_first {v₀ v₁ v₂ x : K} (hv : v₁ ≠ 0 ∨ v₂ ≠ 0) (hp : Prop3 v₀ v₁ v₂ x 0 0) :
+private theorem prop3_kill_first {v₀ v₁ v₂ x : K} (hv : v₁ ≠ 0 ∨ v₂ ≠ 0) (hp : _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 v₀ v₁ v₂ x 0 0) :
     x = 0 := by
   rcases hv with h1 | h2
   · have := hp.1; rw [mul_zero] at this; exact (mul_eq_zero.mp this).resolve_left h1
   · have := hp.2.1; rw [mul_zero] at this; exact (mul_eq_zero.mp this).resolve_left h2
 
-private theorem prop3_kill_third {v₀ v₁ v₂ z : K} (hv : v₀ ≠ 0 ∨ v₁ ≠ 0) (hp : Prop3 v₀ v₁ v₂ 0 0 z) :
+private theorem prop3_kill_third {v₀ v₁ v₂ z : K} (hv : v₀ ≠ 0 ∨ v₁ ≠ 0) (hp : _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 v₀ v₁ v₂ 0 0 z) :
     z = 0 := by
   rcases hv with h0 | h1
   · have := hp.2.1; rw [mul_zero] at this; exact (mul_eq_zero.mp this.symm).resolve_left h0
   · have := hp.2.2; rw [mul_zero] at this; exact (mul_eq_zero.mp this.symm).resolve_left h1
 
-private theorem prop3_kill_second {v₀ v₁ v₂ y : K} (hv : v₀ ≠ 0 ∨ v₂ ≠ 0) (hp : Prop3 v₀ v₁ v₂ 0 y 0) :
+private theorem prop3_kill_second {v₀ v₁ v₂ y : K} (hv : v₀ ≠ 0 ∨ v₂ ≠ 0) (hp : _p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3 v₀ v₁ v₂ 0 y 0) :
     y = 0 := by
   rcases hv with h0 | h2
   · have := hp.1; rw [mul_zero] at this; exact (mul_eq_zero.mp this.symm).resolve_left h0
@@ -2030,7 +2034,7 @@ private theorem h2_sq_coeff [CharZero K] {ic : Fin 5} {c₁ c₂ : K} {a : Fin 6
   linear_combination hp + hm
 
 /-- Predicate stating that the 12 universal dead entries of `a` vanish. -/
-private def Dead12 (a : Fin 6 → Fin 4 → K) : Prop :=
+def Dead12 (a : Fin 6 → Fin 4 → K) : Prop :=
   a 0 2 = 0 ∧ a 0 3 = 0 ∧ a 1 1 = 0 ∧ a 1 3 = 0 ∧ a 2 1 = 0 ∧ a 2 2 = 0 ∧
   a 3 0 = 0 ∧ a 3 3 = 0 ∧ a 4 0 = 0 ∧ a 4 2 = 0 ∧ a 5 0 = 0 ∧ a 5 1 = 0
 
@@ -2902,7 +2906,7 @@ theorem ratio_indep_y_of_k3_with_y_general [CharZero K]
         have ht0 : a 4 1 = 0 := ha41
         have hr0_hu : a 4 3 = 0 ∧ a 2 3 = 0 := by
           rcases fin4_cases q₄ with rfl | rfl | rfl | rfl
-          · dsimp only [Prop3] at hp2
+          · dsimp only [_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3] at hp2
             have ha02 : a 0 2 = 0 := hd.1
             have hu : a 2 3 = 0 := by
               have h := hp2.1; rw [ha02, h12, zero_add] at h
@@ -2911,7 +2915,7 @@ theorem ratio_indep_y_of_k3_with_y_general [CharZero K]
               have h := hp2.2.2; rw [h12, h32, hu] at h
               exact (mul_eq_zero.mp (show c₂ * a 4 3 = 0 by linear_combination h)).resolve_left hc₂
             exact ⟨hr, hu⟩
-          · dsimp only [Prop3] at hp2
+          · dsimp only [_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3] at hp2
             have ha02 : a 0 2 = 0 := hd.1
             have hu : a 2 3 = 0 := by
               have h := hp2.1; rw [ha02, h12, zero_add] at h
@@ -2920,7 +2924,7 @@ theorem ratio_indep_y_of_k3_with_y_general [CharZero K]
               have h := hp2.2.2; rw [h12, h32, hu] at h
               exact (mul_eq_zero.mp (show c₂ * a 4 3 = 0 by linear_combination -h)).resolve_left hc₂
             exact ⟨hr, hu⟩
-          · dsimp only [Prop3] at hp0 hp1
+          · dsimp only [_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3] at hp0 hp1
             have ha30 : a 3 0 = 0 := hd.2.2.2.2.2.2.1
             have hr : a 4 3 = 0 := by
               have h := hp0.2.1; rw [h00, ha30] at h
@@ -2930,7 +2934,7 @@ theorem ratio_indep_y_of_k3_with_y_general [CharZero K]
               have h := hp1.1; rw [h01, ha11, zero_add] at h
               exact (mul_eq_zero.mp (show c₂ * a 2 3 = 0 by linear_combination -h)).resolve_left hc₂
             exact ⟨hr, hu⟩
-          · dsimp only [Prop3] at hp0 hp1
+          · dsimp only [_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3] at hp0 hp1
             have ha30 : a 3 0 = 0 := hd.2.2.2.2.2.2.1
             have hr : a 4 3 = 0 := by
               have h := hp0.2.1; rw [h00, ha30, zero_add] at h
@@ -2959,7 +2963,7 @@ theorem ratio_indep_y_of_k3_with_y_general [CharZero K]
         have hrs : a 4 3 + a 5 3 = 0 := by linear_combination ha12 - h12
         have hrst : a 4 3 = 0 ∧ a 5 2 = 0 := by
           rcases fin4_cases q₀ with rfl | rfl | rfl | rfl
-          · dsimp only [Prop3] at hp2
+          · dsimp only [_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3] at hp2
             have ha42 : a 4 2 = 0 := hd.2.2.2.2.2.2.2.2.2.1
             have hr : a 4 3 = 0 := by
               have h := hp2.1; rw [h32, ha42, zero_add] at h
@@ -2968,7 +2972,7 @@ theorem ratio_indep_y_of_k3_with_y_general [CharZero K]
               have h := hp2.2.1; rw [h32, hr, zero_add] at h
               exact (mul_eq_zero.mp (show c₂ * a 5 2 = 0 by linear_combination h)).resolve_left hc₂
             exact ⟨hr, ht⟩
-          · dsimp only [Prop3] at hp2
+          · dsimp only [_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3] at hp2
             have ha42 : a 4 2 = 0 := hd.2.2.2.2.2.2.2.2.2.1
             have hr : a 4 3 = 0 := by
               have h := hp2.1; rw [h32, ha42, zero_add] at h
@@ -2977,7 +2981,7 @@ theorem ratio_indep_y_of_k3_with_y_general [CharZero K]
               have h := hp2.2.1; rw [h32, hr] at h
               exact (mul_eq_zero.mp (show c₂ * a 5 2 = 0 by linear_combination -h)).resolve_left hc₂
             exact ⟨hr, ht⟩
-          · dsimp only [Prop3] at hp1
+          · dsimp only [_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3] at hp1
             have ha51 : a 5 1 = 0 := hd.2.2.2.2.2.2.2.2.2.2.2
             have ht : a 5 2 = 0 := by
               have h := hp1.2.2; rw [h41, ha51] at h
@@ -2986,7 +2990,7 @@ theorem ratio_indep_y_of_k3_with_y_general [CharZero K]
               have h := hp1.1; rw [h31, h41, ht, zero_add] at h
               exact (mul_eq_zero.mp (show c₂ * a 5 3 = 0 by linear_combination h)).resolve_left hc₂
             exact ⟨by linear_combination hrs - hs', ht⟩
-          · dsimp only [Prop3] at hp1
+          · dsimp only [_p_GlobalO1Branch2W2_World2S2ZW3ZeroKleinNZK3_Prop3] at hp1
             have ha51 : a 5 1 = 0 := hd.2.2.2.2.2.2.2.2.2.2.2
             have ht : a 5 2 = 0 := by
               have h := hp1.2.2; rw [h41, ha51, zero_add] at h

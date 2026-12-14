@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.EdgeSectionPencil
-import IntegrableSystems.BHCC.AdmissibleGeneric
+module
+
+public import IntegrableSystems.BHCC.EdgeSectionPencil
+public import IntegrableSystems.BHCC.AdmissibleGeneric
 
 /-!
 # Original potential lifts from bilinear edge pencils
@@ -8,6 +10,8 @@ The lower relation is the image of the retained solution locus under the pencil 
 The edge saturation theorem proves the required equivalence, with no extra regularity
 assumption on that lower relation.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

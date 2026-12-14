@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0W01Cancel
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0W01Cancel
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBCore
 
 /-!
 # Generic-to-global bridges for the remaining `Sing {1}` strata
@@ -12,6 +14,8 @@ Pointwise proportionality on any nonempty principal open implies `ConstG0`.
 The principal open is supplied explicitly, so the statement also applies after
 excluding Hessian, Wronskian, and normalization denominators.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 500000
 set_option maxRecDepth 2000

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Theta
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagR1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Theta
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagR1
 
 /-!
 # World II, stratum `(1,1)`, pair `(1,2)`: the defect argument at a layered pole point
@@ -18,6 +20,8 @@ with first-order lower solves of the pole shape `th2` (`poleR2_lower`). Then `ri
 * `false_of_poleR2` (kernel-checked): no multiaffine consistent `Q` with `botTopDisc Q ≠ 0` has a
   layered pole point carrying `PoleR2Data` with `φ′, c, ψ′ ≠ 0` and a regular upper base profile.
 -/
+
+@[expose] public section
 
 noncomputable section
 

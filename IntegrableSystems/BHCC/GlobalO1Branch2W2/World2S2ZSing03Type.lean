@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Base
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingTwo03Close
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingR2Bridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Base
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingTwo03Close
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingR2Bridge
 
 /-!
 # Sing cell `{0,3}`: a single exceptional type on the whole nondegenerate locus
@@ -21,6 +23,8 @@ that one of the systems holds on the whole locus (`s03_exists_forall_of_forall_e
   everywhere, or `g0 = g3` everywhere, or `g0 = -g3` everywhere (`false_of_two03_branch2_ne_zero`
   pointwise, then the same argument).
 -/
+
+@[expose] public section
 
 noncomputable section
 

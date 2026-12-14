@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.PotentialTangency
-import IntegrableSystems.BHCC.RationalDifferential
+module
+
+public import IntegrableSystems.BHCC.PotentialTangency
+public import IntegrableSystems.BHCC.RationalDifferential
 
 /-!
 # An original edge potential has a nonzero rational differential
@@ -8,6 +10,8 @@ For an irreducible equation depending on an edge variable, a constant potential 
 the original generic-in-solutions saturation condition. In characteristic zero, the associated
 cleared differential is therefore nonzero.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import IntegrableSystems.BHCC.AllMinusAllDeg.HarmonicSpace
-import IntegrableSystems.BHCC.AllMinusAllDeg.FormalConsistencyQ
-import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.HarmonicSpace
+public import IntegrableSystems.BHCC.AllMinusAllDeg.FormalConsistencyQ
+public import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
 
 /-!
 # Core definitions for the all-degree all-plus (`r = (1, 1, 1, 1)`) regular constant background
@@ -16,6 +18,8 @@ Defines:
 - `F0_deg3`: explicit `(+, +)`-invariant degree-3 generator satisfying
   `deltaStep 2 F0_deg3 = 84 • ofMvPoly 2 (elemSymSigned 2)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg
 

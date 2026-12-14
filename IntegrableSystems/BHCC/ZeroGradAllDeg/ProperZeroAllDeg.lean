@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ZeroGradAllDeg.ProperZeroOrbits3
+module
+
+public import IntegrableSystems.BHCC.ZeroGradAllDeg.ProperZeroOrbits3
 
 /-!
 # All-Degree Proper-Zero Strata Exclusion (`ProperZeroAllDeg.lean`)
@@ -13,6 +15,8 @@ orders `n ≥ 1`, and the master factorization obstruction (`false_of_phiPart_in
 > whose Segre gradient vector `r : Fin 4 → K` lies in any of the **14 proper-zero strata**
 > (`(∃ i, r i = 0) ∧ (∃ j, r j ≠ 0)`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ZeroGradAllDeg
 

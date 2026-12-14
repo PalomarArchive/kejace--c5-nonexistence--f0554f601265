@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.PfaffianPair4
-import IntegrableSystems.Classification.LinearAugmentedConsistency
+module
+
+public import IntegrableSystems.BHCC.PfaffianPair4
+public import IntegrableSystems.Classification.LinearAugmentedConsistency
 
 /-!
 # S2-B8: packet lift of two forward-chart classifications to `Consistent5`
@@ -23,6 +25,8 @@ Scope: these two autonomous families only. The B2 branches `d₁₅ ≠ 0` and `
 direction-dependent B1 strata are not decided; this is not a BHCC nonexistence statement
 beyond these families.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

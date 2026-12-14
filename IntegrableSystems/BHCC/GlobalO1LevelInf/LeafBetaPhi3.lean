@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaLemma9
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH13Y2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaLemma9
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH13Y2
 
 /-!
 # Placement `φ₃`, transfer to `S₁^{(2)}`, and `Λ₁₂` (`LeafBetaPhi3`)
@@ -12,6 +14,8 @@ Formalizes Lemma 10 of `docs/research/rounds/o1-leaf-beta-caseb-empty-20261201/d
 * `stratum5c_phi3_upper4_degenerate` and `stratum5c_phi3_upper4_zero_at`: EDGE degeneracy of
   upper `4` and pointwise `A = B = 0` on `Λ₁₂` (`H₁₂`, `y₀ = y₃ = G(u₁, w₁₂)`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

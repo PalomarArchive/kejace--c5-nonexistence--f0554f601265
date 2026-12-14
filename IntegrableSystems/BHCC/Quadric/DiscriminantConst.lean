@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+module
+
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
 
 /-!
 # O1 Constant Nonzero Discriminant Branch (`deg Δ = 0, Δ ≠ 0`)
@@ -11,6 +13,8 @@ Formalizes `docs/conjectures/o1-constant-discriminant-reduction.md`:
   `HasRegularPropGradPair P` (all 16 layer gradients restricted to the zero locus are
   nonzero constants, yielding an equal-gradient consecutive pair at `x₁ = x₂ = x₃ = x₄ = 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

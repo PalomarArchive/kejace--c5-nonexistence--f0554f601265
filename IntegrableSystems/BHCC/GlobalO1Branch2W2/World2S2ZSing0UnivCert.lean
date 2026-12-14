@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Onto04
-import Mathlib.LinearAlgebra.Dimension.Finrank
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Onto04
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 
 /-!
 # Universal one-anchor closure certificates for Sing {0} and the N12 support
@@ -13,6 +15,9 @@ Finite column replay of Astra's 2026-12-08 closure certificate. The universal co
 line is `c db - a ds1 + dl0`, with arbitrary `a,c` and only `g ≠ 0`. The N12 containing
 line is `dl0`, with sources {1,2,3,4}. No nonlinear VAN elimination is asserted here.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing0Univ

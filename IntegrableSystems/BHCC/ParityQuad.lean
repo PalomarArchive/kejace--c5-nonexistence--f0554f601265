@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Consistent5Cross
-import IntegrableSystems.Classification.OppositeVertex4
+module
+
+public import IntegrableSystems.BHCC.Consistent5Cross
+public import IntegrableSystems.Classification.OppositeVertex4
 
 /-!
 # Parity-sum quadrics on the four-dimensional cube
@@ -12,6 +14,8 @@ The obstruction compares two upper faces at six sparse data. Only the lower
 slopes need to be nonzero; no upper-slope or irreducibility hypothesis is used.
 This is a named coefficient-family obstruction, not a general BHCC no-go.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

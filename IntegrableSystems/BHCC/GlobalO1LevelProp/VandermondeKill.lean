@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.NotSolveIndep
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.NotSolveIndep
 
 /-!
 # Pure-Algebraic Degree, Star, and 3-Variable Vandermonde Obstructions (`d ≤ 16`)
@@ -22,6 +24,8 @@ pinning configurations in `GlobalO1LevelProp`:
    vanishes identically on `w1_u = w1_v`, and consequently for EVERY `m' : Fin 4`,
    `(solveWronskian P (lagW3 m')|_{w1_w = w1_d} = 0) → (solveWronskian P (lagW3 m')|_{w1_u = w1_v} = 0)`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

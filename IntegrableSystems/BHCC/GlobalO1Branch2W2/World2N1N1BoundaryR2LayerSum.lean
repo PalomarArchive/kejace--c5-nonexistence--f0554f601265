@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2R1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2R1
 
 /-!
 # World II, stratum `(1,1)`: layer sums of `DA` and the full shape (R1) (lane N11H, step 3)
@@ -16,6 +18,8 @@ slope at a layered pole point.
   `{bot, s, v, b}` (`s = singV n₀'`, `{v, b}` the weight-2 pair) and `DA v = −DA b`: this is
   (R1) with `β′ = −DA v / α` and `ψ′ = −DA s / α`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

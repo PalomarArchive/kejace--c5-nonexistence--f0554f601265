@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBase
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`, exceptional `ρ`: from the 4-cube to the ten slots
@@ -21,6 +23,8 @@ The proof is that of `lo04_vertex4` with one extra step. After reducing to lowes
   (`loJ3_eta3`), `G` involves one of `w23`, `l1`, `l2`, and multiaffinity of `G H'`, `G L'` makes
   `H'`, `L'` free of that slot.
 -/
+
+@[expose] public section
 
 noncomputable section
 

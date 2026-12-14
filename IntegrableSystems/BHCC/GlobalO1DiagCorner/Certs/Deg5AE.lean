@@ -1,12 +1,16 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_Base
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_D0
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_D1
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_D2
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_D3
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_P0
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_P1
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_P2
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_P3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_Base
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_D0
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_D1
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_D2
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_D3
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_P0
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_P1
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_P2
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE_P3
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg5AE
 

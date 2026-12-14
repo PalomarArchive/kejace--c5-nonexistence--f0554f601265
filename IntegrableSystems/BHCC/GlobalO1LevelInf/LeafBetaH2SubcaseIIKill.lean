@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Pi13Engine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Pi13Engine
 
 /-!
 # Complete Pure-Kernel Kill of `GapLeafBetaClassAncSubcaseIINarrow K` and `GapLeafBetaClassAnc K`
@@ -35,6 +37,8 @@ Main exports (pure kernel `[propext, Classical.choice, Quot.sound]`, arbitrary c
 * `gapLeafBetaClassAncNarrow [Infinite K] : GapLeafBetaClassAncNarrow K`
 * `gapLeafBetaClassAnc [Infinite K] : GapLeafBetaClassAnc K`
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

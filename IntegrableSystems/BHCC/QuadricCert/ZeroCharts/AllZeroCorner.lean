@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.FastJet
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.FastJet
 
 /-!
 # All-zero Segre point exclusion (`r = (0, 0, 0, 0)`)
@@ -11,6 +13,8 @@ Kernel-checked three-stage jet tower:
 Only pairs `(v, 15)` (`v < 15`) survive, giving `quadPoly 0 h = X_top * (1 + ∑ a_v X_v)`,
 which contradicts `Irreducible ∧ FullSupport`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroCharts
 

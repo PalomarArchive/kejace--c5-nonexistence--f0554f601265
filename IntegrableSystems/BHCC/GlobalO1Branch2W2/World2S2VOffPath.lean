@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TFirstOrder
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TFirstOrder
 
 /-!
 # World II, S2, case (T): the cross identity along paths through general base data (lane S2V)
@@ -23,6 +25,8 @@ regular. This module provides the path machinery for an arbitrary base `b` of in
   (from `poleSeries_cross` with `r m ∈ {0, 1}`).
 * `off_firstOrder_cross`: the first-order identity (Theorem 1 of the dossier) at these points.
 -/
+
+@[expose] public section
 
 noncomputable section
 

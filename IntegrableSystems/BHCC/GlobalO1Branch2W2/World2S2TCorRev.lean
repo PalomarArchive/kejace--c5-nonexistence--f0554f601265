@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
 
 /-!
 # World II, Subcase S2, case (T): the weight-1 fact from `REV Q`, and Corollary 4.2 (lane S2U)
@@ -14,6 +16,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
 * `false_of_caseT_of_g2_ne_zero_of_noPoleLine`: Corollary 4.2 of
   `docs/conjectures/o1-s2-top-s2t.md` without the weight-1 hypothesis.
 -/
+
+@[expose] public section
 
 noncomputable section
 

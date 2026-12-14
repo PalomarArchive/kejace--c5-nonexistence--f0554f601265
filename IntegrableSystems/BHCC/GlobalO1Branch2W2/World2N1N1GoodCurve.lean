@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1GoodCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1GoodCore
 
 /-!
 # World II, stratum `(1,1)`, lane L4t: the curve of the first elimination step (pole shape)
@@ -14,6 +16,8 @@ is solved so that `θ₁` stays fixed. Along this curve
 
 Kernel-checked.
 -/
+
+@[expose] public section
 
 noncomputable section
 

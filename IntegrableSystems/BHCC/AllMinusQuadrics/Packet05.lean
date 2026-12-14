@@ -1,6 +1,10 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.Data
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Data
 
 /-! Finite packet 5: initial direction supported at binary sites (21,). -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

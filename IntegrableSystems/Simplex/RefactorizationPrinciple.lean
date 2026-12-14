@@ -1,7 +1,9 @@
-import IntegrableSystems.Simplex.SupportedMap
-import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Set.Function
+module
+
+public import IntegrableSystems.Simplex.SupportedMap
+public import Mathlib.Algebra.Group.Commute.Defs
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Set.Function
 
 /-!
 # Refactorization implies the functional tetrahedron identity
@@ -17,6 +19,8 @@ behind Bobenko–Suris, §§6.14–6.16 and Exercise 6.27. Six-factor injectivit
 independent hypothesis: the three-factor uniqueness in `Refactorization.lean` does
 not establish it. All eight local-domain obligations refer to actual intermediate states.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.Simplex.RefactorizationPrinciple
 

@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56Cls
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56CertMn
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56CertP5
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56CertP6
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56Cls
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56CertMn
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56CertP5
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03E56CertP6
 
 /-!
 # Sing cell `{0,3}`: the classification on the leaves `E5`, `E6` at `ρ = ±1` (`World2S2ZSing03E56Loc`)
@@ -27,6 +29,8 @@ line of column `6` through `(0, 1, 0)` and the semi-invariance at `(1, 1, 0)` ar
 `ρ = 1` the columns `9`, `6`, `11` and the affine line of column `11` through `(1, 0, 0)`.
 The results `s03E5m_cls`, `s03E6m_cls`, `s03E5p_cls`, `s03E6p_cls` are the classifications.
 -/
+
+@[expose] public section
 
 set_option linter.style.longLine false
 set_option linter.unusedSectionVars false

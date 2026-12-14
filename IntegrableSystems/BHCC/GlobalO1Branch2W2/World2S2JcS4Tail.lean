@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcStep3Full
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcStep3Full
 
 /-!
 # World II, Subcase S2, `Q ∈ J_c`: Complete `s = 4` Tail Closure (`World2S2JcS4Tail`)
@@ -33,6 +35,8 @@ Closes the remaining codimension-2 tail `{bot4V = 0, singV 0 = 0}` of `s4_reduce
    (including the codimension-2 tail `{bot4V = 0, singV 0 = 0}`!) unconditionally over every
    `[Field K] [Infinite K]`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03Generic
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03Inf
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03Generic
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03Inf
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`, `r ≥ 3`: the class relations and the algebraic residual
@@ -30,6 +32,8 @@ reduction of the cell at `r ≥ 3` to a statement of polynomial algebra.
 * `false_of_dpv_cell03A0_ge3_of_excAlg`: `Cell03ExcGe3Alg K` excludes the cell at `r ≥ 3` when
   `ρ` is exceptional (`cell03ExcPoly Q = 0`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

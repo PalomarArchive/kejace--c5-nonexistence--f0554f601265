@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegConjugacy
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegConjugacy
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
 
 /-!
 # World II, Subcase S2, `G ≡ 0` (`Q ∈ J_c`): Diagonal Möbius Gauge & Multiaffine Polarity Lemma
@@ -24,6 +26,8 @@ Provides the two foundational pure-kernel tools for the unconditional `¬ (Q ∈
    inside `(FractionRing (MvPolynomial (Fin s) F))⟦ε⟧` (a well-defined power series with no negative
    powers of `ε`), evaluate to get `a₁ b₀ = a₀ b₁`, hence `a₁ B = b₁ A`, contradicting coprimality.
 -/
+
+@[expose] public section
 
 noncomputable section
 

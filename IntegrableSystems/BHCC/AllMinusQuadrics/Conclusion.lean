@@ -1,75 +1,79 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet00
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet01
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet02
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet03
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet04
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet05
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet06
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet07
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet08
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet09
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet10
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet11
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet12
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet13
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet14
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet15
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet16
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet17
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet18
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet19
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet20
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet21
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet22
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet23
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet24
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet25
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet26
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet27
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet28
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet29
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet30
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet31
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet32
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet33
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet34
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet35
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet36
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet37
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet38
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet40
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet41
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet42
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet43
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet44
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet45
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet46
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet47
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet48
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet49
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet50
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet51
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet52
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet53
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet54
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet55
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet56
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet57
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet58
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet59
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet60
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet61
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet62
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet63
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet64
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators
-import IntegrableSystems.BHCC.AllMinusQuadrics.Squares
-import IntegrableSystems.BHCC.AllMinusQuadrics.Affine
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet00
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet01
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet02
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet03
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet04
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet05
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet06
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet07
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet08
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet09
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet10
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet11
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet12
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet13
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet14
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet15
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet16
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet17
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet18
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet19
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet20
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet21
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet22
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet23
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet24
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet25
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet26
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet27
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet28
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet29
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet30
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet31
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet32
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet33
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet34
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet35
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet36
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet37
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet38
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet40
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet41
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet42
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet43
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet44
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet45
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet46
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet47
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet48
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet49
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet50
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet51
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet52
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet53
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet54
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet55
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet56
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet57
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet58
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet59
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet60
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet61
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet62
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet63
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet64
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Squares
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Affine
 
 /-! Kernel-checked exclusion of the explicit eleven-parameter all-minus family.
 The separate statement that every all-minus quadratic Hessian lies in this family
 is not asserted here. -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

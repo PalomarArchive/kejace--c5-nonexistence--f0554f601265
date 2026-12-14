@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDagEngine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDagEngine
 
 /-!
 # Degree-2 Pair Gauge-Fixing and Polarized `NodeBank` Engine (`PairDeg2Engine`)
@@ -15,6 +17,8 @@ Provides:
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 

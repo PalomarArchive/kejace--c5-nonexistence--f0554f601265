@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Quadric.OneStepSetup
+module
+
+public import IntegrableSystems.BHCC.Quadric.OneStepSetup
 
 /-!
 # Sparse eight-template exclusion for the quadratic one-step branch
@@ -9,6 +11,8 @@ Given a multiaffine quadric `P` over a characteristic-zero field `K` with `IsOne
 `QOneStep P a b c d i = LOneStep P a b c d i * F` for all `i : Fin 5`, none of the eight
 gradient-pair templates `(G0A | G0B | G3A | G3B) × (HA | HB)` is possible.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric.OneStep
 

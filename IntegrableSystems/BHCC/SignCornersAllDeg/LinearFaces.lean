@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.Defs
-import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Defs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
 
 /-!
 # Sign-parametrized linear 5-cube faces, defect operator, symmetries, and odd-degree sign-twist duality
@@ -20,6 +22,8 @@ For every sign corner `s : Fin 4 → Bool`:
      and all odd higher-degree injectivities (`d = 5, 7, 9, 11, 13, 15`) from `s` to `sNeg s`
      with ZERO extra certificates!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg
 

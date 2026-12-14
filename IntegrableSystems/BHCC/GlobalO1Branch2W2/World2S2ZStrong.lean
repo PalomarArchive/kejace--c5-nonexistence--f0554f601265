@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZDegUpper
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZDegUpper
 
 /-!
 # World II, Subcase S2: Strong degenerate-upper theorem (`S2Z-Strong`, no `(NP)`)
@@ -20,6 +22,8 @@ diagonal `(SURJ_all)` certificate at layered data:
   `G = ∇(topAt φ Q)(W_low)` are nonzero, then `SURJ_all` holds unconditionally (explicit diagonal
   solution on the 4 triple vertices missing `{i, m}`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

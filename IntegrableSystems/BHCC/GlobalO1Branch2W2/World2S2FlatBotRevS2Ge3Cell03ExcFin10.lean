@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFace3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFace3
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: the structure statement on the ten slots
@@ -20,6 +22,8 @@ with `κ₃ ≠ 0`, and since `M₃` does not involve `l2`, `∂_{l2} H = 0`; th
 shows that each is a constant or a multiple of `λ₁`; they are coprime, so not both are multiples
 of `λ₁`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

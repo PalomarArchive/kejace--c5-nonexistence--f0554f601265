@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertDispatch
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertDispatch
 
 /-!
 # R3: onto faces and full one-step closure
@@ -13,6 +15,8 @@ Their image determinant in the report's subset order is -4. An explicit inverse 
 full closure in the library's `v4Low` order. All identities are checked over an arbitrary
 characteristic-zero field, with the nonzero gradient scale `P` retained.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 
@@ -312,7 +316,7 @@ private theorem r3Input_image (P : K) (k : Fin 15) :
     norm_num [r3Target, r3Input, r3Basis, r3Mat0_apply, r3Mat1_apply,
       r3Mat3_apply, r3Mat4_apply] <;> ring
 
-private def r3Weights (P : K) (y : Fin 15 → K) : Fin 15 → K :=
+def r3Weights (P : K) (y : Fin 15 → K) : Fin 15 → K :=
   ![y 0, -y 1 + y 4 + (y 12 / P) + (-2) * (y 13 / P) + (y 14 / P), -y 1 + -y 2 + y 3 + y 4 + (y 12 /
     P) + (-3) * (y 13 / P) + (y 14 / P), y 7, y 6, y 5, (1/4) * y 1 + (-3/4) * y 2 + (1/4) * y 3 +
     (-1/4) * y 4 + (1/4) * (y 11 / P) + (-1/4) * (y 12 / P) + (-1/4) * (y 13 / P) + (-1/4) * (y 14 /

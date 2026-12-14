@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Minors
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Minors
 
 /-!
 # `O1SingCell1` (`Dom = ∅`): Theorem 3 — Regular & Reciprocal-Polar Reduced Ratios (`World2S2ZSing1Dom0Reg`)
@@ -31,6 +33,8 @@ inactive-lag lower Hessian `(H₄₅, H₄₆, H₅₆)` to vanish identically (
    - `reg_core_df4d_kills_hess`: `core`, `DF-4 (3d)`, `dead = {w₀₁, w₀₂, l₃}`, `allowed = {s₀, w₀₃, l₁, l₂}` (Order 2 + 1 Order-3 monomial `[7, 9, 10]`).
    - `theorem3_reg_kills_hess`: Master dispatcher combining all 5 cases.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -1277,6 +1281,7 @@ private theorem o3_coeff_triple {p q : K} {H : Fin 7 → Fin 7 → K} (hSymH : �
     coeff_pderiv_quadPoly_pull _ _ hSymR, coeff_pderiv_quadPoly_pull _ _ hSymR,
     coeff_lowerQuad_ne H hSymH _ hbc, coeff_lowerQuad_ne H hSymH _ hac, coeff_lowerQuad_ne H hSymH _ hab,
     coeff_lowerQuad_ne H hSymH _ hbc, coeff_lowerQuad_ne H hSymH _ hac, coeff_lowerQuad_ne H hSymH _ hab]
+  rfl
 
 /-- **Theorem 3, Case 1 (`w02`, faces `{3, 4}` — `w02_34_0123456`):**
 Order 2 gives `H₄₅ = H₅₆ = H₃₆ = r2 0 6 = r2 5 6 = 0` and `r2 4 6 = H₄₆`;

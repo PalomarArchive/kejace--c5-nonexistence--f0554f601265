@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R2Setup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R2Setup
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanishRevN1`: Complete Unconditional Closure (`World2S2FlatBotRevN1Close`)
@@ -15,6 +17,8 @@ unconditionally over any algebraically closed field `K` of characteristic `0`!
 Consequently, `HypWorldIIS2FifthFlatPropBotPoleVanish K` now reduces unconditionally to ONLY
 `HypWorldIIS2FifthFlatPropBotPoleVanishRevS2 K` (`hypWorldIIS2FifthFlatPropBotPoleVanish_of_revS2`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

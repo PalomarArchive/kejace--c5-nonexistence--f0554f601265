@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaE1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaE1
 
 /-!
 # Stratum 5c with `y₀` alive on `S₁`: uppers `2, 3, 4` of `φ₁` are degenerate (O1 lane BETA)
@@ -20,6 +22,8 @@ the profile of upper `r` is `u₂ = u₃`, `y₀ = y₁ = g(b, u₂, w₂₃)` w
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

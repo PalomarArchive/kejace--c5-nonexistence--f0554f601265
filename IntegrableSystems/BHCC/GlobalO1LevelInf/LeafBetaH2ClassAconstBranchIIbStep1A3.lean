@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1A2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1A2
 
 /-!
 # Leaf `(β)`, `H₂`, Class `(A-const)`, Branch `(II'b)`, Subcase 2B-2 — Phase 1C (`Step1A3`)
@@ -9,6 +11,8 @@ zero `sorry` / `admit` / `native_decide`) of:
 2. Subcase `4B-1` (`g₁₀ = 0 ∧ f₁₀ ≠ 0 → False`);
 3. Export `AllZeroHyp.f10_eq_zero` (`f₁₀ = 0`, combining `4B-1` and `4B-3`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

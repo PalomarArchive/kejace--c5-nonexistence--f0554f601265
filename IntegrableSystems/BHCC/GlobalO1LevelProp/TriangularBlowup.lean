@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.NotSolveIndep
-import IntegrableSystems.BHCC.GlobalO1LevelProp.IndetBlowup
-import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Branch2
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.NotSolveIndep
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.IndetBlowup
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Branch2
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
 
 /-!
 # Order-Reversal Symmetry, `SmoothRat` Calculus, 3-Face Triangular Blowup & `hC4` Exclusion (`TriangularBlowup.lean`)
@@ -23,6 +25,8 @@ Zero `sorry`, zero `native_decide`, zero custom axioms!
    `αδ - βγ ≠ 0`, `diagTaylor1Vec(topA) ≢ 0`) for ALL `q ∈ Fin 4` via `revPoly` + `q = 0` (0-face `ε = 0`)
    and `q = 1` (1-face / 2-face blowup)!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

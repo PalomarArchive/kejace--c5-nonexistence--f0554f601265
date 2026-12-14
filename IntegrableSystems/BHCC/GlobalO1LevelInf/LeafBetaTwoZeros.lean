@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaLambda
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaLambda
 
 /-!
 # Two zeros in a slot, and `y₀`, `y₃` on `H₁₂`, `H₁₃` (O1 lane BETA)
@@ -18,6 +20,8 @@ Small inputs of the paper proof that Stratum 5c with `y₀` alive on `S₁` is e
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconst
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconst
 
 /-!
 # Branch `(I-dead)`, Part 1: Multiaffine helpers and the uncollapsed 5-cube propagation engine
@@ -6,6 +8,8 @@ import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconst
 Sequential dependency part of `LeafBetaH2ClassAconstBranchIDead`.
 Shared implementation helpers live in `LeafBetaH2ClassAconstBranchIDeadInternal`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

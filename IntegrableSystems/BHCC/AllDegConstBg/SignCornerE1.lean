@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusE1Exclusion
-import IntegrableSystems.BHCC.AllMinusAllDeg.FormalConsistencyQ
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusE1Exclusion
+public import IntegrableSystems.BHCC.AllMinusAllDeg.FormalConsistencyQ
 
 /-!
 # Unified 16-sign-corner family `Q_{s, κ}`: formal 5-cube consistency and E1-edge exclusion
@@ -21,6 +23,8 @@ For every one of the 16 sign corners `s : Fin 4 → Bool` (representing Segre pa
    classification at sign corner `s`, no `IsBHCCPoly P` over an algebraically closed
    characteristic-zero field has a constant root with gradient `l · signGrad s`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg
 

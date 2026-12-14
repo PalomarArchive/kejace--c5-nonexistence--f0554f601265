@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Defs
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Defs
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO
 
 /-!
 # Theorem LO-04 for the DPV cell `{0,3}`, `a = 0`: from the 4-cube to the ten slots
@@ -23,6 +25,8 @@ Steps (section 3 of `docs/conjectures/o1-dpv-cell03-inf04.md`):
 3. on the ten slots `W₂ ∪ W₃` (with `W₃` scaled by `g0`) the identity becomes
    `H̃(M u) L̃(u) = H̃(u) L̃(M u)` with `M = mSub (g3 / g0)`, and `LO04Fin10` applies.
 -/
+
+@[expose] public section
 
 noncomputable section
 

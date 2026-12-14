@@ -1,5 +1,9 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Data
-import IntegrableSystems.BHCC.ChunkedJetCertificate
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.Packet39Data
+public import IntegrableSystems.BHCC.ChunkedJetCertificate
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

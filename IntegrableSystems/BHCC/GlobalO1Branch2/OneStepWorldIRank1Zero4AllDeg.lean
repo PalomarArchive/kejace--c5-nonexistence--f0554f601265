@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank1AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank1AllDeg
 
 /-!
 # World I Rank-1 Closure — `M₁ = 0`, Case (C3) (`n₀ = 0, R_bot = 0`), and Master Rank-≤ 1 → Rank-0 Theorem (`d ≤ 16`)
@@ -20,6 +22,8 @@ for every `AllDegCandidate P` in arbitrary degree `d ≤ 16` over any characteri
    `∀ i, L_i = 0` AND `h1(singV) = 0, g(pairV) = 0, h1(pairV) = 0, g(lagW3) = 0` at every
    good World I point `x`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VCorners
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VCorners
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # World II, S2, case (T): `|supp(a)| ≤ 1` polynomial-decoupling & Cramer `t = 0` engine
@@ -26,6 +28,8 @@ Provides the two pure-kernel engines that close `|supp(a)| ≤ 1` in `World2S2VP
    - Consequently, if at `t = 0` a `Polynomial K`-matrix `M(T)` annihilating any `poleNLin m₀ ∈ span`
      relation has injective `mulVec`, then `ex4(j, ζ)` holds for co-finitely many `ζ`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -154,7 +158,7 @@ def poleMPoly (Q : MvPolynomial (Vertex 4) K) (x : Fin 4 → K) (m : Fin 5) :
     MvPolynomial.C (if S m = false ∧ Cube.weight S < 4 then
       eval (poleZ x) (pderiv (Fin.removeNth m S) (killVarBT top4V Q)) else 0) * X S
 
-private theorem poleN_single_sa (Q : MvPolynomial (Vertex 4) K) (x : Fin 4 → K) (m : Fin 5)
+theorem poleN_single_sa (Q : MvPolynomial (Vertex 4) K) (x : Fin 4 → K) (m : Fin 5)
     (S : Vertex 5) :
     poleN Q x (Pi.single S (1 : K)) m =
       if S m = false ∧ Cube.weight S < 4 then

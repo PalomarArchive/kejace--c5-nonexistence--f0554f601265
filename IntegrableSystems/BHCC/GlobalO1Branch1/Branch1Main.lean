@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairLowDegOpen
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairMixedCorners
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.DiagCornerMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairLowDegOpen
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairMixedCorners
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.DiagCornerMain
 
 /-!
 # Branch I Master Theorem (`allDegDisc P ≠ 0`, `Branch1Main`)
@@ -22,6 +24,8 @@ yielding the 100% unconditional Branch I exclusion theorem:
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 

@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PairAlgebra
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
-import Mathlib.Algebra.Polynomial.Derivation
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PairAlgebra
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+public import Mathlib.Algebra.Polynomial.Derivation
 
 /-!
 # The five-face Jacobian criterion for the `r ≥ 2` DPV ratio lemma
@@ -56,6 +58,8 @@ model `P`, `Den` of the five pole-path faces (`FiveFaceModel`; not constructed h
 `CRIT` at one rational point for sample data; passing from one point to a nonzero `E` (a maximal
 minor) and from sample `x` to generic `x` is not done here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

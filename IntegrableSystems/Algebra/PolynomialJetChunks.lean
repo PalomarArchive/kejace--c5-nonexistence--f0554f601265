@@ -1,4 +1,6 @@
-import IntegrableSystems.Algebra.PolynomialJetReplay
+module
+
+public import IntegrableSystems.Algebra.PolynomialJetReplay
 
 /-!
 # Split finite polynomial certificates into independently checked chunks
@@ -7,6 +9,8 @@ The whole polynomial can be large even when each summand is small. Check its
 parts separately, then combine their already checked values in the truncation
 quotient. This changes proof scheduling, not the polynomial or its hypotheses.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.PolynomialJetReplay
 

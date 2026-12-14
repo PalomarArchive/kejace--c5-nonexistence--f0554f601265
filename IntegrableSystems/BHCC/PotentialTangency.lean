@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.PolynomialTangency
-import IntegrableSystems.BHCC.FibreEscape
+module
+
+public import IntegrableSystems.BHCC.PolynomialTangency
+public import IntegrableSystems.BHCC.FibreEscape
 
 /-!
 # Tangency forced by the original potential-lift predicate
@@ -7,6 +9,8 @@ import IntegrableSystems.BHCC.FibreEscape
 The lower relation remains an arbitrary predicate. No regularity or degree assumption is added
 to it or to the supplied rational potentials.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

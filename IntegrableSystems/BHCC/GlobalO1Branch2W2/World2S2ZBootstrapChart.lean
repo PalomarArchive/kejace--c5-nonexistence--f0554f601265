@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksFinal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Normals
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksFinal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapN12Normals
 
 /-!
 # The alternative N12 private coordinates
@@ -13,6 +15,9 @@ coordinates `y2,y034,y024,y023`, and eleven fibre coordinates. Companion profile
 the dependence on `y2` in faces 3 and 4. The coefficient pencils below use the actual
 polynomial `Q`, rather than independent formal coefficients.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000
 noncomputable section

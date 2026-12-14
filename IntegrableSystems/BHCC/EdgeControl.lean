@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.Spec
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.Algebra.MvPolynomial.PDeriv
+module
+
+public import IntegrableSystems.BHCC.Spec
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.Algebra.MvPolynomial.PDeriv
 
 /-!
 # E1-edge: implications and a positive control
@@ -25,6 +27,8 @@ Scope: `Qstar` is an admissible E1-edge control only. It is not claimed to be co
 `5`-cube and is not a BHCC candidate. Nothing in this file is a BHCC solution. `Spec` is not
 modified.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 
@@ -270,13 +274,13 @@ private theorem qstar_update₂ (F : Vertex 4 → K) {v₁ o v₂ : Vertex 4}
     ring
 
 /-- The admissibility witnesses of `Q*`: the coefficient of `X_v`. -/
-private noncomputable def qWitness (v : Vertex 4) : MvPolynomial (Vertex 4) K :=
+noncomputable def _p_BHCC_EdgeControl_qWitness (v : Vertex 4) : MvPolynomial (Vertex 4) K :=
   if v = qa then 1 + X qb else if v = qb then 1 + X qa else 1
 
 private theorem qstar_update_eq (f : Vertex 4 → K) (v : Vertex 4) (y : K) :
     Qstar (Function.update f v y) =
-      Qstar (Function.update f v 0) + eval f (qWitness v) * y := by
-  unfold Qstar qWitness
+      Qstar (Function.update f v 0) + eval f (_p_BHCC_EdgeControl_qWitness v) * y := by
+  unfold Qstar _p_BHCC_EdgeControl_qWitness
   rw [sum_update, sum_update]
   by_cases ha : v = qa
   · subst ha
@@ -292,19 +296,19 @@ private theorem qstar_update_eq (f : Vertex 4 → K) (v : Vertex 4) (y : K) :
 /-- `Q*` is admissible over every field, with witnesses `1 + X_{b₀}` at `a₀`, `1 + X_{a₀}` at
 `b₀` and `1` elsewhere. -/
 noncomputable def qstarAdmissible : AdmissibleData (Qstar (K := K)) where
-  witness := qWitness
+  witness := _p_BHCC_EdgeControl_qWitness
   solvable v := by
     refine ⟨fun f y ↦ ?_, ⟨0, ?_⟩, fun f hf ↦ ?_⟩
-    · unfold qWitness
+    · unfold _p_BHCC_EdgeControl_qWitness
       split_ifs with h1 h2
       · subst h1
         simp [Function.update_of_ne qa_ne_qb.symm]
       · subst h2
         simp [Function.update_of_ne qa_ne_qb]
       · simp
-    · unfold qWitness
+    · unfold _p_BHCC_EdgeControl_qWitness
       split_ifs <;> simp
-    · refine ⟨-(Qstar (Function.update f v 0)) / eval f (qWitness v), ?_, fun y hy ↦ ?_⟩
+    · refine ⟨-(Qstar (Function.update f v 0)) / eval f (_p_BHCC_EdgeControl_qWitness v), ?_, fun y hy ↦ ?_⟩
       · show Qstar _ = 0
         rw [qstar_update_eq]
         field_simp
@@ -593,8 +597,8 @@ private theorem qDom_subset (γ : MobPair K) (b : Bool) :
   intro f hf
   obtain ⟨hp, h1, h2⟩ := (eval_qDom_ne_zero_iff γ b f).mp hf
   refine ⟨hp, fun v ↦ ?_⟩
-  show eval (pull γ b f) (qWitness v) ≠ 0
-  unfold qWitness
+  show eval (pull γ b f) (_p_BHCC_EdgeControl_qWitness v) ≠ 0
+  unfold _p_BHCC_EdgeControl_qWitness
   split_ifs <;> simp [h1, h2]
 
 /-- One stage of the genericity argument: move a point of `Z` with `g ≠ 0` along the slice

@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly6
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Z1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly6
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Z1
 
 /-!
 # O1 open-cell assembly with Sing `{0,2}` and all six DPV `r ≥ 2` cells discharged (`O1OpenAssembly5`)
@@ -13,6 +15,8 @@ with the unconditional Sing `{0,2}` closure `S2Z.o1SingCell02` (`World2S2ZSing02
 Engine E2 `World2S2ZUnitLinks*`), leaving **five** open cells:
 `O1SingCell01`, `O1SingCell12`, `O1SingCell0`, `O1SingCell1`, `O1SingCellW3ZeroNonzero`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

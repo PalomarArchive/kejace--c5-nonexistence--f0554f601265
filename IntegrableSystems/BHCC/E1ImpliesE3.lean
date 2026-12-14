@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.CoefficientNormalForm
-import IntegrableSystems.BHCC.PotentialMobiusLift
+module
+
+public import IntegrableSystems.BHCC.CoefficientNormalForm
+public import IntegrableSystems.BHCC.PotentialMobiusLift
 
 /-!
 # E1 implies the original E3-core for irreducible polynomial equations
@@ -8,6 +10,8 @@ A linear presentation on the original transported admissible domain yields an
 identity-gauge rational edge-potential lift. Irreducibility and full support keep
 the admissibility and Möbius-pole guards generic in the original solution locus.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Point
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Point
 
 /-!
 # World II, stratum `(1,1)`: second-order families in the first-order direction `σ` (lane N11H)
@@ -11,6 +13,8 @@ The Jacobian in the `u`-coordinates at `(û, T)` is `T • A + B` with
 `A_{j,i} = 2 c α² N_j(û) ∂_i N_j` (`sigFam_jac`), so a suitable `T` makes it invertible whenever `A`
 is (`exists_T_det_ne_zero`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

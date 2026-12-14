@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell123Inf
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell123Inf
 
 /-!
 # The fibre lemma (LO-G5) for the cell `{1,2,3}`, `r ≥ 3`, residual A
@@ -62,6 +64,8 @@ identification `Φ = tt(Π_i)` and the slice-level derivations of draft 1, Lemma
 lemma of §1 is stated for an arbitrary derivation of a domain; it is not instantiated on the
 function field of `S_i`. `tt**` with `C = 0`, `E ≠ 0` is excluded only inside the DPV class.
 -/
+
+@[expose] public section
 
 noncomputable section
 

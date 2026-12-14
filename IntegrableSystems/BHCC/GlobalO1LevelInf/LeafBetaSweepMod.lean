@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaGraph
-import IntegrableSystems.BHCC.GlobalO1LevelInf.C0Engines
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaGraph
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.C0Engines
 
 /-!
 # Triangular sweeps on a hypersurface of a collapse (`LeafBetaSweepMod`, O1 lane BETA)
@@ -25,6 +27,8 @@ not occur in `q`, so the sweep stays on `q = 0`. The conclusion is a divisibilit
 
 No statement assumes Stratum 5c.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
@@ -59,25 +63,25 @@ theorem eval_sweepSpec (φ : InitialVertex 4 → InitialVertex 4) (r : Fin 5) (z
   unfold sweepProf; split_ifs <;> simp
 
 /-- Substitution of the constant `c` for the variable `w₀`. -/
-private def subC (w₀ : InitialVertex 4) (c : K) :
+def _p_GlobalO1LevelInf_LeafBetaSweepMod_subC (w₀ : InitialVertex 4) (c : K) :
     InitialVertex 4 → MvPolynomial (InitialVertex 4) K :=
   fun w ↦ if w = w₀ then C c else X w
 
 private theorem eval_subC (w₀ : InitialVertex 4) (c : K) (a : InitialData 4 K)
     (R : MvPolynomial (InitialVertex 4) K) :
-    eval a (aeval (subC w₀ c) R) = eval (update a w₀ c) R := by
+    eval a (aeval (_p_GlobalO1LevelInf_LeafBetaSweepMod_subC w₀ c) R) = eval (update a w₀ c) R := by
   rw [eval_aeval_eq]; refine congrArg (fun g ↦ MvPolynomial.eval g R) (funext fun w ↦ ?_)
-  dsimp only [subC]; by_cases hw : w = w₀
+  dsimp only [_p_GlobalO1LevelInf_LeafBetaSweepMod_subC]; by_cases hw : w = w₀
   · subst hw; simp
   · simp [hw]
 
 /-- The two-point minor of the cleared pair `(B_m, A_m)` of lower `m` along the vertex `e`. -/
 def lowerNC (P : MvPolynomial (Vertex 4) K) (φ : InitialVertex 4 → InitialVertex 4) (m : Fin 5)
     (e : InitialVertex 4) (t₁ t₂ : K) : MvPolynomial (InitialVertex 4) K :=
-  aeval (subC e t₁) (rename φ (lowerB4 (polyFn P) m)) *
-      aeval (subC e t₂) (rename φ (lowerA4 (polyFn P) m)) -
-    aeval (subC e t₂) (rename φ (lowerB4 (polyFn P) m)) *
-      aeval (subC e t₁) (rename φ (lowerA4 (polyFn P) m))
+  aeval (_p_GlobalO1LevelInf_LeafBetaSweepMod_subC e t₁) (rename φ (lowerB4 (polyFn P) m)) *
+      aeval (_p_GlobalO1LevelInf_LeafBetaSweepMod_subC e t₂) (rename φ (lowerA4 (polyFn P) m)) -
+    aeval (_p_GlobalO1LevelInf_LeafBetaSweepMod_subC e t₂) (rename φ (lowerB4 (polyFn P) m)) *
+      aeval (_p_GlobalO1LevelInf_LeafBetaSweepMod_subC e t₁) (rename φ (lowerA4 (polyFn P) m))
 
 theorem eval_lowerNC (P : MvPolynomial (Vertex 4) K) (φ : InitialVertex 4 → InitialVertex 4)
     (m : Fin 5) (e : InitialVertex 4) (t₁ t₂ : K) (a : InitialData 4 K) :

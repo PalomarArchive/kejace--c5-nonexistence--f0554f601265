@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreAnchor
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Type
-import Mathlib.RingTheory.Polynomial.GaussLemma
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreAnchor
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Type
+public import Mathlib.RingTheory.Polynomial.GaussLemma
 
 /-!
 # Sing `{1,2}` Core: Unconditional Anchor Data, Univariate Layer Solve, and Lemma 6
@@ -28,6 +30,8 @@ This module supplies the three geometric bridges for the `{1,2}` core under `VAN
      in `Σ₀₁` and `Σ₂₃`.
 -/
 
+@[expose] public section
+
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 4000
 
@@ -49,7 +53,7 @@ variable {K : Type*} [Field K]
 
 /-! ### Section 1: Direction Reversal on `InitRing` and Unconditional `AnchorTwoData` -/
 
-private theorem weight_revVertex5 : ∀ v : Vertex 5, weight (revVertex v) = weight v := by decide
+theorem weight_revVertex5 : ∀ v : Vertex 5, weight (revVertex v) = weight v := by decide
 
 /-- Direction reversal on the 26 initial vertices of the 5-cube. -/
 def revInitVertex (M : InitialVertex 4) : InitialVertex 4 :=

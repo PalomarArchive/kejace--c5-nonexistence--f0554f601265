@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1BotTop
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryFacet
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2SmallNSetup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1BotTop
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryFacet
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2SmallNSetup
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanishRevN1`: Exclusion of `r = 1` at `n₀ = 0` and `n₀ = 3` (`World2S2FlatBotRevN1R1N0`)
@@ -24,6 +26,8 @@ Closes the order-1 (`r = 1`) branch of `FlatPropBotPoleVanishRevN1` for the boun
    hypothesis of `FlatPropBotPoleVanishRevN1` and swaps `n₀ ↔ n₀.rev`, reducing `n₀ = 3, r = 1`
    directly to `n₀ = 0, r = 1`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

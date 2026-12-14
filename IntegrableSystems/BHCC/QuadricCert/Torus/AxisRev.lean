@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.QuadricCert.Torus.TorusCommon
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Torus.TorusCommon
 
 /-!
 # Coordinate-reversal symmetry (`Fin.rev`) for `Consistent5` and `quadPoly`
@@ -11,6 +13,8 @@ direction `mobiusH`.
 This reduces Chart 3 (`r 3 + 1 ≠ 0`) directly to Chart 0 (`r 0 + 1 ≠ 0`) and Chart 1
 (`r 1 + 1 ≠ 0`) directly to Chart 2 (`r 2 + 1 ≠ 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.Torus
 

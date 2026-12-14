@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.Quadric.ZeroLayerDivisor
-import IntegrableSystems.BHCC.Quadric.ZeroLayerPole
-import IntegrableSystems.BHCC.Quadric.ZeroLayerFinal
+module
+
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerDivisor
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerPole
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerFinal
 
 /-!
 # Zero-Layer Exclusion (`Z0 + Z1 + Z2`) for Quadratic O1 Classification
@@ -13,6 +15,8 @@ Combines:
 into the exported theorem `layerA_ne_zero`: over any characteristic-zero field `K`, an
 irreducible, full-support, consistent multiaffine quadric `P` satisfies `layerA P ≠ 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

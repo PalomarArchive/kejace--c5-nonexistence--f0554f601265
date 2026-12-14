@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleJet
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleJet
 
 /-!
 # World II, stratum `(1,1)`: the boundary pairs `(0,1)`, `(0,3)`, `(3,2)` (lane L4s)
@@ -30,6 +32,8 @@ that turns the limit identities of one case into the facet statement.
   `crossΞ_vec_of_cofinite` extends a cross identity along a polynomial curve from the complement of
   finitely many points to all points (the limit identities are obtained for limit values `≠ φ`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

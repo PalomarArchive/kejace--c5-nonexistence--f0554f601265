@@ -1,27 +1,29 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg4
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg3Engine
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_3D
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_R0
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L0
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1M1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_111t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_1m11t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_m1m11t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tt11
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tt1m1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tt1t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tt1mt
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_1t1t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_1t1mt
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_t11mt
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tm11t
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tm11mt
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_m111t_A
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_m111t_B
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_t11t_A
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_t11t_B
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg4
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg3Engine
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_3D
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_R0
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L0
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1M1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_111t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_1m11t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_m1m11t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tt11
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tt1m1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tt1t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tt1mt
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_1t1t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_1t1mt
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_t11mt
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tm11t
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_tm11mt
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_m111t_A
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_m111t_B
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_t11t_A
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_1D_t11t_B
 
 /-!
 # Open Projective 3-Torus Degree-3 Rigidity & Complete Exclusion (`PairLowDegOpen`)
@@ -35,6 +37,8 @@ Proves unconditionally over every field `K` of characteristic zero:
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 

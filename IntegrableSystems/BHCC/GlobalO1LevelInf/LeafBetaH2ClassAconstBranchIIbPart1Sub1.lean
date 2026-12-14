@@ -1,10 +1,14 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIa
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIa
 
 /-!
 # Constant-ratio and polynomial evaluation tools
 
 Part 1 of the Branch `(II'b)` elimination.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

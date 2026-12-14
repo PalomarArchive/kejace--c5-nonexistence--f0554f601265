@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep4A
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep4A
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfMain
 
 /-!
 # Leaf `(β)`, `H₂`, Class `(A-const)`, Branch `(II'b)`, Subcase 2B-2 — Final Closure (`Close`)
@@ -26,6 +28,8 @@ paper proof `docs/conjectures/o1-leaf-beta-branch-iib-2b2.md`):
    - `branchIIb_narrow_kill` and **`gapLeafBetaClassAconstBranchIIbNarrow_false`** discharging
      `O1OpenAssembly.GapLeafBetaClassAconstBranchIIbNarrow K` without importing `O1OpenAssembly`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

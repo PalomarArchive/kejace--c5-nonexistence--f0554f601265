@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2Cascade
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2Cascade
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: the pole path excludes the `λ₁` shapes (note, section 7)
@@ -32,6 +34,8 @@ Also here: `tauUp = loJ` in the cell (`tauUp_eq_loJ_cell03A0`), the surjectivity
 and `loJ g0 g3 4` on the non-top slots, `λ₁ ∘ J_0 = λ₁ ∘ J_4` (`eval_loJ_cell03Lam`), the vanishing
 of `A` and `B + c A` at `U`, and `g0 + g3 ≠ 0` at generic `x`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

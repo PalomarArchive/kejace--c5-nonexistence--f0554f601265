@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3BottomInfinity
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceOneDom
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2SPACells
-import IntegrableSystems.BHCC.B3aForm
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3BottomInfinity
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceOneDom
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2SPACells
+public import IntegrableSystems.BHCC.B3aForm
 
 /-!
 # Cell `{1,2,3}`, `r ≥ 3`, bottom at infinity: dominance (LO-123-DOM) and the private-bottom
@@ -58,6 +60,8 @@ independent of `X_bot`: `infCommonField_of_ttWr_eq_zero`.
   lower tops do not depend on `singV 3` (resp. `singV 1, singV 2`; `singV 2, singV 3`) does not
   exist.
 -/
+
+@[expose] public section
 
 noncomputable section
 

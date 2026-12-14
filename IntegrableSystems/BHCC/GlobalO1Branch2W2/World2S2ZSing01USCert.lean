@@ -2,20 +2,22 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GCore
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USOntoCert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USPencilCert
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ344
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ311
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ35
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ32
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ18
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ17
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ16
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ14
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ13
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ12
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ11
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GCore
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USOntoCert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USPencilCert
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ344
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ311
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ35
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ32
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ18
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ17
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ16
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ14
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ13
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ12
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01USCertZ11
 
 /-!
 # Exact Sing {0,1} polynomial certificates (uncompiled drafts)
@@ -23,6 +25,9 @@ Generated only in scratch. Every identity is replayed exactly in Python.
 Each chart theorem exposes all nonzero denominator hypotheses explicitly.
 This module does not assert that E2 chart geometry or pencil classification is proved.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 set_option linter.unusedVariables false
 set_option linter.style.longLine false

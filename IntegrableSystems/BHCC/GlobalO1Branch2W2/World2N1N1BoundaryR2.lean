@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1Main
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2BotTopDisc
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR1Main
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2BotTopDisc
 
 /-!
 # World II, stratum `(1,1)`: the second-order residual is pure order 2 (lane N11G)
@@ -25,6 +27,8 @@ Step (1) of the plan for `HypN11PiFacetDegAt` (`World2N1N1BoundaryR1Main`), §15
   residual `HypN11PiFacetDegAt` is exactly the case `r ≥ 2` of §13.1 (F2): the first-order data
   of the lower solves at a layered pole point carry no information (all limit values `φ`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

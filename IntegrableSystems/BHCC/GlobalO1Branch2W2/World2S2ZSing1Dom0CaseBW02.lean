@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Reg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Reg
 
 /-!
 # Sing `{1}` `Dom = ∅`: Case (b) on `w02` (Theorem 4) + Reusable Case (b) Engine
@@ -29,13 +31,15 @@ This module provides:
    unified in `theorem4_w02_caseB_kills_hess`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 
 open MvPolynomial Matrix Function
 
-private abbrev Ser (σ : Type*) (K : Type*) [CommSemiring K] :=
+abbrev Ser (σ : Type*) (K : Type*) [CommSemiring K] :=
   PowerSeries (MvPolynomial σ K)
 
 /-! ## Section 1. Reusable Case (b) Multiaffine & Monomial-Peeling Infrastructure -/

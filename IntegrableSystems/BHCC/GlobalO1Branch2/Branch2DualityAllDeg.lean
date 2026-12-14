@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.SmallNWronskianAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.SmallNWronskianAllDeg
 
 /-!
 # Exact `REV` Self-Duality & World Dichotomy for All-Degree Branch II (`d ≤ 16`)
@@ -31,6 +33,8 @@ This module proves the **All-Degree `REV` Wronskian Duality Theorem** for every 
      either `|N| ≤ 2` double 3D-facet collapse (`splitRegPoly Q ≠ 0 ∧ ∃ m₀ ≠ m₁, ...`)
      or Subcase S2 (`clearedAlpha1 Q = 0 ∧ clearedA1 Q = 0 ∧ clearedB1 Q = 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2
 

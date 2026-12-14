@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivot0
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivot0
 
 /-!
 # Actual pullback equations on the saved squarefree kernel basis, degree 4
@@ -13,6 +15,8 @@ by finite polarization of a homogeneous form. The factorial multipliers are
 nonzero in characteristic zero. Relating this displayed basis to arbitrary
 members of `MA_r(W) ∩ I(T Sigma12)` is not asserted by this module.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 10000

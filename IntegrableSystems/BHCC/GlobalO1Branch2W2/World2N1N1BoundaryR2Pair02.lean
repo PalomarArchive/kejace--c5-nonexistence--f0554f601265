@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Gen
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Gen
 
 /-!
 # World II, stratum `(1,1)`: `HypN11PiFacetDegAt K 0 2` (lane N11H, generated)
@@ -7,6 +9,8 @@ The slot statements of the case `r = 2` at the pair `(0,2)` (configurations foun
 `scripts/cas/o1-branch2-w2/n11h_r2_search.py`, the same method as `World2N1N1BoundaryR2ZeroOne`, `…ZeroOneSig`), and the
 assembly **`hypN11PiFacetDegAt_0_2`**. `s = singV 2`, `v₁ = pairV 2 3`, `v₂ = pairV 1 2`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

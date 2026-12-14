@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_MM
 
@@ -27,14 +31,14 @@ def checkBasisNodup : Bool :=
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 4000000 in
-theorem basis_nodup_ok : checkBasisNodup = true := rfl
+theorem basis_nodup_ok : checkBasisNodup = true := by decide +kernel
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 32000000 in
-theorem pms_ok : checkPairMasks N0 basis pms flipMask = true := rfl
+theorem pms_ok : checkPairMasks N0 basis pms flipMask = true := by decide +kernel
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 4000000 in
-theorem brows_ok : checkBRowsBound N bGroups = true := rfl
+theorem brows_ok : checkBRowsBound N bGroups = true := by decide +kernel
 
 end IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D4_MM

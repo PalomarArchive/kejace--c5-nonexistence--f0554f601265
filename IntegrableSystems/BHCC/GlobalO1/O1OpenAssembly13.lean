@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03A0Nine
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcAlg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03A0Nine
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcAlg
 
 /-!
 # O1 open-cell assembly with the DPV cell `{0,3}`, `a = 0`, discharged (`O1OpenAssembly13`)
@@ -18,6 +20,8 @@ values by the two statements of polynomial algebra in characteristic zero,
 * `not_isBHCCPoly_of_open_cells13`: the O1 master reduction with the other thirteen open cells
   (seven Sing, six DPV `r ≥ 2`) as hypotheses.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

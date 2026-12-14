@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Close
-import IntegrableSystems.BHCC.GlobalO1LevelProp.LevelPropMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Close
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.LevelPropMain
 
 /-!
 # Stratum 5c and the level ideal: conditional closure from named open statements (`LevelInfClose`)
@@ -22,6 +24,8 @@ From them it derives:
 Once the five statements are proved, instantiate `LevelInfOpenHyps K` and the three theorems
 become unconditional.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

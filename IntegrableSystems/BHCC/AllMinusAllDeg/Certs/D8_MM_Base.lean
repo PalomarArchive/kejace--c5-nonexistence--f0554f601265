@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D8_MM
 

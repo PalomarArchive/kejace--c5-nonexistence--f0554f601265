@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Certificates4BaseChange
-import IntegrableSystems.BHCC.AffineSourceJacobian
+module
+
+public import IntegrableSystems.BHCC.Certificates4BaseChange
+public import IntegrableSystems.BHCC.AffineSourceJacobian
 
 /-!
 # Every multiaffine O1 polynomial has the checked affine source presentation
@@ -9,6 +11,8 @@ presentation identity holds also over formal power series. Base change then
 derives the source's forward consistency from original `Consistent5` over the
 base field, instead of assuming consistency over a series fraction field.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.PolynomialSource
 

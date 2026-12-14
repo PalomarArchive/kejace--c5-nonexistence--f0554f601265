@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03A0LO04
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Cubic
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03A0LO04
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Cubic
 
 /-!
 # The open DPV cell `{0,3}`, `a = 0`: empty unless `ρ` is one of nine roots of unity
@@ -25,6 +27,8 @@ whose ratio `ρ = g3 / g0` is not identically one of the nine exceptional roots 
   `a = 0`, replaced by its two exceptional residuals. The number of open cells is unchanged
   (fourteen); the cell `{0,3}`, `a = 0` is restricted to the nine exceptional values of `ρ`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

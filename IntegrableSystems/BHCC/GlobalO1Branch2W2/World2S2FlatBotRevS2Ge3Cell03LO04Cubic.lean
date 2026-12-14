@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Defs
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04CubicData
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Defs
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04CubicData
 
 /-!
 # Theorem LO-04, cell `{0,3}`, `a = 0`: no multiaffine semi-invariants of degree `≥ 3`
@@ -28,6 +30,8 @@ Proof.
 The block between `BEGIN GENERATED` and `END GENERATED` is written by
 `scripts/cas/o1-cell03-lo04-lean/assemble.py` from the output of `gen.py`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

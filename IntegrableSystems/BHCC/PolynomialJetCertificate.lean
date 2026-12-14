@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.PolynomialJetTower
+module
+
+public import IntegrableSystems.BHCC.PolynomialJetTower
 
 /-!
 # Finite six-face certificates force every O1 face jet
@@ -9,6 +11,8 @@ same coefficient to vanish on every remaining face. This is the replay bridge
 for explicit CAS-generated truncated completions, with the original polynomial
 and regular-background assumptions retained.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

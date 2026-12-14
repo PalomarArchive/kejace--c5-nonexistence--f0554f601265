@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNEFinal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Bridge
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Local
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNEFinal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Bridge
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0Local
 
 /-!
 # Unconditional Closure of `O1SingCell1`
@@ -14,6 +16,8 @@ Closes the `Sing1DomEmptyCore` and `Sing1DomEmptyW02` strata unconditionally via
 and combines them with the existing unconditional `w01`, `cancel`, and `Dom ≠ ∅` eliminations
 to prove `o1SingCell1_uncond : O1SingCell1 K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 

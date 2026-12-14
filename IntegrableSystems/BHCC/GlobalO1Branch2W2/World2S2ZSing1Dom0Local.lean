@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0LocalHess
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBW02
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0LocalHess
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBW02
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Dom0CaseBCore
 
 /-!
 # Complete Local Dichotomy for `O1SingCell1` (`Dom = ∅`, `core` & `w02`)
@@ -22,6 +24,8 @@ theorem dom0_local_dichotomy [CharZero K] [IsAlgClosed K]
         Sing1Dom0Bridge.ProportionalAt Q x ∨ Sing1Dom0Bridge.LagHessZeroAt Q x
 ```
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 set_option maxRecDepth 2500
@@ -434,7 +438,7 @@ theorem eq_zero_of_aeval_p0_eq_zero_of_injOn (q : K) {c : Fin 4} {S : Finset (Fi
   rw [hsame, aeval_X_left_apply] at hcomp
   exact hcomp
 
-private theorem jacLin_p0_eval (q : K) (c : Fin 4) (i : Fin 7) (invMap : Fin 11 → MvPolynomial (Fin 7) K) :
+theorem jacLin_p0_eval (q : K) (c : Fin 4) (i : Fin 7) (invMap : Fin 11 → MvPolynomial (Fin 7) K) :
     MvPolynomial.aeval invMap (jacLin (stratumJac 0 q c) i) =
       ∑ j : Fin 11, C (stratumJac 0 q c i j) * invMap j := by
   unfold jacLin; simp [map_sum, map_mul, MvPolynomial.algebraMap_eq]

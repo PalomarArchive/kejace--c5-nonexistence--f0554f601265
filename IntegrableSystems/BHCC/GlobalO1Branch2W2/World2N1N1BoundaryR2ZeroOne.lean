@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Point
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Point
 
 /-!
 # World II, stratum `(1,1)`, pair `(0,1)`, case `r = 2`: the slot statements (lane N11H, step 4)
@@ -10,6 +12,8 @@ Case `β = DA v₁ ≠ 0` (`β′ ≢ 0` of §15.4): the first-order direction
 `σ_A = −(β/α) e_∅ + e_{23} + e_{12} + e_{02}` blows up the lower faces `0, 1, 3, 4` (each with
 `N = 1`) and not face `2`; the second-order direction varies in `τ_∅, τ_{23}, τ_{14}, τ_{13}`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

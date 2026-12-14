@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLinear
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFactorHomogeneous
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLinear
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFactorHomogeneous
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlg
 
 /-!
 # Vanishing pullbacks give the two actual polynomial divisibilities
@@ -13,6 +15,8 @@ The explicit image descriptions turn a zero pullback into vanishing on the
 whole image hyperplane. Elementary polynomial substitution then gives its
 linear equation as a divisor. No analytic or geometric ideal theorem is used.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core

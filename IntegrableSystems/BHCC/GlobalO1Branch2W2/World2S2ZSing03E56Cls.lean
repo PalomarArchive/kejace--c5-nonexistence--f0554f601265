@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResCore
 
 /-!
 # Sing cell `{0,3}`: the structure step for a closure of codimension `d` (`World2S2ZSing03E56Cls`)
@@ -25,6 +27,8 @@ closure `E` of the faces `{0, 4}` is a hyperplane `λ⊥`. Here `E ⊇ ker μ` f
 
 The private helpers of `World2S2ZSing03RTotBase` are repeated with the suffix `_E56`.
 -/
+
+@[expose] public section
 
 set_option linter.style.longLine false
 set_option linter.unusedSectionVars false

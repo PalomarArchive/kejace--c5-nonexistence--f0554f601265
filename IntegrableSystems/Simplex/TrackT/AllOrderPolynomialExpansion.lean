@@ -1,5 +1,7 @@
-import IntegrableSystems.Simplex.TrackT.TangentCompletionJacobian
-import Mathlib.RingTheory.PowerSeries.Basic
+module
+
+public import IntegrableSystems.Simplex.TrackT.TangentCompletionJacobian
+public import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
 # Exact polynomial correction at every formal order
@@ -9,6 +11,8 @@ by the actual Jacobian at the constant background, provided `N ≥ 1`. The proof
 an exact first-order Taylor identity with a square-divisible remainder, over arbitrary
 commutative rings. No factorial or characteristic hypothesis is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

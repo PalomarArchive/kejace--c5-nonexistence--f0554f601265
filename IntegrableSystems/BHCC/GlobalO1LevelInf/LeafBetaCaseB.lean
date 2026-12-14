@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaSigmaFactor
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaSigmaFactor
 
 /-!
 # Stratum 5c with `y₀` alive on `S₁`: the residual divisibility (`LeafBetaCaseB`, O1 lane BETA)
@@ -20,6 +22,8 @@ by `tripleAlive_y0` or `wronskianSub_ne_zero`, the second by `false_of_dvd_upper
 This is Statement B1 of the dossier in case (B), in Lean, modulo the dead-slot hypothesis. It does
 not prove `GapLeafBeta`: the divisibility of `W_{y₁}(P)|_{H₂₃}` is the residual class (3F).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

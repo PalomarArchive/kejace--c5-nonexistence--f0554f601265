@@ -1,8 +1,12 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.UltraSLP
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.UltraSLP
 
 /-!
 # Guarded proper-zero Hessian SLP certificates (ChartsZ3)
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroCharts
 

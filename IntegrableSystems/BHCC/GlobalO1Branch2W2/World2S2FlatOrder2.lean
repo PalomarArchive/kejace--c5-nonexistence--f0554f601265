@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorResidual
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorResidual
 
 /-!
 # World II, Subcase S2, case (A): the order-2 blow-up at generic pole triples (lane S2X)
@@ -29,6 +31,8 @@ polynomial lies in the span of the two cross forms `(y₀ − y₁)(y₂ − y�
 * `hypWorldIIS2_of_sing_poleLine_flatProp`: `HypWorldIIS2` from `HypWorldIIS2FifthSing`,
   `HypWorldIIS2FifthTopPoleLine` and `HypWorldIIS2FifthFlatProp`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

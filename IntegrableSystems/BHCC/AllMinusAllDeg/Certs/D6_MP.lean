@@ -1,10 +1,14 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_Base
+module
 
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C0
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C3
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C6
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C9
-import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C12
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_Base
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C0
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C3
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C6
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C9
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Certs.D6_MP_C12
+
+@[expose] public section
 
 -- Check the packed certificates sequentially to bound peak memory.
 set_option Elab.async false

@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGeneratorsData
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGeneratorsData
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

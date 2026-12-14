@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01PlaceB1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01PlaceB2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01PlaceB3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01PlaceB4
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01PlaceB1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01PlaceB2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01PlaceB3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01PlaceB4
 
 /-!
 # Sing cell `{0,1}`: the gradient lies in the exceptional locus `E01` (`World2S2ZSing01Main`)
@@ -24,6 +26,8 @@ kernel-checked, with no open chart.
 * `singData_two01_exc`: for `SingData Q` with `W₃` support `{0,1}`, the normalized gradient at every
   nondegenerate `x` lies in `E01` (a kill contradicts `SingData.hS2Z`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 

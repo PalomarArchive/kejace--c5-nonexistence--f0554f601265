@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
-import Mathlib.RingTheory.Localization.Away.Basic
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
+public import Mathlib.RingTheory.Localization.Away.Basic
 
 /-!
 # Shared dominant-layer first-jet and exact Möbius identities
@@ -21,6 +23,8 @@ branches (`layerDisc P ≠ 0`) of the quadratic O1 classification:
    the cleared numerator identities `N'_v * N_n = -Δ^σ * N_{v+n}` and
    `N_n * N'_{T\n} = Δ * Δ^σ`, and the exact upper and lower two-face Möbius identities.
 -/
+
+@[expose] public section
 
 noncomputable section
 

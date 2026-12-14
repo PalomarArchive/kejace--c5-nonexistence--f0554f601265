@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2PhiS0
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2PhiS0
 
 /-!
 # Leaf `(β)`, Hypothesis `H₂` (`y₀` dead on `S₁`): Strictly Narrower Split into `(A-nc)` with `Λ₂₃`, `(A-const)`, and `A|_{S₁} = 0` (`LeafBetaH2Split`)
@@ -18,6 +20,8 @@ of `GapLeafBeta K` over any infinite field `K`:
    i.e., constant solve `c ∈ K ∪ {∞}`).
 3. **`gapLeafBeta_of_classAnc_of_classAconst`**: `GapLeafBetaClassAnc K → GapLeafBetaClassAconst K → GapLeafBeta K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

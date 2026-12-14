@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing01GCore
 
 /-!
 # Exact Sing {0,1} polynomial certificates (uncompiled drafts)
@@ -10,6 +12,9 @@ Generated only in scratch. Every identity is replayed exactly in Python.
 Each chart theorem exposes all nonzero denominator hypotheses explicitly.
 This module does not assert that E2 chart geometry or pencil classification is proved.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 set_option linter.unusedVariables false
 set_option linter.style.longLine false

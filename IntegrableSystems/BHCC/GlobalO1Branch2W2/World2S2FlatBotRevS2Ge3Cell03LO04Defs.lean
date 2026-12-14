@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Theorem LO-04 for the DPV cell `{0,3}`, `a = 0`: the linear map `M` on the ten slots
@@ -23,6 +25,8 @@ Its characteristic polynomial is `(λ - 1)(λ² + ρ)(λ⁷ - ρ³)` and `det M 
 No theorem is proved here; the modules `…Cell03LO04Cubic`, `…Cell03LO04Main` and
 `…Cell03LO04Bridge` use these definitions and prove the targets `NoHighSemiInv` and `LO04Fin10`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

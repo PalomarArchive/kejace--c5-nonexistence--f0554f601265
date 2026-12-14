@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaSummary
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaSummary
 
 /-!
 # Stratum 5c with `y₀` alive on `S₁`: `u₀` and `w₀₃` are dead on `S₁` (`LeafBetaE1`, O1 lane BETA)
@@ -18,6 +20,8 @@ The engine statement (E1) of `docs/conjectures/o1-level-inf-beta.md` §2, for th
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

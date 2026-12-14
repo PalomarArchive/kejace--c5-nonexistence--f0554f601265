@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Defect
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Good12
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepAllOrderDivAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank1Zero4AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Defect
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1Good12
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepAllOrderDivAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank1Zero4AllDeg
 
 /-!
 # World II, stratum `(1,1)`: the defect identity at a generic bottom value (lane N11J)
@@ -22,6 +24,8 @@ profile and `Ξ = defY P Y q` for the pure-lag defect of the top solve at `Y` in
 Proof: the general formal-curve cross identity `allDeg_oneStep_general_series_cross_eq` and
 `defect_transfer`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

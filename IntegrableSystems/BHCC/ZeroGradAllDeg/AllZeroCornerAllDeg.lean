@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ZeroGradAllDeg.Defs
+module
+
+public import IntegrableSystems.BHCC.ZeroGradAllDeg.Defs
 
 /-!
 # All-Degree Exclusion of the All-Zero Corner `r = (0, 0, 0, 0)`
@@ -31,6 +33,8 @@ Let `k := min { |S ∩ W_3| : S ∈ supp(Phi_d) } ∈ {0, 1, 2, 3, 4}`.
 Hence `∀ n ≥ 1, phiPart P n = 0`, contradicting `Irreducible P ∧ FullSupport P` via
 `false_of_phiPart_indep_var`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ZeroGradAllDeg
 

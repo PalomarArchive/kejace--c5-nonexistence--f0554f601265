@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
 
 /-!
 # Three-step reduction and two-form alternative for split quadratic layers
@@ -19,6 +21,8 @@ any infinite field `K`:
    proportional-gradient layered pair, then `P` or `complementPoly P` has either the
    normalized one-step (`r = 1`) or two-step (`r = 2`) shifted-product layer form.
 -/
+
+@[expose] public section
 
 noncomputable section
 

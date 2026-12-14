@@ -1,7 +1,9 @@
-import IntegrableSystems.Cube.Basic
-import IntegrableSystems.BHCC.Spec
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Data.Finset.Powerset
+module
+
+public import IntegrableSystems.Cube.Basic
+public import IntegrableSystems.BHCC.Spec
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Data.Finset.Powerset
 
 /-!
 # Core definitions for the all-degree alternating background classification
@@ -15,6 +17,8 @@ Defines:
 - the universal quadratic extension ring `QuadExt R κ ≅ R[s]/(s² - κ)` used uniformly (including
   `κ = 0`) for both formal consistency of `Qκ` and the E1-edge pairing identity.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

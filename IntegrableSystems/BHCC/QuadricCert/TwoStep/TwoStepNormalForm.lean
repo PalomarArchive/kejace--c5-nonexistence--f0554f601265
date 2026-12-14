@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.QuadricCert.Defs
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.QuadricCert.Defs
 
 /-!
 # Ordinary first-jet normal form for two-step split quadratic layers
@@ -15,6 +17,8 @@ Given a multiaffine quadric `P` satisfying `Consistent5 (polyFn P)` and
    there is a layered background `u : ℕ → K` solving `P = 0` on both windows with exact
    actual gradients `C_v + k * t * V_v` (lower) and `t * C_v` (upper).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.TwoStep
 

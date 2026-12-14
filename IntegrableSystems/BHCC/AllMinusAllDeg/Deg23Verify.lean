@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
-import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
-import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Data
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
+public import IntegrableSystems.BHCC.AllMinusAllDeg.BlockVerify
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Data
 
 /-!
 # Pure-kernel Degree 2 & Degree 3 Jet Verification (`ZMod 3` + exact ℤ kernel + Veronese algebra)
@@ -18,6 +20,8 @@ Proves the third-jet normal form (`allminus_third_jet_normal_form_of_certs`) ove
 
 Zero `native_decide`, zero `sorry`, pure kernel reduction!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg.Deg23Verify
 

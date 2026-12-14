@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2ZeroOneSig
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2ZeroOneSig
 
 /-!
 # World II, stratum `(1,1)`: `HypN11PiFacetDegAt K 0 1` (lane N11H)
@@ -10,6 +12,8 @@ of `layeredGradA_R1_shape_of_degHyp` the data `R2Point` hold with `s = singV 1`,
 (`slot{1,2,3}_zeroOne_tau` if `DA v₁ ≠ 0`, `slot{1,2,3}_zeroOne_sig` if `DA v₁ = 0`); density over
 the generic pole family and over the triples, and `crossΞ_zero_of_slots`, give the Π-facet.
 -/
+
+@[expose] public section
 
 noncomputable section
 

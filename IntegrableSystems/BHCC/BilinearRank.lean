@@ -1,11 +1,15 @@
-import IntegrableSystems.BHCC.FibreEscape
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+module
+
+public import IntegrableSystems.BHCC.FibreEscape
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
 /-!
 # Bilinear coefficient minors from a common tangent field
 
 The coefficient order is `(xy, x, y, 1)`, matching `FibreEscape.edgeCoeffs`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.BilinearRank
 

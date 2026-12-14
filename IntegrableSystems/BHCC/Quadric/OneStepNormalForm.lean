@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.Quadric.OneStepSetup
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.Algebra.CharZero.Infinite
+module
+
+public import IntegrableSystems.BHCC.Quadric.OneStepSetup
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Algebra.CharZero.Infinite
 
 /-!
 # Normal-form reduction for the one-step shifted-product branch (`ONE`)
@@ -21,6 +23,8 @@ The proof combines:
 * Zero-pivot exclusion (`docs/conjectures/o1-one-step-zero-pivot-exclusion.md` §§2–6,
   using irreducibility of `P` directly at `N = 0`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric.OneStep
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
 
 /-!
 # Pointwise indeterminacy elimination (`S1NVIndet`, O1 lane L11)
@@ -18,6 +20,8 @@ forms:
 So the `c₀` lemma applies at any point of `V(A, B)`, for example on the graph
 `{y = -a₀/a₁}` inside a locus where `W_y ≡ 0`, which is not a coordinate collapse.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

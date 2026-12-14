@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0UnivCert
-import IntegrableSystems.BHCC.Quadric.ZeroLayerJacobian
-import Mathlib.RingTheory.Ideal.UFD
-import Mathlib.RingTheory.Localization.NumDen
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0UnivCert
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerJacobian
+public import Mathlib.RingTheory.Ideal.UFD
+public import Mathlib.RingTheory.Localization.NumDen
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 
 /-!
 # Algebraic tools for the finite Sing bootstrap
@@ -16,6 +18,9 @@ common height-one prime have proportional normals at a smooth point. A character
 rational function with zero partial derivative belongs to the field omitting that variable.
 The component and transcendence-degree bridges for N12/N01 are separate obligations.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Bootstrap

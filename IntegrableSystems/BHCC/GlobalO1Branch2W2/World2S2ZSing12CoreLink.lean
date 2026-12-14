@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreHyperplane
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreHyperplane
 
 /-!
 # Unconditional `Sing {1,2}` Core Elimination Theorem
@@ -23,6 +25,8 @@ them with `false_of_sing12_core_not_links12_23` (`World2S2ZSing12CoreFinal`) to 
   (for `λ ≠ 0`) and `P = L1 ρ * Q` comparing `x₂₂` in `P(J₃ x) = P(J₂ x)` (for `λ = 0`).
 * When neither fires: `false_of_sing12_core_not_links12_23` closes the double-VAN case.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

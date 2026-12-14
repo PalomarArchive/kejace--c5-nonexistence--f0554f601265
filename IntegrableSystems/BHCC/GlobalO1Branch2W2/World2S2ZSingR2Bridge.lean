@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2ThetaBridge
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2ThetaBridge
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly
 
 /-!
 # Theorem C on the `Sing` side at `r = 2` (objectives LO-S1 .. LO-S4, LO-S6)
@@ -35,6 +37,8 @@ polynomial `Q` (`scripts/cas/o1-r2-sing/results/summary.md` section 1, `LEAN-OBJ
   (cell `{1,2}` at `r = 2` modulo P2' only), and `o1SingCell12_of_open`: `O1SingCell12 K` from two
   explicit open Props, `O1SingCell12R2P2 K` (P2' at `r = 2`) and `O1SingCell12RGe3 K` (`r ≥ 3`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

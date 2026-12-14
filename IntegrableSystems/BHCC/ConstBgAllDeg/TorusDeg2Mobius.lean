@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusJetBridge
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg2.Chart0
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg2.Chart2
+module
+
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusJetBridge
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg2.Chart0
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg2.Chart2
 
 /-!
 # All-Degree Torus Degree-2 Möbius Normal Form (`TorusDeg2Mobius`)
@@ -18,6 +20,8 @@ there exists `t : K` such that:
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg2
 

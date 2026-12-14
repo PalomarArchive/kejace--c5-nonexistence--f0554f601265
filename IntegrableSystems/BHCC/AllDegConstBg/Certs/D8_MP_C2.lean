@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP_Base
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP_Base
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP
 
@@ -11,6 +15,6 @@ def chunk2 : List (List Int × List (Nat × Nat × Nat)) := chunk2Tree.toList
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 16000000 in
-theorem chunk2_ok : checkPointChunkEven N0 negR negA pms flipMask (buildTables bGroups) chunk2 = true := rfl
+theorem chunk2_ok : checkPointChunkEven N0 negR negA pms flipMask (buildTables bGroups) chunk2 = true := by decide +kernel
 
 end IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP

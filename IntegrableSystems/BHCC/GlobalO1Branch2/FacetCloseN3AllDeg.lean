@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetCloseAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetCloseAllDeg
 
 /-!
 # Complete All-Degree Closure of ALL FOUR `|N| = 3` Strict 3D-Facet Collapse Strata (`d ≤ 16`)
@@ -27,6 +29,8 @@ over an infinite field `K`:
    splitRegPoly P ≠ 0 → (∀ v, v m₀ = false → clearedGradY P v = 0) →
    (∀ n ≠ m₀, clearedGradY P (lagW3 n) ≠ 0) → False`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

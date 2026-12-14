@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcCloseM3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcCloseM3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
 
 /-!
 # World II, Subcase S2, `G ≡ 0`: Unconditional Closure of `topB Q ≠ 0` (`World2S2JcCloseKillW3Ne0`)
@@ -32,6 +34,8 @@ over any field `K` of characteristic `0` (`[Field K] [CharZero K]`):
    `wPart k PA` for `k < k_B`, subtracting `C c₀ * B` at `k = k_B`, and killing `wPart k PR` for
    all `k : ℕ` forces `restrictW23 (shiftPolyBT U R) = 0`, contradicting `allDegAlpha Q ≠ 0`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Jc
 

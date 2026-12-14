@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.AllDeadI1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.AllDeadI1
 
 /-!
 # The compensation rule (`CompensationEngine`, lane L8y, Theorem D of `o1-level-inf-l8y.md`)
@@ -16,6 +18,8 @@ cross identity of uppers `r₁, r₂` holds as a polynomial identity in `x`, in 
 `x = Z_{m₀}(a)`. That leaves a polynomial identity in `t` alone: `(A, B)` at the profile of upper `r₁`
 with `u₀ := t` is proportional to the fixed nonzero `(A, B)` of upper `r₂`, so `W_{u₀}` vanishes there.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

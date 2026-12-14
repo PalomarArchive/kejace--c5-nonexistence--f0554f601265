@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Spec
-import IntegrableSystems.Algebra.AffineFractionPair
+module
+
+public import IntegrableSystems.BHCC.Spec
+public import IntegrableSystems.Algebra.AffineFractionPair
 
 /-!
 # Polynomial pairs for coordinatewise Möbius substitution
@@ -7,6 +9,8 @@ import IntegrableSystems.Algebra.AffineFractionPair
 The general denominator-clearing API retains exactly the original input pole conditions.
 No degree bound on the substituted polynomial is needed.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

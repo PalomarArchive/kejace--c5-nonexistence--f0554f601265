@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1Alg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1Alg
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Complete `|supp(G_R[W₃])| = 3, n₀ = 1` Analysis (`World2S2FlatBotRevS2PartialW3N1`)
@@ -32,6 +34,8 @@ stratum (`clearedGradX R (lagW3 1) = 0`, `clearedGradX R (lagW3 q) ≠ 0` for `q
    - Paired with ANY `q₀ : Fin 4` such that `∀ v, v q₀ = false → Dr.degreeOf v = 0` (from ANY nonempty
      dual coordinate set `TQ` on `Q`), the `n₁` `Dr` data immediately forces `False`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcOrderKill
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcZeroMobius
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcS4Tail
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcOrderKill
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcZeroMobius
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcS4Tail
 
 /-!
 # World II, Subcase S2, `G ≡ 0`: Normalization, `zeroMobiusPoly` Gauge & `Jc` Bridge (`World2S2JcBridge`)
@@ -39,6 +41,8 @@ Establishes the pure-kernel bridge from World II Subcase S2 with vanishing lower
      `c bot4V ≠ 0` and `c top4V ≠ 0` (including the canonical `s = 2` candidate
      `invertPoly (∑ (-1)^|v| X_v)`) has `allDegDisc ≠ 0`, confirming it lies outside World II S2.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -91,10 +95,10 @@ private theorem lagW3_lagW3Idx_br (v : Vertex 4) (h : Cube.weight v = 3) :
     lagW3 (lagW3Idx v) = v := by
   revert v h; decide
 
-private theorem weight_lagW3_br (q : Fin 4) : Cube.weight (lagW3 q) = 3 := by
+theorem weight_lagW3_br (q : Fin 4) : Cube.weight (lagW3 q) = 3 := by
   revert q; decide
 
-private theorem lagW3Idx_lagW3_br (q : Fin 4) : lagW3Idx (lagW3 q) = q := by
+theorem lagW3Idx_lagW3_br (q : Fin 4) : lagW3Idx (lagW3 q) = q := by
   revert q; decide
 
 private theorem topProfile_eq_weightFin5_br (x₀ x₁ x₂ x₃ x₄ : K) (v : Vertex 4) :
@@ -2102,7 +2106,7 @@ private theorem multiaffine4_eq_zero_of_diag_order2 [CharZero K] {f : MvPolynomi
 
 /-- Helper converting `S2GZeroNorm Q` into diagonal order `≥ 2` vanishing of the 4-variable
 weight-3 slice `B(x₀; x₁⁴; x₂⁶; y₀, y₁, y₂, y₃)`. -/
-private theorem topB_slice_eq_zero_of_S2GZeroNorm [CharZero K] {Q : MvPolynomial (Vertex 4) K}
+theorem topB_slice_eq_zero_of_S2GZeroNorm [CharZero K] {Q : MvPolynomial (Vertex 4) K}
     (hN : S2GZeroNorm Q) (x₀ x₁ x₂ : K)
     (hcase :
       (∃ r : Fin 4, ∀ y : Fin 4 → K, y r = 0 → eval (topProfile x₀ x₁ x₂ y 0) (killVarBT top4V Q) = 0) ∨

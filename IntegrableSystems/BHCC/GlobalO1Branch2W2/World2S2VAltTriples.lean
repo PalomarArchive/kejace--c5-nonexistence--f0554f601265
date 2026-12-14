@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VCorners
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VCorners
 
 /-!
 # World II, S2, case (T): alternating triples and complete `|supp(a)| ≥ 2` kill (`World2S2VAltTriples`)
@@ -11,6 +13,8 @@ and combines them with `aWeight3Reg_cofinite_kill_or_corner`, `corner1_cofinite_
 `corner2_cofinite_kill` into **`two_nz_a_cofinite_kill`**, closing 100% of generic pole points
 with `|supp(a)| ≥ 2`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

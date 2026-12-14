@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.Quadric.OneStepSetup
-import IntegrableSystems.BHCC.Quadric.OneStepNormalForm
-import IntegrableSystems.BHCC.Quadric.OneStepRankOne
-import IntegrableSystems.BHCC.Quadric.OneStepDeficient
-import IntegrableSystems.BHCC.Quadric.OneStepZeroMiddle
-import IntegrableSystems.BHCC.Quadric.OneStepSparse
+module
+
+public import IntegrableSystems.BHCC.Quadric.OneStepSetup
+public import IntegrableSystems.BHCC.Quadric.OneStepNormalForm
+public import IntegrableSystems.BHCC.Quadric.OneStepRankOne
+public import IntegrableSystems.BHCC.Quadric.OneStepDeficient
+public import IntegrableSystems.BHCC.Quadric.OneStepZeroMiddle
+public import IntegrableSystems.BHCC.Quadric.OneStepSparse
 
 /-!
 # Complete exclusion of the quadratic one-step layer form (`ONE`)
@@ -22,6 +24,8 @@ and `IsOneStepLayerForm P a b c d`:
 5. `OneStepZeroMiddle.not_sparse_nonzero_middle` + `OneStepSparse.not_sparse_template`: reduces
    `c * d ≠ 0` to the eight sparse templates modulo `revDirPoly` and contradicts every template.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

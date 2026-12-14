@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2BotTopDisc
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2BotTopDisc
 
 /-!
 # World II `|N| = 0` Layer 3 Peel (`World2N0Layer3.lean`)
@@ -23,6 +25,8 @@ for any `Q : MvPolynomial (Vertex 4) K` in the `|N| = 0` translated normal form
    - **(P1):** `B_top(x₀, x₁, x₂, w₃) = 0` identically for all `x₀, x₁, x₂ : K` and `w₃ : Fin 4 → K`.
    - **(P2):** `B_top(x₀, x₁, w₂, 0) = 0` identically for all `x₀, x₁ : K` and `w₂ : Pair4 → K`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -687,7 +691,7 @@ def g2PairCoeff (c₁ c₂ : K) (r s : Fin 4) : K :=
   else -(c₁ + c₂)
 
 /-- Which of the 3 pair-classes `{c₂, c₁, -(c₁+c₂)}` a pair `(r, s)` (`r ≠ s`) belongs to. -/
-private def g2Class (r s : Fin 4) : Fin 3 :=
+def g2Class (r s : Fin 4) : Fin 3 :=
   if (r = 0 ∧ s = 1) ∨ (r = 1 ∧ s = 0) ∨ (r = 2 ∧ s = 3) ∨ (r = 3 ∧ s = 2) then 0
   else if (r = 0 ∧ s = 2) ∨ (r = 2 ∧ s = 0) ∨ (r = 1 ∧ s = 3) ∨ (r = 3 ∧ s = 1) then 1
   else 2

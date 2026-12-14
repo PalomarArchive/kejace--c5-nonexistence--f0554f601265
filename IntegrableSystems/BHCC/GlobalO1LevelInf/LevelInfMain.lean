@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaBezout
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaBezout
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1
 
 /-!
 # Master Unification: Stratum 5c (`(∞, ∞)`: `topA ≡ 0 ∧ topB ≡ 0`) in All Degrees `d ≤ 16`
@@ -33,6 +35,8 @@ of Branch II Subcase II.1 across ALL degrees `d ≤ 16`:
 4. **`allDegCandidate_levelInf_five_orbit_pair`:**
    Direct composition with `allDegCandidate_levelIdeal_five_orbit` across `P` and `complementPoly P`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PoleGrad
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PoleGrad
 
 /-!
 # World II: the weight-3 gradient vanishes at generic pole triples (lane L7h)
@@ -43,6 +45,8 @@ are independent for a zero-sum `a ≠ 0`. With `poleGradE = 0` they give
   triples and slots, or `α₃ · a_n · (α₃ DB v₂ − β₃ DA v₂) = 0` at every generic pole triple, every
   `x₃`, every `n` and every weight-2 vertex `v₂`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -2058,7 +2062,7 @@ section Candidate
 
 variable {K : Type*} [Field K]
 
-private theorem allDegDisc_complementPoly_eq_zero_pl {P : MvPolynomial (Vertex 4) K}
+theorem allDegDisc_complementPoly_eq_zero_pl {P : MvPolynomial (Vertex 4) K}
     (hΔ : allDegDisc P = 0) : allDegDisc (complementPoly P) = 0 := by
   unfold allDegDisc at hΔ ⊢
   rw [allDegAlpha_complementPoly, allDegBeta_complementPoly, allDegGamma_complementPoly,

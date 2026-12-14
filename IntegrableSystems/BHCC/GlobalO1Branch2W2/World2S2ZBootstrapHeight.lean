@@ -2,12 +2,14 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapCore
-import Mathlib.RingTheory.KrullDimension.Polynomial
-import Mathlib.RingTheory.KrullDimension.Field
-import Mathlib.RingTheory.MvPolynomial.Localization
-import Mathlib.RingTheory.Ideal.Height
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapCore
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.MvPolynomial.Localization
+public import Mathlib.RingTheory.Ideal.Height
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # Pure-algebra prime height bounds and Jacobian independence
@@ -22,6 +24,9 @@ This module supplies two reusable algebraic engines for the `Sing` bootstrap (bo
    vanishes outside `Set.range ι` (for injective `ι`) admits a globally coprime fraction
    `rename ι R / rename ι S`.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Bootstrap

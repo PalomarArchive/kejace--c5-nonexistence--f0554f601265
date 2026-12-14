@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZeroSweep
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3WallZeroSweep
 
 /-!
 # The `Block3(0)` wall for `s = 0`, reduced to two narrower statements (`Block3WallZero`)
@@ -23,6 +25,8 @@ privates `edgeY5 k 0` (slot `lagW3 0` of `N₃` in lowers `1, 2, 3`: `HypN3Share
 needs `W_{lagW3 3} ≢ 0` on the triple locus (`HypTripleNVLow`). The case `A ≡ 0` on `Block3(0)` goes
 through `invertPoly` as in `Block3Wall`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

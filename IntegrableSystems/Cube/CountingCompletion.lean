@@ -1,10 +1,12 @@
-import IntegrableSystems.Cube.Basic
-import IntegrableSystems.Geometry.SingleSite
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Fintype.Pi
-import Lean.Elab.Tactic.Omega
+module
+
+public import IntegrableSystems.Cube.Basic
+public import IntegrableSystems.Geometry.SingleSite
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Data.Fintype.Pi
+public import Lean.Elab.Tactic.Omega
 
 /-!
 # Conditional cube completion from indicator partition identities
@@ -17,6 +19,8 @@ for every boundary and on unrestricted local unique solvability at every missing
 It constructs the intermediate layer from the prescribed lower layers, rather than
 assuming a completed half. No equation satisfying these assumptions is constructed here.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.Cube.CountingCompletion
 

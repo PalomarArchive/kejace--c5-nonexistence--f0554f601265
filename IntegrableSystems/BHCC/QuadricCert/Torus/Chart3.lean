@@ -1,11 +1,15 @@
-import IntegrableSystems.BHCC.QuadricCert.Torus.AxisRev
-import IntegrableSystems.BHCC.QuadricCert.Torus.Chart0
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Torus.AxisRev
+public import IntegrableSystems.BHCC.QuadricCert.Torus.Chart0
 
 /-!
 # Guarded torus chart 3 (`r 3 + 1 ≠ 0`)
 
 Derived from `chart0_exists_mobius` via coordinate reversal `Fin.rev` (`0 ↔ 3`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.Torus
 

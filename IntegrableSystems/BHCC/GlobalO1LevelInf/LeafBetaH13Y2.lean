@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaTripleY1
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaTwoZeros
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaTripleY1
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaTwoZeros
 
 /-!
 # `y₂` is alive on `H₁₃`, `y₁` on `H₁₃` and `H₁₂` (`LeafBetaH13Y2`)
@@ -16,6 +18,8 @@ kernel-checked for every `AllDegCandidate` over an infinite field.
   lowers `2, 3, 4` at their slots `y₀` (`y₀` alive on `N₀`, Theorem E), skipping lower `1`, then
   gives `W_{y₀}(P) ≡ 0` on `H₁₃`, against `h13Alive_y0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

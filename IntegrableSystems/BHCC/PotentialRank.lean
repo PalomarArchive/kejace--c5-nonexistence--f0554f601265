@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.PotentialNonconstant
-import IntegrableSystems.BHCC.BilinearRank
+module
+
+public import IntegrableSystems.BHCC.PotentialNonconstant
+public import IntegrableSystems.BHCC.BilinearRank
 
 /-!
 # Finite section minors forced by original rational edge potentials
@@ -7,6 +9,8 @@ import IntegrableSystems.BHCC.BilinearRank
 The identity-gauge implication uses the original lift predicate, including its arbitrary lower
 relation. No degree bound is imposed on the rational potentials or principal-open witness.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

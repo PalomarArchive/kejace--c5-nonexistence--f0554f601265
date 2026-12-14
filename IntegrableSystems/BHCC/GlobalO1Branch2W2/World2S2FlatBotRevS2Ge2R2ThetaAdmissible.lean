@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2ThetaBridge
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2SPACell123
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2DegBound
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2ThetaBridge
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2SPACell123
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2DegBound
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
 
 /-!
 # The admissible Theta data at `r = 2`, cell `{1,2,3}`
@@ -45,6 +47,8 @@ cleared gradients of `Q`, `A2Q` (resp. `A2R`) the `W₂` support of the cleared 
   `FourFaceRatio` for every nonzero homogeneous multiaffine top-free `L`, cell `{1,2,3}` at `r = 2`
   is impossible.
 -/
+
+@[expose] public section
 
 noncomputable section
 

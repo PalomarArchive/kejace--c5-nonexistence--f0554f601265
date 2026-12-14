@@ -1,8 +1,12 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.Helpers
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.Helpers
 
 /-!
 Zero/minus corners: mmmz, mmzm, mmzz, mzmm.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

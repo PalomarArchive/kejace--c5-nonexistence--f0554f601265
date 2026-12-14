@@ -1,11 +1,13 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Main
-import IntegrableSystems.BHCC.AllDegConstBg.PlusMain
-import IntegrableSystems.BHCC.AllDegConstBg.SignCornerE1
-import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitA
-import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitB
-import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitC
-import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitD
-import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitE
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Main
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusMain
+public import IntegrableSystems.BHCC.AllDegConstBg.SignCornerE1
+public import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitA
+public import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitB
+public import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitC
+public import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitD
+public import IntegrableSystems.BHCC.SignCornersAllDeg.OrbitE
 
 /-!
 # Complete All-Degree Classification & BHCC E1-Edge Exclusion Across ALL 16 Sign Corners `r ∈ {±1}⁴`
@@ -25,6 +27,8 @@ representative pairs):
 
 Zero `sorry`, zero `admit`, zero `native_decide`; axioms strictly `⊆ {propext, Classical.choice, Quot.sound}`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg
 

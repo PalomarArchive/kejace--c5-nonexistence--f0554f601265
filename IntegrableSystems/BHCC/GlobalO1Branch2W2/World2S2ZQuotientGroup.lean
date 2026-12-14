@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
 
 /-!
 # World II, Subcase S2: Quotient `GL(V)` Invariance, Rank-1 Pseudoreflections & `W₁`-Only Codim-1 Collapse (`World2S2ZQuotientGroup`)
@@ -31,6 +33,8 @@ kernel-image translations (`E_∞(S)`) to the **induced invertible linear group*
      of `(H, L)` contains the **entire 14-dimensional hyperplane**
      `{w | w top4V = 0 ∧ w bot4V - ∑ r, g_r⁻¹ * w (lagW3 r) = 0}`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3BottomInfinity
-import IntegrableSystems.BHCC.B3aForm
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3BottomInfinity
+public import IntegrableSystems.BHCC.B3aForm
 
 /-!
 # CM-1 rigidity: Theorem A (J-side)
@@ -62,6 +64,8 @@ of regularity, `Consistent5 (polyFn (complementPoly R))`, or coprimality.
 4. `Ψ_0` is injective, and the kernel of `Ψ_1` on the polynomials free of `X_t` is contained in
    `J` (`mem_cm1J_of_rename_psi1_eq_zero`). The finite facts about the index maps are `decide`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

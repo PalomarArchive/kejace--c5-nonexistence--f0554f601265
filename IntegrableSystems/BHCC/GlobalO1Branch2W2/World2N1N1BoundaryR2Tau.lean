@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Tools
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Tools
 
 /-!
 # World II, stratum `(1,1)`: second-order families in the second-order direction `τ` (lane N11H)
@@ -9,6 +11,8 @@ and the second-order direction `τ` varies in the coordinates `τ_bot` (`none`) 
 (`some i`). Then `z_j = φ − c N_j² / (α (ℓ_j(τ) + k_j))` with `ℓ_j(τ) = DA · τ⁽ʲ⁾` linear, and the
 Jacobian entries are the constants `−c α N_j² ℓ_j(e_{cols i})` (`tauFam_jac`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

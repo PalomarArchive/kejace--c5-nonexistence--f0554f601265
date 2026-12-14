@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2Cascade
-import IntegrableSystems.Cube.CountingCompletion
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2Cascade
+public import IntegrableSystems.Cube.CountingCompletion
 
 /-!
 # The pair algebra behind the `r ≥ 2` DPV ratio lemma
@@ -54,6 +56,8 @@ the top-killed polynomials (`killTop`); for top-independent `H`, `L` it is `H = 
 The remaining open input is the dominance hypothesis itself (`PairDom` for a covering family of
 pairs at generic `x`); it is not proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

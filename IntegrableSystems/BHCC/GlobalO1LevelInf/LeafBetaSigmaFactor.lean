@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaS1Graph
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaS1Graph
 
 /-!
 # Stratum 5c and the common factor on `S₁` (`LeafBetaSigmaFactor`, O1 lane BETA)
@@ -17,6 +19,8 @@ The hypothesis on the four slots is what the engine statements (E1), (E2) of
 `docs/conjectures/o1-level-inf-beta.md` §2 give in Stratum 5c; they are not kernel-checked. `P`
 then vanishes on `S₁ ∩ {γ = 0}`, a locus of codimension `6` that contains `Σ`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

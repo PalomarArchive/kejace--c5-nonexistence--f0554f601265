@@ -1,9 +1,13 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators00
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators01
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators02
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators03
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators04
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators05
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators00
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators01
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators02
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators03
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators04
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGenerators05
+
+@[expose] public section
 
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics

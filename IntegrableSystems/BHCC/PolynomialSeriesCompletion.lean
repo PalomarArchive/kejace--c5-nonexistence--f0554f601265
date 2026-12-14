@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.ConstantGradient
+module
+
+public import IntegrableSystems.BHCC.ConstantGradient
 
 /-!
 # Formal series completions from original polynomial consistency
@@ -9,6 +11,8 @@ ten original polynomial face equations. This supplies the actual higher-jet
 equations used by the O1 searches;
 it does not assume consistency over the power-series fraction field separately.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.PolynomialSource
 

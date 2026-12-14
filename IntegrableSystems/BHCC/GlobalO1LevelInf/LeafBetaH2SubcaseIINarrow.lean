@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIKill
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIKill
 
 /-!
 # Leaf `(β)` `H₂` Class `(A-nc)` Subcase-II Narrowing
@@ -29,6 +31,8 @@ of arbitrary characteristic, establishing:
    `gapLeafBetaClassAncSubcaseII_of_narrow`.
 -/
 
+@[expose] public section
+
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
 noncomputable section
@@ -48,38 +52,38 @@ variable {K : Type*} [Field K]
 /-! ## 1. Exact `H₂₃ → T₀ → D` collapse and 5-variable multiaffine factorization -/
 
 /-- Involution on `NonTop4` swapping `w1Sub 1` and `w1Sub 2`. -/
-private def swapU1U2Fun (v : NonTop4) : NonTop4 :=
+def _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapU1U2Fun (v : NonTop4) : NonTop4 :=
   if v = w1Sub 1 then w1Sub 2
   else if v = w1Sub 2 then w1Sub 1
   else v
 
 def swapU1U2Equiv : NonTop4 ≃ NonTop4 where
-  toFun := swapU1U2Fun
-  invFun := swapU1U2Fun
+  toFun := _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapU1U2Fun
+  invFun := _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapU1U2Fun
   left_inv := by decide
   right_inv := by decide
 
 /-- Involution on `NonTop4` swapping `w2Sub 1 2` and `w2Sub 0 2`. -/
-private def swapW12W02Fun (v : NonTop4) : NonTop4 :=
+def _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapW12W02Fun (v : NonTop4) : NonTop4 :=
   if v = w2Sub 1 2 (by decide) then w2Sub 0 2 (by decide)
   else if v = w2Sub 0 2 (by decide) then w2Sub 1 2 (by decide)
   else v
 
 def swapW12W02Equiv : NonTop4 ≃ NonTop4 where
-  toFun := swapW12W02Fun
-  invFun := swapW12W02Fun
+  toFun := _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapW12W02Fun
+  invFun := _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapW12W02Fun
   left_inv := by decide
   right_inv := by decide
 
 /-- Involution on `NonTop4` swapping `w2Sub 1 2` and `w2Sub 0 1`. -/
-private def swapW12W01Fun (v : NonTop4) : NonTop4 :=
+def _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapW12W01Fun (v : NonTop4) : NonTop4 :=
   if v = w2Sub 1 2 (by decide) then w2Sub 0 1 (by decide)
   else if v = w2Sub 0 1 (by decide) then w2Sub 1 2 (by decide)
   else v
 
 def swapW12W01Equiv : NonTop4 ≃ NonTop4 where
-  toFun := swapW12W01Fun
-  invFun := swapW12W01Fun
+  toFun := _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapW12W01Fun
+  invFun := _p_GlobalO1LevelInf_LeafBetaH2SubcaseIINarrow_swapW12W01Fun
   left_inv := by decide
   right_inv := by decide
 

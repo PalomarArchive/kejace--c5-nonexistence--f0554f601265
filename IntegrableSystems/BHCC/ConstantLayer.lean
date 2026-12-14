@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Certificates4Converse
+module
+
+public import IntegrableSystems.BHCC.Certificates4Converse
 
 /-!
 # The constant-layer bridge from O1 to O2
@@ -26,6 +28,8 @@ Scope: a bridge theorem with exactly these hypotheses. It says nothing when the 
 no regular root, and it does not use the fifth upper face `x₅ = 1` (the condition that `Q`
 vanish on the 4-cube solutions of `R_t`). Not a BHCC result.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConstantLayer
 

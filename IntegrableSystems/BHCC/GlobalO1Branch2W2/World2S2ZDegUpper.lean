@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffTransfer
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorMain
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VOffTransfer
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorMain
 
 /-!
 # World II, Subcase S2: transfer at degenerate upper faces (lane S2Z)
@@ -22,6 +24,8 @@ then `Q(·, top = c) = 0` for some `c`, i.e. `Q = (X_top − c)·∂_top Q`.
 * `tauUp`, `coeff_one_upSer`: the first-order displacement of upper face `i` along `b + ε η`.
 * `topAt_eq_zero_of_degUpper`: the theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 

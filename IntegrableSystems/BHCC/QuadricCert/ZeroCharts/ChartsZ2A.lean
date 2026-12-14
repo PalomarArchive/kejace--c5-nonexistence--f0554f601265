@@ -1,8 +1,12 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.UltraSLP
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.UltraSLP
 
 /-!
 # Guarded proper-zero Hessian SLP certificates (ChartsZ2A)
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 20000

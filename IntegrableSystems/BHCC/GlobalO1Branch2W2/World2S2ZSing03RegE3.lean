@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegM
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCertE3m
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegM
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCertE3m
 
 /-!
 # Sing cell `{0,3}`: Theorem M for type `E3` at `ρ = ±1` (`World2S2ZSing03RegE3`)
@@ -22,6 +24,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCertE3m
   `(w13, l2, l1)` with the directions `w03`, `w12`, `w02` (`ρ = 1`) and `(w13, l1)` with the
   direction `w12` (`ρ = -1`).
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

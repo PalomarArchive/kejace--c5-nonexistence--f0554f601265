@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D3_AP_Base
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D3_AP_Base
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D3_AP
 

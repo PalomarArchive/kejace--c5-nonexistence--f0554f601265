@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2RevPoleAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2RevPoleAllDeg
 
 /-!
 # World II Subcase S2: reduction to three first-order residual strata (lane L7)
@@ -25,6 +27,8 @@ The strata.
 Main result: `hypWorldIIS2_of_s2_residuals`.
 See `docs/conjectures/o1-branch2-world2.md`, section 7.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
 
 /-!
 # World II, Subcase S2, `DoublePoleVanish`: Unconditional `r ≥ 2` on `Tg = {0, 2}` (`World2S2FlatBotRevS2DegW3Two02R1`)
@@ -29,6 +31,8 @@ Pure-kernel (`[propext, Classical.choice, Quot.sound]`, zero `sorry`) closure of
 5. **Main Theorem (`Section 6`):**
    - `two_le_globalMinOrderBT_of_g02_ne_zero`: unconditional `2 ≤ globalMinOrderBT hCR` on `Tg = {0, 2}`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -63,7 +67,7 @@ private theorem eval_allDegB_02 (Q : MvPolynomial (Vertex 4) K) (x₀ x₁ x₂ 
     funext i; fin_cases i <;> rfl
   simp only [allDegB, map_add, map_mul, eval_rename, eval_X, hs]; rfl
 
-private theorem pderiv_top4V_ne_zero_02 {P : MvPolynomial (Vertex 4) K} (hC : AllDegCandidate P) :
+theorem pderiv_top4V_ne_zero_02 {P : MvPolynomial (Vertex 4) K} (hC : AllDegCandidate P) :
     pderiv top4V P ≠ 0 := by
   intro h0
   have h1 : botTopC11 P = 0 := by unfold botTopC11; rw [h0, map_zero]

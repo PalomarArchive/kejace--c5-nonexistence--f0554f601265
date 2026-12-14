@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3CopyClass
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PolePathGeneric
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2SPACells
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3CopyClass
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PolePathGeneric
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2SPACells
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: the leading-order identity at infinity and the pole path
@@ -50,6 +52,8 @@ with nonzero coefficient has `pole04Coef g m · D_r(z_m) = 0`.
 * Theorem LO-04 (the classification of `(H, L)` with `Φ = H/L` invariant under `M`) and the
   cascade of section 4; so the cell is **not** closed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -410,7 +414,7 @@ def loJ (g0 g3 : K) (i : Fin 5) (η : Vertex 5 → K) (v : Vertex 4) : K :=
 
 private theorem lo_lagW3_ne : lagW3 0 ≠ lagW3 3 := by decide
 
-private theorem lo_lagW3_nbt (q : Fin 4) : ¬ (lagW3 q = bot4V ∨ lagW3 q = top4V) := by
+theorem lo_lagW3_nbt (q : Fin 4) : ¬ (lagW3 q = bot4V ∨ lagW3 q = top4V) := by
   revert q; decide
 
 /-- `offPoleMap` is `loJ` when the off-pole gradient is supported on `lagW3 0`, `lagW3 3`. -/

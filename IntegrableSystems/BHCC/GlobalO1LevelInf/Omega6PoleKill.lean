@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
-import IntegrableSystems.BHCC.GlobalO1LevelInf.FourBlockCubic
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.FourBlockCubic
 
 /-!
 # Irreducibility of `Ω₆` and Complete Pure-Kernel Exclusion of Leaf `(α)` (`d ≤ 16`)
@@ -18,6 +20,8 @@ This module proves:
    `Ω₆(W₂)` to divide BOTH `topASub` and `topBSub` of `invertPoly (commonTranslate c P)`,
    contradicting `coprime_topABSub`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

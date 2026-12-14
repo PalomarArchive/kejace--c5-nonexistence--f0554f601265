@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly3
-import IntegrableSystems.BHCC.GlobalO1.O1Sing12Uncond
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly3
+public import IntegrableSystems.BHCC.GlobalO1.O1Sing12Uncond
 
 /-!
 # O1 open-cell assembly with Sing `{1,2}` discharged (`O1OpenAssembly2`)
@@ -14,6 +16,8 @@ complete `World2S2ZSing12Main` / `B1.1` certificate cover), reducing unrestricte
 Problem O1 (`¬ IsBHCCPoly P` over `[Field K] [IsAlgClosed K] [CharZero K]`) to **two**
 open cells: `O1SingCell0` and `O1SingCell1`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

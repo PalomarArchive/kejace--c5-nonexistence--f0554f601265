@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.ZeroGradAllDeg.ProperZeroAllDeg
-import IntegrableSystems.BHCC.E1ImpliesE3
+module
+
+public import IntegrableSystems.BHCC.ZeroGradAllDeg.ProperZeroAllDeg
+public import IntegrableSystems.BHCC.E1ImpliesE3
 
 /-!
 # Complete All-Degree Zero-Gradient Regular Constant Background Exclusion (`ZeroGradMain.lean`)
@@ -24,6 +26,8 @@ Exports:
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms `[propext, Classical.choice,
 Quot.sound]` only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ZeroGradAllDeg
 

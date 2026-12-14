@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaY2
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaS1NV
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaY2
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaS1NV
 
 /-!
 # Stratum 5c on `S₁`: what is kernel-checked (`LeafBetaSummary`, O1 lane BETA)
@@ -16,6 +18,8 @@ vanish on `S₁`).
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

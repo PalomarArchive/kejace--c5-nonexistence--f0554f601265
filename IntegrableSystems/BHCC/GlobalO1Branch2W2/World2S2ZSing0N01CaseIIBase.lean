@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseI
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01CaseI
 
 /-!
 # Theorem N01, Case (ii) Base: 3-Variable `F3`, `Λ*`, `Z₁₂`, and the 5-Slot Reduction
@@ -20,6 +22,8 @@ When `F_b = 0` (`fracDeriv 0 (RF / SF) = 0`), this module builds:
    (`w₂₃ = 5`, `s₂ = 3`, `s₃ = 4`, `w₀₂ = 9`, `w₀₃ = 8`), yielding the 9-variable reduction of `Λ*`
    and the diagonal identity `Λ*|_{s₁ = s₀} = l₁`.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 noncomputable section
@@ -352,7 +356,7 @@ def lamStarFrac (Q : MvPolynomial (Vertex 4) K) (RF3 SF3 : MvPolynomial (Fin 3) 
   algebraMap (MvPolynomial (Fin 14) K) _ (lamStarNum14 Q RF3 SF3) /
     algebraMap (MvPolynomial (Fin 14) K) _ (lamStarDen14 Q RF3 SF3)
 
-private theorem revRootNum_deg11_le_one {Q : MvPolynomial (Vertex 4) K} (_hMA : IsMultiAffine Q) :
+theorem revRootNum_deg11_le_one {Q : MvPolynomial (Vertex 4) K} (_hMA : IsMultiAffine Q) :
     (revRootNum Q 11).degreeOf 11 ≤ 1 := by
   unfold revRootNum
   rw [degreeOf_neg]
@@ -361,7 +365,7 @@ private theorem revRootNum_deg11_le_one {Q : MvPolynomial (Vertex 4) K} (_hMA : 
     rw [degreeOf_X, degreeOf_killVarBT_self]; simp
   · exact (degreeOf_killVarBT_self 11 _).le.trans (by omega)
 
-private theorem revRootDen_deg11_le_one {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q) :
+theorem revRootDen_deg11_le_one {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q) :
     (revRootDen Q 11).degreeOf 11 ≤ 1 := by
   unfold revRootDen
   refine (degreeOf_add_le 11 _ _).trans (max_le ?_ ?_)

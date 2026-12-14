@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCertE3p
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCertE3p
 
 /-!
 # Sing cell `{0,3}`: Theorem M data on the residual type `E3` at `ρ = -1`
@@ -19,6 +21,8 @@ For `ν = s03Nu c0 0 0 (-c0) 0 0 0 a3 0 0 g0 (-g0)` with `g0 ≠ 0` and `c0 ≠ 
 
 Data and uniform proofs only.
 -/
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 set_option linter.style.longLine false

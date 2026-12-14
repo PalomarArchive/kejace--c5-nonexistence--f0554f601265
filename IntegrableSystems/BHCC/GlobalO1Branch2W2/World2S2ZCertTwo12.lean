@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo02
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertTwo02
 
 /-!
 # World II, Subcase S2, `Sing`: Dual-Pencil Certificate Closure of `{1, 2}` (`World2S2ZCertTwo12`)
@@ -37,6 +39,8 @@ identities** and only the single linear degeneracy `two12BadG (g 1) (g 2) := g 1
 
 Pure kernel `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

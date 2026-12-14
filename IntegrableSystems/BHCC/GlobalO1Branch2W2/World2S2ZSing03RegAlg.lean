@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegKrull
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegKrull
 
 /-!
 # The regularity cascade: Lemma D in translation form (`World2S2ZSing03RegAlg`)
@@ -25,6 +27,8 @@ infinite field `K` (no hypothesis on the characteristic; this is the translation
   in the kernel of a linear form `lam` (`lam = 0` allowed), `H`, `L` homogeneous with
   `deg L ≤ deg H`, then `L ∣ H`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

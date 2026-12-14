@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly12
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly12
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
 
 /-!
 # O1 open-cell assembly reducing all six DPV `r ≥ 2` cells to the Sing cells (`O1OpenAssembly6`)
@@ -20,6 +22,8 @@ As a consequence:
   `O1SingCell0`, `O1SingCell1`) via `singData_*_cert`;
 * `not_isBHCCPoly_of_open_cells6` reduces `¬ IsBHCCPoly P` to the **six Sing open cells alone**.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

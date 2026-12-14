@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegDefs
-import IntegrableSystems.BHCC.Quadric.EqualGradConjugacy
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegDefs
+public import IntegrableSystems.BHCC.Quadric.EqualGradConjugacy
 
 /-!
 # All-degree affine conjugacy, E1-edge transport, and two-point similarity
@@ -20,6 +22,8 @@ proves exact `E1Edge` / `IsBHCCPoly` invariance under:
    similarity symmetries), `P` conjugates to an `AllDegCandidate Q` with a regular constant
    root at `0`, preserving `totalDegree`, `E1Edge`, and `IsBHCCPoly`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

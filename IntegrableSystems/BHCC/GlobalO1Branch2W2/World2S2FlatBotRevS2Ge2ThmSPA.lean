@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2DegBound
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2DegBound
 
 /-!
 # World II, Subcase S2 (`r ≥ 3`): Zero-Equation Theorem SPA, Gen 1B & Theorem SPA-2
@@ -41,6 +43,8 @@ from `docs/conjectures/o1-s2-dpv-rge3-complete.md` §2:
    - **`thm_SPA2_degreeOf_singV_eq_zero`**, **`thm_SPA2_globalMinOrderBT_le_thirteen`** (unconditional),
      and **`thm_SPA2_globalMinOrderBT_le_six_of_multiaffine`** (kills 100% of `r = 7`!).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -536,7 +540,7 @@ theorem wronskianSlot_deg_v0_top {R : MvPolynomial (Vertex 4) K} (hMA : IsMultiA
       ((degreeOf_mul_le top4V _ _).trans (by omega))
       ((degreeOf_mul_le top4V _ _).trans (by omega))))
 
-private theorem pderiv_ne_zero_of_fullSupport {R : MvPolynomial (Vertex 4) K}
+theorem pderiv_ne_zero_of_fullSupport {R : MvPolynomial (Vertex 4) K}
     (hMA : IsMultiAffine R) (hFS : FullSupport R) (v : Vertex 4) : pderiv v R ≠ 0 := by
   intro h0
   have hne : R.degreeOf v ≠ 0 := mem_vars_iff_degreeOf_ne_zero.mp (hFS v)

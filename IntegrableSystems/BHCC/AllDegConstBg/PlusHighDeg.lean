@@ -1,30 +1,32 @@
-import IntegrableSystems.BHCC.AllDegConstBg.PlusBlockVerify
-import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.Deg2
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_PP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_PM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_MP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_MM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_PP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_PM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_MP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_MM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D6_PP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D6_PM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D6_MP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D6_MM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D7_PP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D7_PM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D7_MP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D7_MM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_PP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_PM
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MM
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusBlockVerify
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.Deg2
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_PP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_PM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_MP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D3_MM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_PP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_PM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_PM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_MP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D5_MM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D6_PP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D6_PM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D6_MP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D6_MM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D7_PP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D7_PM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D7_MP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D7_MM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_PP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_PM
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MP
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D8_MM
 
 /-!
 # All-degree injectivity of `defectEven` (`d ≥ 3`) and `defectPlus` (`d ≥ 4`), plus degree-2 kernel
@@ -37,6 +39,8 @@ Combines:
 - Sign-twist duality (`defectPlus_injective_of_odd_ge_five` from `AllMinusAllDeg` for odd `d ≥ 5`,
   and `defectEven_injective_of_ge_three` for even `d ≥ 4`) for `defectPlus_injective_of_ge_four`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg
 

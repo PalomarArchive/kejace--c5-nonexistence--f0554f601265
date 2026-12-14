@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.QuadricCert.Defs
-import IntegrableSystems.BHCC.QuadricCert.PolyReflect
-import IntegrableSystems.BHCC.QuadricCert.JetEngine
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Defs
+public import IntegrableSystems.BHCC.QuadricCert.PolyReflect
+public import IntegrableSystems.BHCC.QuadricCert.JetEngine
 
 /-!
 # Shared infrastructure for zero-gradient quadric chart certificates
@@ -12,6 +14,8 @@ Provides:
 * pure-kernel SLP chart checker `chartSLPOk` with soundness theorem `h_eq_hKnown_of_chartSLPOk`;
 * pure-kernel single-monomial third-jet bottom obstruction theorem `false_of_hKnown_bottom_monom`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroCharts
 

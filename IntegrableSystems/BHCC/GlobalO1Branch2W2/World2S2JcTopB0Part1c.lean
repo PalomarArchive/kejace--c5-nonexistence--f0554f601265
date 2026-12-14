@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part1b
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part1b
 
 /-!
 # World II Subcase S2 (`G ≡ 0`, `Q ∈ J_c`) with `topB(Q) = 0`: Part 1c (Steps 3.2A, 3.2B, Theorem 3)
@@ -17,6 +19,8 @@ Pure-kernel formalization of Steps 3.2A, 3.2B, and top-level Theorem 3 (`y₁, y
   admissible `j* ∈ {1, 2}`, `P* ∣ G`, and call to `false_of_sweep_upper0_on_le2_factor`).
 - **Section 3 (Theorem 3):** `not_dvd_y1_and_not_dvd_y2_Bhat` (closing `y₂` via reversal).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 

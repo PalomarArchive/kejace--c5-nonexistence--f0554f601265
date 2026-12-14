@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
 
 /-!
 # All-degree split-layer analysis (`allDegAlpha P ≠ 0 ∧ allDegDisc P = 0`, ALL degrees `d ≤ 16`)
@@ -34,6 +36,8 @@ This module generalizes `Quadric/SplitLayer.lean` to **arbitrary total degree `d
    - (Active strict facet collapse) `∃ m₀ : Fin 4`, `G_v(Y) = 0` identically for all `v` with
      `v m₀ = false` (and in particular if `N = ∅`, `φ` is constant!).
 -/
+
+@[expose] public section
 
 noncomputable section
 

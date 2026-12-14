@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLMulti
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLMulti
 
 /-!
 # The sheet theorem (Theorem G), algebraic form (`World2S2ZSheet`)
@@ -33,6 +35,8 @@ vanishes (`exists_sheet_good_point`, Nullstellensatz in one variable).
 * `sheet_theorem_of_order` (**Theorem G**): `L` is invariant along `N`.
 * `sheet_split_false`: Theorem G with Theorem R and a face `i3` with `im J_{i3} + N` everything.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

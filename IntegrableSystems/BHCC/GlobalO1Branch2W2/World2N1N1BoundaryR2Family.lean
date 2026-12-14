@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Slot
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Slot
 
 /-!
 # World II, stratum `(1,1)`: polynomial families of second-order limit values (lane N11H, step 4)
@@ -15,6 +17,8 @@ family. `famPa`, `famPb` are the polynomials with `z j = −famPb j / famPa j`:
 upper faces holds at these values (from `secondOrder_pair_cross`). `family_jac_blown`: the Jacobian
 entry of a blown face, `c (2 famPa N ∂N − N² ∂famPa)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

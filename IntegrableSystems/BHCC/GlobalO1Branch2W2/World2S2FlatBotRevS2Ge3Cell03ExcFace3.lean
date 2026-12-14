@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcKill
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcKill
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBase
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: no semi-invariant of `M` vanishes on the image of the middle face `3`
@@ -27,6 +29,8 @@ Proof.
 The blocks marked `GENERATED` are written by `scripts/cas/o1-cell03-exc-lean/gen_face3.py`, which
 also checks every step exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

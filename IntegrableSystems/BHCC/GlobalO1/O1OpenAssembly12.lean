@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingReg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingReg
 
 /-!
 # O1 open-cell assembly with the Sing cell `{0,3}` discharged (`O1OpenAssembly12`)
@@ -16,6 +18,8 @@ closed by `o1SingCell03` (`O1OpenAssembly03SingReg`): the residual types `E1` an
 * `not_isBHCCPoly_of_open_cells12`: the O1 master reduction with the other twelve open cells
   (six Sing, six DPV `r ≥ 2`) as hypotheses.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.AffineSourceDefects
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import IntegrableSystems.BHCC.AffineSourceDefects
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Tangent completion and the actual five-cube Jacobian
@@ -8,6 +10,8 @@ On a regular source background, formal completion gives every prescribed initial
 variation a tangent extension. Coefficient preservation proves uniqueness. Thus
 Jacobian constraints are consequences of source consistency, not extra rank premises.
 -/
+
+@[expose] public section
 
 noncomputable section
 

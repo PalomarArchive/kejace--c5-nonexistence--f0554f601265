@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinks
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLinear
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLayer
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinks
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLinear
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLayer
 
 /-!
 # The checked part of the `{1,2}` geometric bridge, anchored at face 2
@@ -14,6 +16,8 @@ anchor. Its two helper hypotheses give precisely LINK(01) and LINK(34).
 `AnchorTwoData` leaves U(a), clearing, and the helper nonvanishing explicit.
 There is no constructor from `SingData` here and no unconditional core exclusion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core

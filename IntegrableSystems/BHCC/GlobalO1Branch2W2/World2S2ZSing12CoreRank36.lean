@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivotCert
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivotCert
 
 /-!
 # The constant-phi fourth-order kill
@@ -14,6 +16,8 @@ come from `rank36_minor.json` (determinant -1). Lean uses only the explicit
 integer inverse rows: no determinant computation, and no characteristic assumption.
 
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 10000

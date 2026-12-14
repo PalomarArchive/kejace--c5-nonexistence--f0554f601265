@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2SPACells
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb03
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2SPACells
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb03
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly
 
 /-!
 # World II, Subcase S2, `DoublePoleVanishPartialW3`: the cell `{1,2,3}` reduced to its residual
@@ -26,6 +28,8 @@ The open cell `O1DPVCell123` is NOT closed here. This file extends
 * `not_isBHCCPoly_of_open_cells_123_residual`: `not_isBHCCPoly_of_open_cells` with the cell
   `{1,2,3}` replaced by this residual.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03A0Exc
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Main
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03A0Exc
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03LO04Main
 
 /-!
 # Theorem LO-04 on the ten slots, relative to the semi-invariants of degree `≥ 3`
@@ -16,6 +18,8 @@ for every non-exceptional `ρ` (`O1Cell03LO04 K`), by `Cell03LO04.lo04Fin10_of_n
 With `o1DPVCell03A0_of_exc` this reduces the open cell `O1DPVCell03A0` to `NoHighSemiInv` and the
 two exceptional residuals (`o1DPVCell03A0_of_noHigh_of_exc`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

@@ -1,11 +1,15 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_Base
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C0
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C1
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C2
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C3
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C4
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C5
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C6
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_Base
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C0
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C1
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C2
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C3
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C4
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C5
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM_C6
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg.Certs.A.D4_AM
 

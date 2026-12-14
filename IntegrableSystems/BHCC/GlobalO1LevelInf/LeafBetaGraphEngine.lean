@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaSweepMod
-import IntegrableSystems.BHCC.GlobalO1LevelInf.CompensationEngine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaSweepMod
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.CompensationEngine
 
 /-!
 # The graph device, both branches, on a collapse (`LeafBetaGraphEngine`, O1 lane BETA)
@@ -24,6 +26,8 @@ cleared polynomials of upper `j₀`. This module resolves each alternative by a 
 
 No statement assumes Stratum 5c.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

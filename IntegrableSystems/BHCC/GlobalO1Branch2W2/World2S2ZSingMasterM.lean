@@ -2,11 +2,13 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part4b
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIIKill
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part4b
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIIKill
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
 
 /-!
 # World II, Subcase S2, `Sing`: Master Theorem M — Universal `topB_φ = 0` Kill (`World2S2ZSingMasterM`)
@@ -44,6 +46,8 @@ then **`False`**!
   - `false_of_singData_masterM_of_wronskian2` & `false_of_singData_masterM`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
@@ -67,7 +71,7 @@ variable {K : Type*} [Field K]
 /-! ## Section 1. `MasterMHyp` and `bL0` Rational-`φ` Identities -/
 
 /-- Lift a univariate polynomial `f : Polynomial K` into `MvPolynomial σ K` at variable `v : σ`. -/
-private def liftVar {σ : Type*} (v : σ) (f : Polynomial K) : MvPolynomial σ K :=
+def liftVar {σ : Type*} (v : σ) (f : Polynomial K) : MvPolynomial σ K :=
   Polynomial.aeval (X v : MvPolynomial σ K) f
 
 private theorem eval_liftVar {σ : Type*} (v : σ) (f : Polynomial K) (g : σ → K) :

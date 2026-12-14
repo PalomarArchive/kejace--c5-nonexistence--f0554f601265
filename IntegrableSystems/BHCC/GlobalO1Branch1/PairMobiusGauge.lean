@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.PairDefs
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDefs
 
 /-!
 # 6-Level Coordinate-Wise Möbius Gauge Transformation (`PairMobiusGauge`)
@@ -23,6 +25,8 @@ Defines the general coordinate-wise multiaffine Möbius transform `mobiusLevel a
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1
 

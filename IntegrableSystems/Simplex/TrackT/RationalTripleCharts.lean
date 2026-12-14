@@ -1,4 +1,6 @@
-import IntegrableSystems.Simplex.TrackT.RationalExpression
+module
+
+public import IntegrableSystems.Simplex.TrackT.RationalExpression
 
 /-!
 # Polynomial numerator/denominator maps and their exact formal path charts
@@ -7,6 +9,8 @@ Polynomial substitution into finite rational syntax gives the actual four-step p
 The polynomial chart retains every denominator at every local call, including those
 that disappear from simplified endpoint fractions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

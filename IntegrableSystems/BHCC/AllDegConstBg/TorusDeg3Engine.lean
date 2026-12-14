@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.QuadricCert.Torus.FastEngine
-import IntegrableSystems.BHCC.QuadricCert.Torus.AxisRev
-import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
-import IntegrableSystems.BHCC.PolynomialSource
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.Torus.FastEngine
+public import IntegrableSystems.BHCC.QuadricCert.Torus.AxisRev
+public import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
+public import IntegrableSystems.BHCC.PolynomialSource
 
 /-!
 # Pure-kernel cubic-jet torus engine (`TorusDeg3Engine`)
@@ -23,6 +25,8 @@ on the Segre gradient 4-torus `(K^*)^4`:
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3
 
@@ -62,16 +66,16 @@ private theorem allTriplesList_ordered_ok : tripleOrderedOk allTriplesList = tru
   decide +kernel
 
 /-- O(N) zipped `(Fin 560, triple)` list. -/
-private def zipTriplesAux (idx : ℕ) :
+def _p_AllDegConstBg_TorusDeg3Engine_zipTriplesAux (idx : ℕ) :
     List (Fin 16 × Fin 16 × Fin 16) → List (Fin 560 × Fin 16 × Fin 16 × Fin 16)
   | [] => []
   | t :: rest =>
-    if h : idx < 560 then (⟨idx, h⟩, t) :: zipTriplesAux (idx + 1) rest
+    if h : idx < 560 then (⟨idx, h⟩, t) :: _p_AllDegConstBg_TorusDeg3Engine_zipTriplesAux (idx + 1) rest
     else []
 
 /-- Indexed list `(idx, (u, v, w))` of all 560 triples in `Fin 16` (O(560) construction). -/
 def tripleEntries : List (Fin 560 × Fin 16 × Fin 16 × Fin 16) :=
-  zipTriplesAux 0 allTriplesList
+  _p_AllDegConstBg_TorusDeg3Engine_zipTriplesAux 0 allTriplesList
 
 /-- The `k`-th strictly increasing triple `(u, v, w)` in `Fin 16`. -/
 def tripleOf (k : Fin 560) : Fin 16 × Fin 16 × Fin 16 :=
@@ -111,17 +115,17 @@ theorem sum_tripleEntries {α : Type*} [AddCommMonoid α]
     (f : Fin 560 × Fin 16 × Fin 16 × Fin 16 → α) :
     (tripleEntries.map f).sum = ∑ k : Fin 560, f (k, tripleOf k) := by
   have hzip : ∀ (ls : List (Fin 16 × Fin 16 × Fin 16)) (idx : ℕ) (hlen : idx + ls.length = 560),
-      zipTriplesAux idx ls =
+      _p_AllDegConstBg_TorusDeg3Engine_zipTriplesAux idx ls =
         (List.finRange ls.length).map fun j ↦
           (⟨idx + j.val, by omega⟩, ls[j.val]'j.isLt) := by
     intro ls
     induction ls with
-    | nil => intro idx _; simp [zipTriplesAux]
+    | nil => intro idx _; simp [_p_AllDegConstBg_TorusDeg3Engine_zipTriplesAux]
     | cons t rest ih =>
       intro idx hlen
       simp only [List.length_cons] at hlen ⊢
       have hidx : idx < 560 := by omega
-      simp only [zipTriplesAux, hidx, dite_true, List.finRange_succ, List.map_cons,
+      simp only [_p_AllDegConstBg_TorusDeg3Engine_zipTriplesAux, hidx, dite_true, List.finRange_succ, List.map_cons,
         Fin.val_zero, Nat.add_zero, List.getElem_cons_zero]
       congr 1
       rw [ih (idx + 1) (by omega), List.map_map]
@@ -969,10 +973,9 @@ theorem cubicConsecDefect_eq_zero_of_consistent5 {K : Type*} [Field K] [CharZero
       intro j
       have hf := hx1_face j false
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (15 : Fin 16)), segreGrad_top, one_mul] at hf
-      unfold L1
       have hrest : ∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15, segreGrad r v * x1 (insertBit v j false) =
-          ∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15, segreGrad r v *
-            match initIdxOpt (insertBit v j false) with | some a => e a | none => 0 := by
+          -L1 r e j := by
+        rw [L1, neg_neg]
         refine Finset.sum_congr rfl fun v hv ↦ ?_
         have hsome := lower_of_ne_top j v (Finset.ne_of_mem_erase hv)
         obtain ⟨idx, hidx⟩ := Option.isSome_iff_exists.mp hsome

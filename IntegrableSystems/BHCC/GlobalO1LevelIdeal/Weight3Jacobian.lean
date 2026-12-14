@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.TopDiagOrder
-import IntegrableSystems.BHCC.Quadric.ZeroLayerJacobian
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.TopDiagOrder
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerJacobian
 
 /-!
 # Weight-3 Edge-Variable Algebraic Independence (`r = 1` via Binglin Li & `r = 2` via Explicit Witness)
@@ -25,6 +27,8 @@ characteristic-zero field `K`:
    Proved from a single explicit integer Jacobian witness `u₀` (`det = -10368 ≠ 0`) for the
    canonical cross-ratio `-b₁ / b₂`, followed by invertible Möbius transport.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

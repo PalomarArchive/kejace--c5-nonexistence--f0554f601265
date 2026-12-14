@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapChartPoint
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapChartPoint
 
 /-!
 # Triangular N12 inverse algebra over rings of regular functions
@@ -12,6 +14,9 @@ inverse denominators are units. Inverting the private discriminants then makes t
 four lower slopes units. This supplies actual polynomial pullback equations over local
 rings, without replacing a local ring by its fraction field.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Bootstrap

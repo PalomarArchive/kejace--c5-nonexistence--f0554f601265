@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaBezout
-import Mathlib.RingTheory.Polynomial.GaussLemma
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaBezout
+public import Mathlib.RingTheory.Polynomial.GaussLemma
 
 /-!
 # Pure-Kernel 4-Direction Bézout Pole Engine & Individual `Ω₆`-Nondivisibility (`d ≤ 16`)
@@ -20,6 +22,8 @@ characteristic, arbitrary degree `d ≤ 16`) for Leaf `(α)`:
    EVERY `j₀ ≠ i` in `Fin 5`, `BezoutPole.not_isCoprime_of_series_no_pole` forces
    `rename (lowerInitSub j₀) omega6W2` to divide `aeval (w1DiagLowerSub j₀) (leafAlphaBezoutMPair P j₀ i)`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
@@ -1663,7 +1667,7 @@ variable {K : Type*} [Field K]
 def lagW1Idx (v : Vertex 4) : Fin 4 :=
   if v 0 then 0 else if v 1 then 1 else if v 2 then 2 else 3
 
-private theorem lagW1_ne_top4V (m : Fin 4) : lagW1 m ≠ top4V := by
+theorem lagW1_ne_top4V (m : Fin 4) : lagW1 m ≠ top4V := by
   revert m; decide
 
 /-- The `m`-th weight-1 vertex of `NonTop4`. -/

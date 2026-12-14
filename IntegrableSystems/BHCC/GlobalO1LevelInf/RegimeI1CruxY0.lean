@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Graph
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3Wall
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Graph
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3Wall
 
 /-!
 # Regime `I₁`: the slot `y₀` is dead on `T₀` (`RegimeI1CruxY0`, O1 lane L8v)
@@ -23,6 +25,8 @@ Results, for every `AllDegCandidate P` over an infinite field:
 * `RegimeI1CruxY0Dead`, `HypRegimeI1CruxY0Dead K` (**open**): the exact residual, with
   `gapRegimeI1_iff_hypRegimeI1CruxY0Dead : GapRegimeI1 K ↔ HypRegimeI1CruxY0Dead K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

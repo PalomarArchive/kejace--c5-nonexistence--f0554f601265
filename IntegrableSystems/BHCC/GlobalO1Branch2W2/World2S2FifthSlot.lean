@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthGlobal
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthGlobal
 
 /-!
 # World II: the general slot lemma at a layered zero (lane L7i)
@@ -11,6 +13,8 @@ values of the two upper faces `m.castSucc`, `m.succ` differ as rational function
 common limit values `z (slotCommonFace m r)` have a nonzero Jacobian minor at some point, then the
 top solve on the profile `(x₁, x₂, x₃)` does not depend on its `m`-th weight-3 value.
 -/
+
+@[expose] public section
 
 noncomputable section
 

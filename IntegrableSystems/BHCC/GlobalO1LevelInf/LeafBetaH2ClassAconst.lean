@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Omega6Kill
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDischarge
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Omega6Kill
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaDischarge
 
 /-!
 # Leaf `(β)`, Hypothesis `H₂`, Class `(A-const)`: Normalization, `φ₁` Split, and `(I-trans)` Kill (`LeafBetaH2ClassAconst`)
@@ -36,6 +38,8 @@ Pure-kernel reductions for **Target 2.2, Class `(A-const)`** (`GapLeafBetaClassA
    `(I-dead)` (one of the 5 degenerate codimension-1 Wronskians) **or** Branch `(II')`.
 -/
 
+@[expose] public section
+
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 
 open Cube MvPolynomial Function
@@ -54,7 +58,7 @@ variable {K : Type*} [Field K]
 
 /-! ## 1. Exact normalization of `GapLeafBetaClassAconst K` to `P|_{S₁} = h · x` (`c = 0`) -/
 
-private theorem commonTranslate_neg [Infinite K] (c : K) (P : MvPolynomial (Vertex 4) K) :
+theorem commonTranslate_neg [Infinite K] (c : K) (P : MvPolynomial (Vertex 4) K) :
     commonTranslate (-c) (commonTranslate c P) = P := by
   refine sub_eq_zero.mp (CubeType.eq_zero_of_eval_eq_zero_on_nonzero_locus
     (g := (1 : MvPolynomial (Vertex 4) K)) one_ne_zero fun f _ ↦ ?_)

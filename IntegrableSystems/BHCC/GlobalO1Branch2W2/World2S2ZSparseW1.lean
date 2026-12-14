@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseBase
 
 /-!
 # World II, Subcase S2: Complete Unconditional Exclusion of `W₁`-Only (`World2S2ZSparseW1`)
@@ -25,6 +27,8 @@ Key ingredients:
    Uses ONLY faces `{0, 1, 3, 4}` in `dr_pair_of_sing` to force `Dr = 0` whenever `k ≠ a`, closing
    `W₁`-only unconditionally via order induction on `topAt c' Q`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

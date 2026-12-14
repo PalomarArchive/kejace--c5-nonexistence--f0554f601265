@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Family
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Family
 
 /-!
 # World II, stratum `(1,1)`: computational tools for the second-order families (lane N11H)
@@ -10,6 +12,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Family
   some `T` has `det (T • A + B) ≠ 0` and `p(T) ≠ 0`.
 * `ne_zero_of_pderiv_ne_zero`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

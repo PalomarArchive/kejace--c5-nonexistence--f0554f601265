@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.FastJet
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.FastJet
 
 /-!
 # Ultra-fast primitive-`Nat` second-jet & SLP verifier (`UltraSLP`)
@@ -11,6 +13,8 @@ hot loops of `secondJetRowFast` and `rowAnnihilatesKnownFast`:
 * `rowAnnihilatesKnownUltra`: decodes `row` once via `pairOfNat`, checks literal `[0..15]`;
 * `chartSLPOkUltra`: proves `h = hKnown Z r a κ` in seconds per chart.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroCharts
 
@@ -139,7 +143,7 @@ def w3LowRefsActive (b0 b1 b2 b3 : Bool) (i : ℕ) : List (FPoly × ℕ) :=
     let g := segreGradNat b0 b1 b2 b3 p.1
     if fpolyEmpty g then none else some (g, p.2)
 
-private def lazyMul (p : FPoly) (q : Unit → FPoly) : FPoly :=
+def _p_ZeroCharts_UltraSLP_lazyMul (p : FPoly) (q : Unit → FPoly) : FPoly :=
   if fpolyEmpty p then []
   else
     let qv := q ()
@@ -153,20 +157,20 @@ def q2CoeffUltra (same : Bool) (bza bzb : BasisZ1) (i : ℕ) (refs : List (FPoly
   let vi := insertBitNat v i true
   let upProd :=
     if same then
-      lazyMul (bza.get true ui) fun _ ↦ bza.get true vi
+      _p_ZeroCharts_UltraSLP_lazyMul (bza.get true ui) fun _ ↦ bza.get true vi
     else
-      padd (lazyMul (bza.get true ui) fun _ ↦ bzb.get true vi)
-           (lazyMul (bzb.get true ui) fun _ ↦ bza.get true vi)
+      padd (_p_ZeroCharts_UltraSLP_lazyMul (bza.get true ui) fun _ ↦ bzb.get true vi)
+           (_p_ZeroCharts_UltraSLP_lazyMul (bzb.get true ui) fun _ ↦ bza.get true vi)
   let upTerm := if fpolyEmpty upProd then [] else pscale (-1, []) upProd
   let lowSum := refs.foldl (fun acc ref ↦
     let uj := insertBitNat u ref.2 false
     let vj := insertBitNat v ref.2 false
     let prod :=
       if same then
-        lazyMul (bza.get false uj) fun _ ↦ bza.get false vj
+        _p_ZeroCharts_UltraSLP_lazyMul (bza.get false uj) fun _ ↦ bza.get false vj
       else
-        padd (lazyMul (bza.get false uj) fun _ ↦ bzb.get false vj)
-             (lazyMul (bzb.get false uj) fun _ ↦ bza.get false vj)
+        padd (_p_ZeroCharts_UltraSLP_lazyMul (bza.get false uj) fun _ ↦ bzb.get false vj)
+             (_p_ZeroCharts_UltraSLP_lazyMul (bzb.get false uj) fun _ ↦ bza.get false vj)
     if fpolyEmpty prod then acc else padd acc (pmul ref.1 prod)) []
   if fpolyEmpty lowSum then upTerm else padd upTerm lowSum
 
@@ -211,8 +215,8 @@ def secondJetRowUltra (Z : Fin 4 → Bool) (face : Fin 5) (a b : Fin 26) : LinRo
     if fpolyEmpty c then none else some (k, c)
 
 private theorem eval_lazyMul {K : Type*} [CommRing K] (p : FPoly) (q : Unit → FPoly) (c : ℕ → K) :
-    FPoly.eval (lazyMul p q) c = FPoly.eval p c * FPoly.eval (q ()) c := by
-  unfold lazyMul
+    FPoly.eval (_p_ZeroCharts_UltraSLP_lazyMul p q) c = FPoly.eval p c * FPoly.eval (q ()) c := by
+  unfold _p_ZeroCharts_UltraSLP_lazyMul
   dsimp only
   by_cases h1 : fpolyEmpty p = true
   · simp [h1, eval_eq_zero_of_fpolyEmpty h1 c]
@@ -342,12 +346,12 @@ private theorem eval_q2CoeffUltra {K : Type*} [CommRing K] (Z : Fin 4 → Bool)
   rw [hadd_low, hneg_eval, hfold, FPoly.eval_nil, zero_add,
     hlow_eq (fun j ↦
       if a == b then
-        lazyMul ((mkBasisZ1 Z a).get false (insertBitNat u.val j false))
+        _p_ZeroCharts_UltraSLP_lazyMul ((mkBasisZ1 Z a).get false (insertBitNat u.val j false))
           fun _ ↦ (mkBasisZ1 Z a).get false (insertBitNat v.val j false)
       else
-        padd (lazyMul ((mkBasisZ1 Z a).get false (insertBitNat u.val j false))
+        padd (_p_ZeroCharts_UltraSLP_lazyMul ((mkBasisZ1 Z a).get false (insertBitNat u.val j false))
           fun _ ↦ (if a == b then mkBasisZ1 Z a else mkBasisZ1 Z b).get false (insertBitNat v.val j false))
-        (lazyMul ((if a == b then mkBasisZ1 Z a else mkBasisZ1 Z b).get false (insertBitNat u.val j false))
+        (_p_ZeroCharts_UltraSLP_lazyMul ((if a == b then mkBasisZ1 Z a else mkBasisZ1 Z b).get false (insertBitNat u.val j false))
           fun _ ↦ (mkBasisZ1 Z a).get false (insertBitNat v.val j false)))]
   by_cases hab : a = b
   · subst hab
@@ -586,7 +590,7 @@ theorem linEval_secondJetRowUltra_eq_zero {K : Type*} [Field K] [Infinite K]
 /-! ## 3. Ultra-fast `rowAnnihilatesKnownUltra` (decodes `row` ONCE!) -/
 
 /-- Literal list `[0..15]` (avoids `List.finRange 16` inside kernel!). -/
-private def verts16Nat : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+def _p_ZeroCharts_UltraSLP_verts16Nat : List ℕ := [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
 /-- Ultra-fast check that `row` annihilates `dirMob` and all `dirOut w` (`w ∉ S`).
 Decodes `pairOfNat` ONCE per entry in `row`! -/
@@ -599,7 +603,7 @@ def rowAnnihilatesKnownUltra (b0 b1 b2 b3 : Bool) (row : LinRow) : Bool :=
       padd acc (pmul e.2.2 (padd (segreGradNat b0 b1 b2 b3 e.1) (segreGradNat b0 b1 b2 b3 e.2.1)))
     else acc) []
   fpolyEmpty mobSum &&
-  verts16Nat.all fun w ↦
+  _p_ZeroCharts_UltraSLP_verts16Nat.all fun w ↦
     if inSNat b0 b1 b2 b3 w then true
     else
       let outSum := decoded.foldl (fun acc e ↦
@@ -689,8 +693,8 @@ theorem linEval_hKnown_eq_zero_of_rowAnnihilatesKnownUltra {K : Type*} [CommRing
     rw [linEval_smul]
     have hw_out : inS Z w = false := by have := (Finset.mem_filter.mp hw).2; simpa using this
     have hw_nat : inSNat (Z 0) (Z 1) (Z 2) (Z 3) w.val = false := by rw [inSNat_eq, hw_out]
-    have hw_mem : w.val ∈ verts16Nat := by
-      have hall : ∀ w : Fin 16, w.val ∈ verts16Nat := by decide +kernel
+    have hw_mem : w.val ∈ _p_ZeroCharts_UltraSLP_verts16Nat := by
+      have hall : ∀ w : Fin 16, w.val ∈ _p_ZeroCharts_UltraSLP_verts16Nat := by decide +kernel
       exact hall w
     have hfw := hout w.val hw_mem
     simp only [hw_nat, Bool.false_eq_true, ite_false] at hfw
@@ -795,21 +799,21 @@ private theorem linEval_jetRowsUltra_eq_zero {K : Type*} [Field K] [Infinite K]
         linEval_hKnown_eq_zero_of_rowAnnihilatesKnownUltra Z hZ0 a κ hbnd hann, sub_self]
     · exact linEval_jetRowsUltra_eq_zero Z hZ0 hc a κ rs rows hrest r' hmem'
 
-private def checkTargetsRange : RowTree → List ℕ → ℕ → Bool
+def _p_ZeroCharts_UltraSLP_checkTargetsRange : RowTree → List ℕ → ℕ → Bool
   | _, [], n => Nat.beq n 120
   | t, idx :: rest, n =>
-    linBeq (t.get idx) [(n, [(1, [])])] && checkTargetsRange t rest (n + 1)
+    linBeq (t.get idx) [(n, [(1, [])])] && _p_ZeroCharts_UltraSLP_checkTargetsRange t rest (n + 1)
 
 private theorem checkTargetsRange_sound {K : Type*} [CommRing K] {c h : ℕ → K}
     (t : RowTree) (ht : ∀ m, linEval c h (t.get m) = 0) :
     ∀ (l : List ℕ) (n : ℕ),
-      checkTargetsRange t l n = true →
+      _p_ZeroCharts_UltraSLP_checkTargetsRange t l n = true →
       ∀ k : ℕ, n ≤ k → k < 120 → h k = 0
   | [], n, hok, k, hnk, hk => by
     have hn : n = 120 := Nat.eq_of_beq_eq_true hok
     omega
   | idx :: rest, n, hok, k, hnk, hk => by
-    simp only [checkTargetsRange, Bool.and_eq_true] at hok
+    simp only [_p_ZeroCharts_UltraSLP_checkTargetsRange, Bool.and_eq_true] at hok
     obtain ⟨hbeq, hrest⟩ := hok
     by_cases heq : k = n
     · subst heq
@@ -831,7 +835,7 @@ def chartSLPOkUltra (Z : Fin 4 → Bool) (axis : Fin 4)
   checkJetRowsUltra Z rowSpecs jetRowsLit &&
   match runElimStepsChecked (chartGuards Z axis) t0 nextIdx steps with
   | none => false
-  | some finalT => checkTargetsRange finalT targetRowIdxs 0
+  | some finalT => _p_ZeroCharts_UltraSLP_checkTargetsRange finalT targetRowIdxs 0
 
 private theorem execElimStepUltra_sound {K : Type*} [Field K] [CharZero K] {c h : ℕ → K}
     {t : RowTree} {guards : List FPoly} {s : ElimStepChecked} {newRow : LinRow}
@@ -989,11 +993,11 @@ structure StratumCache where
   refs3 : List (FPoly × ℕ)
   refs4 : List (FPoly × ℕ)
 
-private def fpolyBeq (p q : FPoly) : Bool :=
+def _p_ZeroCharts_UltraSLP_fpolyBeq (p q : FPoly) : Bool :=
   fpolyEmpty (padd p (pscale (-1, []) q))
 
 private theorem eval_eq_of_fpolyBeq {K : Type*} [CommRing K] {p q : FPoly}
-    (h : fpolyBeq p q = true) (c : ℕ → K) :
+    (h : _p_ZeroCharts_UltraSLP_fpolyBeq p q = true) (c : ℕ → K) :
     FPoly.eval p c = FPoly.eval q c := by
   have h0 := eval_eq_zero_of_fpolyEmpty h c
   rw [eval_padd, eval_pscale] at h0
@@ -1002,29 +1006,29 @@ private theorem eval_eq_of_fpolyBeq {K : Type*} [CommRing K] {p q : FPoly}
 
 def basisZ1Beq (x y : BasisZ1) : Bool :=
   Nat.beq x.w y.w &&
-  fpolyBeq x.l0 y.l0 && fpolyBeq x.l1 y.l1 && fpolyBeq x.l2 y.l2 &&
-  fpolyBeq x.l3 y.l3 && fpolyBeq x.l4 y.l4 && fpolyBeq x.t1 y.t1
+  _p_ZeroCharts_UltraSLP_fpolyBeq x.l0 y.l0 && _p_ZeroCharts_UltraSLP_fpolyBeq x.l1 y.l1 && _p_ZeroCharts_UltraSLP_fpolyBeq x.l2 y.l2 &&
+  _p_ZeroCharts_UltraSLP_fpolyBeq x.l3 y.l3 && _p_ZeroCharts_UltraSLP_fpolyBeq x.l4 y.l4 && _p_ZeroCharts_UltraSLP_fpolyBeq x.t1 y.t1
 
 def refsBeq : List (FPoly × ℕ) → List (FPoly × ℕ) → Bool
   | [], [] => true
-  | (p1, j1) :: r1, (p2, j2) :: r2 => fpolyBeq p1 p2 && Nat.beq j1 j2 && refsBeq r1 r2
+  | (p1, j1) :: r1, (p2, j2) :: r2 => _p_ZeroCharts_UltraSLP_fpolyBeq p1 p2 && Nat.beq j1 j2 && refsBeq r1 r2
   | _, _ => false
 
-private def emptyBZ : BasisZ1 := ⟨32, [], [], [], [], [], []⟩
+def _p_ZeroCharts_UltraSLP_emptyBZ : BasisZ1 := ⟨32, [], [], [], [], [], []⟩
 
-private def getBasis (bt : List BasisZ1) (n : ℕ) : BasisZ1 :=
-  bt.getD n emptyBZ
+def _p_ZeroCharts_UltraSLP_getBasis (bt : List BasisZ1) (n : ℕ) : BasisZ1 :=
+  bt.getD n _p_ZeroCharts_UltraSLP_emptyBZ
 
-private def checkBasisAux (Z : Fin 4 → Bool) : List BasisZ1 → ℕ → Bool
+def _p_ZeroCharts_UltraSLP_checkBasisAux (Z : Fin 4 → Bool) : List BasisZ1 → ℕ → Bool
   | [], n => Nat.beq n 26
   | bx :: rest, n =>
     if h : n < 26 then
-      basisZ1Beq bx (mkBasisZ1 Z ⟨n, h⟩) && checkBasisAux Z rest (n + 1)
+      basisZ1Beq bx (mkBasisZ1 Z ⟨n, h⟩) && _p_ZeroCharts_UltraSLP_checkBasisAux Z rest (n + 1)
     else false
 
 def checkStratumCache (Z : Fin 4 → Bool) (sc : StratumCache) : Bool :=
   (sc.b0 == Z 0) && (sc.b1 == Z 1) && (sc.b2 == Z 2) && (sc.b3 == Z 3) &&
-  checkBasisAux Z sc.basis 0 &&
+  _p_ZeroCharts_UltraSLP_checkBasisAux Z sc.basis 0 &&
   refsBeq sc.refs0 (w3LowRefsActive (Z 0) (Z 1) (Z 2) (Z 3) 0) &&
   refsBeq sc.refs1 (w3LowRefsActive (Z 0) (Z 1) (Z 2) (Z 3) 1) &&
   refsBeq sc.refs2 (w3LowRefsActive (Z 0) (Z 1) (Z 2) (Z 3) 2) &&
@@ -1040,7 +1044,7 @@ def secondJetRowCached (sc : StratumCache) (face : Fin 5) (a b : Fin 26) : LinRo
                else if Nat.beq face.val 2 then sc.refs2
                else if Nat.beq face.val 3 then sc.refs3
                else sc.refs4
-  match getBasis sc.basis a.val, (if same then getBasis sc.basis a.val else getBasis sc.basis b.val) with
+  match _p_ZeroCharts_UltraSLP_getBasis sc.basis a.val, (if same then _p_ZeroCharts_UltraSLP_getBasis sc.basis a.val else _p_ZeroCharts_UltraSLP_getBasis sc.basis b.val) with
   | ⟨wa, l0a, l1a, l2a, l3a, l4a, t1a⟩, ⟨wb, l0b, l1b, l2b, l3b, l4b, t1b⟩ =>
     let bza : BasisZ1 := ⟨wa, l0a, l1a, l2a, l3a, l4a, t1a⟩
     let bzb : BasisZ1 := ⟨wb, l0b, l1b, l2b, l3b, l4b, t1b⟩
@@ -1154,13 +1158,13 @@ private theorem eval_q2CoeffUltra_congr {K : Type*} [CommRing K]
       eval_basisZ1_get_of_beq ha, eval_basisZ1_get_of_beq hb]
 
 private theorem checkBasisAux_sound (Z : Fin 4 → Bool) :
-    ∀ (bt : List BasisZ1) (n : ℕ), checkBasisAux Z bt n = true →
-      ∀ (k : Fin 26), n ≤ k.val → basisZ1Beq (getBasis bt (k.val - n)) (mkBasisZ1 Z k) = true
+    ∀ (bt : List BasisZ1) (n : ℕ), _p_ZeroCharts_UltraSLP_checkBasisAux Z bt n = true →
+      ∀ (k : Fin 26), n ≤ k.val → basisZ1Beq (_p_ZeroCharts_UltraSLP_getBasis bt (k.val - n)) (mkBasisZ1 Z k) = true
   | [], n, hok, k, hnk => by
     have hn : n = 26 := Nat.eq_of_beq_eq_true hok
     omega
   | bx :: rest, n, hok, k, hnk => by
-    unfold checkBasisAux at hok
+    unfold _p_ZeroCharts_UltraSLP_checkBasisAux at hok
     split_ifs at hok with hlt
     · simp only [Bool.and_eq_true] at hok
       obtain ⟨hbx, hrest⟩ := hok
@@ -1181,9 +1185,9 @@ theorem linEval_secondJetRowCached_eq_zero {K : Type*} [Field K] [Infinite K]
     linEval (extR r) (extH h) (secondJetRowCached sc face a b) = 0 := by
   simp only [checkStratumCache, Bool.and_eq_true] at hcache
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨_, _⟩, _⟩, _⟩, hbt⟩, hr0⟩, hr1⟩, hr2⟩, hr3⟩, hr4⟩ := hcache
-  have hba : basisZ1Beq (getBasis sc.basis a.val) (mkBasisZ1 Z a) = true := by
+  have hba : basisZ1Beq (_p_ZeroCharts_UltraSLP_getBasis sc.basis a.val) (mkBasisZ1 Z a) = true := by
     simpa using checkBasisAux_sound Z sc.basis 0 hbt a (Nat.zero_le _)
-  have hbb : basisZ1Beq (if (a == b) = true then getBasis sc.basis a.val else getBasis sc.basis b.val)
+  have hbb : basisZ1Beq (if (a == b) = true then _p_ZeroCharts_UltraSLP_getBasis sc.basis a.val else _p_ZeroCharts_UltraSLP_getBasis sc.basis b.val)
       (if (a == b) = true then mkBasisZ1 Z a else mkBasisZ1 Z b) = true := by
     by_cases hab : (a == b) = true
     · simp only [hab, ite_true]; exact hba
@@ -1207,8 +1211,8 @@ theorem linEval_secondJetRowCached_eq_zero {K : Type*} [Field K] [Infinite K]
     | nil => rfl
     | cons item rest ih =>
       simp only [List.filterMap_cons]
-      have hcf : FPoly.eval (q2CoeffUltra (a == b) (getBasis sc.basis a.val)
-          (if (a == b) = true then getBasis sc.basis a.val else getBasis sc.basis b.val)
+      have hcf : FPoly.eval (q2CoeffUltra (a == b) (_p_ZeroCharts_UltraSLP_getBasis sc.basis a.val)
+          (if (a == b) = true then _p_ZeroCharts_UltraSLP_getBasis sc.basis a.val else _p_ZeroCharts_UltraSLP_getBasis sc.basis b.val)
           face.val (if Nat.beq face.val 0 then sc.refs0
             else if Nat.beq face.val 1 then sc.refs1
             else if Nat.beq face.val 2 then sc.refs2
@@ -1219,8 +1223,8 @@ theorem linEval_secondJetRowCached_eq_zero {K : Type*} [Field K] [Infinite K]
             face.val (w3LowRefsActive (Z 0) (Z 1) (Z 2) (Z 3) face.val)
             item.2.1 item.2.2) (extR r) :=
         eval_q2CoeffUltra_congr (a == b) hba hbb hrf face.val item.2.1 item.2.2 (extR r)
-      have hc0 : FPoly.eval (q2CoeffUltra (a == b) (getBasis sc.basis a.val)
-          (if (a == b) = true then getBasis sc.basis a.val else getBasis sc.basis b.val)
+      have hc0 : FPoly.eval (q2CoeffUltra (a == b) (_p_ZeroCharts_UltraSLP_getBasis sc.basis a.val)
+          (if (a == b) = true then _p_ZeroCharts_UltraSLP_getBasis sc.basis a.val else _p_ZeroCharts_UltraSLP_getBasis sc.basis b.val)
           0 sc.refs0 item.2.1 item.2.2) (extR r) =
           FPoly.eval (q2CoeffUltra (a == b) (mkBasisZ1 Z a)
             (if (a == b) = true then mkBasisZ1 Z a else mkBasisZ1 Z b)
@@ -1236,15 +1240,15 @@ theorem linEval_secondJetRowCached_eq_zero {K : Type*} [Field K] [Infinite K]
         · rw [eval_pscale, eval_eq_zero_of_fpolyEmpty h2]; simp [FMono.eval_nil]
         · rw [eval_padd, eval_pscale]; simp [FMono.eval_nil]; ring
       set cC :=
-        let cf := q2CoeffUltra (a == b) (getBasis sc.basis a.val)
-          (if (a == b) = true then getBasis sc.basis a.val else getBasis sc.basis b.val)
+        let cf := q2CoeffUltra (a == b) (_p_ZeroCharts_UltraSLP_getBasis sc.basis a.val)
+          (if (a == b) = true then _p_ZeroCharts_UltraSLP_getBasis sc.basis a.val else _p_ZeroCharts_UltraSLP_getBasis sc.basis b.val)
           face.val (if Nat.beq face.val 0 then sc.refs0
             else if Nat.beq face.val 1 then sc.refs1
             else if Nat.beq face.val 2 then sc.refs2
             else if Nat.beq face.val 3 then sc.refs3
             else sc.refs4) item.2.1 item.2.2
-        let c0 := q2CoeffUltra (a == b) (getBasis sc.basis a.val)
-          (if (a == b) = true then getBasis sc.basis a.val else getBasis sc.basis b.val)
+        let c0 := q2CoeffUltra (a == b) (_p_ZeroCharts_UltraSLP_getBasis sc.basis a.val)
+          (if (a == b) = true then _p_ZeroCharts_UltraSLP_getBasis sc.basis a.val else _p_ZeroCharts_UltraSLP_getBasis sc.basis b.val)
           0 sc.refs0 item.2.1 item.2.2
         if fpolyEmpty c0 then cf else if fpolyEmpty cf then pscale (-1, []) c0
         else padd cf (pscale (-1, []) c0)
@@ -1325,7 +1329,7 @@ def chartSLPOkCached (Z : Fin 4 → Bool) (axis : Fin 4) (sc : StratumCache)
   checkJetRowsCached sc rowSpecs jetRowsLit &&
   match runElimStepsChecked (chartGuards Z axis) t0 nextIdx steps with
   | none => false
-  | some finalT => checkTargetsRange finalT targetRowIdxs 0
+  | some finalT => _p_ZeroCharts_UltraSLP_checkTargetsRange finalT targetRowIdxs 0
 
 /-- **Master Cached Ultra-Fast Chart SLP Soundness Theorem**. -/
 theorem h_eq_hKnown_of_chartSLPOkCached {K : Type*} [Field K] [CharZero K]

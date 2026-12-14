@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3NonvanishCore
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3NonvanishCore
 
 /-!
 # Unconditional Nonvanishing of `W_{lagW3 s}(P)` on `Block3(0)` (`Block3Nonvanish`)
@@ -36,6 +38,8 @@ arbitrary degree `d ≤ 16`, ZERO Jacobians!) that for EVERY `AllDegCandidate P`
    and `lower 1, 2, 3` all on `N₃ = {w_{01} = w_{02}}` (with `e_{k,4}` at slot `3`!). Since `W_{lagW3 3}(P) ≠ 0`
    on `N₃`, `upper 4` sweeps all of `K^15` diagonally, forcing `W_{lagW3 s}(P) ≠ 0` on `Block3(0)` for ALL `s : Fin 4`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

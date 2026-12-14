@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPairs
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VSinglePoleLine
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPairs
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VSinglePoleLine
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
 
 /-!
 # World II, S2, case (T): direct `k = 1` `P_{v₂}` engine and equal-`t` classification (`World2S2VDirectK1`)
@@ -25,6 +27,8 @@ Provides the pure-kernel `k = 1` first-order exclusion engine for `HypWorldIIS2F
    `(x₀, x₁, x₂, x₃)` with `g₂ ≠ 0`, co-finitely many `ζ` killing either an active `pG2Poly Q v₂`
    or an active `aDiffPoly Q r₁ r₂`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

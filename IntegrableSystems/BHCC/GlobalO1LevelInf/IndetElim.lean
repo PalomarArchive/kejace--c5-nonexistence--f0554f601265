@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.LevelIdealMain
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.LevelIdealMain
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
 
 /-!
 # Pure-Algebraic Single Indeterminacy Elimination for Stratum 5c (`(∞, ∞)`, All Degrees `d ≤ 16`)
@@ -32,6 +34,8 @@ over ANY infinite field `K` (no `[IsAlgClosed K]`, no Nullstellensatz, no `ε`-T
      vanishing on `REV(U₂) = {X_{1011} = X_{1101} = X_{1110}}` must also vanish on
      `S_{W₂, 3of6} = {X_{0011} = X_{0101} = X_{0110}}`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

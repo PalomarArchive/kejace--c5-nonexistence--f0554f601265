@@ -1,6 +1,8 @@
-import IntegrableSystems.Examples.MixedDifference
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
+module
+
+public import IntegrableSystems.Examples.MixedDifference
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
 
 /-!
 # A bounded four-dimensional opposite-vertex family
@@ -17,6 +19,8 @@ sufficiency constructs all six outputs and proves uniqueness. The remaining
 degenerate equation fails arbitrary-site completion. A generic-point statement
 on a smaller chart is a separate theorem, not a consequence asserted here.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.OppositeVertex4
 

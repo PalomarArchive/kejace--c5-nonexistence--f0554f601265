@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseW3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparseW3
 
 /-!
 # World II S2Z Sparse Survivors — Complete All-`W₃` (`|W₃| = 4`) Closure
@@ -42,6 +44,8 @@ inside `Sing` (`HypWorldIIS2FifthSingPerturbed K`), with **ZERO** `FlatBot` depe
 - `kerImgClosure_allW3_w1NeZero_classify`: complete 4-outcome classification for `|W₃| = 4, W₁ ≠ 0`.
 - `false_of_allW3_of_sing`: unconditional `False` for ALL 1,024 `|W₃| = 4` supports inside `Sing`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 
@@ -155,7 +159,7 @@ private theorem wt_ins_false_top4V_aw (m : Fin 5) :
 
 /-- General covector `w3Cov15_bot g d₀ d`: `bot4V ↦ d₀`, `singV p ↦ d p`, `w23V k ↦ uCov10 g k`,
 `top4V ↦ 0`. -/
-private def w3Cov15_bot (g : Fin 4 → K) (d₀ : K) (d : Fin 4 → K) : Vertex 4 → K :=
+def w3Cov15_bot (g : Fin 4 → K) (d₀ : K) (d : Fin 4 → K) : Vertex 4 → K :=
   d₀ • (Pi.single bot4V (1 : K) : Vertex 4 → K) +
   (∑ p : Fin 4, d p • (Pi.single (singV p) (1 : K) : Vertex 4 → K)) +
   embed10 (uCov10 g)

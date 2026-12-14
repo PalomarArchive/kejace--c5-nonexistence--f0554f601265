@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLMulti
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZRegRLMulti
 
 /-!
 # Theorem RL with several shared slots and Lemma U: the scenario split (`World2S2ZRegRLMultiSplit`)
@@ -21,6 +23,8 @@ Each further face is usable (`L ∘ J ≠ 0`) or not:
 * `act_eq_of_share`: exactly shared slots have equal first-order rows.
 * `rl_multi_split_false`: the split, with both orders of `A`, `B`: `False`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

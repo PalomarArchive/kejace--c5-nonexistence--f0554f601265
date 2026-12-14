@@ -2,13 +2,15 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinks
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksL3Cert
-import IntegrableSystems.BHCC.Quadric.OneStepSetup
-import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinks
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksL3Cert
+public import IntegrableSystems.BHCC.Quadric.OneStepSetup
+public import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-!
 # Concrete Taylor clearing and private-coordinate algebra
@@ -17,6 +19,8 @@ Uncompiled scratch draft. The Taylor construction below uses the actual `regSA`,
 and `regUpSer`, rather than an assumed clearing identity. The ring chart and symmetric
 lifting obligations are tracked separately in DESIGN_CHART.md.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

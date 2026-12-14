@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2V0
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2V0
 
 /-!
 # World II, stratum `(1,1)`: (R1) on the generic pole family (lane N11H, step 3 assembled)
@@ -15,6 +17,8 @@ of the generic pole family, under the extra hypothesis of `HypN11PiFacetDegAt`:
   `V₀ ∩ V₁' = {v : v n₀ = false, v n₀' = true}` (the vertices `s = singV n₀'`, `v`, `b`,
   `q = lagW3 n₀`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

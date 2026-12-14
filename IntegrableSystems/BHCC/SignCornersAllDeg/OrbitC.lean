@@ -1,11 +1,15 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.BlockVerify
-import IntegrableSystems.BHCC.SignCornersAllDeg.JetBridge
-import IntegrableSystems.BHCC.SignCornersAllDeg.HighDegBridge
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.Deg2
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D3_AP
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D3_AM
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D4_AP
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D4_AM
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.BlockVerify
+public import IntegrableSystems.BHCC.SignCornersAllDeg.JetBridge
+public import IntegrableSystems.BHCC.SignCornersAllDeg.HighDegBridge
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.Deg2
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D3_AP
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D3_AM
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D4_AP
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.C.D4_AM
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg
 

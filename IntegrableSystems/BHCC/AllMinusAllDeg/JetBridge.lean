@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
-import IntegrableSystems.BHCC.PolynomialJetTower
-import IntegrableSystems.BHCC.PolynomialSeriesCompletion
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
+public import IntegrableSystems.BHCC.PolynomialJetTower
+public import IntegrableSystems.BHCC.PolynomialSeriesCompletion
 
 /-!
 # Formal jet bridge for the all-degree alternating background classification
@@ -19,6 +21,8 @@ Connects `Consistent5 (polyFn P)` (via `HasFormalCompletion`) to the linear defe
 - `mobiusTransform_low_degrees`: exact cancellation of the degree-2 Möbius term `t * M_poly` and
   degree-3 Möbius term `t² * CM_poly` under `mobiusTransform (-t)`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

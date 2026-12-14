@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.Branch2DualityAllDeg
-import Mathlib.RingTheory.PowerSeries.Inverse
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.Branch2DualityAllDeg
+public import Mathlib.RingTheory.PowerSeries.Inverse
 
 /-!
 # All-Degree 1-Step Shifted-Product Jet Engine (`OneStepJetAllDeg.lean`, `d ≤ 16`)
@@ -33,6 +35,8 @@ clearedA1 P = 0 ∧ clearedB1 P = 0`, covering both **World I** `W₀ ≠ 0` and
    - **Rank ≤ 1:** all five `L_i` are pairwise proportional AND at most one `k : Fin 4` has
      `h1 bot4V - g (singV k) * h1 (lagW3 k) ≠ 0`!
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.GraphPlacementEngine
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Rules
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.GraphPlacementEngine
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Rules
 
 /-!
 # The graph placement of Regime `I₁` (`RegimeI1GraphPlacement`, O1 lane L8w)
@@ -20,6 +22,8 @@ Parameters `x : GPar → K`: `Sum.inl` gives `a'`, `Sum.inr` gives the entries o
 * `gDen`, `gNum`, `gClr`: the common denominator `A₂ A₃ A₄ (a')` and the cleared form of a
   polynomial of `d` (`gClr_spec`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

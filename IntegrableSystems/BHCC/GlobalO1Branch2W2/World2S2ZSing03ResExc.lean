@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResExcRows
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFin10
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResExcRows
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcFin10
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`: the structure statement on the ten slots for every `ρ ≠ 0`
@@ -22,6 +24,8 @@ forward `M`-orbits of the basis vectors have full rank 120 on the sorted third d
   for every `ρ ≠ 0`;
 * `excFin10_of_ne_zero`, with the proof of `excFin10` verbatim.
 -/
+
+@[expose] public section
 
 noncomputable section
 

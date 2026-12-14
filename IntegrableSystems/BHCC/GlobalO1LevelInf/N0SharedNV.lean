@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.SweepCollapse4
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3DeadPairs
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.SweepCollapse4
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3DeadPairs
 
 /-!
 # Theorem E of lane L8y: `y₀` is alive on `N₀ = {w₀₂ = w₀₃}` (`N0SharedNV`)
@@ -23,6 +25,8 @@ Suppose `y₀` is dead on `N₀`.
 
 Result: `hypN0SharedNV : HypN0SharedNV K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

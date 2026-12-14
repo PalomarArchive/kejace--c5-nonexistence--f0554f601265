@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_PP_Base
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_PP_Base
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg.Certs.E.D3_PP
 
@@ -21,7 +25,7 @@ def allChunks : List (List (List Int × List (Nat × Nat × Nat))) := [chunk0]
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem cov_ok : checkChunkCoverage4 N allChunks = true := rfl
+theorem cov_ok : checkChunkCoverage4 N allChunks = true := by decide +kernel
 
 theorem allChunks_ok : ∀ ch ∈ allChunks, checkPointChunkSign4 sMask N negR negA pms flipMask (buildTables bGroups) ch = true := by
   intro ch hch

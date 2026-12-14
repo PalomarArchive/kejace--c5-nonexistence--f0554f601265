@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep23
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep23
 
 /-!
 # Leaf `(β)`, `H₂`, Class `(A-const)`, Branch `(II'b)`, Subcase 2B-2 — Phase 3B (`Step4A`)
@@ -20,6 +22,8 @@ Density on `S₈`/`S'₈`, Direct 14-Monomial Pairing Lemma 7.1 (`(D₂₃)`, `(
 3. **Section 3 — 4-Variable Multiaffine Expansion, Direct 14-Monomial Pairing & `s1Collapse4` Kills:**
    - Exports `monomial_mA_const_kill` and `monomial_mB_const_kill`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

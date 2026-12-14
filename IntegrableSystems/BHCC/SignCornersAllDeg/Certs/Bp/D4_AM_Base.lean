@@ -1,4 +1,8 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.BlockVerify
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.BlockVerify
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Bp.D4_AM
 
@@ -28,14 +32,14 @@ def checkBasisNodup : Bool :=
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem basis_nodup_ok : checkBasisNodup = true := rfl
+theorem basis_nodup_ok : checkBasisNodup = true := by decide +kernel
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 64000000 in
-theorem pms_ok : checkPairMasks2 N0 basis pms flipMask = true := rfl
+theorem pms_ok : checkPairMasks2 N0 basis pms flipMask = true := by decide +kernel
 
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 8000000 in
-theorem brows_ok : checkBRowsBound N bGroups = true := rfl
+theorem brows_ok : checkBRowsBound N bGroups = true := by decide +kernel
 
 end IntegrableSystems.BHCC.SignCornersAllDeg.Certs.Bp.D4_AM

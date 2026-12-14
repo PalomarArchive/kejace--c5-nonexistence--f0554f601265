@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.Certificates4Converse
+module
+
+public import IntegrableSystems.BHCC.Certificates4Converse
 
 /-!
 # Consistency on the 5-cube forces every cleared cross to vanish
@@ -26,6 +28,8 @@ Scope: a transfer tool and an exact criterion. It does not transfer exclusions w
 reason is `regPoly4 = 0` (`counterQ` is consistent with `G₄ = 0`), classifies no equation, and
 is not a BHCC result.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

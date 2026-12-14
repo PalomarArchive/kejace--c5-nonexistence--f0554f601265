@@ -1,8 +1,13 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCascade
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreClassification
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreSupport
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegCascade
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreClassification
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreSupport
 
 /-! Coprime-pencil cancellation forces the two common transfer characters to vanish. -/
+
+@[expose] public section
+
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core
 open MvPolynomial Matrix

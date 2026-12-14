@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaS1NV
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaS1NV
 
 /-!
 # Stratum 5c for `IsBHCCPoly`: the open statements with `E1Edge` (`LevelInfE1`, lane E1)
@@ -33,6 +35,8 @@ The finite form of `E1Edge` (`e1Edge_iff_sectionMinors`) gives a second kind of 
 
 All `…E1` statements are open.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

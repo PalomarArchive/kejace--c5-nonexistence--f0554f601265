@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3NonvanishCore
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfGaps
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Block3NonvanishCore
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfGaps
 
 /-!
 # Leaf `(α)` from Wronskian nonvanishing on a weight-1 triple locus (`LeafAlphaTripleNV`)
@@ -27,6 +29,8 @@ does not depend on `edgeY5 0 1`, and `wronskian_zero_at_collapseUpper_of_edgeY5`
 gives `wronskianSub P (lagW3 0) = 0`, which contradicts `wronskianSub_ne_zero`.
 Informal check: round `docs/research/rounds/o1-leaf-alpha-triple-nv-20261129/`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

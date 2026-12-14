@@ -1,11 +1,13 @@
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
-import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
-import IntegrableSystems.BHCC.AllMinusAllDeg.HarmonicSpace
-import IntegrableSystems.BHCC.AllMinusAllDeg.FormalConsistencyQ
-import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
-import IntegrableSystems.BHCC.AllMinusAllDeg.ThirdJet
-import IntegrableSystems.BHCC.AllMinusAllDeg.HighDegInjectivity
-import IntegrableSystems.BHCC.AllMinusAllDeg.E1Exclusion
+module
+
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+public import IntegrableSystems.BHCC.AllMinusAllDeg.LinearFaces
+public import IntegrableSystems.BHCC.AllMinusAllDeg.HarmonicSpace
+public import IntegrableSystems.BHCC.AllMinusAllDeg.FormalConsistencyQ
+public import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
+public import IntegrableSystems.BHCC.AllMinusAllDeg.ThirdJet
+public import IntegrableSystems.BHCC.AllMinusAllDeg.HighDegInjectivity
+public import IntegrableSystems.BHCC.AllMinusAllDeg.E1Exclusion
 
 /-!
 # All-degree alternating regular constant background classification and E1-edge exclusion
@@ -22,6 +24,8 @@ Final unconditional, kernel-checked assembly of O1 Tier 1b:
 
 Zero `sorry`, zero `admit`, zero `native_decide`; axioms strictly `⊆ {propext, Classical.choice, Quot.sound}`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg
 

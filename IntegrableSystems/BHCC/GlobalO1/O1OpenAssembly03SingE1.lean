@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03Sing
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03Sing
 
 /-!
 # O1 Sing cell `{0,3}`, residual type `E1`: reduction to five smaller statements
@@ -26,6 +28,8 @@ statements. Write `H v = s03H Q v` for the cleared gradient polynomials and
 * `not_isBHCCPoly_of_open_cells12_sing03_residual_pin`: the O1 master reduction with `h03`
   replaced by the thirteen residual statements.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

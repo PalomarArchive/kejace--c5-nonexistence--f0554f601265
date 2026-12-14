@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FiveFace
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FiveFace
 
 /-!
 # The explicit five-face model and the one-point rank certificate
@@ -43,6 +45,8 @@ of `GenericFaceCrit`.
   `S2Z.false_of_dpvR2FiveFaceRankJoint`: the same with genericity in `(η, t, x)` jointly, given by
   one nonzero polynomial in all variables.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Limit
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Limit
 
 /-!
 # World II, stratum `(1,1)`: half of (R1) from the reversed polynomial (lane N11H, step 3)
@@ -14,6 +16,8 @@ a layered pole point is supported, off the bottom vertex, on `V₁' = {v : v n�
   bottom solve of `REV P` at two top values `t₁ ≠ t₂` (split-regular for `REV P`), the entries
   `DA w = layeredGradA P x₀ x₁ x₂ x₃ w` vanish for every `w ≠ bot` with `w n₀' = false`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

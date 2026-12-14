@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevS2Grad
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1Close
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPoleLineClose
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevS2Grad
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1Close
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPoleLineClose
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Sub1a
 
 /-!
 # World II, Subcase S2, `FlatPropBotW2Zero`: Dual Package & `w2MidPolyQ` (`World2S2FlatBotW2ZeroDual`)
@@ -18,6 +20,8 @@ under the single acyclic hypothesis **`hSing : HypWorldIIS2FifthSing K`** to pac
 3. **`w2MidPolyQ`**, **`eval_w2MidPolyQ`**, **`eval_w2MidPolyQ_eq_layeredGradG`**, and
    **`exists_w2MidPolyQ_ne_zero`**, consumed directly by `World2S2FlatBotW2ZeroClose`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

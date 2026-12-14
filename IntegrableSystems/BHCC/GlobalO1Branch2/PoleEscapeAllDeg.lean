@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.SplitLayerAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.SplitLayerAllDeg
 
 /-!
 # All-degree Möbius escape from Pole Collapse (`clearedAlpha1 P = 0`, ALL degrees `d ≤ 16`)
@@ -31,6 +33,8 @@ the unified 1-step shifted-product stratum `clearedA1 P = 0 ∧ clearedB1 P = 0`
    - `∃ c : K`, `Q := invertPoly (commonTranslate c P)` preserves `AllDegCandidate` (resp.
      `IsBHCCPoly`), `allDegAlpha Q ≠ 0`, `allDegDisc Q = 0`, and **`clearedAlpha1 Q ≠ 0`**!
 -/
+
+@[expose] public section
 
 noncomputable section
 

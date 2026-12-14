@@ -1,7 +1,11 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check1
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check2
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check3
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check1
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check2
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check3
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4
+
+@[expose] public section
 
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 200000

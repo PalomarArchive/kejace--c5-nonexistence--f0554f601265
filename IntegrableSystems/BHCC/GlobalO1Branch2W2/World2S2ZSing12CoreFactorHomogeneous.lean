@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFactor
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFactor
 
 /-!
 # Homogeneity of the nine-variable quotient
@@ -11,6 +13,8 @@ Killing the four pair variables in the two image equations turns their product
 into the monomial `X_l0 X_l3` and leaves the nine-variable quotient fixed.
 The coefficient shift then removes exactly two from the homogeneous degree.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core

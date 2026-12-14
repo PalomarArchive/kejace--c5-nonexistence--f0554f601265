@@ -1,6 +1,10 @@
-import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGeneratorsData
+module
+
+public import IntegrableSystems.BHCC.AllMinusQuadrics.PackedGeneratorsData
 
 /-! Integer square identities for the actual all-minus third-jet residuals. -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusQuadrics
 

@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.Tactic
 
 /-!
 # Algebraic components of the R1 endpoint
@@ -13,6 +15,8 @@ The three-dimensional slice normal form uses no division by Z. Triple multiplici
 kills nu, and a nonconstant third solve kills the final two coefficients.
 These lemmas do not assert that the required slice and Taylor inputs follow from SingData.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.W3Zero

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.TriangularBlowup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.TriangularBlowup
 
 /-!
 # Master 4-Face `SmoothRat` Blowup Engine (`FourFaceBlowup.lean`)
@@ -14,6 +16,8 @@ together with complete pure-kernel exclusions of:
 - `not_hC3_nonProp` (ALL `hC3` non-proportional strata),
 - `not_hC4_of_allDegCandidate` (ALL `hC4` strata for all `q : Fin 4`)!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

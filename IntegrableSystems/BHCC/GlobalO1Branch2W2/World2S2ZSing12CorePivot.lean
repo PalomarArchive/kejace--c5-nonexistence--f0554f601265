@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivot0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivot3
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreRank36
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLinear
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivot0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CorePivot3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreRank36
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreLinear
 
 /-!
 # Multiaffine degree bounds and the quadratic dimension bound
@@ -16,6 +18,8 @@ matrix theorems are separately exported by the imported coefficient modules;
 no unproved identification of those matrices with an arbitrary polynomial space
 is asserted here.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 10000

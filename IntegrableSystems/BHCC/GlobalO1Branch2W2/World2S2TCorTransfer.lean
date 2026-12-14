@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorOrder
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorOrder
 
 /-!
 # The induction step of Theorem 3 at one blown-up point (lane S2U)
@@ -19,6 +21,8 @@ constraint forms (a polynomial in one variable), then to all directions (`exists
 a coordinate of a pair or triple is seen by at most three upper faces, so all five lowest parts
 vanish.
 -/
+
+@[expose] public section
 
 noncomputable section
 

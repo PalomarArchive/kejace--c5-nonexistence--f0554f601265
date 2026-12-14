@@ -1,12 +1,16 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_Base
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C0
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C1
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C2
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C3
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C4
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C5
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C6
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C7
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_Base
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C0
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C1
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C2
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C3
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C4
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C5
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C6
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO_C7
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg4AO
 

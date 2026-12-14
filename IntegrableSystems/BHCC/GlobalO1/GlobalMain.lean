@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.GlobalO1.AllDegDefs
-import IntegrableSystems.BHCC.GlobalO1.AllDegConjugacy
-import IntegrableSystems.BHCC.GlobalO1.AllDegLayer
-import IntegrableSystems.BHCC.GlobalO1.AllDegDominantShift
-import IntegrableSystems.BHCC.GlobalO1.AllDegDiagRoot
-import IntegrableSystems.BHCC.GlobalO1.AllDegHomogLimit
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.AllDegDefs
+public import IntegrableSystems.BHCC.GlobalO1.AllDegConjugacy
+public import IntegrableSystems.BHCC.GlobalO1.AllDegLayer
+public import IntegrableSystems.BHCC.GlobalO1.AllDegDominantShift
+public import IntegrableSystems.BHCC.GlobalO1.AllDegDiagRoot
+public import IntegrableSystems.BHCC.GlobalO1.AllDegHomogLimit
 
 /-!
 # Global O1 Bridge Assembly (`IntegrableSystems/BHCC/GlobalO1/`)
@@ -29,6 +31,8 @@ combining:
    - `crossPoly4_topHomog_eq_zero`, `crossPoly4_lowHomog_eq_zero`,
      `consistent5_topHomog_of_regPoly4_ne_zero`, `consistent5_lowHomog_of_regPoly4_ne_zero`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

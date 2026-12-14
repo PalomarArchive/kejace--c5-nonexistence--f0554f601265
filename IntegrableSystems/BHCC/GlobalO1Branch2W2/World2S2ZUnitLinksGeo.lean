@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksChart
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksGeoIndices
-import Mathlib.RingTheory.Localization.Away.Basic
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksChart
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZUnitLinksGeoIndices
+public import Mathlib.RingTheory.Localization.Away.Basic
 
 /-!
 # Regular private-pivot algebra for the E2 chart
@@ -13,6 +15,8 @@ Source-only scratch development: Lean and Lake have not been run. The concrete l
 rings and their evaluation maps are defined here, together with the ring-valued pivot
 identities. The remaining connection to the nonlinear cube chart is described in DESIGN_GEO.md.
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 
@@ -711,9 +715,11 @@ def chartLocalForward (Q : MvPolynomial (Vertex 4) K) (face : Fin 5) :
 theorem chartLocalInverseValue_private (Q : MvPolynomial (Vertex 4) K) (face : Fin 5)
     (q : Fin 4) :
     chartLocalInverseValue Q face (Sum.inr (Sum.inl q)) =
-      regularPivot (algebraMap _ _ (chartC11 Q face q))
-        (algebraMap _ _ (chartC10 Q face q)) (algebraMap _ _ (chartC01 Q face q))
-        (algebraMap _ _ (chartC00 Q face q)) (algebraMap _ _ (chartLag q))
+      regularPivot (algebraMap (ChartRing K) (TargetChartLocal Q face) (chartC11 Q face q))
+        (algebraMap (ChartRing K) (TargetChartLocal Q face) (chartC10 Q face q))
+        (algebraMap (ChartRing K) (TargetChartLocal Q face) (chartC01 Q face q))
+        (algebraMap (ChartRing K) (TargetChartLocal Q face) (chartC00 Q face q))
+        (algebraMap (ChartRing K) (TargetChartLocal Q face) (chartLag q))
         (by simpa only [chartSolveDen, map_add, map_mul] using target_den_isUnit Q face q) := by
   simp only [chartLocalInverseValue, regularPivot, chartSolveDen, map_add, map_mul, map_neg]
 
@@ -721,9 +727,9 @@ theorem chartLocalInverseValue_private (Q : MvPolynomial (Vertex 4) K) (face : F
 has been established; this is the scalar identity used by the nonlinear chart. -/
 theorem chartLocalInverse_private_slope_isUnit (Q : MvPolynomial (Vertex 4) K)
     (face : Fin 5) (q : Fin 4) :
-    IsUnit (algebraMap _ (TargetChartLocal Q face) (chartC11 Q face q) *
+    IsUnit (algebraMap (ChartRing K) (TargetChartLocal Q face) (chartC11 Q face q) *
       chartLocalInverseValue Q face (Sum.inr (Sum.inl q)) +
-      algebraMap _ _ (chartC01 Q face q)) := by
+      algebraMap (ChartRing K) (TargetChartLocal Q face) (chartC01 Q face q)) := by
   rw [chartLocalInverseValue_private]
   apply regularPivot_slope_isUnit
   simpa only [chartSolveDet, map_sub, map_mul] using target_det_isUnit Q face q

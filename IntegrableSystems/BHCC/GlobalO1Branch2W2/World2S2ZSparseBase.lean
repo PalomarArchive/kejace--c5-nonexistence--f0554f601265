@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZQuotientKill
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R2Setup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZQuotientKill
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R2Setup
 
 /-!
 # World II, Subcase S2: Universal `Sing` `Dr`-Identity & Coupled `kerImgClosure` Base (`World2S2ZSparseBase`)
@@ -41,6 +43,8 @@ closing all remaining sparse nonzero-gradient S2Z supports inside `HypWorldIIS2F
    - `invariant_of_mem_coupledKerImgClosure`, `false_of_coupledKerImgClosure_full`, and
      `false_of_coupledKerImgClosure_codim1_of_dr_w3_ge3`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

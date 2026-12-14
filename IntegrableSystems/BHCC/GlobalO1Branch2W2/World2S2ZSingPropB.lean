@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
 
 /-!
 # World II, Subcase S2, `Sing`: Complement Self-Duality, Propositions B1 & B2, and Theorem Q
@@ -36,6 +38,8 @@ formalization of the five `opus`-verified core algebraic engines from
    `eval 0 C11 ≠ 0`, `D = C11 * C00 - C10 * C01 = O(r)`, and `C10 - C11 * H = O(r)` (or
    `C01 - C11 * H = O(r)`) for some `v`-free `H`, then `(homogPartBT r D).degreeOf v ≤ 1`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

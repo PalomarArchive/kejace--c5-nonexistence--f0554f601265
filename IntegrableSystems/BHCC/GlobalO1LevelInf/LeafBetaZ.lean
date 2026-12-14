@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaE2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaE2
 
 /-!
 # `P` does not vanish identically on `S₁` (`LeafBetaZ`)
@@ -23,6 +25,8 @@ without its Lemma 2 (a kernel vector of a `2 × 2` system kills the Wronskian).
   through `invertPoly`).
 * `not_s1Zero`: otherwise `P` vanishes on the four blocks `D ∩ S₁^{(i)}`, against `leafAlpha_false`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

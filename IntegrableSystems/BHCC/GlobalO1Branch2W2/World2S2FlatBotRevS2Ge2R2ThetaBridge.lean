@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceOneDom
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2Rigidity
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PolePathGeneric
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceOneDom
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2Rigidity
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2PolePathGeneric
 
 /-!
 # The DPV-to-Theta bridge at `r = 2`
@@ -50,6 +52,8 @@ with no change of variables, at every `x` with `α(x) ≠ 0` and `A(x) ≠ 0` an
   `thetaDataOf_zeta_lagW3_ne_zero_iff`, `thetaDataOf_pi_top`, `thetaDataOf_pi_bot`,
   `thetaDataOf_zeta_top`: support relations of the extracted data.
 -/
+
+@[expose] public section
 
 noncomputable section
 

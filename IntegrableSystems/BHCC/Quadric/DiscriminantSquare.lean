@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
-import IntegrableSystems.BHCC.Quadric.DiscriminantReducible
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+module
+
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+public import IntegrableSystems.BHCC.Quadric.DiscriminantReducible
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-!
 # O1 Square Quadratic Discriminant Reduction (`Δ = c · L²`, `c ≠ 0`, `deg L = 1`)
@@ -14,6 +16,8 @@ Formalizes `docs/conjectures/o1-square-discriminant-reduction.md`:
   all-M is excluded at weight 3, and all-B yields a 2×2 Möbius matrix `M` whose eigenline gives
   a finite nonzero fixed point `ρ` and a regular proportional-gradient pair.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

@@ -1,8 +1,10 @@
-import IntegrableSystems.Classification.OppositeVertex4
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+module
+
+public import IntegrableSystems.Classification.OppositeVertex4
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The pair-plus-linear support family
@@ -35,6 +37,8 @@ here is a claim about BHCC. The other vertices are handled in
 degenerate; that is a bounded exclusion for this explicit family on this chart,
 and the `𝔽₂` example there shows the field hypothesis is needed.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.LinearAugmentedPair
 

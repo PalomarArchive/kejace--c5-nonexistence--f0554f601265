@@ -1,6 +1,8 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Pure-kernel `ZMod 3` matrix rank reflection engine
@@ -15,6 +17,8 @@ that an `N × N` integer matrix `M` has full column rank over every characterist
 3. Bit-sliced `ZMod 3` vector arithmetic (`bsAdd`, `bsNeg`) and bit-sliced evaluation of products
    of pair differences `∏ (a, b), (f b - f a) (mod 3)` across all `N` columns simultaneously.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllMinusAllDeg.ZMod3Engine
 
@@ -401,14 +405,17 @@ theorem lookupTri4_buildTri4 (r0 r1 r2 r3 hi lo : Nat) :
     lookupTri4 (buildTri4 r0 r1 r2 r3) hi lo =
       bsDigit hi lo 0 * r0 + bsDigit hi lo 1 * r1 + bsDigit hi lo 2 * r2 + bsDigit hi lo 3 * r3 := by
   unfold lookupTri4
+  dsimp only
   have h := stepTri_node (buildTri3 0 r0 r1 r2) (buildTri3 r3 r0 r1 r2)
     (buildTri3 (r3 + r3) r0 r1 r2) hi lo 3
   change stepTri (buildTri4 r0 r1 r2 r3) (hi &&& 8) (lo &&& 8) = _ at h
   rw [h]
   split_ifs with h3 l3
-  · rw [eval_buildTri3]; simp only [bsDigit, h3, ↓reduceIte]; omega
-  · rw [eval_buildTri3]; simp only [bsDigit, h3, l3, Bool.false_eq_true, ↓reduceIte]; omega
-  · rw [eval_buildTri3]; simp only [bsDigit, h3, l3, Bool.false_eq_true, ↓reduceIte]; omega
+  · exact (eval_buildTri3 _ r0 r1 r2 hi lo).trans (by simp only [bsDigit, h3, ↓reduceIte]; omega)
+  · exact (eval_buildTri3 _ r0 r1 r2 hi lo).trans
+      (by simp only [bsDigit, h3, l3, Bool.false_eq_true, ↓reduceIte]; omega)
+  · exact (eval_buildTri3 _ r0 r1 r2 hi lo).trans
+      (by simp only [bsDigit, h3, l3, Bool.false_eq_true, ↓reduceIte]; omega)
 
 def buildTablesAux : List (Nat × Nat × Nat × Nat) → List TriTree → List TriTree
   | [], acc => acc.reverse

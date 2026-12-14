@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanishRevN1`: Complete Upper-Gradient Collapse (`World2S2FlatBotRevN1GradY`)
@@ -24,6 +26,8 @@ prove that inside `HypWorldIIS2FifthFlatPropBotPoleVanishRevN1`, for `R := compl
    - At `Y := oneStepProfY R x 0`, the pure-lag defect `defY R Y (lagW3 n₀)` vanishes to order
      `≥ 2` (`homogPartBT 0 = 0` and `homogPartBT 1 = 0`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

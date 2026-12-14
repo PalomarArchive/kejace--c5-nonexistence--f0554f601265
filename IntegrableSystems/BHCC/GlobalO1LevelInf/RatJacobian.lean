@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.IndetElim
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # Pure-Algebraic Rational Jacobian Dominance & 4-Variable Multiaffine Shift-Vanishing Order
@@ -22,6 +24,8 @@ close Regime `I₁`, Leaf `(α)`, and Leaf `(β)` in all degrees `d ≤ 16`:
    then `F = C c₁ * (X 0 - X 1) * (X 2 - X 3) + C c₂ * (X 0 - X 2) * (X 1 - X 3)`.
    Consequently, vanishing to order `≥ 3` forces **`F = 0`**!
 -/
+
+@[expose] public section
 
 noncomputable section
 

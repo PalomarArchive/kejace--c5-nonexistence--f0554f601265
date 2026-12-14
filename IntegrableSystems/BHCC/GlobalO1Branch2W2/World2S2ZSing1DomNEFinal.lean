@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNEThm41
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNECerts
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1HZero
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinalGeo
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNEThm41
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1DomNECerts
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1HZero
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFinalGeo
 
 /-!
 # Complete `Dom ≠ ∅` Closure for `O1SingCell1` (`World2S2ZSing1DomNEFinal`)
@@ -24,6 +26,8 @@ theorem sing1_domEmpty_of_sing1 [CharZero K] [IsAlgClosed K]
     Sing1DomEmptyCore Q ∨ Sing1DomEmptyW02 Q ∨ Sing1DomEmptyW01 Q ∨ Sing1DomEmptyCancel Q
 ```
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 2400000
 

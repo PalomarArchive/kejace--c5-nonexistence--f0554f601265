@@ -1,6 +1,8 @@
-import IntegrableSystems.Simplex.TrackT.LocalTetrahedron3x3
-import IntegrableSystems.Simplex.GroupTetrahedronMaps
-import Mathlib.Algebra.MvPolynomial.PDeriv
+module
+
+public import IntegrableSystems.Simplex.TrackT.LocalTetrahedron3x3
+public import IntegrableSystems.Simplex.GroupTetrahedronMaps
+public import Mathlib.Algebra.MvPolynomial.PDeriv
 
 /-!
 # Finite matrix criterion for scalar linear tetrahedron maps (Track T5f)
@@ -11,6 +13,8 @@ Igonin–Kolesov–Konstantinou-Rizos–Preobrazhenskaia, arXiv:2106.09130,
 explicit `6 × 6` matrices. This file proves the matrix criterion directly over a commutative
 ring; it does not identify a nonlinear differential with these matrices.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.Simplex.TrackT.LinearTetrahedron
 

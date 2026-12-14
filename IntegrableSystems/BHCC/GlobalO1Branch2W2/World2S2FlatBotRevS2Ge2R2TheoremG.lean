@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2ThetaAdmissible
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FiveFace
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2ThetaAdmissible
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FiveFace
 
 /-!
 # Theorem G: P2' for DPV cell `{1,2,3}` at `r = 2`, off an explicit hypersurface
@@ -54,6 +56,8 @@ at generic `x` lies on the hypersurface `D00 D22 D30 D32 (z1 D10 − z2 D20) Q2 
 characteristic-`0` hypothesis is necessary (draft 2, Lemma 8: the claim fails over every finite
 field).
 -/
+
+@[expose] public section
 
 noncomputable section
 

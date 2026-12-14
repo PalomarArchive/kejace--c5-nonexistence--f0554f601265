@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPoleComplete
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPoleComplete
 
 /-!
 # Zero-Regime Leading-Order 4-Variable Killers & `paFace` Scaling Parametrizations
@@ -20,6 +22,8 @@ to unconditionally exclude Strata `(1, 2)` and `(2, 1)` across all degrees `d â‰
    4-line pivot formulas `omit = 0` / `omit = 4`, the alternating vector, and the 3 rank-4
    pair subspaces `01, 12, 23`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

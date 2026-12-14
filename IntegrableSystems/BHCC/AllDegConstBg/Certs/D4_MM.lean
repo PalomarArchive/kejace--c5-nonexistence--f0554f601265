@@ -1,7 +1,11 @@
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM_Base
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM_C0
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM_C1
-import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM_C2
+module
+
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM_Base
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM_C0
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM_C1
+public import IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM_C2
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.AllDegConstBg.Certs.D4_MM
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.Weight3Jacobian
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.Weight3Jacobian
 
 /-!
 # Unconditional All-Degree Exclusion of the Balanced Non-Proportional Regime (Case A1)
@@ -24,6 +26,8 @@ homogeneous parts!) and `layerPoly P = 0`:
    if BOTH `topA` and `topB` have vanishing order 2 on the diagonal (`diagTaylor1Vec = 0`), then
    `topA P x₀ x₁ x₂` and `topB P x₀ x₁ x₂` MUST BE PROPORTIONAL for ALL `(x₀, x₁, x₂)`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.ConstantLayer
-import IntegrableSystems.BHCC.Consistent5Cross
+module
+
+public import IntegrableSystems.BHCC.ConstantLayer
+public import IntegrableSystems.BHCC.Consistent5Cross
 
 /-!
 # The fifth-face consequence of the regular constant-layer bridge
@@ -8,6 +10,8 @@ The fifth upper face need not have a nonzero solving slope. A regular pivot on
 one of the other four upper faces, together with the polynomial cross identities,
 still forces its equation to vanish on the completed layer cube.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConstantLayer
 

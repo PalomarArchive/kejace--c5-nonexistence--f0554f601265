@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFactorHomogeneous
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreRank36
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreFactorHomogeneous
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreRank36
 
 /-!
 # Polynomial versions of the constant and linear quotient kills
@@ -12,6 +14,8 @@ These apply to arbitrary homogeneous quotient polynomials, rather than requiring
 an independently supplied list of linear coefficients. The two restrictions are
 the exact quotient graph tangents; the result is uniform in every `rho`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Sing12Core

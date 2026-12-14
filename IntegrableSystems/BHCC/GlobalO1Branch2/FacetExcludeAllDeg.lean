@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.PoleEscapeAllDeg
-import IntegrableSystems.BHCC.Quadric.OneStepSetup
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.PoleEscapeAllDeg
+public import IntegrableSystems.BHCC.Quadric.OneStepSetup
 
 /-!
 # All-degree Facet-Collapse Structural & Obstruction Theorems (`d ≤ 16`)
@@ -27,6 +29,8 @@ This module builds the core arbitrary-degree (`d ≤ 16`) structural machinery f
      constant `c₀ : K` (`allDegBeta P = -(C c₀) * allDegAlpha P` and
      `allDegDelta P = -(C c₀) * allDegGamma P`)!
 -/
+
+@[expose] public section
 
 noncomputable section
 

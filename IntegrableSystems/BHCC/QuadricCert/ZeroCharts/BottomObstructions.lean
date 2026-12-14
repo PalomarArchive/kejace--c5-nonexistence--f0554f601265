@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.FastJet
+module
+
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.FastJet
 
 /-!
 # Single-monomial third-jet bottom obstructions for all 14 proper zero strata
@@ -7,6 +9,8 @@ For each nonempty proper `Z ⊂ Fin 4`, a single polarized third-jet monomial ev
 `hKnown Z r a κ` to `coeff * (∏ r_i^e_i) * κ * a_0 * (r_axis + 1)?`, forcing `κ * a_0 = 0`
 and hence contradicting `Irreducible ∧ FullSupport`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert.ZeroCharts
 

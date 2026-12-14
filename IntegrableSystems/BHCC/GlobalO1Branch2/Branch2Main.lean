@@ -1,16 +1,18 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
-import IntegrableSystems.BHCC.GlobalO1Branch2.SplitLayerAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.ZeroLayerPoleAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.PoleEscapeAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetExcludeAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetVanishAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetCloseAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetCloseN3AllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.SmallNWronskianAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.Branch2DualityAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepJetAllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank0AllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+public import IntegrableSystems.BHCC.GlobalO1Branch2.SplitLayerAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.ZeroLayerPoleAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.PoleEscapeAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetExcludeAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetVanishAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetCloseAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetCloseN3AllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.SmallNWronskianAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.Branch2DualityAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepJetAllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepRank2AllDeg
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepWorldIRank0AllDeg
 
 /-!
 # Global O1 Branch II (`allDegDisc P = 0`) — Master Reduction & Structural Theorems
@@ -84,6 +86,8 @@ handled by `GlobalO1LevelIdeal`) as an explicit clean interface hypothesis:
    - `allDeg_zeroLayer_sA1_sB1_prop_and_sum` (exact proportionality & `∑_{|S|=1} b_S = 0` for
      `HasTopW3DegLe P 1 1` in ALL degrees `d ≤ 16`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2
 

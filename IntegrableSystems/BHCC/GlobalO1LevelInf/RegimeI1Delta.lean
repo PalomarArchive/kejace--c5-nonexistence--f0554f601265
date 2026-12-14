@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Helper
-import IntegrableSystems.BHCC.GlobalO1LevelInf.Nullspace4of5
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Helper
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.Nullspace4of5
 
 /-!
 # Regime `I₁` Weight-2 Perturbation (`δ¹`) & 4-of-5 Taylor Non-Vanishing (`RegimeI1Delta`)
@@ -25,6 +27,8 @@ arbitrary degree `d ≤ 16`) the two core pure-kernel engines for **Regime `I₁
    (`∀ m₁ m₂, a1Poly P m₁ * b1Poly P m₂ = b1Poly P m₁ * a1Poly P m₂`), the common ratio
    `b1Poly P m / a1Poly P m` MUST depend on `y₀` (resp. `y₃`)!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
-import IntegrableSystems.BHCC.Quadric.ZeroLayerJacobian
-import IntegrableSystems.BHCC.Quadric.ZeroLayerPole
+module
+
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerBase
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerJacobian
+public import IntegrableSystems.BHCC.Quadric.ZeroLayerPole
 
 /-!
 # Z2 (Part 1): Full-triple homogeneous / bottom-row reduction
@@ -10,6 +12,8 @@ over a characteristic-zero field `K`, if an irreducible, full-support, consisten
 quadric `P` satisfies `layerPoly P = 0` and `∀ n : Fin 4, rCoeff P n ≠ 0`, then there exists
 `κ : K`, `κ ≠ 0`, such that `∀ v : Vertex 4, quadCoeff P bot4V v = κ * hCoeff P v`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

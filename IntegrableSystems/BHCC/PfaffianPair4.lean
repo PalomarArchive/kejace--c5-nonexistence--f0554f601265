@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.Certificates4Converse
-import IntegrableSystems.BHCC.Spec
-import IntegrableSystems.Classification.OppositeVertex4
+module
+
+public import IntegrableSystems.BHCC.Certificates4Converse
+public import IntegrableSystems.BHCC.Spec
+public import IntegrableSystems.Classification.OppositeVertex4
 
 /-!
 # The quadratic Pfaffian pair fails the 5-cube test
@@ -24,6 +26,8 @@ For `c : K` the Pfaffian pair is the opposite-pair residual
 Scope: a bounded exclusion of one named one-parameter family. It is not the parity-wise
 invariant lead `I(even) = c I(odd)` in general, and no E1 claim is made.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC
 

@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
-import IntegrableSystems.BHCC.GlobalO1Branch2.FacetExcludeAllDeg
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDead
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIa
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcBridge
+public import IntegrableSystems.BHCC.GlobalO1Branch2.FacetExcludeAllDeg
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDead
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIa
 
 /-!
 # World II Subcase S2 (`G ≡ 0`, `Q ∈ J_c`) with `topB(Q) = 0`: Part 1 (Lemma 0, Theorems 1–2, Lemma 3.0)
@@ -26,6 +28,8 @@ characteristic**:
 - **Section 3 (Lemma 3.0):** `sub_dvd_of_wLow_eq_zero_unique_pair` (unique same-weight pair
   `W_low`-vanishing divisibility; feeds Theorem 3 in `World2S2JcTopB0Part1b.lean`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2
 
@@ -634,7 +638,7 @@ theorem TopB0Hyp.topProfB_zero [Infinite K] {Q : MvPolynomial (Vertex 4) K} (h :
 
 /-- Internal `W_low` first-order vanishing bundle used ONLY to establish Theorem 1
 (`wronskianSub_y0_s1Collapse4_eq_zero`) for `S2GZeroNorm Q`. -/
-private structure TopB0WLowHyp (Q : MvPolynomial (Vertex 4) K) : Prop where
+structure TopB0WLowHyp (Q : MvPolynomial (Vertex 4) K) : Prop where
   cand : AllDegCandidate Q
   wLowA_ne : rename wLowCollapse (topASub Q) ≠ 0
   wLowB_pderiv : ∀ v : NonTop4, Cube.weight v.1 = 2 → rename wLowCollapse (pderiv v (topBSub Q)) = 0
@@ -693,7 +697,7 @@ private theorem TopB0WLowHyp.topProfB_zero [Infinite K] {Q : MvPolynomial (Verte
   exact h.topB_zero _ _ _ _
 
 /-- Internal bridge from `S2GZeroNorm Q` + `topB = 0` to `TopB0WLowHyp Q`. -/
-private theorem topB0WLowHyp_of_s2GZeroNorm23 [Infinite K] {Q : MvPolynomial (Vertex 4) K}
+theorem topB0WLowHyp_of_s2GZeroNorm23 [Infinite K] {Q : MvPolynomial (Vertex 4) K}
     (hN : S2GZeroNorm23 Q)
     (htopB0 : ∀ x₀ x₁ x₂ : K, ∀ y : Fin 4 → K,
       eval (topProfile x₀ x₁ x₂ y 0) (killVarBT top4V Q) = 0) :
@@ -765,7 +769,7 @@ private theorem topB0WLowHyp_of_s2GZeroNorm23 [Infinite K] {Q : MvPolynomial (Ve
   topB_zero := htopB0
 
 /-- Reversal symmetry preserves `TopB0WLowHyp Q`. -/
-private theorem topB0WLowHyp_revDirPoly [Infinite K] {Q : MvPolynomial (Vertex 4) K} (h : TopB0WLowHyp Q) :
+theorem topB0WLowHyp_revDirPoly [Infinite K] {Q : MvPolynomial (Vertex 4) K} (h : TopB0WLowHyp Q) :
     TopB0WLowHyp (revDirPoly Q) where
   cand := allDegCandidate_revDirPoly h.cand
   wLowA_ne := by
@@ -1930,7 +1934,7 @@ private theorem m2_subBoth_wLow : ∀ u : NonTop4,
 set_option maxHeartbeats 1200000 in
 /-- **Theorem 1 (`wronskianSub_y0_s1Collapse4_eq_zero`):**
 Under `TopB0Hyp Q`, the `y₀`-Wronskian vanishes identically on `S₁^{(0)}`. -/
-private theorem wronskianSub_y0_s1Collapse4_eq_zero_of_wLow [Infinite K] {Q : MvPolynomial (Vertex 4) K}
+theorem wronskianSub_y0_s1Collapse4_eq_zero_of_wLow [Infinite K] {Q : MvPolynomial (Vertex 4) K}
     (h : TopB0WLowHyp Q) :
     rename s1Collapse4 (wronskianSub Q (w3Sub 0)) = 0 := by
   by_contra hWy0

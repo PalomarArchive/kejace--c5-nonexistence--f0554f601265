@@ -1,8 +1,10 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.QuadricCert.Torus.TorusMain
-import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ZeroChartsMain
-import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.ZeroExceptionsMain
-import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepMain
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.QuadricCert.Torus.TorusMain
+public import IntegrableSystems.BHCC.QuadricCert.ZeroCharts.ZeroChartsMain
+public import IntegrableSystems.BHCC.QuadricCert.ZeroExceptions.ZeroExceptionsMain
+public import IntegrableSystems.BHCC.QuadricCert.TwoStep.TwoStepMain
 
 /-!
 # Complete pure-kernel certificate assembly for the quadratic O1 classification (`RQ` and `TWO`)
@@ -24,6 +26,8 @@ Exports both certificate-backed interfaces declared in `IntegrableSystems.BHCC.Q
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms `[propext, Classical.choice,
 Quot.sound]` only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert
 

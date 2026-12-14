@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0Close
 
 /-!
 # Unconditional Resolution of Problem O1 (`O1Main`)
@@ -20,6 +22,8 @@ algebraically closed field of characteristic zero:
 > **Theorem (`not_isBHCCPoly`).** For any algebraically closed field `K` of characteristic zero,
 > there is no multiaffine polynomial `P : MvPolynomial (Vertex 4) K` satisfying `IsBHCCPoly P`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2BoundaryGlobal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundarySlot
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryRev
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2BoundaryGlobal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundarySlot
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryRev
 
 /-!
 # World II, stratum `(1,1)`, boundary pairs: the first-order case of the slot principle (lane N11F)
@@ -33,6 +35,8 @@ paths `W + ε σ`. Write `z j(σ) = −Const j(σ) / Slope j(σ)` for the limit 
   identically zero on the generic pole family at both weight-2 vertices `v` with `v n₀ = false`,
   `v n₀' = true` (the first-order case `r = 1` of the dossier). No hypothesis on `∇b*` (no (R1)).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -628,7 +632,7 @@ theorem faceIdent_of_layeredZero [CharZero K] {P : MvPolynomial (Vertex 4) K}
 
 /-! ### Jacobian and difference entries at the direction `e_bot` -/
 
-private theorem iv2_wt_r1 : ∀ a b : Fin 5,
+theorem iv2_wt_r1 : ∀ a b : Fin 5,
     Cube.weight (fun i : Fin 5 ↦ decide (i = a ∨ i = b)) < 4 := by
   decide
 

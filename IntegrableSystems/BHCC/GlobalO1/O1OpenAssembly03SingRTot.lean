@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingE1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE47
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly03SingE1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotE47
 
 /-!
 # O1 Sing cell `{0,3}`: the residual types `E4` and `E7` from the `E1` core
@@ -22,6 +24,8 @@ nondegenerate point) and `O1Sing03E7` (the same with `g0 = -g3`) are reduced to 
 * `not_isBHCCPoly_of_open_cells12_sing03_residual_rtot`: the O1 master reduction with the eleven
   remaining residual statements of the Sing cell `{0,3}` (`E4` and `E7` discharged).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

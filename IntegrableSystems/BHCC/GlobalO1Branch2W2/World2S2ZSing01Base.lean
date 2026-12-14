@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Dual
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Dual
 
 /-!
 # Sing cell `{0,1}`: the gradient vector `s01Nu`, the eleven exceptional leaves and `S01GoodP`
@@ -16,6 +18,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02Dual
 * `S01GoodP c0 .. g1`: the point lies on one of the eleven leaves, or some set of onto faces has a
   kill (`SingKill`: K1 or K3 in dual form, `World2S2ZSing02Dual`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 

@@ -2,9 +2,11 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaE2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaE2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingCover
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcTopB0Part1
 
 /-!
 # World II, Subcase S2, `Sing {1}`: Theorem TP0 (`l₀` Alive on the Top Profile)
@@ -38,6 +40,8 @@ the slot `l₀ = w3Sub 0` is **alive on the top profile**:
      `rename wLowCollapse (wronskianSub Q (w3Sub 1)) ≠ 0`.
    - `tpAlive_y0_of_singData_lagW3_1`: from `SingData Q` and `clearedGradX Q (lagW3 1) ≠ 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

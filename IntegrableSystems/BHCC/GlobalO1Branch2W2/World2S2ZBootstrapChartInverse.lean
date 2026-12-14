@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapChart
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapChart
 
 /-!
 # Rational inverse identities for the triangular N12 chart
@@ -11,6 +13,9 @@ All four pencils are coefficients of the actual `Q`. The first private coordinat
 solved before the other three. Every cancellation has an explicit nonzero denominator
 or determinant hypothesis. These field identities do not assert component preservation.
 -/
+
+@[expose] public section
+
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z.Bootstrap

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1B3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1B3
 
 /-!
 # Leaf `(β)`, `H₂`, Class `(A-const)`, Branch `(II'b)`, Subcase 2B-2 — Phase 2D (`Step1B4a`)
@@ -10,6 +12,8 @@ zero `sorry` / `admit` / `native_decide`) of **Subcase `4B-4d` Steps 1–2**:
 3. `AllZeroHyp.Q1_1_cleared`: the `[e₀₂³]` identity `(Q1-1)`;
 4. `AllZeroHyp.w23ToW13_W_y3_ne_zero`: `rename w23ToW13Sub (wronskianSub P (w3Sub 3)) ≠ 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

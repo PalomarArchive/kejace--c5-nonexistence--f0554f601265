@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertEngine
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-!
 # World II, Subcase S2, `Sing`: Dual-Pencil Certificate Closure of `{0, 2}` (`World2S2ZCertTwo02`)
@@ -28,6 +30,8 @@ directly from `S2ZClosureBlockedPerturbed Q` via the **Quotient Dual Pencils Lem
 
 Pure kernel `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.Classification.CubeTypeJetCertificate
-import IntegrableSystems.Classification.CubeTypeO2ConjS1Class34x34Reflect
+module
+
+public import IntegrableSystems.Classification.CubeTypeJetCertificate
+public import IntegrableSystems.Classification.CubeTypeO2ConjS1Class34x34Reflect
 
 /-!
 # Pure-kernel sparse polynomial and linear-module reflection for O1 quadrics
@@ -14,6 +16,8 @@ Provides three engines:
 3. **Constant-matrix delta-encoded integer reflection** (`constMat_target_eq_zero`, delegating to
    `Class34x34.target_eq_zero`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.QuadricCert
 

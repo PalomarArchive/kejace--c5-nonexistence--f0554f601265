@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepJetAllDeg
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepJetAllDeg
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # All-Degree World I Layer-Sum Identities & Rank-≥ 2 Full-Singular Factorization (`d ≤ 16`)
@@ -40,6 +42,8 @@ all of **World I** `wronskian0 P ≠ 0`):
      form `A1_Y(X) = ∑_{v ≠ top4V} C (h1 v) * X v`**, with a quotient `F̃(X) = ∑_{v ≠ top4V} C (f v) * X v`
      satisfying `LFormK g f j = F` for every face `j : Fin 5` with `LFormK g h1 j ≠ 0`!
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -321,13 +325,13 @@ theorem LFormK_eq_sum_UFormK (g h : Vertex 4 → K) (i : Fin 5) :
     rw [dite_eq_right (by omega), ite_eq_left hw4, hmiss]
 
 /-- Strict linear order key on `Vertex 4` for unambiguous unordered pairs `u < v`. -/
-private def vtxKey (v : Vertex 4) : Fin 16 := Fintype.equivFin (Vertex 4) v
+def _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey (v : Vertex 4) : Fin 16 := Fintype.equivFin (Vertex 4) v
 
 /-- **Multiaffine Degree-2 Taylor Jet Polynomial `hessPoly P y ∈ K[Vertex 4]`**
 (on `Vertex 4 \ {top4V}`): `∑_{u < v, u,v ≠ top4V} (∂_u ∂_v P)(y) · X_u X_v`. -/
 def hessPoly (P : MvPolynomial (Vertex 4) K) (y : Vertex 4 → K) : MvPolynomial (Vertex 4) K :=
   ∑ u ∈ (Finset.univ : Finset (Vertex 4)).erase top4V,
-    ∑ v ∈ ((Finset.univ : Finset (Vertex 4)).erase top4V).filter (fun v ↦ vtxKey u < vtxKey v),
+    ∑ v ∈ ((Finset.univ : Finset (Vertex 4)).erase top4V).filter (fun v ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey u < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v),
       C (eval y (pderiv u (pderiv v P))) * X u * X v
 
 /-- **Upper-Face Degree-2 Hessian Form `hessFormK P y g i ∈ K[InitialVertex 4]`**:
@@ -349,7 +353,7 @@ theorem hessFormK_isHomogQuad (P : MvPolynomial (Vertex 4) K) (y : Vertex 4 → 
   have hU := fun v ↦ UFormK_isLinear g i v
   choose c hc using hU
   let S1 : Finset (Vertex 4) := (Finset.univ : Finset (Vertex 4)).erase top4V
-  let S2 : Vertex 4 → Finset (Vertex 4) := fun u ↦ S1.filter (fun v ↦ vtxKey u < vtxKey v)
+  let S2 : Vertex 4 → Finset (Vertex 4) := fun u ↦ S1.filter (fun v ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey u < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v)
   let hcoeff : Vertex 4 → Vertex 4 → K := fun u v ↦ MvPolynomial.eval y (pderiv u (pderiv v P))
   refine ⟨fun M N ↦ ∑ u ∈ S1, ∑ v ∈ S2 u, hcoeff u v * c u M * c v N, ?_⟩
   have hterm (u v : Vertex 4) :
@@ -401,7 +405,7 @@ theorem hessFormK_isHomogQuad (P : MvPolynomial (Vertex 4) K) (y : Vertex 4 → 
 private theorem coeff_two_prod_PS (S : Finset (Vertex 4)) (f : Vertex 4 → PowerSeries K) :
     PowerSeries.coeff 2 (∏ v ∈ S, f v) =
       (∑ v ∈ S, (∏ u ∈ S.erase v, PowerSeries.coeff 0 (f u)) * PowerSeries.coeff 2 (f v)) +
-      (∑ v ∈ S, ∑ w ∈ S.filter (fun w ↦ vtxKey v < vtxKey w),
+      (∑ v ∈ S, ∑ w ∈ S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
         (∏ u ∈ (S.erase v).erase w, PowerSeries.coeff 0 (f u)) *
           PowerSeries.coeff 1 (f v) * PowerSeries.coeff 1 (f w)) := by
   classical
@@ -451,8 +455,8 @@ private theorem coeff_two_prod_PS (S : Finset (Vertex 4)) (f : Vertex 4 → Powe
       have hav : a ≠ v := fun h ↦ ha (h ▸ hv)
       rw [Finset.erase_insert_of_ne hav, Finset.prod_insert (by simp [ha])]; ring
     rw [hlin, Finset.sum_insert ha]
-    have hfilt_a : (insert a S).filter (fun w ↦ vtxKey a < vtxKey w) =
-        S.filter (fun w ↦ vtxKey a < vtxKey w) := by
+    have hfilt_a : (insert a S).filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) =
+        S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) := by
       ext w; simp only [Finset.mem_filter, Finset.mem_insert]
       constructor
       · rintro ⟨rfl | hw, hlt⟩
@@ -460,22 +464,22 @@ private theorem coeff_two_prod_PS (S : Finset (Vertex 4)) (f : Vertex 4 → Powe
         · exact ⟨hw, hlt⟩
       · rintro ⟨hw, hlt⟩; exact ⟨Or.inr hw, hlt⟩
     rw [hfilt_a, Finset.erase_insert ha]
-    have hrest : (∑ v ∈ S, ∑ w ∈ (insert a S).filter (fun w ↦ vtxKey v < vtxKey w),
+    have hrest : (∑ v ∈ S, ∑ w ∈ (insert a S).filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
         (∏ u ∈ ((insert a S).erase v).erase w, PowerSeries.coeff 0 (f u)) *
           PowerSeries.coeff 1 (f v) * PowerSeries.coeff 1 (f w)) =
-        (∑ v ∈ S.filter (fun v ↦ vtxKey v < vtxKey a),
+        (∑ v ∈ S.filter (fun v ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a),
           (∏ u ∈ S.erase v, PowerSeries.coeff 0 (f u)) *
             PowerSeries.coeff 1 (f v) * PowerSeries.coeff 1 (f a)) +
         PowerSeries.coeff 0 (f a) *
-          (∑ v ∈ S, ∑ w ∈ S.filter (fun w ↦ vtxKey v < vtxKey w),
+          (∑ v ∈ S, ∑ w ∈ S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
             (∏ u ∈ (S.erase v).erase w, PowerSeries.coeff 0 (f u)) *
               PowerSeries.coeff 1 (f v) * PowerSeries.coeff 1 (f w)) := by
       rw [Finset.mul_sum, Finset.sum_filter, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun v hv ↦ ?_
       have hav : a ≠ v := fun h ↦ ha (h ▸ hv)
-      by_cases hlt : vtxKey v < vtxKey a
-      · have hfins : (insert a S).filter (fun w ↦ vtxKey v < vtxKey w) =
-            insert a (S.filter (fun w ↦ vtxKey v < vtxKey w)) := by
+      by_cases hlt : _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a
+      · have hfins : (insert a S).filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) =
+            insert a (S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w)) := by
           ext w; simp only [Finset.mem_filter, Finset.mem_insert]
           constructor
           · rintro ⟨rfl | hw, h⟩
@@ -490,8 +494,8 @@ private theorem coeff_two_prod_PS (S : Finset (Vertex 4)) (f : Vertex 4 → Powe
         refine Finset.sum_congr rfl fun w hw ↦ ?_
         have haw : a ≠ w := fun h ↦ ha (h ▸ (Finset.mem_filter.mp hw).1)
         rw [Finset.erase_insert_of_ne haw, Finset.prod_insert (by simp [ha])]; ring
-      · have hfins : (insert a S).filter (fun w ↦ vtxKey v < vtxKey w) =
-            S.filter (fun w ↦ vtxKey v < vtxKey w) := by
+      · have hfins : (insert a S).filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) =
+            S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) := by
           ext w; simp only [Finset.mem_filter, Finset.mem_insert]
           constructor
           · rintro ⟨rfl | hw, h⟩
@@ -506,24 +510,24 @@ private theorem coeff_two_prod_PS (S : Finset (Vertex 4)) (f : Vertex 4 → Powe
     rw [hrest]
     have hsplit_S : (∑ v ∈ S, (∏ u ∈ S.erase v, PowerSeries.coeff 0 (f u)) *
         PowerSeries.coeff 1 (f v)) =
-        (∑ v ∈ S.filter (fun v ↦ vtxKey v < vtxKey a),
+        (∑ v ∈ S.filter (fun v ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a),
           (∏ u ∈ S.erase v, PowerSeries.coeff 0 (f u)) * PowerSeries.coeff 1 (f v)) +
-        (∑ v ∈ S.filter (fun v ↦ vtxKey a < vtxKey v),
+        (∑ v ∈ S.filter (fun v ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v),
           (∏ u ∈ S.erase v, PowerSeries.coeff 0 (f u)) * PowerSeries.coeff 1 (f v)) := by
-      rw [← Finset.sum_filter_add_sum_filter_not S (fun v ↦ vtxKey v < vtxKey a)]
+      rw [← Finset.sum_filter_add_sum_filter_not S (fun v ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a)]
       congr 1; refine Finset.sum_congr ?_ fun _ _ ↦ rfl
       ext v; simp only [Finset.mem_filter]
       constructor
       · rintro ⟨hv, hnot⟩
-        have hne : vtxKey v ≠ vtxKey a := fun h ↦ ha ((Fintype.equivFin (Vertex 4)).injective h ▸ hv)
+        have hne : _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v ≠ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a := fun h ↦ ha ((Fintype.equivFin (Vertex 4)).injective h ▸ hv)
         exact ⟨hv, lt_of_le_of_ne (not_lt.mp hnot) hne.symm⟩
       · rintro ⟨hv, hgt⟩; exact ⟨hv, not_lt.mpr (le_of_lt hgt)⟩
     have hmul_a : PowerSeries.coeff 1 (f a) *
         (∑ v ∈ S, (∏ u ∈ S.erase v, PowerSeries.coeff 0 (f u)) * PowerSeries.coeff 1 (f v)) =
-        (∑ v ∈ S.filter (fun v ↦ vtxKey v < vtxKey a),
+        (∑ v ∈ S.filter (fun v ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a),
           (∏ u ∈ S.erase v, PowerSeries.coeff 0 (f u)) *
             PowerSeries.coeff 1 (f v) * PowerSeries.coeff 1 (f a)) +
-        (∑ w ∈ S.filter (fun w ↦ vtxKey a < vtxKey w),
+        (∑ w ∈ S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey a < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
           (∏ u ∈ S.erase w, PowerSeries.coeff 0 (f u)) *
             PowerSeries.coeff 1 (f a) * PowerSeries.coeff 1 (f w)) := by
       rw [hsplit_S, mul_add, Finset.mul_sum, Finset.mul_sum]
@@ -597,7 +601,7 @@ theorem coeff_two_eval₂_PS_of_isMultiAffine_singular {P : MvPolynomial (Vertex
   have hPsum := eq_sum_sqExp_of_multiaffine hMA
   have hlhs : PowerSeries.coeff 2 (eval₂ PowerSeries.C f P) =
       (∑ v : Vertex 4, eval f0 (pderiv v P) * f2 v) +
-      (∑ v : Vertex 4, ∑ w ∈ Finset.univ.filter (fun w ↦ vtxKey v < vtxKey w),
+      (∑ v : Vertex 4, ∑ w ∈ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
         eval f0 (pderiv v (pderiv w P)) * f1 v * f1 w) := by
     conv_lhs => rw [hPsum]
     rw [eval₂_sum, map_sum]
@@ -625,17 +629,17 @@ theorem coeff_two_eval₂_PS_of_isMultiAffine_singular {P : MvPolynomial (Vertex
       rw [pderiv_C_mul, map_mul, eval_C, eval_pderiv_prod_X]
     · -- Second sum: `∑_S c_S * ∑_{v<w in S} ... = ∑_{v<w} (eval f0 (pderiv v (pderiv w P))) * f1 v * f1 w`
       have h2 : (∑ S : Finset (Vertex 4), P.coeff (sqExp S) *
-          ∑ v ∈ S, ∑ w ∈ S.filter (fun w ↦ vtxKey v < vtxKey w),
+          ∑ v ∈ S, ∑ w ∈ S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
             (∏ u ∈ (S.erase v).erase w, f0 u) * f1 v * f1 w) =
           ∑ S : Finset (Vertex 4), ∑ v : Vertex 4,
-            ∑ w ∈ Finset.univ.filter (fun w ↦ vtxKey v < vtxKey w),
+            ∑ w ∈ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
               P.coeff (sqExp S) * (if v ∈ S ∧ w ∈ S then ∏ u ∈ (S.erase v).erase w, f0 u else 0) * f1 v * f1 w := by
         refine Finset.sum_congr rfl fun S _ ↦ ?_
         rw [Finset.mul_sum]
         rw [← Finset.sum_subset (Finset.subset_univ S) (fun v _ hv ↦ Finset.sum_eq_zero fun w _ ↦ by simp [hv])]
         refine Finset.sum_congr rfl fun v hv ↦ ?_
         rw [Finset.mul_sum]
-        have hsub : S.filter (fun w ↦ vtxKey v < vtxKey w) ⊆ Finset.univ.filter (fun w ↦ vtxKey v < vtxKey w) :=
+        have hsub : S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) ⊆ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) :=
           Finset.filter_subset_filter _ (Finset.subset_univ S)
         rw [← Finset.sum_subset hsub (fun w hw hwS ↦ by
           have hw' : w ∉ S := fun h ↦ hwS (Finset.mem_filter.mpr ⟨h, (Finset.mem_filter.mp hw).2⟩)
@@ -659,13 +663,13 @@ theorem coeff_two_eval₂_PS_of_isMultiAffine_singular {P : MvPolynomial (Vertex
   simp only [map_sum, map_mul, eval_C, eval_X]
   -- Drop `top4V` from both outer and inner sums using `htop1 : f1 top4V = 0`!
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ top4V)]
-  have htop_out : (∑ w ∈ Finset.univ.filter (fun w ↦ vtxKey top4V < vtxKey w),
+  have htop_out : (∑ w ∈ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey top4V < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
       eval f0 (pderiv top4V (pderiv w P)) * f1 top4V * f1 w) = 0 :=
     Finset.sum_eq_zero fun w _ ↦ by simp [f1, htop1]
   rw [htop_out, zero_add]
   refine Finset.sum_congr rfl fun v _ ↦ ?_
-  by_cases hlt : vtxKey v < vtxKey top4V
-  · have hmem : top4V ∈ Finset.univ.filter (fun w ↦ vtxKey v < vtxKey w) :=
+  by_cases hlt : _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey top4V
+  · have hmem : top4V ∈ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) :=
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, hlt⟩
     rw [← Finset.add_sum_erase _ _ hmem]
     have htop_in : eval f0 (pderiv v (pderiv top4V P)) * f1 v * f1 top4V = 0 := by

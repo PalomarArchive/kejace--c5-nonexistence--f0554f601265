@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaTripleNV
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfClose
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaTripleNV
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LevelInfClose
 
 /-!
 # Regime `I₁` (and so Branch 3B) from the triple-locus statement (`Branch3BTripleNV`)
@@ -30,6 +32,8 @@ on `T₀`. In Regime `I₁` both `A` and `B` vanish on `D`, so the top of lower 
   `k = 2, 3, 4`, local slot `lagW3 1` of lower `k` on `T₀`, skipping lower `0`) gives
   `wronskianSub P (lagW3 0) = 0`, which contradicts `wronskianSub_ne_zero`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

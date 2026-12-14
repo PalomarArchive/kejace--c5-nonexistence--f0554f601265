@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreRank36
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12CoreRank36
 
 /-!
 # The degree-two quotient kill for arbitrary multiaffine homogeneous polynomials
@@ -11,6 +13,8 @@ This connects the determinant-minus-one certificate to an arbitrary polynomial
 in the nine remaining variables. It includes the squarefree expansion proof;
 no external coefficient-space identification is a hypothesis.
 -/
+
+@[expose] public section
 
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1600000

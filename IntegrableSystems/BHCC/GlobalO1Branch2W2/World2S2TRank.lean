@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TFirstOrder
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TFirstOrder
 
 /-!
 # World II, Subcase S2, case (T): the rank condition without a weight-1 pole line (lane S2T)
@@ -18,6 +20,8 @@ vertices of the 5-cube (`exists_lowDir_of_delta`: an explicit solution of a `5 Ã
   case (T), with the rank condition discharged: all weight-1 and weight-2 partial derivatives of
   `Q(Â·, top = c)` vanish at the limit points of the five upper faces.
 -/
+
+@[expose] public section
 
 noncomputable section
 

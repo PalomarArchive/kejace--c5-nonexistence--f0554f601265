@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1nl
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1nlg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1nl
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing02TreeB4b1nlg
 
 /-!
 # Sing cell `{0,2}`: the open chart `B4b1nl`
@@ -21,6 +23,8 @@ with `t ≠ 0` is a kill of `ν`.
 * `S02ChartB4b1nl`: the statement used by `s02_B4b1_nl`.
 * `s02_chartB4b1nl`: its proof from the trees of `B4b1nl` and `B4b1nlg`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch2W2.S2Z
 

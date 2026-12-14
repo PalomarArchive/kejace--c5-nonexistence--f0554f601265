@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.Quadric.QuadricDefs
-import IntegrableSystems.BHCC.Quadric.GenericFaceRegularity
-import IntegrableSystems.BHCC.E1ImpliesE3
-import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricDefs
+public import IntegrableSystems.BHCC.Quadric.GenericFaceRegularity
+public import IntegrableSystems.BHCC.E1ImpliesE3
+public import IntegrableSystems.BHCC.AllMinusAllDeg.Defs
 
 /-!
 # All-degree global O1 definitions and basic symmetries
@@ -21,6 +23,8 @@ any degree restriction:
   exclusion programme (Tracks 3A + 3B: all 16 sign corners + open Segre torus + zero-gradient
   constant roots).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

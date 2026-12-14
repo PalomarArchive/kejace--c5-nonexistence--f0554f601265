@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2Proj
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaPhi2Proj
 
 /-!
 # UFD, variable-elimination, and cleared-graph tools (`LeafBetaUFD`)
@@ -15,6 +17,8 @@ Shared algebraic engine for Lemmas 9, 10, 11, 12, 13 of `draft-1.md` of round
 * `exists_s1_coprime_pair`: on `S₁`, `A|_{S₁} = hS * α`, `B|_{S₁} = hS * β` with `(α, β)` coprime,
   `α.vars, β.vars ⊆ s1Alive4 = {b, U, W, y₀}`, `y₀ ∉ hS.vars`, and `W_{y₀}(α, β) ≠ 0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

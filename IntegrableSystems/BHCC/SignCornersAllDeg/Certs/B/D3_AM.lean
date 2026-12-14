@@ -1,6 +1,10 @@
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.B.D3_AM_Base
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.B.D3_AM_C0
-import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.B.D3_AM_C1
+module
+
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.B.D3_AM_Base
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.B.D3_AM_C0
+public import IntegrableSystems.BHCC.SignCornersAllDeg.Certs.B.D3_AM_C1
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.SignCornersAllDeg.Certs.B.D3_AM
 

@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.ConstantGradient
-import IntegrableSystems.BHCC.LayeredBackground
-import IntegrableSystems.BHCC.AffineExclusion
-import IntegrableSystems.BHCC.GenericUniqueSolvability
+module
+
+public import IntegrableSystems.BHCC.ConstantGradient
+public import IntegrableSystems.BHCC.LayeredBackground
+public import IntegrableSystems.BHCC.AffineExclusion
+public import IntegrableSystems.BHCC.GenericUniqueSolvability
 
 /-!
 # Shared definitions and interfaces for the quadratic O1 classification
@@ -17,6 +19,8 @@ interfaces:
   Hamming-layer polynomial has the normalized two-step shifted-product form admits a
   regular proportional-gradient layered pair.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepBotTopDiscAllDeg
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2.OneStepBotTopDiscAllDeg
 
 /-!
 # World I Rank-1 Exclusion — Singleton Classification, All-Nonzero Rows, and Two-Zero Rows (`d ≤ 16`)
@@ -23,6 +25,8 @@ This module proves:
    → `hessFormK i = h1(bot4V)⁻¹ * L_i * L_{m,i}` → `L_{m,2} = L_{m,3} = L_{m,4}` → `m(singV k) = 0`,
    contradicting `S₁(0) ≠ 0`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

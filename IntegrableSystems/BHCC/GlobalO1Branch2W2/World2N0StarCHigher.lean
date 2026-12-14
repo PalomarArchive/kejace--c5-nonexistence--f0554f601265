@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0StarC
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0StarC
 
 /-!
 # `|N| = 0` Higher-Degree Star-c Classification, `H_cubic` Direct Kills, and Taylor Hierarchy
@@ -25,6 +27,8 @@ and proves:
    - `G_all_faces_class`: classifies any multiaffine `G(s, Z)` vanishing on all 5 faces — either
      `G = 0` or `d₀ = 1 ∧ P₀ = C lam * (X p01 - X p23) ∧ G = C μ * gExcLinear lam`!
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -1859,12 +1863,12 @@ theorem eCoeff_X_mul_X_mul_X (u v w : Var7C) (d0 d1 d2 : ℕ) :
   simpa [mul_assoc] using eCoeff_list_prod (K := K) [u, v, w] d0 d1 d2
 
 /-- Shorthand for the 6 `Pair4` elements. -/
-private abbrev p01h : Pair4 := ⟨(0, 1), by decide⟩
-private abbrev p02h : Pair4 := ⟨(0, 2), by decide⟩
-private abbrev p03h : Pair4 := ⟨(0, 3), by decide⟩
-private abbrev p12h : Pair4 := ⟨(1, 2), by decide⟩
-private abbrev p13h : Pair4 := ⟨(1, 3), by decide⟩
-private abbrev p23h : Pair4 := ⟨(2, 3), by decide⟩
+abbrev _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h : Pair4 := ⟨(0, 1), by decide⟩
+abbrev _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h : Pair4 := ⟨(0, 2), by decide⟩
+abbrev _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h : Pair4 := ⟨(0, 3), by decide⟩
+abbrev _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h : Pair4 := ⟨(1, 2), by decide⟩
+abbrev _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h : Pair4 := ⟨(1, 3), by decide⟩
+abbrev _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h : Pair4 := ⟨(2, 3), by decide⟩
 
 /-- Variable mapping of `zStarC` on `p : Pair4`. -/
 def starCVar (k i : Fin 5) (q : Fin 4) (p : Pair4) : Var7C :=
@@ -1948,9 +1952,9 @@ theorem eCoeffProd3_eq_evalOptList (L : List Var7C) (d0 d1 d2 : ℕ) :
 
 /-- Ordered list of all 15 distinct unordered pairs of `Pair4`. -/
 def quadPairs15 : List (Pair4 × Pair4) :=
-  [(p01h, p02h), (p01h, p03h), (p01h, p12h), (p01h, p13h), (p01h, p23h),
-   (p02h, p03h), (p02h, p12h), (p02h, p13h), (p02h, p23h), (p03h, p12h),
-   (p03h, p13h), (p03h, p23h), (p12h, p13h), (p12h, p23h), (p13h, p23h)]
+  [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h),
+   (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h),
+   (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)]
 
 /-- Pure finite computable list of nonzero terms in `eCoeff ![d0, d1, d2] (zStarC (quadP0 m) k i q)`. -/
 def quadECoeffList (k i : Fin 5) (q : Fin 4) (d0 d1 d2 : ℕ) : List (Pair4 × Pair4 × List (Fin 4)) :=
@@ -2117,14 +2121,14 @@ private lemma quadP0_ti_sum (m : Pair4 → Pair4 → K) (p : Pair4) :
 /-- Helper: concrete 0-heartbeat branch of `star_c_class_deg2_ti` once `m0102=m0103=m0323=m1323=0`! -/
 private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pair4 K} (hMA_Q : IsMA Q₂) (hQ_ne : Q₂ ≠ 0)
     {m : Pair4 → Pair4 → K} (hQ_eq : Q₂ = quadP0 m)
-    (hm0102 : m p01h p02h = 0) (hm0103 : m p01h p03h = 0)
-    (hm0323 : m p03h p23h = 0) (hm1323 : m p13h p23h = 0)
-    (hm0123 : m p01h p23h = -m p02h p23h - m p12h p23h)
-    (hm0113 : m p01h p13h = -m p02h p13h - m p03h p13h - m p12h p13h)
-    (hm0112 : m p01h p12h = m p02h p13h + m p02h p23h + m p03h p13h + m p12h p13h + m p12h p23h)
-    (hm0203 : m p02h p03h = m p12h p13h + m p12h p23h)
-    (hm0212 : m p02h p12h = -m p02h p13h - m p02h p23h - m p12h p13h - m p12h p23h)
-    (hm0312 : m p03h p12h = -m p03h p13h - m p12h p13h - m p12h p23h)
+    (hm0102 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = 0) (hm0103 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = 0)
+    (hm0323 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0) (hm1323 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0)
+    (hm0123 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)
+    (hm0113 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = -m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h)
+    (hm0112 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)
+    (hm0203 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)
+    (hm0212 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = -m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)
+    (hm0312 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = -m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)
     (hno111 : ∀ k i : Fin 5, eCoeff ![1, 1, 1] (zStarC Q₂ k i (predSlot5SC i k)) = 0)
     (hslope_eq : ∀ (k i : Fin 5) (r : Fin 3), triSlope Q₂ k i r =
       eCoeff (match r with | 0 => ![1, 0, 0] | 1 => ![0, 1, 0] | 2 => ![0, 0, 1])
@@ -2132,22 +2136,22 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     {G : MvPolynomial (Fin 4 ⊕ Fin 4) K} (hMA : IsMA G)
     (hvan : ∀ k i : Fin 5, k ≠ i → eval₂ C (starCMap Q₂ k i) G = 0) :
     G = 0 := by
-  let a := m p02h p13h; let b := m p02h p23h; let c := m p03h p13h; let d := m p12h p13h; let ev := m p12h p23h
+  let a := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h; let b := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h; let c := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h; let d := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h; let ev := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h
   -- Branch 1: `d + ev ≠ 0` → Pairs `(0, 4)`, `(0, 3)`, and Ray 1 `(0, 3)`!
   by_cases hde : d + ev ≠ 0
   · by_cases hc : c ≠ 0
     · have hS0 : triSlope Q₂ 0 4 0 = C (-(d + ev)) * X 0 + C 0 * X 1 + C (d + ev) * X 2 + C 0 * X 3 := by
-        rw [hslope_eq 0 4 0, eCoeff_zStarC_quadP0_eq m 0 4 (triSlotSC 0 4 0) 1 0 0 (L := [(p01h, p03h, [3]), (p02h, p03h, [2]), (p03h, p12h, [0]), (p03h, p13h, [0]), (p03h, p23h, [0])]) (by decide)]
+        rw [hslope_eq 0 4 0, eCoeff_zStarC_quadP0_eq m 0 4 (triSlotSC 0 4 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
         simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0103, hm0323, hm0203, hm0312, map_add, map_neg, map_sub, C_0]; ring
       have hS1 : triSlope Q₂ 0 4 1 = C (-(d + ev)) * X 0 + C (d + ev) * X 1 + C 0 * X 2 + C 0 * X 3 := by
-        rw [hslope_eq 0 4 1, eCoeff_zStarC_quadP0_eq m 0 4 (triSlotSC 0 4 1) 0 1 0 (L := [(p01h, p03h, [3]), (p02h, p03h, [1]), (p03h, p12h, [0]), (p03h, p13h, [0]), (p03h, p23h, [0])]) (by decide)]
+        rw [hslope_eq 0 4 1, eCoeff_zStarC_quadP0_eq m 0 4 (triSlotSC 0 4 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
         simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0103, hm0323, hm0203, hm0312, map_add, map_neg, map_sub, C_0]; ring
       have hS2 : triSlope Q₂ 0 4 2 = C (-(d + ev)) * X 0 + C (d + ev) * X 1 + C 0 * X 2 + C 0 * X 3 := by
-        rw [hslope_eq 0 4 2, eCoeff_zStarC_quadP0_eq m 0 4 (triSlotSC 0 4 2) 0 0 1 (L := [(p01h, p03h, [2]), (p02h, p03h, [1]), (p03h, p12h, [0]), (p03h, p13h, [0]), (p03h, p23h, [0])]) (by decide)]
+        rw [hslope_eq 0 4 2, eCoeff_zStarC_quadP0_eq m 0 4 (triSlotSC 0 4 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
         simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0103, hm0323, hm0203, hm0312, map_add, map_neg, map_sub, C_0]; ring
       have hK01 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 1 1) (zStarC Q₂ 0 4 (predSlot5SC 4 0)) = C c := by
         have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 1 1 : Fin 3 → ℕ) = ![1, 1, 0] := by funext x; fin_cases x <;> rfl
-        rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 4 (predSlot5SC 4 0) 1 1 0 (L := [(p03h, p13h, [])]) (by decide)]
+        rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 4 (predSlot5SC 4 0) 1 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [])]) (by decide)]
         simp [evalQuadTerms, c]
       have h0 := lin4_ne_zero_and_deg_ge1 (-(d + ev)) 0 (d + ev) 0 0 (by simpa using neg_ne_zero.mpr hde)
       have h1 := lin4_ne_zero_and_deg_ge1 (-(d + ev)) (d + ev) 0 0 0 (by simpa using neg_ne_zero.mpr hde)
@@ -2157,13 +2161,13 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
         (by rw [hK01]; exact C_ne_zero.mpr hc) (by rw [hK01]; exact degreeOf_C _ _) (hS0 ▸ h0.2) (hS1 ▸ h1.2)
     push Not at hc
     have hS0 : triSlope Q₂ 0 3 0 = C (-(d + ev)) * X 0 + C 0 * X 1 + C (d + ev) * X 2 + C 0 * X 3 := by
-      rw [hslope_eq 0 3 0, eCoeff_zStarC_quadP0_eq m 0 3 (triSlotSC 0 3 0) 1 0 0 (L := [(p01h, p02h, [3]), (p02h, p03h, [2]), (p02h, p12h, [0]), (p02h, p13h, [0]), (p02h, p23h, [0])]) (by decide)]
+      rw [hslope_eq 0 3 0, eCoeff_zStarC_quadP0_eq m 0 3 (triSlotSC 0 3 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0102, hm0203, hm0212, map_add, map_neg, map_sub, C_0]; ring
     have hS1 : triSlope Q₂ 0 3 1 = C (-(d + ev)) * X 0 + C (d + ev) * X 1 + C 0 * X 2 + C 0 * X 3 := by
-      rw [hslope_eq 0 3 1, eCoeff_zStarC_quadP0_eq m 0 3 (triSlotSC 0 3 1) 0 1 0 (L := [(p01h, p02h, [3]), (p02h, p03h, [1]), (p02h, p12h, [0]), (p02h, p13h, [0]), (p02h, p23h, [0])]) (by decide)]
+      rw [hslope_eq 0 3 1, eCoeff_zStarC_quadP0_eq m 0 3 (triSlotSC 0 3 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0102, hm0203, hm0212, map_add, map_neg, map_sub, C_0]; ring
     have hS2 : triSlope Q₂ 0 3 2 = C (-(d + ev)) * X 0 + C (d + ev) * X 1 + C 0 * X 2 + C 0 * X 3 := by
-      rw [hslope_eq 0 3 2, eCoeff_zStarC_quadP0_eq m 0 3 (triSlotSC 0 3 2) 0 0 1 (L := [(p01h, p03h, [2]), (p02h, p03h, [1]), (p03h, p12h, [0]), (p03h, p13h, [0]), (p03h, p23h, [0])]) (by decide)]
+      rw [hslope_eq 0 3 2, eCoeff_zStarC_quadP0_eq m 0 3 (triSlotSC 0 3 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0103, hm0323, hm0203, hm0312, map_add, map_neg, map_sub, C_0]; ring
     have h0 := lin4_ne_zero_and_deg_ge1 (-(d + ev)) 0 (d + ev) 0 0 (by simpa using neg_ne_zero.mpr hde)
     have h1 := lin4_ne_zero_and_deg_ge1 (-(d + ev)) (d + ev) 0 0 0 (by simpa using neg_ne_zero.mpr hde)
@@ -2171,7 +2175,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     by_cases hb : b ≠ 0
     · have hK02 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 0 3 (predSlot5SC 3 0)) = C b := by
         have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![1, 0, 1] := by funext x; fin_cases x <;> rfl
-        rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 3 (predSlot5SC 3 0) 1 0 1 (L := [(p02h, p23h, [])]) (by decide)]
+        rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 3 (predSlot5SC 3 0) 1 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [])]) (by decide)]
         simp [evalQuadTerms, b]
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (0 : Fin 5) ≠ 3) (hvan 0 3 (by decide)) (hno111 0 3) hSall
         (a := 0) (b := 2) (c := 1) (by decide) (by decide) (by decide) 0
@@ -2180,7 +2184,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     by_cases hev : ev ≠ 0
     · have hK12 : eCoeff (Pi.single (1 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 0 3 (predSlot5SC 3 0)) = C ev := by
         have hd : (Pi.single (1 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![0, 1, 1] := by funext x; fin_cases x <;> rfl
-        rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 3 (predSlot5SC 3 0) 0 1 1 (L := [(p12h, p23h, [])]) (by decide)]
+        rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 3 (predSlot5SC 3 0) 0 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [])]) (by decide)]
         simp [evalQuadTerms, ev]
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (0 : Fin 5) ≠ 3) (hvan 0 3 (by decide)) (hno111 0 3) hSall
         (a := 1) (b := 2) (c := 0) (by decide) (by decide) (by decide) 0
@@ -2189,7 +2193,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     by_cases habde : a + b + d + ev ≠ 0
     · have hK01 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 1 1) (zStarC Q₂ 0 3 (predSlot5SC 3 0)) = C (-(a + b + d + ev)) := by
         have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 1 1 : Fin 3 → ℕ) = ![1, 1, 0] := by funext x; fin_cases x <;> rfl
-        rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 3 (predSlot5SC 3 0) 1 1 0 (L := [(p02h, p12h, [])]) (by decide)]
+        rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 3 (predSlot5SC 3 0) 1 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [])]) (by decide)]
         simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0212, map_add, map_neg, map_sub]; ring
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (0 : Fin 5) ≠ 3) (hvan 0 3 (by decide)) (hno111 0 3) hSall
         (a := 0) (b := 1) (c := 2) (by decide) (by decide) (by decide) 0
@@ -2198,7 +2202,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     -- Ray 1 (`Q₂ = d * (y02 - y12) * (y03 - y13)`, `d ≠ 0`) on `(0, 3)`:
     have hd_ne : d ≠ 0 := by intro hd0; exact hde (by rw [hd0, hev, add_zero])
     have ha_eq : a = -d := by linear_combination habde - hb - hev
-    have hQ_ray1 : Q₂ = C d * (X p02h - X p12h) * (X p03h - X p13h) := by
+    have hQ_ray1 : Q₂ = C d * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h) * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h) := by
       rw [hQ_eq]; unfold quadP0 quadPairs15
       simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
         hm0102, hm0103, hm0323, hm1323, hm0123, hm0113, hm0112, hm0203, hm0212, hm0312]
@@ -2207,30 +2211,30 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     have hZk : zStarC Q₂ 0 3 (predSlot5SC 3 0) =
         rename Sum.inl (C d * (X 1 - X 2)) * (X (Sum.inr 1) - X (Sum.inr 0)) := by
       rw [hQ_ray1]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X]
-      change C d * (X (starCVar 0 3 (predSlot5SC 3 0) p02h) - X (starCVar 0 3 (predSlot5SC 3 0) p12h)) *
-        (X (starCVar 0 3 (predSlot5SC 3 0) p03h) - X (starCVar 0 3 (predSlot5SC 3 0) p13h)) = _
-      rw [show starCVar 0 3 (predSlot5SC 3 0) p02h = Sum.inr 0 by decide,
-          show starCVar 0 3 (predSlot5SC 3 0) p12h = Sum.inr 1 by decide,
-          show starCVar 0 3 (predSlot5SC 3 0) p03h = Sum.inl 2 by decide,
-          show starCVar 0 3 (predSlot5SC 3 0) p13h = Sum.inl 1 by decide]; ring
+      change C d * (X (starCVar 0 3 (predSlot5SC 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) - X (starCVar 0 3 (predSlot5SC 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h)) *
+        (X (starCVar 0 3 (predSlot5SC 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) - X (starCVar 0 3 (predSlot5SC 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h)) = _
+      rw [show starCVar 0 3 (predSlot5SC 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inr 0 by decide,
+          show starCVar 0 3 (predSlot5SC 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = Sum.inr 1 by decide,
+          show starCVar 0 3 (predSlot5SC 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = Sum.inl 2 by decide,
+          show starCVar 0 3 (predSlot5SC 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inl 1 by decide]; ring
     have hZa : zStarC Q₂ 0 3 (triSlotSC 0 3 0) =
         rename Sum.inl (C (d * 1) * (X 0 - X 2)) * (X (Sum.inl 0) - X (Sum.inr 0)) := by
       rw [hQ_ray1]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X, mul_one]
-      change C d * (X (starCVar 0 3 (triSlotSC 0 3 0) p02h) - X (starCVar 0 3 (triSlotSC 0 3 0) p12h)) *
-        (X (starCVar 0 3 (triSlotSC 0 3 0) p03h) - X (starCVar 0 3 (triSlotSC 0 3 0) p13h)) = _
-      rw [show starCVar 0 3 (triSlotSC 0 3 0) p02h = Sum.inr 0 by decide,
-          show starCVar 0 3 (triSlotSC 0 3 0) p12h = Sum.inl 0 by decide,
-          show starCVar 0 3 (triSlotSC 0 3 0) p03h = Sum.inl 2 by decide,
-          show starCVar 0 3 (triSlotSC 0 3 0) p13h = Sum.inl 0 by decide]; ring
+      change C d * (X (starCVar 0 3 (triSlotSC 0 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) - X (starCVar 0 3 (triSlotSC 0 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h)) *
+        (X (starCVar 0 3 (triSlotSC 0 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) - X (starCVar 0 3 (triSlotSC 0 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h)) = _
+      rw [show starCVar 0 3 (triSlotSC 0 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inr 0 by decide,
+          show starCVar 0 3 (triSlotSC 0 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = Sum.inl 0 by decide,
+          show starCVar 0 3 (triSlotSC 0 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = Sum.inl 2 by decide,
+          show starCVar 0 3 (triSlotSC 0 3 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inl 0 by decide]; ring
     have hZb : zStarC Q₂ 0 3 (triSlotSC 0 3 1) =
         rename Sum.inl (C (d * 1) * (X 0 - X 1)) * (X (Sum.inl 0) - X (Sum.inr 1)) := by
       rw [hQ_ray1]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X, mul_one]
-      change C d * (X (starCVar 0 3 (triSlotSC 0 3 1) p02h) - X (starCVar 0 3 (triSlotSC 0 3 1) p12h)) *
-        (X (starCVar 0 3 (triSlotSC 0 3 1) p03h) - X (starCVar 0 3 (triSlotSC 0 3 1) p13h)) = _
-      rw [show starCVar 0 3 (triSlotSC 0 3 1) p02h = Sum.inr 1 by decide,
-          show starCVar 0 3 (triSlotSC 0 3 1) p12h = Sum.inl 0 by decide,
-          show starCVar 0 3 (triSlotSC 0 3 1) p03h = Sum.inl 1 by decide,
-          show starCVar 0 3 (triSlotSC 0 3 1) p13h = Sum.inl 0 by decide]; ring
+      change C d * (X (starCVar 0 3 (triSlotSC 0 3 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) - X (starCVar 0 3 (triSlotSC 0 3 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h)) *
+        (X (starCVar 0 3 (triSlotSC 0 3 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) - X (starCVar 0 3 (triSlotSC 0 3 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h)) = _
+      rw [show starCVar 0 3 (triSlotSC 0 3 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inr 1 by decide,
+          show starCVar 0 3 (triSlotSC 0 3 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = Sum.inl 0 by decide,
+          show starCVar 0 3 (triSlotSC 0 3 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = Sum.inl 1 by decide,
+          show starCVar 0 3 (triSlotSC 0 3 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inl 0 by decide]; ring
     exact kill_G_of_3ray hMA_Q hMA (by decide : (0 : Fin 5) ≠ 3) (hvan 0 3 (by decide))
       (a := 0) (b := 1) (c := 2) (by decide) (by decide) (by decide)
       (v := 0) (p := 1) (r := 2) (by decide) (by decide) (by decide)
@@ -2240,15 +2244,15 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
   -- Branch 2: `d + ev = 0, c ≠ 0` → Pair `(4, 1)` + Ray 2 `(4, 1)`!
   by_cases hc : c ≠ 0
   · have hS0 : triSlope Q₂ 4 1 0 = C 0 * X 0 + C 0 * X 1 + C c * X 2 + C (-c) * X 3 := by
-      rw [hslope_eq 4 1 0, eCoeff_zStarC_quadP0_eq m 4 1 (triSlotSC 4 1 0) 1 0 0 (L := [(p01h, p03h, [3]), (p02h, p03h, [3]), (p03h, p12h, [3]), (p03h, p13h, [2]), (p03h, p23h, [1])]) (by decide)]
+      rw [hslope_eq 4 1 0, eCoeff_zStarC_quadP0_eq m 4 1 (triSlotSC 4 1 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0103, hm0323, hm0203, hm0312]
       dsimp only [c, d, ev] at hev_eq ⊢; rw [hev_eq]; simp only [map_add, map_neg, map_sub, C_0]; ring
     have hS1 : triSlope Q₂ 4 1 1 = C 0 * X 0 + C 0 * X 1 + C c * X 2 + C (-c) * X 3 := by
-      rw [hslope_eq 4 1 1, eCoeff_zStarC_quadP0_eq m 4 1 (triSlotSC 4 1 1) 0 1 0 (L := [(p01h, p13h, [3]), (p02h, p13h, [3]), (p03h, p13h, [2]), (p12h, p13h, [3]), (p13h, p23h, [0])]) (by decide)]
+      rw [hslope_eq 4 1 1, eCoeff_zStarC_quadP0_eq m 4 1 (triSlotSC 4 1 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0113, hm1323]
       simp only [map_add, map_neg, map_sub, C_0]; ring
     have hS2 : triSlope Q₂ 4 1 2 = C 0 * X 0 + C c * X 1 + C 0 * X 2 + C (-c) * X 3 := by
-      rw [hslope_eq 4 1 2, eCoeff_zStarC_quadP0_eq m 4 1 (triSlotSC 4 1 2) 0 0 1 (L := [(p01h, p13h, [3]), (p02h, p13h, [3]), (p03h, p13h, [1]), (p12h, p13h, [3]), (p13h, p23h, [0])]) (by decide)]
+      rw [hslope_eq 4 1 2, eCoeff_zStarC_quadP0_eq m 4 1 (triSlotSC 4 1 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0113, hm1323]
       simp only [map_add, map_neg, map_sub, C_0]; ring
     have h0 := lin4_ne_zero_and_deg_ge1 0 0 c (-c) 3 (by simpa using neg_ne_zero.mpr hc)
@@ -2257,7 +2261,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     by_cases hd : d ≠ 0
     · have hK12 : eCoeff (Pi.single (1 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 4 1 (predSlot5SC 1 4)) = C d := by
         have hd' : (Pi.single (1 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![0, 1, 1] := by funext x; fin_cases x <;> rfl
-        rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 4 1 (predSlot5SC 1 4) 0 1 1 (L := [(p12h, p13h, [])]) (by decide)]
+        rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 4 1 (predSlot5SC 1 4) 0 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [])]) (by decide)]
         simp [evalQuadTerms, d]
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (4 : Fin 5) ≠ 1) (hvan 4 1 (by decide)) (hno111 4 1) hSall
         (a := 1) (b := 2) (c := 0) (by decide) (by decide) (by decide) 3
@@ -2266,7 +2270,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     by_cases hac : a + c ≠ 0
     · have hK02 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 4 1 (predSlot5SC 1 4)) = C (-(a + c)) := by
         have hd' : (Pi.single (0 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![1, 0, 1] := by funext x; fin_cases x <;> rfl
-        rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 4 1 (predSlot5SC 1 4) 1 0 1 (L := [(p01h, p13h, [])]) (by decide)]
+        rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 4 1 (predSlot5SC 1 4) 1 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [])]) (by decide)]
         simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0113]
         dsimp only [a, c, d] at hd ⊢; rw [hd]; congr 1; ring
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (4 : Fin 5) ≠ 1) (hvan 4 1 (by decide)) (hno111 4 1) hSall
@@ -2276,7 +2280,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     by_cases habc : a + b + c ≠ 0
     · have hK01 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 1 1) (zStarC Q₂ 4 1 (predSlot5SC 1 4)) = C (a + b + c) := by
         have hd' : (Pi.single (0 : Fin 3) 1 + Pi.single 1 1 : Fin 3 → ℕ) = ![1, 1, 0] := by funext x; fin_cases x <;> rfl
-        rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 4 1 (predSlot5SC 1 4) 1 1 0 (L := [(p01h, p12h, [])]) (by decide)]
+        rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 4 1 (predSlot5SC 1 4) 1 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [])]) (by decide)]
         simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0112]
         dsimp only [a, b, c, d, ev] at hd hev_eq ⊢; rw [hev_eq, hd]; simp only [map_add, map_neg, map_sub]; ring
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (4 : Fin 5) ≠ 1) (hvan 4 1 (by decide)) (hno111 4 1) hSall
@@ -2286,7 +2290,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     -- Ray 2 (`Q₂ = c * (y02 - y03) * (y12 - y13)`, `c ≠ 0`) on `(4, 1)`:
     have ha_eq : a = -c := by linear_combination hac
     have hb_eq : b = 0 := by linear_combination habc - hac
-    have hQ_ray2 : Q₂ = C c * (X p02h - X p03h) * (X p12h - X p13h) := by
+    have hQ_ray2 : Q₂ = C c * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h) := by
       rw [hQ_eq]; unfold quadP0 quadPairs15
       simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
         hm0102, hm0103, hm0323, hm1323, hm0123, hm0113, hm0112, hm0203, hm0212, hm0312]
@@ -2295,30 +2299,30 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     have hZk : zStarC Q₂ 4 1 (predSlot5SC 1 4) =
         rename Sum.inl (C c * (X 1 - X 2)) * (X (Sum.inr 2) - X (Sum.inr 1)) := by
       rw [hQ_ray2]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X]
-      change C c * (X (starCVar 4 1 (predSlot5SC 1 4) p02h) - X (starCVar 4 1 (predSlot5SC 1 4) p03h)) *
-        (X (starCVar 4 1 (predSlot5SC 1 4) p12h) - X (starCVar 4 1 (predSlot5SC 1 4) p13h)) = _
-      rw [show starCVar 4 1 (predSlot5SC 1 4) p02h = Sum.inl 2 by decide,
-          show starCVar 4 1 (predSlot5SC 1 4) p03h = Sum.inl 1 by decide,
-          show starCVar 4 1 (predSlot5SC 1 4) p12h = Sum.inr 1 by decide,
-          show starCVar 4 1 (predSlot5SC 1 4) p13h = Sum.inr 2 by decide]; ring
+      change C c * (X (starCVar 4 1 (predSlot5SC 1 4) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) - X (starCVar 4 1 (predSlot5SC 1 4) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) *
+        (X (starCVar 4 1 (predSlot5SC 1 4) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h) - X (starCVar 4 1 (predSlot5SC 1 4) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h)) = _
+      rw [show starCVar 4 1 (predSlot5SC 1 4) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inl 2 by decide,
+          show starCVar 4 1 (predSlot5SC 1 4) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = Sum.inl 1 by decide,
+          show starCVar 4 1 (predSlot5SC 1 4) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = Sum.inr 1 by decide,
+          show starCVar 4 1 (predSlot5SC 1 4) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inr 2 by decide]; ring
     have hZa : zStarC Q₂ 4 1 (triSlotSC 4 1 1) =
         rename Sum.inl (C (c * 1) * (X 3 - X 2)) * (X (Sum.inl 3) - X (Sum.inr 1)) := by
       rw [hQ_ray2]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X, mul_one]
-      change C c * (X (starCVar 4 1 (triSlotSC 4 1 1) p02h) - X (starCVar 4 1 (triSlotSC 4 1 1) p03h)) *
-        (X (starCVar 4 1 (triSlotSC 4 1 1) p12h) - X (starCVar 4 1 (triSlotSC 4 1 1) p13h)) = _
-      rw [show starCVar 4 1 (triSlotSC 4 1 1) p02h = Sum.inl 3 by decide,
-          show starCVar 4 1 (triSlotSC 4 1 1) p03h = Sum.inl 2 by decide,
-          show starCVar 4 1 (triSlotSC 4 1 1) p12h = Sum.inl 3 by decide,
-          show starCVar 4 1 (triSlotSC 4 1 1) p13h = Sum.inr 1 by decide]
+      change C c * (X (starCVar 4 1 (triSlotSC 4 1 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) - X (starCVar 4 1 (triSlotSC 4 1 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) *
+        (X (starCVar 4 1 (triSlotSC 4 1 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h) - X (starCVar 4 1 (triSlotSC 4 1 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h)) = _
+      rw [show starCVar 4 1 (triSlotSC 4 1 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inl 3 by decide,
+          show starCVar 4 1 (triSlotSC 4 1 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = Sum.inl 2 by decide,
+          show starCVar 4 1 (triSlotSC 4 1 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = Sum.inl 3 by decide,
+          show starCVar 4 1 (triSlotSC 4 1 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inr 1 by decide]
     have hZb : zStarC Q₂ 4 1 (triSlotSC 4 1 2) =
         rename Sum.inl (C (c * 1) * (X 3 - X 1)) * (X (Sum.inl 3) - X (Sum.inr 2)) := by
       rw [hQ_ray2]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X, mul_one]
-      change C c * (X (starCVar 4 1 (triSlotSC 4 1 2) p02h) - X (starCVar 4 1 (triSlotSC 4 1 2) p03h)) *
-        (X (starCVar 4 1 (triSlotSC 4 1 2) p12h) - X (starCVar 4 1 (triSlotSC 4 1 2) p13h)) = _
-      rw [show starCVar 4 1 (triSlotSC 4 1 2) p02h = Sum.inl 3 by decide,
-          show starCVar 4 1 (triSlotSC 4 1 2) p03h = Sum.inl 1 by decide,
-          show starCVar 4 1 (triSlotSC 4 1 2) p12h = Sum.inl 3 by decide,
-          show starCVar 4 1 (triSlotSC 4 1 2) p13h = Sum.inr 2 by decide]
+      change C c * (X (starCVar 4 1 (triSlotSC 4 1 2) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) - X (starCVar 4 1 (triSlotSC 4 1 2) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) *
+        (X (starCVar 4 1 (triSlotSC 4 1 2) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h) - X (starCVar 4 1 (triSlotSC 4 1 2) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h)) = _
+      rw [show starCVar 4 1 (triSlotSC 4 1 2) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inl 3 by decide,
+          show starCVar 4 1 (triSlotSC 4 1 2) _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = Sum.inl 1 by decide,
+          show starCVar 4 1 (triSlotSC 4 1 2) _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = Sum.inl 3 by decide,
+          show starCVar 4 1 (triSlotSC 4 1 2) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inr 2 by decide]
     exact kill_G_of_3ray hMA_Q hMA (by decide : (4 : Fin 5) ≠ 1) (hvan 4 1 (by decide))
       (a := 1) (b := 2) (c := 0) (by decide) (by decide) (by decide)
       (v := 3) (p := 1) (r := 2) (by decide) (by decide) (by decide)
@@ -2333,20 +2337,20 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
         hm0102, hm0103, hm0323, hm1323, hm0123, hm0113, hm0112, hm0203, hm0212, hm0312]
       dsimp only [a, b, c, d, ev] at ha hb hc hd hev_eq ⊢; rw [hev_eq, ha, hb, hc, hd]; simp
     have hS0 : triSlope Q₂ 2 1 0 = C 0 * X 0 + C 0 * X 1 + C (-a) * X 2 + C a * X 3 := by
-      rw [hslope_eq 2 1 0, eCoeff_zStarC_quadP0_eq m 2 1 (triSlotSC 2 1 0) 1 0 0 (L := [(p01h, p02h, [1]), (p01h, p03h, [1]), (p01h, p12h, [3]), (p01h, p13h, [2]), (p01h, p23h, [1])]) (by decide)]
+      rw [hslope_eq 2 1 0, eCoeff_zStarC_quadP0_eq m 2 1 (triSlotSC 2 1 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0102, hm0103, hm0112, hm0113, hm0123]
       dsimp only [a, b, c, d, ev] at hb hc hd hev_eq ⊢; rw [hev_eq, hb, hc, hd]; simp only [map_add, map_neg, map_sub, C_0]; ring
     have hS1 : triSlope Q₂ 2 1 1 = C 0 * X 0 + C a * X 1 + C 0 * X 2 + C (-a) * X 3 := by
-      rw [hslope_eq 2 1 1, eCoeff_zStarC_quadP0_eq m 2 1 (triSlotSC 2 1 1) 0 1 0 (L := [(p01h, p12h, [1]), (p02h, p12h, [3]), (p03h, p12h, [1]), (p12h, p13h, [1]), (p12h, p23h, [0])]) (by decide)]
+      rw [hslope_eq 2 1 1, eCoeff_zStarC_quadP0_eq m 2 1 (triSlotSC 2 1 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0112, hm0212, hm0312]
       dsimp only [a, b, c, d, ev] at hb hc hd hev_eq ⊢; rw [hev_eq, hb, hc, hd]; simp only [map_add, map_neg, map_sub, C_0]; ring
     have hS2 : triSlope Q₂ 2 1 2 = C 0 * X 0 + C a * X 1 + C (-a) * X 2 + C 0 * X 3 := by
-      rw [hslope_eq 2 1 2, eCoeff_zStarC_quadP0_eq m 2 1 (triSlotSC 2 1 2) 0 0 1 (L := [(p01h, p12h, [1]), (p02h, p12h, [2]), (p03h, p12h, [1]), (p12h, p13h, [1]), (p12h, p23h, [0])]) (by decide)]
+      rw [hslope_eq 2 1 2, eCoeff_zStarC_quadP0_eq m 2 1 (triSlotSC 2 1 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0112, hm0212, hm0312]
       dsimp only [a, b, c, d, ev] at hb hc hd hev_eq ⊢; rw [hev_eq, hb, hc, hd]; simp only [map_add, map_neg, map_sub, C_0]; ring
     have hK01 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 1 1) (zStarC Q₂ 2 1 (predSlot5SC 1 2)) = C a := by
       have hd' : (Pi.single (0 : Fin 3) 1 + Pi.single 1 1 : Fin 3 → ℕ) = ![1, 1, 0] := by funext x; fin_cases x <;> rfl
-      rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 2 1 (predSlot5SC 1 2) 1 1 0 (L := [(p01h, p12h, [])]) (by decide)]
+      rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 2 1 (predSlot5SC 1 2) 1 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0112]
       dsimp only [a, b, c, d, ev] at hb hc hd hev_eq ⊢; rw [hev_eq, hb, hc, hd]; ring
     have h0 := lin4_ne_zero_and_deg_ge1 0 0 (-a) a 3 (by simpa using ha_ne)
@@ -2357,15 +2361,15 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
       (a := 0) (b := 1) (c := 2) (by decide) (by decide) (by decide) 3
       (by rw [hK01]; exact C_ne_zero.mpr ha_ne) (by rw [hK01]; exact degreeOf_C _ _) (hS0 ▸ h0.2) (hS1 ▸ h1.2)
   have hS0_23 : triSlope Q₂ 2 3 0 = C 0 * X 0 + C d * X 1 + C (-(a + b + d)) * X 2 + C (a + b) * X 3 := by
-    rw [hslope_eq 2 3 0, eCoeff_zStarC_quadP0_eq m 2 3 (triSlotSC 2 3 0) 1 0 0 (L := [(p01h, p12h, [3]), (p02h, p12h, [2]), (p03h, p12h, [2]), (p12h, p13h, [1]), (p12h, p23h, [2])]) (by decide)]
+    rw [hslope_eq 2 3 0, eCoeff_zStarC_quadP0_eq m 2 3 (triSlotSC 2 3 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2])]) (by decide)]
     simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0112, hm0212, hm0312]
     dsimp only [a, b, c, d, ev] at hc hev_eq ⊢; rw [hev_eq, hc]; simp only [map_add, map_neg, map_sub, C_0]; ring
   have hS1_23 : triSlope Q₂ 2 3 1 = C d * X 0 + C 0 * X 1 + C (-(a + b + d)) * X 2 + C (a + b) * X 3 := by
-    rw [hslope_eq 2 3 1, eCoeff_zStarC_quadP0_eq m 2 3 (triSlotSC 2 3 1) 0 1 0 (L := [(p01h, p12h, [3]), (p02h, p12h, [2]), (p03h, p12h, [2]), (p12h, p13h, [0]), (p12h, p23h, [2])]) (by decide)]
+    rw [hslope_eq 2 3 1, eCoeff_zStarC_quadP0_eq m 2 3 (triSlotSC 2 3 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2])]) (by decide)]
     simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0112, hm0212, hm0312]
     dsimp only [a, b, c, d, ev] at hc hev_eq ⊢; rw [hev_eq, hc]; simp only [map_add, map_neg, map_sub, C_0]; ring
   have hS2_23 : triSlope Q₂ 2 3 2 = C (-d) * X 0 + C b * X 1 + C (d - b) * X 2 + C 0 * X 3 := by
-    rw [hslope_eq 2 3 2, eCoeff_zStarC_quadP0_eq m 2 3 (triSlotSC 2 3 2) 0 0 1 (L := [(p01h, p23h, [2]), (p02h, p23h, [1]), (p03h, p23h, [2]), (p12h, p23h, [0]), (p13h, p23h, [2])]) (by decide)]
+    rw [hslope_eq 2 3 2, eCoeff_zStarC_quadP0_eq m 2 3 (triSlotSC 2 3 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2])]) (by decide)]
     simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0123, hm0323, hm1323]
     dsimp only [a, b, c, d, ev] at hc hev_eq ⊢; rw [hev_eq]; simp only [map_add, map_neg, map_sub, C_0]; ring
   have hS2_ne : triSlope Q₂ 2 3 2 ≠ 0 := by
@@ -2379,7 +2383,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     have hSall : ∀ r : Fin 3, triSlope Q₂ 2 3 r ≠ 0 := fun r ↦ by fin_cases r <;> [exact hS0_23 ▸ h0.1; exact hS1_23 ▸ h1.1; exact hS2_ne]
     have hK01 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 1 1) (zStarC Q₂ 2 3 (predSlot5SC 3 2)) = C (-(a + b)) := by
       have hd' : (Pi.single (0 : Fin 3) 1 + Pi.single 1 1 : Fin 3 → ℕ) = ![1, 1, 0] := by funext x; fin_cases x <;> rfl
-      rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 2 3 (predSlot5SC 3 2) 1 1 0 (L := [(p02h, p12h, [])]) (by decide)]
+      rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 2 3 (predSlot5SC 3 2) 1 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0212]
       dsimp only [a, b, d, ev] at hev_eq ⊢; rw [hev_eq]; simp only [map_add, map_neg, map_sub]; ring
     exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (2 : Fin 5) ≠ 3) (hvan 2 3 (by decide)) (hno111 2 3) hSall
@@ -2393,7 +2397,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
     have hSall : ∀ r : Fin 3, triSlope Q₂ 2 3 r ≠ 0 := fun r ↦ by fin_cases r <;> [exact hS0_23 ▸ h0.1; exact hS1_23 ▸ h1.1; exact hS2_23 ▸ h2.1]
     have hK12 : eCoeff (Pi.single (1 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 2 3 (predSlot5SC 3 2)) = C (-d) := by
       have hd' : (Pi.single (1 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![0, 1, 1] := by funext x; fin_cases x <;> rfl
-      rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 2 3 (predSlot5SC 3 2) 0 1 1 (L := [(p12h, p23h, [])]) (by decide)]
+      rw [hd', hQ_eq, eCoeff_zStarC_quadP0_eq m 2 3 (predSlot5SC 3 2) 0 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero]
       dsimp only [d, ev] at hev_eq ⊢; rw [hev_eq]
     exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (2 : Fin 5) ≠ 3) (hvan 2 3 (by decide)) (hno111 2 3) hSall
@@ -2403,7 +2407,7 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
   -- Ray 3 (`Q₂ = b * (y01 - y02) * (y13 - y23)`, `b ≠ 0`) on `(1, 0)`:
   have hb_ne : b ≠ 0 := fun hb0 ↦ hbd0 ⟨hb0, hd⟩
   have ha_eq : a = -b := by linear_combination hab
-  have hQ_ray3 : Q₂ = C b * (X p01h - X p02h) * (X p13h - X p23h) := by
+  have hQ_ray3 : Q₂ = C b * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) := by
     rw [hQ_eq]; unfold quadP0 quadPairs15
     simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero,
       hm0102, hm0103, hm0323, hm1323, hm0123, hm0113, hm0112, hm0203, hm0212, hm0312]
@@ -2412,33 +2416,33 @@ private theorem star_c_class_deg2_ti_5param [CharZero K] {Q₂ : MvPolynomial Pa
   have hZk : zStarC Q₂ 1 0 (predSlot5SC 0 1) =
       rename Sum.inl (C b * (X 1 - X 2)) * (X (Sum.inr 1) - X (Sum.inr 0)) := by
     rw [hQ_ray3]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X]
-    change C b * (X (starCVar 1 0 (predSlot5SC 0 1) p01h) - X (starCVar 1 0 (predSlot5SC 0 1) p02h)) *
-      (X (starCVar 1 0 (predSlot5SC 0 1) p13h) - X (starCVar 1 0 (predSlot5SC 0 1) p23h)) = _
-    rw [show starCVar 1 0 (predSlot5SC 0 1) p01h = Sum.inr 0 by decide,
-        show starCVar 1 0 (predSlot5SC 0 1) p02h = Sum.inr 1 by decide,
-        show starCVar 1 0 (predSlot5SC 0 1) p13h = Sum.inl 2 by decide,
-        show starCVar 1 0 (predSlot5SC 0 1) p23h = Sum.inl 1 by decide]; ring
+    change C b * (X (starCVar 1 0 (predSlot5SC 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h) - X (starCVar 1 0 (predSlot5SC 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h)) *
+      (X (starCVar 1 0 (predSlot5SC 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h) - X (starCVar 1 0 (predSlot5SC 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) = _
+    rw [show starCVar 1 0 (predSlot5SC 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h = Sum.inr 0 by decide,
+        show starCVar 1 0 (predSlot5SC 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inr 1 by decide,
+        show starCVar 1 0 (predSlot5SC 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inl 2 by decide,
+        show starCVar 1 0 (predSlot5SC 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = Sum.inl 1 by decide]; ring
   have hZa : zStarC Q₂ 1 0 (triSlotSC 1 0 0) =
       rename Sum.inl (C (b * 1) * (X 0 - X 2)) * (X (Sum.inl 0) - X (Sum.inr 0)) := by
     rw [hQ_ray3]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X, mul_one]
-    change C b * (X (starCVar 1 0 (triSlotSC 1 0 0) p01h) - X (starCVar 1 0 (triSlotSC 1 0 0) p02h)) *
-      (X (starCVar 1 0 (triSlotSC 1 0 0) p13h) - X (starCVar 1 0 (triSlotSC 1 0 0) p23h)) = _
-    rw [show starCVar 1 0 (triSlotSC 1 0 0) p01h = Sum.inr 0 by decide,
-        show starCVar 1 0 (triSlotSC 1 0 0) p02h = Sum.inl 0 by decide,
-        show starCVar 1 0 (triSlotSC 1 0 0) p13h = Sum.inl 2 by decide,
-        show starCVar 1 0 (triSlotSC 1 0 0) p23h = Sum.inl 0 by decide]; ring
+    change C b * (X (starCVar 1 0 (triSlotSC 1 0 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h) - X (starCVar 1 0 (triSlotSC 1 0 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h)) *
+      (X (starCVar 1 0 (triSlotSC 1 0 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h) - X (starCVar 1 0 (triSlotSC 1 0 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) = _
+    rw [show starCVar 1 0 (triSlotSC 1 0 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h = Sum.inr 0 by decide,
+        show starCVar 1 0 (triSlotSC 1 0 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inl 0 by decide,
+        show starCVar 1 0 (triSlotSC 1 0 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inl 2 by decide,
+        show starCVar 1 0 (triSlotSC 1 0 0) _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = Sum.inl 0 by decide]; ring
   have hZb : zStarC Q₂ 1 0 (triSlotSC 1 0 1) =
       rename Sum.inl (C (b * 1) * (X 0 - X 1)) * (X (Sum.inl 0) - X (Sum.inr 1)) := by
     rw [hQ_ray3]; unfold zStarC; simp only [map_mul, map_sub, rename_C, rename_X, mul_one]
-    change C b * (X (starCVar 1 0 (triSlotSC 1 0 1) p01h) - X (starCVar 1 0 (triSlotSC 1 0 1) p02h)) *
-      (X (starCVar 1 0 (triSlotSC 1 0 1) p13h) - X (starCVar 1 0 (triSlotSC 1 0 1) p23h)) = _
-    rw [show starCVar 1 0 (triSlotSC 1 0 1) p01h = Sum.inr 1 by decide,
-        show starCVar 1 0 (triSlotSC 1 0 1) p02h = Sum.inl 0 by decide,
-        show starCVar 1 0 (triSlotSC 1 0 1) p13h = Sum.inl 1 by decide,
-        show starCVar 1 0 (triSlotSC 1 0 1) p23h = Sum.inl 0 by decide]; ring
+    change C b * (X (starCVar 1 0 (triSlotSC 1 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h) - X (starCVar 1 0 (triSlotSC 1 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h)) *
+      (X (starCVar 1 0 (triSlotSC 1 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h) - X (starCVar 1 0 (triSlotSC 1 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) = _
+    rw [show starCVar 1 0 (triSlotSC 1 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h = Sum.inr 1 by decide,
+        show starCVar 1 0 (triSlotSC 1 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h = Sum.inl 0 by decide,
+        show starCVar 1 0 (triSlotSC 1 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = Sum.inl 1 by decide,
+        show starCVar 1 0 (triSlotSC 1 0 1) _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = Sum.inl 0 by decide]; ring
   have hSc : triSlope Q₂ 1 0 2 ≠ 0 := by
     have hS2 : triSlope Q₂ 1 0 2 = C (-b) * X 0 + C b * X 1 + C 0 * X 2 + C 0 * X 3 := by
-      rw [hslope_eq 1 0 2, eCoeff_zStarC_quadP0_eq m 1 0 (triSlotSC 1 0 2) 0 0 1 (L := [(p01h, p02h, [0]), (p01h, p03h, [0]), (p01h, p12h, [2]), (p01h, p13h, [1]), (p01h, p23h, [0])]) (by decide)]
+      rw [hslope_eq 1 0 2, eCoeff_zStarC_quadP0_eq m 1 0 (triSlotSC 1 0 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, hm0102, hm0103, hm0112, hm0113, hm0123]
       dsimp only [a, b, c, d, ev] at ha_eq hc hd hev_eq ⊢; rw [hev_eq, ha_eq, hc, hd]; simp only [map_add, map_neg, map_sub, C_0]; ring
     exact hS2 ▸ (lin4_ne_zero_and_deg_ge1 (-b) b 0 0 1 (by simpa using hb_ne)).1
@@ -2461,18 +2465,18 @@ theorem star_c_class_deg2_ti [CharZero K] {Q₂ : MvPolynomial Pair4 K} (hMA_Q :
   have hQ_eq : Q₂ = quadP0 m := eq_quadP0_of_isMA_deg2 hMA_Q hdeg
   have hTI_ev (p : Pair4) : ((quadPairs15.filter fun pr ↦ pr.1 = p ∨ pr.2 = p).map fun pr ↦ m pr.1 pr.2).sum = 0 := by
     rw [← quadP0_ti_sum m p, ← hQ_eq]; exact hTI p
-  have hti01 : m p01h p02h + m p01h p03h + m p01h p12h + m p01h p13h + m p01h p23h = 0 := by
-    have h := hTI_ev p01h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = p01h ∨ pr.2 = p01h) = [(p01h, p02h), (p01h, p03h), (p01h, p12h), (p01h, p13h), (p01h, p23h)] by decide] at h; simpa [add_assoc] using h
-  have hti02 : m p01h p02h + m p02h p03h + m p02h p12h + m p02h p13h + m p02h p23h = 0 := by
-    have h := hTI_ev p02h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = p02h ∨ pr.2 = p02h) = [(p01h, p02h), (p02h, p03h), (p02h, p12h), (p02h, p13h), (p02h, p23h)] by decide] at h; simpa [add_assoc] using h
-  have hti03 : m p01h p03h + m p02h p03h + m p03h p12h + m p03h p13h + m p03h p23h = 0 := by
-    have h := hTI_ev p03h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = p03h ∨ pr.2 = p03h) = [(p01h, p03h), (p02h, p03h), (p03h, p12h), (p03h, p13h), (p03h, p23h)] by decide] at h; simpa [add_assoc] using h
-  have hti12 : m p01h p12h + m p02h p12h + m p03h p12h + m p12h p13h + m p12h p23h = 0 := by
-    have h := hTI_ev p12h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = p12h ∨ pr.2 = p12h) = [(p01h, p12h), (p02h, p12h), (p03h, p12h), (p12h, p13h), (p12h, p23h)] by decide] at h; simpa [add_assoc] using h
-  have hti13 : m p01h p13h + m p02h p13h + m p03h p13h + m p12h p13h + m p13h p23h = 0 := by
-    have h := hTI_ev p13h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = p13h ∨ pr.2 = p13h) = [(p01h, p13h), (p02h, p13h), (p03h, p13h), (p12h, p13h), (p13h, p23h)] by decide] at h; simpa [add_assoc] using h
-  have hti23 : m p01h p23h + m p02h p23h + m p03h p23h + m p12h p23h + m p13h p23h = 0 := by
-    have h := hTI_ev p23h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = p23h ∨ pr.2 = p23h) = [(p01h, p23h), (p02h, p23h), (p03h, p23h), (p12h, p23h), (p13h, p23h)] by decide] at h; simpa [add_assoc] using h
+  have hti01 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have h := hTI_ev _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h ∨ pr.2 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at h; simpa [add_assoc] using h
+  have hti02 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have h := hTI_ev _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h ∨ pr.2 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at h; simpa [add_assoc] using h
+  have hti03 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have h := hTI_ev _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h ∨ pr.2 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at h; simpa [add_assoc] using h
+  have hti12 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have h := hTI_ev _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h ∨ pr.2 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at h; simpa [add_assoc] using h
+  have hti13 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have h := hTI_ev _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h ∨ pr.2 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at h; simpa [add_assoc] using h
+  have hti23 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have h := hTI_ev _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h; rw [show (quadPairs15.filter fun pr ↦ pr.1 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h ∨ pr.2 = _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at h; simpa [add_assoc] using h
   have hno111 (k i : Fin 5) : eCoeff ![1, 1, 1] (zStarC Q₂ k i (predSlot5SC i k)) = 0 := by
     rw [hQ_eq, eCoeff_zStarC_quadP0_eq m k i (predSlot5SC i k) 1 1 1 (L := []) (by
       have hdec : ∀ k' i' : Fin 5, quadECoeffList k' i' (predSlot5SC i' k') 1 1 1 = [] := by decide
@@ -2483,35 +2487,35 @@ theorem star_c_class_deg2_ti [CharZero K] {Q₂ : MvPolynomial Pair4 K} (hMA_Q :
         (zStarC (quadP0 m) k i (triSlotSC k i r)) := by
     rw [hQ_eq]; unfold triSlope; congr 1
     fin_cases r <;> (funext x; fin_cases x <;> rfl)
-  -- STEP 1: Pair `(0, 1)` kills `m p01h p02h ≠ 0` and `m p01h p03h ≠ 0`!
-  by_cases h0102_or : m p01h p02h ≠ 0 ∨ m p01h p03h ≠ 0
-  · have hsum0C : (C (m p01h p12h) + C (m p01h p13h) + C (m p01h p23h) : MvPolynomial (Fin 4) K) =
-        C (-(m p01h p02h + m p01h p03h)) := by
+  -- STEP 1: Pair `(0, 1)` kills `m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h ≠ 0` and `m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h ≠ 0`!
+  by_cases h0102_or : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h ≠ 0 ∨ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h ≠ 0
+  · have hsum0C : (C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h) + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h) + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) : MvPolynomial (Fin 4) K) =
+        C (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) := by
       rw [← map_add, ← map_add]; congr 1; linear_combination hti01
-    have hS0 : triSlope Q₂ 0 1 0 = C (-(m p01h p02h + m p01h p03h)) * X 0 + C 0 * X 1 + C (m p01h p03h) * X 2 + C (m p01h p02h) * X 3 := by
-      rw [hslope_eq 0 1 0, eCoeff_zStarC_quadP0_eq m 0 1 (triSlotSC 0 1 0) 1 0 0 (L := [(p01h, p02h, [3]), (p01h, p03h, [2]), (p01h, p12h, [0]), (p01h, p13h, [0]), (p01h, p23h, [0])]) (by decide)]
+    have hS0 : triSlope Q₂ 0 1 0 = C (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) * X 0 + C 0 * X 1 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) * X 2 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) * X 3 := by
+      rw [hslope_eq 0 1 0, eCoeff_zStarC_quadP0_eq m 0 1 (triSlotSC 0 1 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, C_0]
       linear_combination X 0 * hsum0C
-    have hS1 : triSlope Q₂ 0 1 1 = C (-(m p01h p02h + m p01h p03h)) * X 0 + C (m p01h p03h) * X 1 + C 0 * X 2 + C (m p01h p02h) * X 3 := by
-      rw [hslope_eq 0 1 1, eCoeff_zStarC_quadP0_eq m 0 1 (triSlotSC 0 1 1) 0 1 0 (L := [(p01h, p02h, [3]), (p01h, p03h, [1]), (p01h, p12h, [0]), (p01h, p13h, [0]), (p01h, p23h, [0])]) (by decide)]
+    have hS1 : triSlope Q₂ 0 1 1 = C (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) * X 0 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) * X 1 + C 0 * X 2 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) * X 3 := by
+      rw [hslope_eq 0 1 1, eCoeff_zStarC_quadP0_eq m 0 1 (triSlotSC 0 1 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, C_0]
       linear_combination X 0 * hsum0C
-    have hS2 : triSlope Q₂ 0 1 2 = C (-(m p01h p02h + m p01h p03h)) * X 0 + C (m p01h p03h) * X 1 + C (m p01h p02h) * X 2 + C 0 * X 3 := by
-      rw [hslope_eq 0 1 2, eCoeff_zStarC_quadP0_eq m 0 1 (triSlotSC 0 1 2) 0 0 1 (L := [(p01h, p02h, [2]), (p01h, p03h, [1]), (p01h, p12h, [0]), (p01h, p13h, [0]), (p01h, p23h, [0])]) (by decide)]
+    have hS2 : triSlope Q₂ 0 1 2 = C (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) * X 0 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) * X 1 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) * X 2 + C 0 * X 3 := by
+      rw [hslope_eq 0 1 2, eCoeff_zStarC_quadP0_eq m 0 1 (triSlotSC 0 1 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, C_0]
       linear_combination X 0 * hsum0C
-    have hK01 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 1 1) (zStarC Q₂ 0 1 (predSlot5SC 1 0)) = C (m p01h p02h) := by
+    have hK01 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 1 1) (zStarC Q₂ 0 1 (predSlot5SC 1 0)) = C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) := by
       have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 1 1 : Fin 3 → ℕ) = ![1, 1, 0] := by funext x; fin_cases x <;> rfl
-      rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 1 (predSlot5SC 1 0) 1 1 0 (L := [(p01h, p02h, [])]) (by decide)]
+      rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 1 (predSlot5SC 1 0) 1 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, [])]) (by decide)]
       simp [evalQuadTerms]
-    have hK02 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 0 1 (predSlot5SC 1 0)) = C (m p01h p03h) := by
+    have hK02 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 0 1 (predSlot5SC 1 0)) = C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) := by
       have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![1, 0, 1] := by funext x; fin_cases x <;> rfl
-      rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 1 (predSlot5SC 1 0) 1 0 1 (L := [(p01h, p03h, [])]) (by decide)]
+      rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 0 1 (predSlot5SC 1 0) 1 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [])]) (by decide)]
       simp [evalQuadTerms]
-    by_cases hsum : m p01h p02h + m p01h p03h ≠ 0
-    · have h0 := lin4_ne_zero_and_deg_ge1 (-(m p01h p02h + m p01h p03h)) 0 (m p01h p03h) (m p01h p02h) 0 (by simpa using neg_ne_zero.mpr hsum)
-      have h1 := lin4_ne_zero_and_deg_ge1 (-(m p01h p02h + m p01h p03h)) (m p01h p03h) 0 (m p01h p02h) 0 (by simpa using neg_ne_zero.mpr hsum)
-      have h2 := lin4_ne_zero_and_deg_ge1 (-(m p01h p02h + m p01h p03h)) (m p01h p03h) (m p01h p02h) 0 0 (by simpa using neg_ne_zero.mpr hsum)
+    by_cases hsum : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h ≠ 0
+    · have h0 := lin4_ne_zero_and_deg_ge1 (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) 0 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) 0 (by simpa using neg_ne_zero.mpr hsum)
+      have h1 := lin4_ne_zero_and_deg_ge1 (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) 0 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) 0 (by simpa using neg_ne_zero.mpr hsum)
+      have h2 := lin4_ne_zero_and_deg_ge1 (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) 0 0 (by simpa using neg_ne_zero.mpr hsum)
       have hSall : ∀ r : Fin 3, triSlope Q₂ 0 1 r ≠ 0 := fun r ↦ by fin_cases r <;> [exact hS0 ▸ h0.1; exact hS1 ▸ h1.1; exact hS2 ▸ h2.1]
       rcases h0102_or with hne | hne
       · exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (0 : Fin 5) ≠ 1) (hvan 0 1 (by decide)) (hno111 0 1) hSall
@@ -2521,47 +2525,47 @@ theorem star_c_class_deg2_ti [CharZero K] {Q₂ : MvPolynomial Pair4 K} (hMA_Q :
           (a := 0) (b := 2) (c := 1) (by decide) (by decide) (by decide) 0
           (by rw [hK02]; exact C_ne_zero.mpr hne) (by rw [hK02]; exact degreeOf_C _ _) (hS0 ▸ h0.2) (hS2 ▸ h2.2)
     · push Not at hsum
-      have hne0102 : m p01h p02h ≠ 0 := by
+      have hne0102 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h ≠ 0 := by
         rcases h0102_or with h | h
         · exact h
         · intro h0; exact h (by linear_combination hsum - h0)
-      have h0 := lin4_ne_zero_and_deg_ge1 (-(m p01h p02h + m p01h p03h)) 0 (m p01h p03h) (m p01h p02h) 3 (by simpa using hne0102)
-      have h1 := lin4_ne_zero_and_deg_ge1 (-(m p01h p02h + m p01h p03h)) (m p01h p03h) 0 (m p01h p02h) 3 (by simpa using hne0102)
-      have h2 := lin4_ne_zero_and_deg_ge1 (-(m p01h p02h + m p01h p03h)) (m p01h p03h) (m p01h p02h) 0 2 (by simpa using hne0102)
+      have h0 := lin4_ne_zero_and_deg_ge1 (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) 0 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) 3 (by simpa using hne0102)
+      have h1 := lin4_ne_zero_and_deg_ge1 (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) 0 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) 3 (by simpa using hne0102)
+      have h2 := lin4_ne_zero_and_deg_ge1 (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h)) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h) 0 2 (by simpa using hne0102)
       have hSall : ∀ r : Fin 3, triSlope Q₂ 0 1 r ≠ 0 := fun r ↦ by fin_cases r <;> [exact hS0 ▸ h0.1; exact hS1 ▸ h1.1; exact hS2 ▸ h2.1]
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (0 : Fin 5) ≠ 1) (hvan 0 1 (by decide)) (hno111 0 1) hSall
         (a := 0) (b := 1) (c := 2) (by decide) (by decide) (by decide) 3
         (by rw [hK01]; exact C_ne_zero.mpr hne0102) (by rw [hK01]; exact degreeOf_C _ _) (hS0 ▸ h0.2) (hS1 ▸ h1.2)
   push Not at h0102_or; rcases h0102_or with ⟨hm0102, hm0103⟩
-  -- STEP 2: Pair `(4, 3)` kills `m p03h p23h ≠ 0` and `m p13h p23h ≠ 0`!
-  by_cases h23_or : m p03h p23h ≠ 0 ∨ m p13h p23h ≠ 0
-  · have hsum3C : (C (m p01h p23h) + C (m p02h p23h) + C (m p12h p23h) : MvPolynomial (Fin 4) K) =
-        C (-(m p03h p23h + m p13h p23h)) := by
+  -- STEP 2: Pair `(4, 3)` kills `m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h ≠ 0` and `m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h ≠ 0`!
+  by_cases h23_or : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h ≠ 0 ∨ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h ≠ 0
+  · have hsum3C : (C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) : MvPolynomial (Fin 4) K) =
+        C (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) := by
       rw [← map_add, ← map_add]; congr 1; linear_combination hti23
-    have hS0 : triSlope Q₂ 4 3 0 = C 0 * X 0 + C (m p13h p23h) * X 1 + C (m p03h p23h) * X 2 + C (-(m p03h p23h + m p13h p23h)) * X 3 := by
-      rw [hslope_eq 4 3 0, eCoeff_zStarC_quadP0_eq m 4 3 (triSlotSC 4 3 0) 1 0 0 (L := [(p01h, p23h, [3]), (p02h, p23h, [3]), (p03h, p23h, [2]), (p12h, p23h, [3]), (p13h, p23h, [1])]) (by decide)]
+    have hS0 : triSlope Q₂ 4 3 0 = C 0 * X 0 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) * X 1 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) * X 2 + C (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) * X 3 := by
+      rw [hslope_eq 4 3 0, eCoeff_zStarC_quadP0_eq m 4 3 (triSlotSC 4 3 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, C_0]
       linear_combination X 3 * hsum3C
-    have hS1 : triSlope Q₂ 4 3 1 = C (m p13h p23h) * X 0 + C 0 * X 1 + C (m p03h p23h) * X 2 + C (-(m p03h p23h + m p13h p23h)) * X 3 := by
-      rw [hslope_eq 4 3 1, eCoeff_zStarC_quadP0_eq m 4 3 (triSlotSC 4 3 1) 0 1 0 (L := [(p01h, p23h, [3]), (p02h, p23h, [3]), (p03h, p23h, [2]), (p12h, p23h, [3]), (p13h, p23h, [0])]) (by decide)]
+    have hS1 : triSlope Q₂ 4 3 1 = C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) * X 0 + C 0 * X 1 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) * X 2 + C (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) * X 3 := by
+      rw [hslope_eq 4 3 1, eCoeff_zStarC_quadP0_eq m 4 3 (triSlotSC 4 3 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, C_0]
       linear_combination X 3 * hsum3C
-    have hS2 : triSlope Q₂ 4 3 2 = C (m p13h p23h) * X 0 + C (m p03h p23h) * X 1 + C 0 * X 2 + C (-(m p03h p23h + m p13h p23h)) * X 3 := by
-      rw [hslope_eq 4 3 2, eCoeff_zStarC_quadP0_eq m 4 3 (triSlotSC 4 3 2) 0 0 1 (L := [(p01h, p23h, [3]), (p02h, p23h, [3]), (p03h, p23h, [1]), (p12h, p23h, [3]), (p13h, p23h, [0])]) (by decide)]
+    have hS2 : triSlope Q₂ 4 3 2 = C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) * X 0 + C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) * X 1 + C 0 * X 2 + C (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) * X 3 := by
+      rw [hslope_eq 4 3 2, eCoeff_zStarC_quadP0_eq m 4 3 (triSlotSC 4 3 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
       simp only [evalQuadTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, C_0]
       linear_combination X 3 * hsum3C
-    have hK02 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 4 3 (predSlot5SC 3 4)) = C (m p03h p23h) := by
+    have hK02 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 4 3 (predSlot5SC 3 4)) = C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) := by
       have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![1, 0, 1] := by funext x; fin_cases x <;> rfl
-      rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 4 3 (predSlot5SC 3 4) 1 0 1 (L := [(p03h, p23h, [])]) (by decide)]
+      rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 4 3 (predSlot5SC 3 4) 1 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [])]) (by decide)]
       simp [evalQuadTerms]
-    have hK12 : eCoeff (Pi.single (1 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 4 3 (predSlot5SC 3 4)) = C (m p13h p23h) := by
+    have hK12 : eCoeff (Pi.single (1 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₂ 4 3 (predSlot5SC 3 4)) = C (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) := by
       have hd : (Pi.single (1 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![0, 1, 1] := by funext x; fin_cases x <;> rfl
-      rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 4 3 (predSlot5SC 3 4) 0 1 1 (L := [(p13h, p23h, [])]) (by decide)]
+      rw [hd, hQ_eq, eCoeff_zStarC_quadP0_eq m 4 3 (predSlot5SC 3 4) 0 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [])]) (by decide)]
       simp [evalQuadTerms]
-    by_cases hsum : m p03h p23h + m p13h p23h ≠ 0
-    · have h0 := lin4_ne_zero_and_deg_ge1 0 (m p13h p23h) (m p03h p23h) (-(m p03h p23h + m p13h p23h)) 3 (by simpa using neg_ne_zero.mpr hsum)
-      have h1 := lin4_ne_zero_and_deg_ge1 (m p13h p23h) 0 (m p03h p23h) (-(m p03h p23h + m p13h p23h)) 3 (by simpa using neg_ne_zero.mpr hsum)
-      have h2 := lin4_ne_zero_and_deg_ge1 (m p13h p23h) (m p03h p23h) 0 (-(m p03h p23h + m p13h p23h)) 3 (by simpa using neg_ne_zero.mpr hsum)
+    by_cases hsum : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h ≠ 0
+    · have h0 := lin4_ne_zero_and_deg_ge1 0 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) 3 (by simpa using neg_ne_zero.mpr hsum)
+      have h1 := lin4_ne_zero_and_deg_ge1 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) 0 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) 3 (by simpa using neg_ne_zero.mpr hsum)
+      have h2 := lin4_ne_zero_and_deg_ge1 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) 0 (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) 3 (by simpa using neg_ne_zero.mpr hsum)
       have hSall : ∀ r : Fin 3, triSlope Q₂ 4 3 r ≠ 0 := fun r ↦ by fin_cases r <;> [exact hS0 ▸ h0.1; exact hS1 ▸ h1.1; exact hS2 ▸ h2.1]
       rcases h23_or with hne | hne
       · exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (4 : Fin 5) ≠ 3) (hvan 4 3 (by decide)) (hno111 4 3) hSall
@@ -2571,28 +2575,28 @@ theorem star_c_class_deg2_ti [CharZero K] {Q₂ : MvPolynomial Pair4 K} (hMA_Q :
           (a := 1) (b := 2) (c := 0) (by decide) (by decide) (by decide) 3
           (by rw [hK12]; exact C_ne_zero.mpr hne) (by rw [hK12]; exact degreeOf_C _ _) (hS1 ▸ h1.2) (hS2 ▸ h2.2)
     · push Not at hsum
-      have hne0323 : m p03h p23h ≠ 0 := by
+      have hne0323 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h ≠ 0 := by
         rcases h23_or with h | h
         · exact h
         · intro h0; exact h (by linear_combination hsum - h0)
-      have hne1323 : m p13h p23h ≠ 0 := fun h0 ↦ hne0323 (by linear_combination hsum - h0)
-      have h0 := lin4_ne_zero_and_deg_ge1 0 (m p13h p23h) (m p03h p23h) (-(m p03h p23h + m p13h p23h)) 1 (by simpa using hne1323)
-      have h1 := lin4_ne_zero_and_deg_ge1 (m p13h p23h) 0 (m p03h p23h) (-(m p03h p23h + m p13h p23h)) 0 (by simpa using hne1323)
-      have h2 := lin4_ne_zero_and_deg_ge1 (m p13h p23h) (m p03h p23h) 0 (-(m p03h p23h + m p13h p23h)) 1 (by simpa using hne0323)
+      have hne1323 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h ≠ 0 := fun h0 ↦ hne0323 (by linear_combination hsum - h0)
+      have h0 := lin4_ne_zero_and_deg_ge1 0 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) 1 (by simpa using hne1323)
+      have h1 := lin4_ne_zero_and_deg_ge1 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) 0 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) 0 (by simpa using hne1323)
+      have h2 := lin4_ne_zero_and_deg_ge1 (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) (m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) 0 (-(m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)) 1 (by simpa using hne0323)
       have hSall : ∀ r : Fin 3, triSlope Q₂ 4 3 r ≠ 0 := fun r ↦ by fin_cases r <;> [exact hS0 ▸ h0.1; exact hS1 ▸ h1.1; exact hS2 ▸ h2.1]
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (4 : Fin 5) ≠ 3) (hvan 4 3 (by decide)) (hno111 4 3) hSall
         (a := 0) (b := 2) (c := 1) (by decide) (by decide) (by decide) 1
         (by rw [hK02]; exact C_ne_zero.mpr hne0323) (by rw [hK02]; exact degreeOf_C _ _) (hS0 ▸ h0.2) (hS2 ▸ h2.2)
   push Not at h23_or; rcases h23_or with ⟨hm0323, hm1323⟩
-  have hm0123 : m p01h p23h = -m p02h p23h - m p12h p23h := by linear_combination hti23 - hm0323 - hm1323
-  have hm0113 : m p01h p13h = -m p02h p13h - m p03h p13h - m p12h p13h := by linear_combination hti13 - hm1323
-  have hm0112 : m p01h p12h = m p02h p13h + m p02h p23h + m p03h p13h + m p12h p13h + m p12h p23h := by
+  have hm0123 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h := by linear_combination hti23 - hm0323 - hm1323
+  have hm0113 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = -m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h := by linear_combination hti13 - hm1323
+  have hm0112 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h := by
     linear_combination hti01 - hm0102 - hm0103 - hm0113 - hm0123
-  have hm0203 : m p02h p03h = m p12h p13h + m p12h p23h := by
+  have hm0203 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h = m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h := by
     linear_combination (hti02 + hti03 - hti12 + hti01 - hti13 - hti23) / 2 - hm0102 - hm0103 + hm1323
-  have hm0212 : m p02h p12h = -m p02h p13h - m p02h p23h - m p12h p13h - m p12h p23h := by
+  have hm0212 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = -m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h := by
     linear_combination hti02 - hm0102 - hm0203
-  have hm0312 : m p03h p12h = -m p03h p13h - m p12h p13h - m p12h p23h := by
+  have hm0312 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = -m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h - m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h := by
     linear_combination hti03 - hm0103 - hm0203 - hm0323
   exact star_c_class_deg2_ti_5param hMA_Q hQ_ne hQ_eq hm0102 hm0103 hm0323 hm1323
     hm0123 hm0113 hm0112 hm0203 hm0212 hm0312 hno111 hslope_eq hMA hvan
@@ -2607,11 +2611,11 @@ variable {K : Type*} [Field K]
 
 /-- All 20 ordered triples of `Pair4`. -/
 def cubicTriples20 : List (Pair4 × Pair4 × Pair4) :=
-  [(p01h, p02h, p03h), (p01h, p02h, p12h), (p01h, p02h, p13h), (p01h, p02h, p23h),
-   (p01h, p03h, p12h), (p01h, p03h, p13h), (p01h, p03h, p23h), (p01h, p12h, p13h),
-   (p01h, p12h, p23h), (p01h, p13h, p23h), (p02h, p03h, p12h), (p02h, p03h, p13h),
-   (p02h, p03h, p23h), (p02h, p12h, p13h), (p02h, p12h, p23h), (p02h, p13h, p23h),
-   (p03h, p12h, p13h), (p03h, p12h, p23h), (p03h, p13h, p23h), (p12h, p13h, p23h)]
+  [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h),
+   (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h),
+   (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h),
+   (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h),
+   (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)]
 
 /-- Pure finite computable list of nonzero terms in `eCoeff ![d0, d1, d2] (zStarC (cubicP0 m) k i q)`. -/
 def cubicECoeffList (k i : Fin 5) (q : Fin 4) (d0 d1 d2 : ℕ) :
@@ -2630,10 +2634,10 @@ def cubicP0 (m : Pair4 → Pair4 → Pair4 → K) : MvPolynomial Pair4 K :=
 
 /-- The unique star-vanishing degree-3 translation-invariant polynomial `H_cubic ∈ K[Pair4]`. -/
 def hCubicPoly : MvPolynomial Pair4 K :=
-  X p01h * X p03h * X p12h - X p01h * X p02h * X p13h + X p01h * X p02h * X p23h -
-  X p01h * X p03h * X p23h - X p01h * X p12h * X p23h + X p01h * X p13h * X p23h -
-  X p02h * X p03h * X p12h + X p02h * X p03h * X p13h + X p02h * X p12h * X p13h -
-  X p02h * X p13h * X p23h - X p03h * X p12h * X p13h + X p03h * X p12h * X p23h
+  X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h -
+  X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h -
+  X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h -
+  X _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + X _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h
 
 theorem eCoeff_zStarC_cubicP0_eq (m : Pair4 → Pair4 → Pair4 → K) (k i : Fin 5) (q : Fin 4) (d0 d1 d2 : ℕ)
     {L : List (Pair4 × Pair4 × Pair4 × List (Fin 4))} (hL : cubicECoeffList k i q d0 d1 d2 = L) :
@@ -2843,82 +2847,82 @@ private lemma cubicP0_ti2_sum (m : Pair4 → Pair4 → Pair4 → K) {p q : Pair4
 /-- Helper: 5-param reduction of `cubicP0 m` from the 15 second-derivative TI equations! -/
 private lemma cubicP0_5param [CharZero K] (m : Pair4 → Pair4 → Pair4 → K)
     (hTI2 : ∀ p q : Pair4, p ≠ q → MvPolynomial.eval (fun _ ↦ (1 : K)) (pderiv p (pderiv q (cubicP0 m))) = 0) :
-    let L0 := m p01h p02h p03h; let L1 := m p01h p12h p13h
-    let L2 := m p02h p12h p23h; let L3 := m p03h p13h p23h; let h := m p01h p03h p12h
-    m p01h p02h p12h = -L3 ∧ m p01h p02h p13h = -L0 - h - L1 + L2 + L3 ∧
-    m p01h p02h p23h = h + L1 - L2 ∧ m p01h p03h p13h = -L2 ∧
-    m p01h p03h p23h = -L0 - h + L2 ∧ m p01h p12h p23h = -h - L1 + L3 ∧
-    m p01h p13h p23h = L0 + h - L3 ∧ m p02h p03h p12h = -L0 - h + L3 ∧
-    m p02h p03h p13h = h + L1 - L3 ∧ m p02h p03h p23h = -L1 ∧
-    m p02h p12h p13h = L0 + h - L2 ∧ m p02h p13h p23h = -h ∧
-    m p03h p12h p13h = -h - L1 + L2 ∧ m p03h p12h p23h = L0 + h + L1 - L2 - L3 ∧
-    m p12h p13h p23h = -L0 := by
+    let L0 := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h; let L1 := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h
+    let L2 := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h; let L3 := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h; let h := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h
+    m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = -L3 ∧ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = -L0 - h - L1 + L2 + L3 ∧
+    m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = h + L1 - L2 ∧ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = -L2 ∧
+    m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -L0 - h + L2 ∧ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -h - L1 + L3 ∧
+    m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = L0 + h - L3 ∧ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = -L0 - h + L3 ∧
+    m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = h + L1 - L3 ∧ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -L1 ∧
+    m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = L0 + h - L2 ∧ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -h ∧
+    m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = -h - L1 + L2 ∧ m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = L0 + h + L1 - L2 - L3 ∧
+    m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -L0 := by
   intro L0 L1 L2 L3 h
   have hsum (p q : Pair4) (hpq : p ≠ q) :
       ((cubicTriples20.filter fun tr ↦
           (tr.1 = p ∨ tr.2.1 = p ∨ tr.2.2 = p) ∧ (tr.1 = q ∨ tr.2.1 = q ∨ tr.2.2 = q)).map
         fun tr ↦ m tr.1 tr.2.1 tr.2.2).sum = 0 := by
     rw [← cubicP0_ti2_sum m hpq]; exact hTI2 p q hpq
-  have hti_01 : m p01h p02h p03h + m p01h p02h p12h + m p01h p02h p13h + m p01h p02h p23h = 0 := by
-    have e := hsum p01h p02h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p03h), (p01h, p02h, p12h), (p01h, p02h, p13h), (p01h, p02h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_02 : m p01h p02h p03h + m p01h p03h p12h + m p01h p03h p13h + m p01h p03h p23h = 0 := by
-    have e := hsum p01h p03h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p03h), (p01h, p03h, p12h), (p01h, p03h, p13h), (p01h, p03h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_03 : m p01h p02h p12h + m p01h p03h p12h + m p01h p12h p13h + m p01h p12h p23h = 0 := by
-    have e := hsum p01h p12h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p12h), (p01h, p03h, p12h), (p01h, p12h, p13h), (p01h, p12h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_04 : m p01h p02h p13h + m p01h p03h p13h + m p01h p12h p13h + m p01h p13h p23h = 0 := by
-    have e := hsum p01h p13h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p13h), (p01h, p03h, p13h), (p01h, p12h, p13h), (p01h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_05 : m p01h p02h p23h + m p01h p03h p23h + m p01h p12h p23h + m p01h p13h p23h = 0 := by
-    have e := hsum p01h p23h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p23h), (p01h, p03h, p23h), (p01h, p12h, p23h), (p01h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_12 : m p01h p02h p03h + m p02h p03h p12h + m p02h p03h p13h + m p02h p03h p23h = 0 := by
-    have e := hsum p02h p03h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p03h), (p02h, p03h, p12h), (p02h, p03h, p13h), (p02h, p03h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_13 : m p01h p02h p12h + m p02h p03h p12h + m p02h p12h p13h + m p02h p12h p23h = 0 := by
-    have e := hsum p02h p12h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p12h), (p02h, p03h, p12h), (p02h, p12h, p13h), (p02h, p12h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_14 : m p01h p02h p13h + m p02h p03h p13h + m p02h p12h p13h + m p02h p13h p23h = 0 := by
-    have e := hsum p02h p13h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p13h), (p02h, p03h, p13h), (p02h, p12h, p13h), (p02h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_15 : m p01h p02h p23h + m p02h p03h p23h + m p02h p12h p23h + m p02h p13h p23h = 0 := by
-    have e := hsum p02h p23h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p02h, p23h), (p02h, p03h, p23h), (p02h, p12h, p23h), (p02h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_23 : m p01h p03h p12h + m p02h p03h p12h + m p03h p12h p13h + m p03h p12h p23h = 0 := by
-    have e := hsum p03h p12h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p03h, p12h), (p02h, p03h, p12h), (p03h, p12h, p13h), (p03h, p12h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_24 : m p01h p03h p13h + m p02h p03h p13h + m p03h p12h p13h + m p03h p13h p23h = 0 := by
-    have e := hsum p03h p13h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p03h, p13h), (p02h, p03h, p13h), (p03h, p12h, p13h), (p03h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_25 : m p01h p03h p23h + m p02h p03h p23h + m p03h p12h p23h + m p03h p13h p23h = 0 := by
-    have e := hsum p03h p23h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p03h, p23h), (p02h, p03h, p23h), (p03h, p12h, p23h), (p03h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_34 : m p01h p12h p13h + m p02h p12h p13h + m p03h p12h p13h + m p12h p13h p23h = 0 := by
-    have e := hsum p12h p13h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p12h, p13h), (p02h, p12h, p13h), (p03h, p12h, p13h), (p12h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_35 : m p01h p12h p23h + m p02h p12h p23h + m p03h p12h p23h + m p12h p13h p23h = 0 := by
-    have e := hsum p12h p23h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p12h, p23h), (p02h, p12h, p23h), (p03h, p12h, p23h), (p12h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have hti_45 : m p01h p13h p23h + m p02h p13h p23h + m p03h p13h p23h + m p12h p13h p23h = 0 := by
-    have e := hsum p13h p23h (by decide); rw [show (cubicTriples20.filter _) = [(p01h, p13h, p23h), (p02h, p13h, p23h), (p03h, p13h, p23h), (p12h, p13h, p23h)] by decide] at e; simpa [add_assoc] using e
-  have c013 : m p01h p02h p12h = -L3 := by
+  have hti_01 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_02 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_03 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_04 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_05 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_12 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_13 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_14 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_15 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_23 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_24 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_25 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_34 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_35 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have hti_45 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h + m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = 0 := by
+    have e := hsum _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h (by decide); rw [show (cubicTriples20.filter _) = [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)] by decide] at e; simpa [add_assoc] using e
+  have c013 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = -L3 := by
     linear_combination (1/3 : K) * hti_01 + (-1/6 : K) * hti_02 + (1/3 : K) * hti_03 + (-1/6 : K) * hti_04 +
       (-1/6 : K) * hti_05 + (-1/6 : K) * hti_12 + (1/3 : K) * hti_13 + (-1/6 : K) * hti_14 + (-1/6 : K) * hti_15 +
       (-1/6 : K) * hti_23 + (1/3 : K) * hti_24 + (1/3 : K) * hti_25 + (-1/6 : K) * hti_34 + (-1/6 : K) * hti_35 + (1/3 : K) * hti_45
-  have c024 : m p01h p03h p13h = -L2 := by
+  have c024 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = -L2 := by
     linear_combination (-1/6 : K) * hti_01 + (1/3 : K) * hti_02 + (-1/6 : K) * hti_03 + (1/3 : K) * hti_04 +
       (-1/6 : K) * hti_05 + (-1/6 : K) * hti_12 + (1/3 : K) * hti_13 + (-1/6 : K) * hti_14 + (1/3 : K) * hti_15 +
       (-1/6 : K) * hti_23 + (1/3 : K) * hti_24 + (-1/6 : K) * hti_25 + (-1/6 : K) * hti_34 + (1/3 : K) * hti_35 + (-1/6 : K) * hti_45
-  have c125 : m p02h p03h p23h = -L1 := by
+  have c125 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -L1 := by
     linear_combination (-1/6 : K) * hti_01 + (-1/6 : K) * hti_02 + (1/3 : K) * hti_03 + (1/3 : K) * hti_04 +
       (-1/6 : K) * hti_05 + (1/3 : K) * hti_12 + (-1/6 : K) * hti_13 + (-1/6 : K) * hti_14 + (1/3 : K) * hti_15 +
       (-1/6 : K) * hti_23 + (-1/6 : K) * hti_24 + (1/3 : K) * hti_25 + (1/3 : K) * hti_34 + (-1/6 : K) * hti_35 + (-1/6 : K) * hti_45
-  have c145 : m p02h p13h p23h = -h := by
+  have c145 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -h := by
     linear_combination (-1/6 : K) * hti_01 + (1/3 : K) * hti_02 + (1/3 : K) * hti_03 + (-1/6 : K) * hti_04 +
       (-1/6 : K) * hti_05 + (-1/6 : K) * hti_12 + (-1/6 : K) * hti_13 + (1/3 : K) * hti_14 + (1/3 : K) * hti_15 +
       (1/3 : K) * hti_23 + (-1/6 : K) * hti_24 + (-1/6 : K) * hti_25 + (-1/6 : K) * hti_34 + (-1/6 : K) * hti_35 + (1/3 : K) * hti_45
-  have c345 : m p12h p13h p23h = -L0 := by
+  have c345 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -L0 := by
     linear_combination (1/3 : K) * hti_01 + (1/3 : K) * hti_02 + (-1/6 : K) * hti_03 + (-1/6 : K) * hti_04 +
       (-1/6 : K) * hti_05 + (1/3 : K) * hti_12 + (-1/6 : K) * hti_13 + (-1/6 : K) * hti_14 + (-1/6 : K) * hti_15 +
       (-1/6 : K) * hti_23 + (-1/6 : K) * hti_24 + (-1/6 : K) * hti_25 + (1/3 : K) * hti_34 + (1/3 : K) * hti_35 + (1/3 : K) * hti_45
-  have c025 : m p01h p03h p23h = -L0 - h + L2 := by linear_combination hti_02 - c024
-  have c035 : m p01h p12h p23h = -h - L1 + L3 := by linear_combination hti_03 - c013
-  have c045 : m p01h p13h p23h = L0 + h - L3 := by linear_combination hti_45 - c145 - c345
-  have c015 : m p01h p02h p23h = h + L1 - L2 := by linear_combination hti_15 - c125 - c145
-  have c014 : m p01h p02h p13h = -L0 - h - L1 + L2 + L3 := by linear_combination hti_01 - c013 - c015
-  have c123 : m p02h p03h p12h = -L0 - h + L3 := by linear_combination (1/2 : K) * hti_02 + (1/2 : K) * hti_12 + (1/2 : K) * hti_23 - (1/2 : K) * hti_24 - (1/2 : K) * hti_25
-  have c124 : m p02h p03h p13h = h + L1 - L3 := by linear_combination hti_12 - c123 - c125
-  have c134 : m p02h p12h p13h = L0 + h - L2 := by linear_combination hti_13 - c013 - c123
-  have c234 : m p03h p12h p13h = -h - L1 + L2 := by linear_combination hti_34 - c134 - c345
-  have c235 : m p03h p12h p23h = L0 + h + L1 - L2 - L3 := by linear_combination hti_23 - c123 - c234
+  have c025 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -L0 - h + L2 := by linear_combination hti_02 - c024
+  have c035 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = -h - L1 + L3 := by linear_combination hti_03 - c013
+  have c045 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = L0 + h - L3 := by linear_combination hti_45 - c145 - c345
+  have c015 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = h + L1 - L2 := by linear_combination hti_15 - c125 - c145
+  have c014 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = -L0 - h - L1 + L2 + L3 := by linear_combination hti_01 - c013 - c015
+  have c123 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h = -L0 - h + L3 := by linear_combination (1/2 : K) * hti_02 + (1/2 : K) * hti_12 + (1/2 : K) * hti_23 - (1/2 : K) * hti_24 - (1/2 : K) * hti_25
+  have c124 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = h + L1 - L3 := by linear_combination hti_12 - c123 - c125
+  have c134 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = L0 + h - L2 := by linear_combination hti_13 - c013 - c123
+  have c234 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h = -h - L1 + L2 := by linear_combination hti_34 - c134 - c345
+  have c235 : m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = L0 + h + L1 - L2 - L3 := by linear_combination hti_23 - c123 - c234
   exact ⟨c013, c014, c015, c024, c025, c035, c045, c123, c124, c125, c134, c145, c234, c235, c345⟩
 
 /-- **5-PAIR DEGREE-3 TI CLASSIFICATION (`star_c_class_deg3_ti`):**
@@ -2936,8 +2940,8 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
   have hQ_eq : Q₃ = cubicP0 m := eq_cubicP0_of_isMA_deg3 hMA_Q hdeg
   obtain ⟨c013, c014, c015, c024, c025, c035, c045, c123, c124, c125, c134, c145, c234, c235, c345⟩ :=
     cubicP0_5param m fun p q hpq ↦ hQ_eq ▸ hTI2 p q hpq
-  let L0 := m p01h p02h p03h; let L1 := m p01h p12h p13h
-  let L2 := m p02h p12h p23h; let L3 := m p03h p13h p23h; let h := m p01h p03h p12h
+  let L0 := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h; let L1 := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h
+  let L2 := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h; let L3 := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h; let h := m _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h
   have hslope_eq (k i : Fin 5) (r : Fin 3) :
       triSlope Q₃ k i r = eCoeff (match r with | 0 => ![1, 0, 0] | 1 => ![0, 1, 0] | 2 => ![0, 0, 1])
         (zStarC (cubicP0 m) k i (triSlotSC k i r)) := by
@@ -2955,16 +2959,16 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
   by_cases hL0 : L0 ≠ 0
   · left
     have hS0 : triSlope Q₃ 0 1 0 = C L0 * (X 0 - X 2) * (X 0 - X 3) := by
-      rw [hslope_eq 0 1 0, eCoeff_zStarC_cubicP0_eq m 0 1 (triSlotSC 0 1 0) 1 0 0 (L := [(p01h, p02h, p03h, [3, 2]), (p01h, p02h, p12h, [3, 0]), (p01h, p02h, p13h, [3, 0]), (p01h, p02h, p23h, [3, 0]), (p01h, p03h, p12h, [2, 0]), (p01h, p03h, p13h, [2, 0]), (p01h, p03h, p23h, [2, 0]), (p01h, p12h, p13h, [0, 0]), (p01h, p12h, p23h, [0, 0]), (p01h, p13h, p23h, [0, 0])]) (by decide)]
+      rw [hslope_eq 0 1 0, eCoeff_zStarC_cubicP0_eq m 0 1 (triSlotSC 0 1 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c014, c015, c024, c025, c035, c045, map_add, map_sub, map_neg]; ring
     have hS1 : triSlope Q₃ 0 1 1 = C L0 * (X 0 - X 1) * (X 0 - X 3) := by
-      rw [hslope_eq 0 1 1, eCoeff_zStarC_cubicP0_eq m 0 1 (triSlotSC 0 1 1) 0 1 0 (L := [(p01h, p02h, p03h, [3, 1]), (p01h, p02h, p12h, [3, 0]), (p01h, p02h, p13h, [3, 0]), (p01h, p02h, p23h, [3, 0]), (p01h, p03h, p12h, [1, 0]), (p01h, p03h, p13h, [1, 0]), (p01h, p03h, p23h, [1, 0]), (p01h, p12h, p13h, [0, 0]), (p01h, p12h, p23h, [0, 0]), (p01h, p13h, p23h, [0, 0])]) (by decide)]
+      rw [hslope_eq 0 1 1, eCoeff_zStarC_cubicP0_eq m 0 1 (triSlotSC 0 1 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c014, c015, c024, c025, c035, c045, map_add, map_sub, map_neg]; ring
     have hS2 : triSlope Q₃ 0 1 2 = C L0 * (X 0 - X 1) * (X 0 - X 2) := by
-      rw [hslope_eq 0 1 2, eCoeff_zStarC_cubicP0_eq m 0 1 (triSlotSC 0 1 2) 0 0 1 (L := [(p01h, p02h, p03h, [2, 1]), (p01h, p02h, p12h, [2, 0]), (p01h, p02h, p13h, [2, 0]), (p01h, p02h, p23h, [2, 0]), (p01h, p03h, p12h, [1, 0]), (p01h, p03h, p13h, [1, 0]), (p01h, p03h, p23h, [1, 0]), (p01h, p12h, p13h, [0, 0]), (p01h, p12h, p23h, [0, 0]), (p01h, p13h, p23h, [0, 0])]) (by decide)]
+      rw [hslope_eq 0 1 2, eCoeff_zStarC_cubicP0_eq m 0 1 (triSlotSC 0 1 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [2, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c014, c015, c024, c025, c035, c045, map_add, map_sub, map_neg]; ring
     have hK : eCoeff ![1, 1, 1] (zStarC Q₃ 0 1 (predSlot5SC 1 0)) = C L0 := by
-      rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 0 1 (predSlot5SC 1 0) 1 1 1 (L := [(p01h, p02h, p03h, [])]) (by decide)]
+      rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 0 1 (predSlot5SC 1 0) 1 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [])]) (by decide)]
       simp [evalCubicTerms, L0]
     have h0 := quad4_ne_zero_and_deg_ge2 hL0 (v := 0) (p := 2) (r := 3) (by decide) (by decide)
     have h1 := quad4_ne_zero_and_deg_ge2 hL0 (v := 0) (p := 1) (r := 3) (by decide) (by decide)
@@ -2978,16 +2982,16 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
   by_cases hL3 : L3 ≠ 0
   · left
     have hS0 : triSlope Q₃ 4 3 0 = C L3 * (X 3 - X 1) * (X 3 - X 2) := by
-      rw [hslope_eq 4 3 0, eCoeff_zStarC_cubicP0_eq m 4 3 (triSlotSC 4 3 0) 1 0 0 (L := [(p01h, p02h, p23h, [3, 3]), (p01h, p03h, p23h, [3, 2]), (p01h, p12h, p23h, [3, 3]), (p01h, p13h, p23h, [3, 1]), (p02h, p03h, p23h, [3, 2]), (p02h, p12h, p23h, [3, 3]), (p02h, p13h, p23h, [3, 1]), (p03h, p12h, p23h, [2, 3]), (p03h, p13h, p23h, [2, 1]), (p12h, p13h, p23h, [3, 1])]) (by decide)]
+      rw [hslope_eq 4 3 0, eCoeff_zStarC_cubicP0_eq m 4 3 (triSlotSC 4 3 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c015, c025, c035, c045, c125, c145, c235, c345, map_add, map_sub, map_neg]; ring
     have hS1 : triSlope Q₃ 4 3 1 = C L3 * (X 3 - X 0) * (X 3 - X 2) := by
-      rw [hslope_eq 4 3 1, eCoeff_zStarC_cubicP0_eq m 4 3 (triSlotSC 4 3 1) 0 1 0 (L := [(p01h, p02h, p23h, [3, 3]), (p01h, p03h, p23h, [3, 2]), (p01h, p12h, p23h, [3, 3]), (p01h, p13h, p23h, [3, 0]), (p02h, p03h, p23h, [3, 2]), (p02h, p12h, p23h, [3, 3]), (p02h, p13h, p23h, [3, 0]), (p03h, p12h, p23h, [2, 3]), (p03h, p13h, p23h, [2, 0]), (p12h, p13h, p23h, [3, 0])]) (by decide)]
+      rw [hslope_eq 4 3 1, eCoeff_zStarC_cubicP0_eq m 4 3 (triSlotSC 4 3 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c015, c025, c035, c045, c125, c145, c235, c345, map_add, map_sub, map_neg]; ring
     have hS2 : triSlope Q₃ 4 3 2 = C L3 * (X 3 - X 0) * (X 3 - X 1) := by
-      rw [hslope_eq 4 3 2, eCoeff_zStarC_cubicP0_eq m 4 3 (triSlotSC 4 3 2) 0 0 1 (L := [(p01h, p02h, p23h, [3, 3]), (p01h, p03h, p23h, [3, 1]), (p01h, p12h, p23h, [3, 3]), (p01h, p13h, p23h, [3, 0]), (p02h, p03h, p23h, [3, 1]), (p02h, p12h, p23h, [3, 3]), (p02h, p13h, p23h, [3, 0]), (p03h, p12h, p23h, [1, 3]), (p03h, p13h, p23h, [1, 0]), (p12h, p13h, p23h, [3, 0])]) (by decide)]
+      rw [hslope_eq 4 3 2, eCoeff_zStarC_cubicP0_eq m 4 3 (triSlotSC 4 3 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c015, c025, c035, c045, c125, c145, c235, c345, map_add, map_sub, map_neg]; ring
     have hK : eCoeff ![1, 1, 1] (zStarC Q₃ 4 3 (predSlot5SC 3 4)) = C L3 := by
-      rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 4 3 (predSlot5SC 3 4) 1 1 1 (L := [(p03h, p13h, p23h, [])]) (by decide)]
+      rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 4 3 (predSlot5SC 3 4) 1 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [])]) (by decide)]
       simp [evalCubicTerms, L3]
     have h0 := quad4_ne_zero_and_deg_ge2 hL3 (v := 3) (p := 1) (r := 2) (by decide) (by decide)
     have h1 := quad4_ne_zero_and_deg_ge2 hL3 (v := 3) (p := 0) (r := 2) (by decide) (by decide)
@@ -3002,19 +3006,19 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
   · by_cases hL2 : L2 ≠ 0
     · left
       have hS0 : triSlope Q₃ 2 1 0 = C L1 * (X 1 - X 2) * (X 1 - X 3) := by
-        rw [hslope_eq 2 1 0, eCoeff_zStarC_cubicP0_eq m 2 1 (triSlotSC 2 1 0) 1 0 0 (L := [(p01h, p02h, p03h, [1, 1]), (p01h, p02h, p12h, [1, 3]), (p01h, p02h, p13h, [1, 2]), (p01h, p02h, p23h, [1, 1]), (p01h, p03h, p12h, [1, 3]), (p01h, p03h, p13h, [1, 2]), (p01h, p03h, p23h, [1, 1]), (p01h, p12h, p13h, [3, 2]), (p01h, p12h, p23h, [3, 1]), (p01h, p13h, p23h, [2, 1])]) (by decide)]
+        rw [hslope_eq 2 1 0, eCoeff_zStarC_cubicP0_eq m 2 1 (triSlotSC 2 1 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 1])]) (by decide)]
         simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c014, c015, c024, c025, c035, c045]
         dsimp only [L0, L1, L2, L3, h] at hL0 hL3 ⊢; rw [hL0, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
       have hS1 : triSlope Q₃ 2 1 1 = C L2 * (X 1 - X 0) * (X 1 - X 3) := by
-        rw [hslope_eq 2 1 1, eCoeff_zStarC_cubicP0_eq m 2 1 (triSlotSC 2 1 1) 0 1 0 (L := [(p01h, p02h, p12h, [1, 3]), (p01h, p03h, p12h, [1, 1]), (p01h, p12h, p13h, [1, 1]), (p01h, p12h, p23h, [1, 0]), (p02h, p03h, p12h, [3, 1]), (p02h, p12h, p13h, [3, 1]), (p02h, p12h, p23h, [3, 0]), (p03h, p12h, p13h, [1, 1]), (p03h, p12h, p23h, [1, 0]), (p12h, p13h, p23h, [1, 0])]) (by decide)]
+        rw [hslope_eq 2 1 1, eCoeff_zStarC_cubicP0_eq m 2 1 (triSlotSC 2 1 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0])]) (by decide)]
         simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c035, c123, c134, c234, c235, c345]
         dsimp only [L0, L1, L2, L3, h] at hL0 hL3 ⊢; rw [hL0, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
       have hS2 : triSlope Q₃ 2 1 2 = C L2 * (X 1 - X 0) * (X 1 - X 2) := by
-        rw [hslope_eq 2 1 2, eCoeff_zStarC_cubicP0_eq m 2 1 (triSlotSC 2 1 2) 0 0 1 (L := [(p01h, p02h, p12h, [1, 2]), (p01h, p03h, p12h, [1, 1]), (p01h, p12h, p13h, [1, 1]), (p01h, p12h, p23h, [1, 0]), (p02h, p03h, p12h, [2, 1]), (p02h, p12h, p13h, [2, 1]), (p02h, p12h, p23h, [2, 0]), (p03h, p12h, p13h, [1, 1]), (p03h, p12h, p23h, [1, 0]), (p12h, p13h, p23h, [1, 0])]) (by decide)]
+        rw [hslope_eq 2 1 2, eCoeff_zStarC_cubicP0_eq m 2 1 (triSlotSC 2 1 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [2, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [1, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0])]) (by decide)]
         simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c035, c123, c134, c234, c235, c345]
         dsimp only [L0, L1, L2, L3, h] at hL0 hL3 ⊢; rw [hL0, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
       have hK : eCoeff ![1, 1, 1] (zStarC Q₃ 2 1 (predSlot5SC 1 2)) = C L1 := by
-        rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 2 1 (predSlot5SC 1 2) 1 1 1 (L := [(p01h, p12h, p13h, [])]) (by decide)]
+        rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 2 1 (predSlot5SC 1 2) 1 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [])]) (by decide)]
         simp [evalCubicTerms, L1]
       have h0 := quad4_ne_zero_and_deg_ge2 hL1 (v := 1) (p := 2) (r := 3) (by decide) (by decide)
       have h1 := quad4_ne_zero_and_deg_ge2 hL2 (v := 1) (p := 0) (r := 3) (by decide) (by decide)
@@ -3027,19 +3031,19 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
     -- Case 4: `L0 = L3 = L2 = 0, L1 ≠ 0` → `kill_G_of_one_pair_deg2` on `(1, 0)` (`v = 0`)!
     left
     have hno111 : eCoeff ![1, 1, 1] (zStarC Q₃ 1 0 (predSlot5SC 0 1)) = 0 := by
-      rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 1 0 (predSlot5SC 0 1) 1 1 1 (L := [(p01h, p02h, p03h, [])]) (by decide)]
+      rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 1 0 (predSlot5SC 0 1) 1 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero]
       dsimp only [L0] at hL0; rw [hL0, C_0]
     have hS0 : triSlope Q₃ 1 0 0 = C L1 * (X 0 - X 2) * (X 0 - X 3) := by
-      rw [hslope_eq 1 0 0, eCoeff_zStarC_cubicP0_eq m 1 0 (triSlotSC 1 0 0) 1 0 0 (L := [(p01h, p02h, p03h, [0, 0]), (p01h, p02h, p12h, [0, 3]), (p01h, p02h, p13h, [0, 2]), (p01h, p02h, p23h, [0, 0]), (p01h, p03h, p12h, [0, 3]), (p01h, p03h, p13h, [0, 2]), (p01h, p03h, p23h, [0, 0]), (p01h, p12h, p13h, [3, 2]), (p01h, p12h, p23h, [3, 0]), (p01h, p13h, p23h, [2, 0])]) (by decide)]
+      rw [hslope_eq 1 0 0, eCoeff_zStarC_cubicP0_eq m 1 0 (triSlotSC 1 0 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 0])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c014, c015, c024, c025, c035, c045]
       dsimp only [L0, L1, L2, L3, h] at hL0 hL2 hL3 ⊢; rw [hL0, hL2, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
     have hS1 : triSlope Q₃ 1 0 1 = C L1 * (X 0 - X 1) * (X 0 - X 3) := by
-      rw [hslope_eq 1 0 1, eCoeff_zStarC_cubicP0_eq m 1 0 (triSlotSC 1 0 1) 0 1 0 (L := [(p01h, p02h, p03h, [0, 0]), (p01h, p02h, p12h, [0, 3]), (p01h, p02h, p13h, [0, 1]), (p01h, p02h, p23h, [0, 0]), (p01h, p03h, p12h, [0, 3]), (p01h, p03h, p13h, [0, 1]), (p01h, p03h, p23h, [0, 0]), (p01h, p12h, p13h, [3, 1]), (p01h, p12h, p23h, [3, 0]), (p01h, p13h, p23h, [1, 0])]) (by decide)]
+      rw [hslope_eq 1 0 1, eCoeff_zStarC_cubicP0_eq m 1 0 (triSlotSC 1 0 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c014, c015, c024, c025, c035, c045]
       dsimp only [L0, L1, L2, L3, h] at hL0 hL2 hL3 ⊢; rw [hL0, hL2, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
     have hS2 : triSlope Q₃ 1 0 2 = C L1 * (X 0 - X 1) * (X 0 - X 2) := by
-      rw [hslope_eq 1 0 2, eCoeff_zStarC_cubicP0_eq m 1 0 (triSlotSC 1 0 2) 0 0 1 (L := [(p01h, p02h, p03h, [0, 0]), (p01h, p02h, p12h, [0, 2]), (p01h, p02h, p13h, [0, 1]), (p01h, p02h, p23h, [0, 0]), (p01h, p03h, p12h, [0, 2]), (p01h, p03h, p13h, [0, 1]), (p01h, p03h, p23h, [0, 0]), (p01h, p12h, p13h, [2, 1]), (p01h, p12h, p23h, [2, 0]), (p01h, p13h, p23h, [1, 0])]) (by decide)]
+      rw [hslope_eq 1 0 2, eCoeff_zStarC_cubicP0_eq m 1 0 (triSlotSC 1 0 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [0, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [0, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c014, c015, c024, c025, c035, c045]
       dsimp only [L0, L1, L2, L3, h] at hL0 hL2 hL3 ⊢; rw [hL0, hL2, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
     have h0 := quad4_ne_zero_and_deg_ge2 hL1 (v := 0) (p := 2) (r := 3) (by decide) (by decide)
@@ -3049,7 +3053,7 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
     by_cases hL1h : L1 + h ≠ 0
     · have hK01 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 1 1) (zStarC Q₃ 1 0 (predSlot5SC 0 1)) = C (L1 + h) * (X 1 - X 2) := by
         have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 1 1 : Fin 3 → ℕ) = ![1, 1, 0] := by funext x; fin_cases x <;> rfl
-        rw [hd, hQ_eq, eCoeff_zStarC_cubicP0_eq m 1 0 (predSlot5SC 0 1) 1 1 0 (L := [(p01h, p02h, p12h, [3]), (p01h, p02h, p13h, [2]), (p01h, p02h, p23h, [1])]) (by decide)]
+        rw [hd, hQ_eq, eCoeff_zStarC_cubicP0_eq m 1 0 (predSlot5SC 0 1) 1 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1])]) (by decide)]
         simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c013, c014, c015]
         dsimp only [L0, L1, L2, L3, h] at hL0 hL2 hL3 ⊢; rw [hL0, hL2, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (1 : Fin 5) ≠ 0) (hvan 1 0 (by decide)) hno111 hSall
@@ -3061,7 +3065,7 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
       have hh_ne : h ≠ 0 := fun hh0 ↦ hL1 (by linear_combination hL1h - hh0)
       have hK02 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₃ 1 0 (predSlot5SC 0 1)) = C (-h) * (X 1 - X 3) := by
         have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![1, 0, 1] := by funext x; fin_cases x <;> rfl
-        rw [hd, hQ_eq, eCoeff_zStarC_cubicP0_eq m 1 0 (predSlot5SC 0 1) 1 0 1 (L := [(p01h, p03h, p12h, [3]), (p01h, p03h, p13h, [2]), (p01h, p03h, p23h, [1])]) (by decide)]
+        rw [hd, hQ_eq, eCoeff_zStarC_cubicP0_eq m 1 0 (predSlot5SC 0 1) 1 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, [3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1])]) (by decide)]
         simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c024, c025]
         dsimp only [L0, L1, L2, L3, h] at hL0 hL2 hL3 ⊢; rw [hL0, hL2]; simp only [map_add, map_sub, map_neg, C_0]; ring
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (1 : Fin 5) ≠ 0) (hvan 1 0 (by decide)) hno111 hSall
@@ -3074,19 +3078,19 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
   by_cases hL2 : L2 ≠ 0
   · left
     have hno111 : eCoeff ![1, 1, 1] (zStarC Q₃ 3 4 (predSlot5SC 4 3)) = 0 := by
-      rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 3 4 (predSlot5SC 4 3) 1 1 1 (L := [(p03h, p13h, p23h, [])]) (by decide)]
+      rw [hQ_eq, eCoeff_zStarC_cubicP0_eq m 3 4 (predSlot5SC 4 3) 1 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero]
       dsimp only [L3] at hL3; rw [hL3, C_0]
     have hS0 : triSlope Q₃ 3 4 0 = C L2 * (X 3 - X 1) * (X 3 - X 2) := by
-      rw [hslope_eq 3 4 0, eCoeff_zStarC_cubicP0_eq m 3 4 (triSlotSC 3 4 0) 1 0 0 (L := [(p01h, p02h, p23h, [3, 2]), (p01h, p03h, p23h, [3, 3]), (p01h, p12h, p23h, [3, 1]), (p01h, p13h, p23h, [3, 3]), (p02h, p03h, p23h, [2, 3]), (p02h, p12h, p23h, [2, 1]), (p02h, p13h, p23h, [2, 3]), (p03h, p12h, p23h, [3, 1]), (p03h, p13h, p23h, [3, 3]), (p12h, p13h, p23h, [1, 3])]) (by decide)]
+      rw [hslope_eq 3 4 0, eCoeff_zStarC_cubicP0_eq m 3 4 (triSlotSC 3 4 0) 1 0 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 3])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c015, c025, c035, c045, c125, c145, c235, c345]
       dsimp only [L0, L1, L2, L3, h] at hL0 hL1 hL3 ⊢; rw [hL0, hL1, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
     have hS1 : triSlope Q₃ 3 4 1 = C L2 * (X 3 - X 0) * (X 3 - X 2) := by
-      rw [hslope_eq 3 4 1, eCoeff_zStarC_cubicP0_eq m 3 4 (triSlotSC 3 4 1) 0 1 0 (L := [(p01h, p02h, p23h, [3, 2]), (p01h, p03h, p23h, [3, 3]), (p01h, p12h, p23h, [3, 0]), (p01h, p13h, p23h, [3, 3]), (p02h, p03h, p23h, [2, 3]), (p02h, p12h, p23h, [2, 0]), (p02h, p13h, p23h, [2, 3]), (p03h, p12h, p23h, [3, 0]), (p03h, p13h, p23h, [3, 3]), (p12h, p13h, p23h, [0, 3])]) (by decide)]
+      rw [hslope_eq 3 4 1, eCoeff_zStarC_cubicP0_eq m 3 4 (triSlotSC 3 4 1) 0 1 0 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 3])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c015, c025, c035, c045, c125, c145, c235, c345]
       dsimp only [L0, L1, L2, L3, h] at hL0 hL1 hL3 ⊢; rw [hL0, hL1, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
     have hS2 : triSlope Q₃ 3 4 2 = C L2 * (X 3 - X 0) * (X 3 - X 1) := by
-      rw [hslope_eq 3 4 2, eCoeff_zStarC_cubicP0_eq m 3 4 (triSlotSC 3 4 2) 0 0 1 (L := [(p01h, p02h, p23h, [3, 1]), (p01h, p03h, p23h, [3, 3]), (p01h, p12h, p23h, [3, 0]), (p01h, p13h, p23h, [3, 3]), (p02h, p03h, p23h, [1, 3]), (p02h, p12h, p23h, [1, 0]), (p02h, p13h, p23h, [1, 3]), (p03h, p12h, p23h, [3, 0]), (p03h, p13h, p23h, [3, 3]), (p12h, p13h, p23h, [0, 3])]) (by decide)]
+      rw [hslope_eq 3 4 2, eCoeff_zStarC_cubicP0_eq m 3 4 (triSlotSC 3 4 2) 0 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 0]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [3, 3]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0, 3])]) (by decide)]
       simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c015, c025, c035, c045, c125, c145, c235, c345]
       dsimp only [L0, L1, L2, L3, h] at hL0 hL1 hL3 ⊢; rw [hL0, hL1, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
     have h0 := quad4_ne_zero_and_deg_ge2 hL2 (v := 3) (p := 1) (r := 2) (by decide) (by decide)
@@ -3096,7 +3100,7 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
     by_cases hhL2 : h - L2 ≠ 0
     · have hK02 : eCoeff (Pi.single (0 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₃ 3 4 (predSlot5SC 4 3)) = C (h - L2) * (X 0 - X 2) := by
         have hd : (Pi.single (0 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![1, 0, 1] := by funext x; fin_cases x <;> rfl
-        rw [hd, hQ_eq, eCoeff_zStarC_cubicP0_eq m 3 4 (predSlot5SC 4 3) 1 0 1 (L := [(p01h, p03h, p23h, [2]), (p02h, p03h, p23h, [1]), (p03h, p12h, p23h, [0])]) (by decide)]
+        rw [hd, hQ_eq, eCoeff_zStarC_cubicP0_eq m 3 4 (predSlot5SC 4 3) 1 0 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
         simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c025, c125, c235]
         dsimp only [L0, L1, L2, L3, h] at hL0 hL1 hL3 ⊢; rw [hL0, hL1, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (3 : Fin 5) ≠ 4) (hvan 3 4 (by decide)) hno111 hSall
@@ -3108,7 +3112,7 @@ theorem star_c_class_deg3_ti [CharZero K] {Q₃ : MvPolynomial Pair4 K} (hMA_Q :
       have hh_ne : h ≠ 0 := fun hh0 ↦ hL2 (by linear_combination hh0 - hhL2)
       have hK12 : eCoeff (Pi.single (1 : Fin 3) 1 + Pi.single 2 1) (zStarC Q₃ 3 4 (predSlot5SC 4 3)) = C (-h) * (X 1 - X 2) := by
         have hd : (Pi.single (1 : Fin 3) 1 + Pi.single 2 1 : Fin 3 → ℕ) = ![0, 1, 1] := by funext x; fin_cases x <;> rfl
-        rw [hd, hQ_eq, eCoeff_zStarC_cubicP0_eq m 3 4 (predSlot5SC 4 3) 0 1 1 (L := [(p01h, p13h, p23h, [2]), (p02h, p13h, p23h, [1]), (p12h, p13h, p23h, [0])]) (by decide)]
+        rw [hd, hQ_eq, eCoeff_zStarC_cubicP0_eq m 3 4 (predSlot5SC 4 3) 0 1 1 (L := [(_p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [2]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [1]), (_p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h, [0])]) (by decide)]
         simp only [evalCubicTerms, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, List.sum_cons, List.sum_nil, mul_one, add_zero, c045, c145, c345]
         dsimp only [L0, L1, L2, L3, h] at hL0 hL1 hL3 ⊢; rw [hL0, hL3]; simp only [map_add, map_sub, map_neg, C_0]; ring
       exact kill_G_of_one_pair_deg2 hMA_Q hMA (by decide : (3 : Fin 5) ≠ 4) (hvan 3 4 (by decide)) hno111 hSall
@@ -3154,10 +3158,10 @@ private lemma zeroStarKMap_eq_opt (k : Fin 5) (ed : Edge5) :
 
 /-- Exact 12-term signed representation of `hCubicPoly`. -/
 private def hCubicTerms12 : List (Int × Pair4 × Pair4 × Pair4) :=
-  [(1, p01h, p03h, p12h), (-1, p01h, p02h, p13h), (1, p01h, p02h, p23h),
-   (-1, p01h, p03h, p23h), (-1, p01h, p12h, p23h), (1, p01h, p13h, p23h),
-   (-1, p02h, p03h, p12h), (1, p02h, p03h, p13h), (1, p02h, p12h, p13h),
-   (-1, p02h, p13h, p23h), (-1, p03h, p12h, p13h), (1, p03h, p12h, p23h)]
+  [(1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (-1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h),
+   (-1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (-1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h),
+   (-1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h), (1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h),
+   (-1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p02h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h), (-1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p13h), (1, _p_GlobalO1Branch2W2_World2N0StarCHigher_p03h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p12h, _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h)]
 
 private def zZeroStarKList (k j : Fin 5) : List (Int × Var7C × Var7C × Var7C) :=
   hCubicTerms12.filterMap fun t ↦
@@ -5036,7 +5040,7 @@ For ANY nonzero multiaffine homogeneous `P₀ : MvPolynomial Pair4 K` of degree 
 which is weighted-homogeneous of degree `D` (`wt(inl q) = 1`, `wt(inr q) = d₀`) satisfying:
 - `hinv : ∀ i : Fin 5, upperDy P₀ G i = upperDy P₀ G 0`
 - `hconst : ∀ (c : K) (Z : Fin 4 → K), MvPolynomial.eval (Sum.elim (fun _ ↦ c) Z) G = 0`
-EITHER `G = 0`, OR `d₀ = 1` and `∃ lam μ : K, lam ≠ 0 ∧ μ ≠ 0 ∧ P₀ = C lam * (X p01h - X p23h) ∧ G = C μ * gExcLinear lam`! -/
+EITHER `G = 0`, OR `d₀ = 1` and `∃ lam μ : K, lam ≠ 0 ∧ μ ≠ 0 ∧ P₀ = C lam * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) ∧ G = C μ * gExcLinear lam`! -/
 theorem G_all_faces_class [CharZero K] {d₀ D : ℕ} (hd1 : 1 ≤ d₀) (hd5 : d₀ ≤ 5)
     {P₀ : MvPolynomial Pair4 K} (hP₀_ne : P₀ ≠ 0) (hMA_P : IsMA P₀) (hHom_P : P₀.IsHomogeneous d₀)
     (hP₀_1 : MvPolynomial.eval (fun _ ↦ 1) P₀ = 0)
@@ -5045,7 +5049,7 @@ theorem G_all_faces_class [CharZero K] {d₀ D : ℕ} (hd1 : 1 ≤ d₀) (hd5 : 
     (hinv : ∀ i : Fin 5, upperDy P₀ G i = upperDy P₀ G 0)
     (hconst : ∀ (c : K) (Z : Fin 4 → K), MvPolynomial.eval (Sum.elim (fun _ ↦ c) Z) G = 0) :
     G = 0 ∨ (d₀ = 1 ∧ ∃ lam μ : K, lam ≠ 0 ∧ μ ≠ 0 ∧
-      P₀ = C lam * (X p01h - X p23h) ∧ G = C μ * gExcLinear lam) := by
+      P₀ = C lam * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) ∧ G = C μ * gExcLinear lam) := by
   have hvan : ∀ k i : Fin 5, k ≠ i → eval₂ C (starCMap P₀ k i) G = 0 :=
     fun k i hki ↦ eval₂_starCMap_eq_zero_of_upperDy_eq hconst (fun a b ↦ (hinv a).trans (hinv b).symm) hki
   -- Helper: any homogeneous degree-1 polynomial on `Pair4` equals `linP0 c`!
@@ -5119,7 +5123,7 @@ theorem G_all_faces_class [CharZero K] {d₀ D : ℕ} (hd1 : 1 ≤ d₀) (hd5 : 
           show p03 ≠ p12 by decide, show p03 ≠ p13 by decide, show p03 ≠ p23 by decide,
           show p12 ≠ p13 by decide, show p12 ≠ p23 by decide, show p13 ≠ p23 by decide,
           or_self, not_false_eq_true, h02, h03, h12, h13, h23, C_0, zero_mul, add_zero, zero_add, map_neg]
-        change C (c p01) * X p01h + -(C (c p01)) * X p23h = C (c p01) * (X p01h - X p23h); ring
+        change C (c p01) * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h + -(C (c p01)) * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = C (c p01) * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h); ring
   -- Branch 2: `2 ≤ d₀ ≤ 5` → prove `G = 0` via Taylor shift `(P₁, G₁)` and `m₀ ∈ {1, 2, 3}`!
   left; by_contra hG_ne
   let P₁ : MvPolynomial Pair4 K := eval₂ C (fun p : Pair4 ↦ (1 : MvPolynomial Pair4 K) + X p) P₀
@@ -5348,7 +5352,7 @@ theorem G_all_faces_class_of_upperDy_zero [CharZero K] {d₀ D : ℕ} (hd1 : 1 �
     (hHom_G : ∀ m ∈ G.support, m.sum (fun u k ↦ (match u with | Sum.inl _ => 1 | Sum.inr _ => d₀) * k) = D)
     (hzero : ∀ i : Fin 5, upperDy P₀ G i = 0) :
     G = 0 ∨ (d₀ = 1 ∧ ∃ lam μ : K, lam ≠ 0 ∧ μ ≠ 0 ∧
-      P₀ = C lam * (X p01h - X p23h) ∧ G = C μ * gExcLinear lam) := by
+      P₀ = C lam * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h) ∧ G = C μ * gExcLinear lam) := by
   have hvan : ∀ k i : Fin 5, k ≠ i → eval₂ C (starCMap P₀ k i) G = 0 :=
     fun k i hki ↦ eval₂_starCMap_eq_zero_of_upperDy_zero hzero hki
   have hdeg1_eq (R : MvPolynomial Pair4 K) (hH : R.IsHomogeneous 1) :
@@ -5420,7 +5424,7 @@ theorem G_all_faces_class_of_upperDy_zero [CharZero K] {d₀ D : ℕ} (hd1 : 1 �
           show p03 ≠ p12 by decide, show p03 ≠ p13 by decide, show p03 ≠ p23 by decide,
           show p12 ≠ p13 by decide, show p12 ≠ p23 by decide, show p13 ≠ p23 by decide,
           or_self, not_false_eq_true, h02, h03, h12, h13, h23, C_0, zero_mul, zero_add, map_neg]
-        change C (c p01) * X p01h + -(C (c p01)) * X p23h = C (c p01) * (X p01h - X p23h); ring
+        change C (c p01) * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h + -(C (c p01)) * X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h = C (c p01) * (X _p_GlobalO1Branch2W2_World2N0StarCHigher_p01h - X _p_GlobalO1Branch2W2_World2N0StarCHigher_p23h); ring
   -- Branch 2 (`2 ≤ d₀ ≤ 5`): Taylor shift `(P₁, G₁)` gives `∀ i, upperDy Q G_low i = 0`!
   left; by_contra hG_ne
   let P₁ : MvPolynomial Pair4 K := eval₂ C (fun p : Pair4 ↦ (1 : MvPolynomial Pair4 K) + X p) P₀

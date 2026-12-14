@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly12Sing
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly12Sing
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12Close
 
 /-!
 # Unconditional Closure of the O1 Sing Cell `{1,2}` (`O1SingCell12`)
@@ -17,6 +19,8 @@ Combines:
 
 to prove `o1SingCell12_uncond : O1SingCell12 K` with zero residual hypotheses.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1B4a
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbStep1B4a
 
 /-!
 # Leaf `(β)`, `H₂`, Class `(A-const)`, Branch `(II'b)`, Subcase 2B-2 — Phase 2E (`Step1B4b`)
@@ -7,6 +9,8 @@ Pure-kernel Lean formalization (arbitrary characteristic, `[Field K] [Infinite K
 zero `sorry` / `admit` / `native_decide`) of **Subcase `4B-4d` Step 3**, completing
 **Step 1** with **`AllZeroHyp.not_all_zero`** (`AllZeroHyp P → False`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

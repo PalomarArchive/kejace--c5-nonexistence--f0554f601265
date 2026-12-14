@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcGe3
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge3Cell03ExcGe3
 
 /-!
 # The DPV cell `{0,3}`, `a = 0`, exceptional `ρ`, `r ≥ 3`: the case `H = c λ₁ L`
@@ -22,6 +24,8 @@ and `4` force the form `D` to vanish.
   `β₀ = β₁`, `β₃ = β₄` and `β₀ ≠ β₃` generically, so the two classes give `D(z₀) = D(z₁)` and
   `D(z₃) = D(z₄)`; with the endgame, `D = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

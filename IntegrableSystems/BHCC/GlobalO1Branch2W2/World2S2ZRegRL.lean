@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlpha
-import Mathlib.RingTheory.Nullstellensatz
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RegAlpha
+public import Mathlib.RingTheory.Nullstellensatz
 
 /-!
 # Theorem RL for one shared slot (`World2S2ZRegRL`)
@@ -30,6 +32,8 @@ the first alternative.
 * `rl_one_slot` (**Theorem RL**, one shared slot): `L` has a factor `D` that is invariant along
   every subspace closed under the faces and is not a polynomial in `X s`, or `L = c X s ^ a`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

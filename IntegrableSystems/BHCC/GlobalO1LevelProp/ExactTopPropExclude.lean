@@ -1,7 +1,9 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK0Core
-import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK2Core
-import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Branch2
-import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK0Core
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.FourFaceK2Core
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Branch2
+public import IntegrableSystems.BHCC.GlobalO1Branch2.InvertPolyPreserve
 
 /-!
 # Master Exclusion of Strata 1, 2, 5a, 5b (`ExactTopPropExclude.lean`)
@@ -24,6 +26,8 @@ proportional & one-sided vanishing strata of `allDegCandidate_levelIdeal_stratif
 3. `not_stratum5a_of_allDegCandidate` (`topB ≡ 0 ∧ topA ≢ 0`)
 4. `not_stratum5b_of_allDegCandidate` (`topA ≡ 0 ∧ topB ≢ 0`)
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

@@ -1,24 +1,26 @@
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartG
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH1
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH2
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH3
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH4
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH5
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLa
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLb
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLc
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLd
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLg
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLh
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartE1
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartE2
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLf
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT0
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT1
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT2
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT3
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT4
-import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT5
+module
+
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartG
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH1
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH2
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH3
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH4
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartH5
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLa
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLb
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLc
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLd
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLg
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLh
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartE1
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartE2
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartLf
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT0
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT1
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT2
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT3
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT4
+public import IntegrableSystems.BHCC.ConstBgAllDeg.TorusDeg4.ChartPT5
 
 /-!
 # Complete All-Torus Degree-4 Injectivity Theorem (`TorusDeg4Main`)
@@ -36,6 +38,8 @@ degree-4 multiaffine `F`, `∀ e face, consecDefect r F e face = 0 → F = 0`!
 
 Zero `sorry`, zero `admit`, zero `native_decide`; standard axioms only.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConstBgAllDeg
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.ABSLocal
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.Polynomial.FieldDivision
+module
+
+public import IntegrableSystems.BHCC.ABSLocal
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.Polynomial.FieldDivision
 
 /-!
 # Generic unique solvability forces multiaffinity
@@ -8,6 +10,8 @@ import Mathlib.Algebra.Polynomial.FieldDivision
 Infrastructure for the finite autonomous scalar BHCC programme over algebraically closed
 characteristic-zero fields. The original unique-solvability predicate is retained.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GenericUniqueSolvability
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.N0SharedNV
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.N0SharedNV
 
 /-!
 # Theorem A⁺⁺ of lane L8y: `y₀` dead on `T₀` forces `P ≡ 0` on `T₀` (`TripleDeadY0Zero`)
@@ -19,6 +21,8 @@ Dossier `docs/conjectures/o1-level-inf-l8y.md`, §§2, 2d. Placement `F`: `a₀�
   `Block3(0)` and by `∅` at `b` otherwise (`b` is then alive, Theorem D.2). This replaces the dominance
   argument of Theorem A.2.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

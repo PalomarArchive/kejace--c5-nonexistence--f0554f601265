@@ -1,9 +1,11 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroDual
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2BoundaryGlobal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthGlobal
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Defect
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroDual
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthSlotW2BoundaryGlobal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FifthGlobal
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Defect
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # World II, Subcase S2, `FlatPropBotW2Zero`: Complete Unconditional Closure under `HypWorldIIS2FifthSing` (`World2S2FlatBotW2ZeroClose`)
@@ -44,6 +46,8 @@ or `S2Z` orbit analysis:
      / 3-vertex `κ`-curve) → `O(ε¹)` diagonal kill → `w2MidPolyQ Q r = 0` → `False`.
    - Exports **`false_of_w2ZeroDualData`** and **`hypWorldIIS2FifthFlatPropBotW2Zero_of_sing`**.
 -/
+
+@[expose] public section
 
 noncomputable section
 

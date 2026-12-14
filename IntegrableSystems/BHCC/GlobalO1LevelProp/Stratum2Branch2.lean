@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Complete
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelProp.Stratum2Complete
 
 /-!
 # Stratum 2 Branch 2 Algebraic Classification, Branch 2b `r = 3` Closure & Master `stratum2_reduction`
@@ -28,6 +30,8 @@ This module completes the reduction of **Stratum 2 (`(1, 1)`-proportional)** in 
    satisfies EITHER Exact Top Proportionality (`topB P x₁ x₂ x₃ ∥ topA P x₁ x₂ x₃` for all `x₃`),
    OR Branch 2a, OR Branch 2c!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelProp
 

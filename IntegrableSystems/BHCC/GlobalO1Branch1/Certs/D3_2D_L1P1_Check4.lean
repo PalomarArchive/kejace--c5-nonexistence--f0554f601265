@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4a
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4b
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4c
-import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4d
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4a
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4b
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4c
+public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check4d

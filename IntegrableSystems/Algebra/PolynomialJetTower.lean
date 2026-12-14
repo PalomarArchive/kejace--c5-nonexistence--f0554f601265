@@ -1,5 +1,7 @@
-import IntegrableSystems.Algebra.FormalCoefficientComparison
-import Mathlib.RingTheory.PowerSeries.Trunc
+module
+
+public import IntegrableSystems.Algebra.FormalCoefficientComparison
+public import Mathlib.RingTheory.PowerSeries.Trunc
 
 /-!
 # The next polynomial jet is affine in its new input coefficients
@@ -8,6 +10,8 @@ Truncating below order N isolates the known forcing. The missing order-N
 coefficient then enters through the actual background differential. This is the
 finite-variable form needed by consistency jet computations, without factorials.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.PolynomialJetTower
 

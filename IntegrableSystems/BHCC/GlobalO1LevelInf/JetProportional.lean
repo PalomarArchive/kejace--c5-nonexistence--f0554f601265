@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.TripleDeadY0Zero
-import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Empty
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.TripleDeadY0Zero
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.RegimeI1Empty
 
 /-!
 # Theorem F.1 of lane L8y: proportional first jets along `T₀` (`JetProportional`)
@@ -24,6 +26,8 @@ Proof, without `ε`-expansions:
 Result: `tripleZero_jetBracket : TripleZero P → rename tripleCollapse (jetBracket P) = 0` for every
 `AllDegCandidate P`, and `gapRegimeI1 : GapRegimeI1 K`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

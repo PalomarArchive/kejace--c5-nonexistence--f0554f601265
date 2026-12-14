@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PoleLine
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2PoleLine
 
 /-!
 # World II: the fifth split in global form (lane L7i)
@@ -26,6 +28,8 @@ and `wronskian0 (complementPoly P) = 0` (World II; `P` need not be in S2). Write
 * `hypWorldIIS2_of_fifth_split`: `HypWorldIIS2` follows from the three residuals
   `HypWorldIIS2FifthTop`, `HypWorldIIS2FifthSing`, `HypWorldIIS2FifthFlat`. All three are open.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -371,26 +375,26 @@ section FifthGlobal
 variable {K : Type*} [Field K]
 
 /-- The layered substitution `X_v ↦ x_{|v|}` (`|v| ≤ 3`), top value `0`. -/
-private def layeredSubst_fg (v : Vertex 4) : MvPolynomial (Fin 4) K :=
+def _p_GlobalO1Branch2W2_World2S2FifthGlobal_layeredSubst_fg (v : Vertex 4) : MvPolynomial (Fin 4) K :=
   if h : Cube.weight v < 4 then X ⟨Cube.weight v, h⟩ else 0
 
 private theorem eval_layeredSubst_fg (G : MvPolynomial (Vertex 4) K) (y₀ y₁ y₂ y₃ : K) :
-    eval ![y₀, y₁, y₂, y₃] (aeval layeredSubst_fg G) =
+    eval ![y₀, y₁, y₂, y₃] (aeval _p_GlobalO1Branch2W2_World2S2FifthGlobal_layeredSubst_fg G) =
       eval (topProfile y₀ y₁ y₂ (fun _ ↦ y₃) 0) G := by
   rw [eval_aeval_eq]
   refine congrArg (fun f ↦ eval f G) (funext fun v ↦ ?_)
   have hle := Cube.CountingCompletion.weight_le v
   have hcases : Cube.weight v = 0 ∨ Cube.weight v = 1 ∨ Cube.weight v = 2 ∨
       Cube.weight v = 3 ∨ Cube.weight v = 4 := by omega
-  rcases hcases with h | h | h | h | h <;> simp [layeredSubst_fg, topProfile, h]
+  rcases hcases with h | h | h | h | h <;> simp [_p_GlobalO1Branch2W2_World2S2FifthGlobal_layeredSubst_fg, topProfile, h]
 
 /-- `layeredGradA P · v` as a polynomial in `(x₀, x₁, x₂, x₃)`. -/
 def layeredGradAPoly (P : MvPolynomial (Vertex 4) K) (v : Vertex 4) : MvPolynomial (Fin 4) K :=
-  aeval layeredSubst_fg (pderiv v (pderiv top4V P))
+  aeval _p_GlobalO1Branch2W2_World2S2FifthGlobal_layeredSubst_fg (pderiv v (pderiv top4V P))
 
 /-- `layeredGradB P · v` as a polynomial in `(x₀, x₁, x₂, x₃)`. -/
 def layeredGradBPoly (P : MvPolynomial (Vertex 4) K) (v : Vertex 4) : MvPolynomial (Fin 4) K :=
-  aeval layeredSubst_fg (pderiv v P)
+  aeval _p_GlobalO1Branch2W2_World2S2FifthGlobal_layeredSubst_fg (pderiv v P)
 
 theorem eval_layeredGradAPoly (P : MvPolynomial (Vertex 4) K) (v : Vertex 4) (y₀ y₁ y₂ y₃ : K) :
     eval ![y₀, y₁, y₂, y₃] (layeredGradAPoly P v) = layeredGradA P y₀ y₁ y₂ y₃ v := by
@@ -523,7 +527,7 @@ section Candidate
 
 variable {K : Type*} [Field K]
 
-private theorem allDegDisc_complementPoly_eq_zero_fg {P : MvPolynomial (Vertex 4) K}
+theorem allDegDisc_complementPoly_eq_zero_fg {P : MvPolynomial (Vertex 4) K}
     (hΔ : allDegDisc P = 0) : allDegDisc (complementPoly P) = 0 := by
   unfold allDegDisc at hΔ ⊢
   rw [allDegAlpha_complementPoly, allDegBeta_complementPoly, allDegGamma_complementPoly,

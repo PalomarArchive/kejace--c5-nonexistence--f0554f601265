@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+module
+
+public import IntegrableSystems.BHCC.Quadric.DiscriminantFirstJet
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-!
 # O1 Zero-Endpoint Distinct-Factor Discriminant Reduction (`α = 0`, `Δ = L * M`)
@@ -21,6 +23,8 @@ Structure following `o1-zero-endpoint-distinct-discriminant.md` §§1–7:
 6. Nonsingular Hessian (`t ≠ -r^2`) → 5 distinct eigenvalues of the cyclic coordinate map,
    eigenline zero of `f`, and `HasRegularPropGradPair P` via `hasRegularPropGradPair_of_layer` (§7).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2TCorRev
 
 /-!
 # World II, Subcase S2, case (T): what remains after Corollary 4.2 (lane S2U)
@@ -17,6 +19,8 @@ density step: if (G) fails at one generic pole point and no single weight-1 line
 the whole family, some generic pole point has both `g₂ ≠ 0` and all `DA (singV n) ≠ 0`
 (`genericPole_eval_eq_zero_or_of_mul`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

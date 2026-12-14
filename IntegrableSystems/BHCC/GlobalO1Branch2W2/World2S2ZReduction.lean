@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZClosure
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBot
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZClosure
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBot
 
 /-!
 # World II, Subcase S2: Strictly Narrower Residuals via `World2S2ZClosure` (`World2S2ZReduction`)
@@ -22,6 +24,8 @@ strictly narrower kernel-checked reductions of `HypWorldIIS2FifthSing`,
    `HypWorldIIS2FifthFlatPropBot`, together with `hypWorldIIS2FifthSing_of_narrow`,
    `hypWorldIIS2FifthFlatPropBot_of_narrow`, and `hypWorldIIS2_of_narrow`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.Quadric.QuadricAssembly
-import IntegrableSystems.BHCC.QuadricCert.Main
+module
+
+public import IntegrableSystems.BHCC.Quadric.QuadricAssembly
+public import IntegrableSystems.BHCC.QuadricCert.Main
 
 /-!
 # Unconditional Symmetry-Free Quadratic O1 Classification
@@ -14,6 +16,8 @@ Main unconditional theorems (over any algebraically closed field of characterist
 * `not_isBHCCPoly_of_totalDegree_le_two`: no polynomial of total degree at most two
   satisfies `IsBHCCPoly`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.Quadric
 

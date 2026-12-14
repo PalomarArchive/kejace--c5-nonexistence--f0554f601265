@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2LayerSum
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2LayerSum
 
 /-!
 # World II, stratum `(1,1)`: the slot principle for polynomial families of limit values
@@ -15,6 +17,8 @@ by an arbitrary polynomial family `z j(u) = −pb j(u) / pa j(u)` over a paramet
   where the values at `m.succAbove r₁`, `m.succAbove r₂` agree.
 * `slotAbs_full`: the same with the three common values algebraically independent (no plane).
 -/
+
+@[expose] public section
 
 noncomputable section
 

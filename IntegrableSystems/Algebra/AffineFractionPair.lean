@@ -1,4 +1,6 @@
-import IntegrableSystems.Algebra.PolynomialFractionClearing
+module
+
+public import IntegrableSystems.Algebra.PolynomialFractionClearing
 
 /-!
 # Polynomial pairs for an affine rational corner
@@ -7,6 +9,8 @@ Clear polynomial evaluations on input pairs before dividing the numerator by
 the solving pivot. The new pair denominator is a unit exactly when the
 original pivot is a unit; input denominators are retained explicitly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

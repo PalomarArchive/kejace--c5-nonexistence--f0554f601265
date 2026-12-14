@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb023
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb023
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
 
 /-!
 # Support-free hypotheses of `polePath_eval_pair_r2` for a `DoublePoleVanishData` polynomial
@@ -27,6 +29,8 @@ This file checks that none of those hypotheses needs the `W3` support (`W3SuppEq
   `eval x F ≠ 0` satisfies all `x`-dependent hypotheses of `polePath_eval_pair_r2`.
 * `dpv_polePath_eval_pair_r2_generic`: the conclusion of `polePath_eval_pair_r2` for all such `x`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevN1R1N1
 
 /-!
 # World II, Subcase S2, `FlatPropBotPoleVanishRevN1`: Unified All-Degree `r ≥ 2` Rigidity (`World2S2FlatBotRevN1R2Rigid`)
@@ -22,6 +24,8 @@ Both **`rigid_revN1_r2_n0_zero`** (`n₀ = 0`) and **`rigid_revN1_r2_n0_one`** (
 `H = 0` for ALL `(φ₀ ≠ 0, a, b)`, ALL `Dr ≠ 0`, and ALL degrees `k : ℕ` without any case split on
 `r = 2` vs `r ≥ 3` or `(a, b)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

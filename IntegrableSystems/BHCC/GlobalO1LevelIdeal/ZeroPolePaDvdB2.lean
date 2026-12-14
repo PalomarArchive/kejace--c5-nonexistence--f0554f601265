@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPolePaDvd
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelIdeal.ZeroPolePaDvd
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 /-!
 # Branch 2 (`pa ∣ qb`) Master `G₂(B)` Factor Obstructions & `P_red` / `P_red_rem` Classification
@@ -20,6 +22,8 @@ For every ordered pair `(q₁, q₂)` (`q₁ < q₂`) in `Fin 4`, `k₀ = goodK0
    any cross-equation `F k₁ * G₂(CB; k₂) = F k₂ * G₂(CB; k₁)` with `¬(G₂(CB; k₀) ∣ F k₀)`
    forces `IsPRedNorm q₁ q₂ (normCB CB lam c) ∨ IsPRedRemNorm q₁ q₂ (normCB CB lam c)`!
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelIdeal
 

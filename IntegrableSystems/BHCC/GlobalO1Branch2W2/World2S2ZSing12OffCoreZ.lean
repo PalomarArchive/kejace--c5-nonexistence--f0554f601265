@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCoreBase
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing12OffCoreBase
 
 /-!
 # Off-Core Closure for `Sing {1,2}`: `Z` Stratum, `Z111`, `Z1157`, and `Z11103`
@@ -14,6 +16,8 @@ This module closes unconditionally:
 * `sing12_Z1157_false`: leaf `ZB1.1.5.7` (`O1Sing12Z1157`; yields `O1Sing12Z11105` via `revDirPoly`).
 * `sing12_Z11103_false`: leaf `ZB1.1.10.3` (`O1Sing12Z11103`).
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

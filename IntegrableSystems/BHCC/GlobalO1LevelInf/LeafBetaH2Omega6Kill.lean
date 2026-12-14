@@ -1,5 +1,7 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Split
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaKill
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2Split
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafAlphaKill
 
 /-!
 # Unconditional `Ω₆`-Factor Kill on `B|_D` (`LeafBetaH2Omega6Kill`)
@@ -42,6 +44,8 @@ field `K`**:
    `f₁₂₃`. Hence `evalZeroVar (w3Sub 0) R = 0` for `R ∈ {topASub P, topBSub P}`, so `X (w3Sub 0)`
    divides both `topASub P` and `topBSub P`, contradicting `coprime_topABSub`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

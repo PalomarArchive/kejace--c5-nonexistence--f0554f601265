@@ -2,10 +2,12 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotBase
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResClass
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2Rigidity
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcClose
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03RTotBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResClass
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2Rigidity
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcClose
 
 /-!
 # Sing cell `{0,3}`: the class step for a linear invariant (`World2S2ZSing03ResPole`)
@@ -25,6 +27,8 @@ So `Dr(z₀) = Dr(z₁)`, `Dr(z₃) = Dr(z₄)`, and `Dr = κ (X_{s1} - X_{s2})^
 * `s03_exists_poleTheta_ne`: some pole form `poleThetaPoly Q v` is a nonzero polynomial.
 * `s03_tau_pencil`: `λ ∘ J₄ = λ ∘ J₀` on the 4-cube from the column identities.
 -/
+
+@[expose] public section
 
 noncomputable section
 

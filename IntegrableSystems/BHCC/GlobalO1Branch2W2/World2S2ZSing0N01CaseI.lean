@@ -2,12 +2,14 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01Step0
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapIntersection
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing0N01Step0
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZBootstrapIntersection
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Localization.Basic
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-!
 # Theorem N01, Case (i): Rational Specialization Engines and Exclusion of `F_b ≠ 0`
@@ -29,6 +31,8 @@ Provides the reusable algebraic engines shared by Cases (i), (ii-a), and (ii-b) 
    24-parameter pullback `Z_V`, component preservation `ker(Ψ₁|Z_V) = ker(paramV)`, F3 on
    `S₂ ∩ S₃ ∩ S₄ = {ye, y0, y1, y01}`, and `(F1)` at `l₃` (`y013`).
 -/
+
+@[expose] public section
 
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000
@@ -177,7 +181,7 @@ theorem specHom_mkLocal {n : ℕ} {R : Type*} [Field R] [Algebra K R]
   simpa only [mkLocal, specHom, IsLocalization.liftAlgHom_apply, IsLocalization.lift_eq,
     AlgHom.toRingHom_eq_coe, RingHom.coe_coe] using h1
 
-private theorem isUnit_of_specHom_ne_zero {n : ℕ} {R : Type*} [Field R] [Algebra K R]
+theorem isUnit_of_specHom_ne_zero {n : ℕ} {R : Type*} [Field R] [Algebra K R]
     (σ : MvPolynomial (Fin n) K →ₐ[K] R) {b : LocalHom σ} (hb : specHom σ b ≠ 0) : IsUnit b := by
   obtain ⟨⟨p, q⟩, rfl⟩ := IsLocalization.mk'_surjective (nonvanHom σ) b
   have hp : σ p ≠ 0 := by

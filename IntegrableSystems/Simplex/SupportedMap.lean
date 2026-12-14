@@ -1,4 +1,6 @@
-import Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Logic.Function.Basic
 
 /-!
 # Maps supported on three coordinates
@@ -7,6 +9,8 @@ import Mathlib.Logic.Function.Basic
 leaving every other coordinate unchanged. When the indices are distinct, `onTriple_read`
 identifies the three output coordinates with the output of `R`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.Simplex
 

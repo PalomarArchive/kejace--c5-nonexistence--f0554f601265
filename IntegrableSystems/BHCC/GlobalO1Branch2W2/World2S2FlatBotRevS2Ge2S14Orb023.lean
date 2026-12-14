@@ -2,7 +2,9 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Base
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Base
 
 /-!
 # World II, Subcase S2, `DoublePoleVanishPartialW3` (`r ≥ 2`): `polePath` Engines & `{0, 2, 3}` Closure
@@ -11,6 +13,8 @@ import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Base
 - Unconditional `{0, 2, 3}` `r ≥ 2` Closure (`false_of_w3SuppEq_023_r_ge_2`)
 - General `polePath_partialFrac_raw_r_ge_3`, `polePath_eval_pair_r2`, and `codim1_upgrade_polePath_all_r_ge_2`
 -/
+
+@[expose] public section
 
 noncomputable section
 

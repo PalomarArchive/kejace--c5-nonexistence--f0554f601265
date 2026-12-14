@@ -2,8 +2,10 @@
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly2
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Close
+module
+
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly2
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing1Close
 
 /-!
 # O1 open-cell assembly with Sing `{1}` discharged (`O1OpenAssembly1`)
@@ -16,6 +18,8 @@ via `World2S2ZSing1Dom0W01Cancel`, and eliminating `core` and `w02` via Theorems
 reducing unrestricted Problem O1 (`¬ IsBHCCPoly P` over `[Field K] [IsAlgClosed K]
 [CharZero K]`) to **one** remaining open cell: `O1SingCell0`.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1
 

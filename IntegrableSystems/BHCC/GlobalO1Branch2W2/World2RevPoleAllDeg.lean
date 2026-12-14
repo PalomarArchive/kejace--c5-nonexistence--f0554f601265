@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2Collapse
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2Collapse
 
 /-!
 # World II — the REV pole-escape residue
@@ -37,6 +39,8 @@ So `HypWorldIIRevPole` is **not** an independent open problem: it follows from `
 (`hypWorldIIS2_of_N11_vanishAll1`), so World II reduces to `HypWorldIIN11` and
 `HypWorldIIVanishAll1` (`allDegDisc_ne_zero_of_isBHCCPoly_of_level_N11_vanishAll1`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

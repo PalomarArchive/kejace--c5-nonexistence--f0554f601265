@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagR1
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Hess
-import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleJet
+module
+
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PureLagR1
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1BoundaryR2Hess
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleJet
 
 /-!
 # World II, stratum `(1,1)`, pair `(1,2)`: the case `r = 1` is empty (lane N11J)
@@ -17,6 +19,8 @@ Proof: at a split-regular point `x` where the order-1 part of `botTopDisc` at
 lag near the upper base profile and `botTopDisc_eq_zero_of_defY` gives `botTopDisc Q = 0`, against
 `botTopDisc_ne_zero`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

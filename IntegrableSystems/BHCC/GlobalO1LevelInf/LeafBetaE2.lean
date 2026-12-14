@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH13Y2
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH13Y2
 
 /-!
 # Engine statement (E2) on `S₁` (`LeafBetaE2`)
@@ -22,6 +24,8 @@ direction `2`: this holds for `u₀, w₀₂, w₀₃, y₁`. `false_of_s1Dead_y
 or `4` instead (slots `y₂`, `w₀₁`, `y₃`), and `s1Dead_b_of_dead_y0` is an EDGE on `φ₁` at
 `{1,2,3}` (lower `0` dead at `y₃`).
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

@@ -1,6 +1,8 @@
-import IntegrableSystems.Simplex.GroupTetrahedronMaps
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
+module
+
+public import IntegrableSystems.Simplex.GroupTetrahedronMaps
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
 
 /-!
 # Sergeev's triangular unique-solution class (Track T4)
@@ -10,6 +12,8 @@ gives `(x,y,z) ↦ (x,k*y+x*z,z)`. The source orientation is the increasing inpu
 product equal to the decreasing output product, opposite to `LocalUniqueness`.
 All uniqueness hypotheses are explicit. No universal folklore or scalar lattice claim is made.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.Simplex.TrackT.SergeevAlpha
 

@@ -1,6 +1,10 @@
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym_Base
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym_C0
-import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym_C1
+module
+
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym_Base
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym_C0
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym_C1
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1DiagCorner.Certs.Deg2Sym
 

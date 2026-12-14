@@ -1,4 +1,6 @@
-import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaTwoZeros
+module
+
+public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaTwoZeros
 
 /-!
 # The locus `Λ` in pointwise form (O1 lane BETA)
@@ -20,6 +22,8 @@ in dead slots only), and the direct coordinates of upper `2` are `b = U`, `u₂ 
 
 `GapLeafBeta K` is not proved.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.GlobalO1LevelInf
 

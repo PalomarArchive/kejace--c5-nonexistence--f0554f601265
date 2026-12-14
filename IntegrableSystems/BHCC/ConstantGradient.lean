@@ -1,6 +1,8 @@
-import IntegrableSystems.BHCC.PolynomialSource
-import IntegrableSystems.BHCC.ConstantLayer
-import IntegrableSystems.BHCC.LinearAugmentedGeneric4
+module
+
+public import IntegrableSystems.BHCC.PolynomialSource
+public import IntegrableSystems.BHCC.ConstantLayer
+public import IntegrableSystems.BHCC.LinearAugmentedGeneric4
 
 /-!
 # A regular constant solution has a consistent rank-one gradient
@@ -11,6 +13,8 @@ gradient, hence this gradient defines a consistent linear sixteen-vertex rule.
 The existing linear classification then supplies its Segre factorization.
 No irreducibility, nonzero non-top derivative, or nonlinear extension is assumed.
 -/
+
+@[expose] public section
 
 namespace IntegrableSystems.BHCC.ConstantGradient
 
