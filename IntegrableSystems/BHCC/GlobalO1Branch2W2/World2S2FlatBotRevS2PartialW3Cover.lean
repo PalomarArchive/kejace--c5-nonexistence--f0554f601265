@@ -1,10 +1,11 @@
+module
+
 /-
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-module
 
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoBase
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DPVDefs
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Two02Main
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Two03R1
@@ -54,11 +55,6 @@ open IntegrableSystems.BHCC.GlobalO1Branch2W2
 open IntegrableSystems.BHCC.GlobalO1Branch2W2.N11Defect
 
 variable {K : Type*} [Field K]
-
-/-- Shorthand for the `AllDegCandidate` witness of `complementPoly Q` inside `DoublePoleVanishData Q`. -/
-abbrev dpvCandR [IsAlgClosed K] [CharZero K] {Q : MvPolynomial (Vertex 4) K} (h : DoublePoleVanishData Q) :
-    AllDegCandidate (complementPoly Q) :=
-  (allDegCandidate_of_isBHCCPoly (isBHCCPoly_complementPoly_iff.mpr h.hQ)).1
 
 private theorem allDegAlpha_rev_ne_pc {Q : MvPolynomial (Vertex 4) K}
     (hα : allDegAlpha Q ≠ 0) : allDegAlpha (complementPoly Q) ≠ 0 := by

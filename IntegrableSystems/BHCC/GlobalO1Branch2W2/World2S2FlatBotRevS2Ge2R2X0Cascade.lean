@@ -1,10 +1,12 @@
+module
+
 /-
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-module
-
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2R2FaceZero
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Base
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroRevS2Grad
 
 /-!
 # The all-order `X_l0` cascade (Theorem C / C'' of the `r = 2` DPV analysis, objective LO-11)

@@ -1,12 +1,13 @@
+module
+
 /-
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-module
 
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSingPolePath
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertHole1
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3Base
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3N1Alg
 
 /-!

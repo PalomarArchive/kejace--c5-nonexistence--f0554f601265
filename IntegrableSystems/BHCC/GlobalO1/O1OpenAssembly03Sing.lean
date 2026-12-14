@@ -1,11 +1,12 @@
+module
+
 /-
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-module
 
-public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly13
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Main
+public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssemblyH123
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Main
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03Type
 
 /-!
@@ -214,8 +215,8 @@ theorem not_isBHCCPoly_of_open_cells12_sing03_residual
     (h12_r2 : O1DPVCell12 K) (h01_r2 : O1DPVCell01 K) (h0_r2 : O1DPVCell0 K)
     (h1_r2 : O1DPVCell1 K)
     {P : MvPolynomial (Vertex 4) K} (h : IsBHCCPoly P) : False :=
-  not_isBHCCPoly_of_open_cells13
+  not_isBHCCPoly_of_sing_cells o1SingCell123
     (o1SingCell03_of_residual hE1 hE2 hE3p hE3m hE4 hE5m hE6p hE6m hE7)
-    h02 h01 h12 h0 h1 hW3ZeroNonzero h123_r2 h02_r2 h12_r2 h01_r2 h0_r2 h1_r2 h
+    h02 h01 h12 h0 h1 hW3ZeroNonzero h
 
 end IntegrableSystems.BHCC.GlobalO1

@@ -850,58 +850,57 @@ private theorem eval_om3_eq_zero_of_div (w01 w03 w04 w12 w13 w14 w23 w24 w34 : K
       (w01 - w04) * (d3 * v - d3 * w12) * (w14 - w24) - (d3 * w01 - d3 * v) * (w04 - w14) * (w12 - w24) := by ring
   rw [h1, hv]; dsimp only [d3, n3, om3Den, om3Num]; ring
 
-/-- Exact identity for `om3 / om4` on `V(om0) ∩ V(om2)`. -/
-private theorem om3_div_om4_on_om0_om2 (w01 w02 w03 w12 w13 w14 w24 w34 : K)
-    (hD : om0Den w01 w12 w13 w14 w24 w34 ≠ 0)
-    (hN : om2Den w01 w03 w13 w14 w34 ≠ 0) :
-    let w : Fin 10 → K :=
-      ![w01, w02, w03, om2Num w01 w03 w13 w14 w34 / om2Den w01 w03 w13 w14 w34,
-        w12, w13, w14, om0Num w01 w12 w13 w14 w24 w34 / om0Den w01 w12 w13 w14 w24 w34, w24, w34]
-    eval (wLow3 w) omega6Poly * ((w12 - w13) * om2Den w01 w03 w13 w14 w34) =
-    eval (wLow4 w) omega6Poly * ((w01 - w14) * om0Den w01 w12 w13 w14 w24 w34) := by
-  intro w
-  let d0 := om0Den w01 w12 w13 w14 w24 w34; let n0 := om0Num w01 w12 w13 w14 w24 w34
-  let d2 := om2Den w01 w03 w13 w14 w34; let n2 := om2Num w01 w03 w13 w14 w34
-  let v04 := n2 / d2; let v23 := n0 / d0
-  have hv04 : d2 * v04 = n2 := mul_div_cancel₀ n2 hN
-  have hv23 : d0 * v23 = n0 := mul_div_cancel₀ n0 hD
-  rw [← om6P0_sub_om6P1, map_sub, map_sub, eval_om6P0, eval_om6P1, eval_om6P0, eval_om6P1]
-  change ((w01 - v04) * (w02 - w12) * (w14 - w24) - (w01 - w02) * (v04 - w14) * (w12 - w24)) *
-      ((w12 - w13) * d2) =
-    ((w01 - w03) * (w02 - w12) * (w13 - v23) - (w01 - w02) * (w03 - w13) * (w12 - v23)) *
-      ((w01 - w14) * d0)
-  have h1 : ((w01 - v04) * (w02 - w12) * (w14 - w24) - (w01 - w02) * (v04 - w14) * (w12 - w24)) * ((w12 - w13) * d2) =
-      ((d2 * w01 - d2 * v04) * (w02 - w12) * (w14 - w24) - (w01 - w02) * (d2 * v04 - d2 * w14) * (w12 - w24)) * (w12 - w13) := by ring
-  have h2 : ((w01 - w03) * (w02 - w12) * (w13 - v23) - (w01 - w02) * (w03 - w13) * (w12 - v23)) * ((w01 - w14) * d0) =
-      ((w01 - w03) * (w02 - w12) * (d0 * w13 - d0 * v23) - (w01 - w02) * (w03 - w13) * (d0 * w12 - d0 * v23)) * (w01 - w14) := by ring
-  rw [h1, h2, hv04, hv23]; dsimp only [d0, n0, d2, n2, om0Den, om0Num, om2Den, om2Num]; ring
+private theorem om0_diff13 (w01 a b c e f : K) :
+    om0Den w01 a b c e f * b - om0Num w01 a b c e f =
+      (a - b) * (b - f) * (c - e) := by
+  dsimp only [om0Den, om0Num]; ring
 
-/-- Exact identity for `om4` on `V(om0) ∩ V(om3)`. -/
-private theorem om4_on_om0_om3 (w01 w03 w04 w12 w13 w14 w24 w34 : K)
-    (hD : om0Den w01 w12 w13 w14 w24 w34 ≠ 0)
-    (hN : om3Den w01 w04 w12 w14 w24 ≠ 0) :
-    let w : Fin 10 → K :=
-      ![w01, om3Num w01 w04 w12 w14 w24 / om3Den w01 w04 w12 w14 w24, w03, w04,
-        w12, w13, w14, om0Num w01 w12 w13 w14 w24 w34 / om0Den w01 w12 w13 w14 w24 w34, w24, w34]
-    eval (wLow4 w) omega6Poly * (om3Den w01 w04 w12 w14 w24 * om0Den w01 w12 w13 w14 w24 w34) =
-    -(w01 - w12) * (w12 - w13) * (w12 - w24) * (w14 - w24) * eval (wLow2 w) omega6Poly := by
-  intro w
-  let d0 := om0Den w01 w12 w13 w14 w24 w34; let n0 := om0Num w01 w12 w13 w14 w24 w34
-  let d3 := om3Den w01 w04 w12 w14 w24; let n3 := om3Num w01 w04 w12 w14 w24
-  let v02 := n3 / d3; let v23 := n0 / d0
-  have hv02 : d3 * v02 = n3 := mul_div_cancel₀ n3 hN
-  have hv23 : d0 * v23 = n0 := mul_div_cancel₀ n0 hD
-  rw [← om6P0_sub_om6P1, map_sub, map_sub, eval_om6P0, eval_om6P1, eval_om6P0, eval_om6P1]
-  change ((w01 - w03) * (v02 - w12) * (w13 - v23) - (w01 - v02) * (w03 - w13) * (w12 - v23)) * (d3 * d0) =
-    -(w01 - w12) * (w12 - w13) * (w12 - w24) * (w14 - w24) *
-      ((w01 - w04) * (w03 - w13) * (w14 - w34) - (w01 - w03) * (w04 - w14) * (w13 - w34))
-  have h1 : ((w01 - w03) * (v02 - w12) * (w13 - v23) - (w01 - v02) * (w03 - w13) * (w12 - v23)) * (d3 * d0) =
-      (w01 - w03) * (d3 * v02 - d3 * w12) * (d0 * w13 - d0 * v23) -
-      (d3 * w01 - d3 * v02) * (w03 - w13) * (d0 * w12 - d0 * v23) := by ring
-  rw [h1, hv02, hv23]; dsimp only [d0, n0, d3, n3, om0Den, om0Num, om3Den, om3Num]; ring
+private theorem om0_diff12 (w01 a b c e f : K) :
+    om0Den w01 a b c e f * a - om0Num w01 a b c e f =
+      (a - b) * (a - e) * (c - f) := by
+  dsimp only [om0Den, om0Num]; ring
 
-/-- Exact multiplicative identity `p₀(low 2) * p₀(low 4) * p₁(low 3) = p₁(low 2) * p₁(low 4) * p₀(low 3)`
-on `V(Ω₆(wLow0))`! -/
+private theorem om3_diff01 (x h a c e : K) :
+    om3Den x h a c e * x - om3Num x h a c e =
+      (x - a) * (c - e) * (x - h) := by
+  dsimp only [om3Den, om3Num]; ring
+
+private theorem om3_diff12 (x h a c e : K) :
+    om3Num x h a c e - om3Den x h a c e * a =
+      (x - a) * (a - e) * (h - c) := by
+  dsimp only [om3Den, om3Num]; ring
+
+private theorem om2_diff01 (x z b c f : K) :
+    om2Den x z b c f * x - om2Num x z b c f =
+      (b - f) * (x - c) * (x - z) := by
+  dsimp only [om2Den, om2Num]; ring
+
+private theorem om2_diff14 (x z b c f : K) :
+    om2Num x z b c f - om2Den x z b c f * c =
+      (z - b) * (x - c) * (c - f) := by
+  dsimp only [om2Den, om2Num]; ring
+
+private theorem triple_small (a b c d e f : K)
+    (h : (a-c)*(b-d)*(e-f) - (a-b)*(c-e)*(d-f) = 0) :
+    (c-f)*(b-d)*(a-e) = (b-f)*(a-d)*(c-e) := by linear_combination h
+
+private theorem triple_factor (a b c d e f u v x y z t : K) (h : c*f*x = u*v*y) :
+    (a*b*c)*(d*e*f)*(z*t*x) = (d*t*u)*(z*b*v)*(a*e*y) :=
+  calc
+    _ = (a*b*d*e*z*t)*(c*f*x) := by ac_rfl
+    _ = (a*b*d*e*z*t)*(u*v*y) := congrArg _ h
+    _ = _ := by ac_rfl
+
+private theorem omega_short (w : Fin 10 → K) (h : eval (wLow0 w) omega6Poly = 0) :
+    eval (wLow2 w) om6P0 * eval (wLow4 w) om6P0 * eval (wLow3 w) om6P1 =
+    eval (wLow2 w) om6P1 * eval (wLow4 w) om6P1 * eval (wLow3 w) om6P0 :=
+  have he : (w 4-w 6)*(w 5-w 7)*(w 8-w 9) - (w 4-w 5)*(w 6-w 8)*(w 7-w 9) = 0 :=
+    by simpa only [← om6P0_sub_om6P1, map_sub, eval_om6P0, eval_om6P1] using! h
+  have hs := triple_small _ _ _ _ _ _ he
+  by simpa only [eval_om6P0, eval_om6P1] using!
+    triple_factor (w 0-w 3) (w 2-w 5) _ (w 0-w 2) (w 1-w 4) _ _ _ _ _
+      (w 0-w 1) (w 3-w 6) hs
+
 private theorem p0_p1_mult_identity_on_om0 (w01 w02 w03 w04 w12 w13 w14 w24 w34 : K)
     (hD : om0Den w01 w12 w13 w14 w24 w34 ≠ 0) :
     let w : Fin 10 → K :=
@@ -910,24 +909,7 @@ private theorem p0_p1_mult_identity_on_om0 (w01 w02 w03 w04 w12 w13 w14 w24 w34 
     eval (wLow2 w) om6P0 * eval (wLow4 w) om6P0 * eval (wLow3 w) om6P1 =
     eval (wLow2 w) om6P1 * eval (wLow4 w) om6P1 * eval (wLow3 w) om6P0 := by
   intro w
-  let d0 := om0Den w01 w12 w13 w14 w24 w34; let n0 := om0Num w01 w12 w13 w14 w24 w34
-  let v23 := n0 / d0
-  have hv23 : d0 * v23 = n0 := mul_div_cancel₀ n0 hD
-  rw [eval_om6P0, eval_om6P0, eval_om6P1, eval_om6P1, eval_om6P1, eval_om6P0]
-  change ((w01 - w04) * (w03 - w13) * (w14 - w34)) * ((w01 - w03) * (w02 - w12) * (w13 - v23)) *
-      ((w01 - w02) * (w04 - w14) * (w12 - w24)) =
-    ((w01 - w03) * (w04 - w14) * (w13 - w34)) * ((w01 - w02) * (w03 - w13) * (w12 - v23)) *
-      ((w01 - w04) * (w02 - w12) * (w14 - w24))
-  refine mul_left_cancel₀ hD ?_
-  have h1 : d0 * (((w01 - w04) * (w03 - w13) * (w14 - w34)) * ((w01 - w03) * (w02 - w12) * (w13 - v23)) *
-      ((w01 - w02) * (w04 - w14) * (w12 - w24))) =
-      ((w01 - w04) * (w03 - w13) * (w14 - w34)) * ((w01 - w03) * (w02 - w12) * (d0 * w13 - d0 * v23)) *
-      ((w01 - w02) * (w04 - w14) * (w12 - w24)) := by ring
-  have h2 : d0 * (((w01 - w03) * (w04 - w14) * (w13 - w34)) * ((w01 - w02) * (w03 - w13) * (w12 - v23)) *
-      ((w01 - w04) * (w02 - w12) * (w14 - w24))) =
-      ((w01 - w03) * (w04 - w14) * (w13 - w34)) * ((w01 - w02) * (w03 - w13) * (d0 * w12 - d0 * v23)) *
-      ((w01 - w04) * (w02 - w12) * (w14 - w24)) := by ring
-  rw [h1, h2, hv23]; dsimp only [d0, n0, om0Den, om0Num]; ring
+  exact omega_short w (eval_om0_eq_zero_of_div w01 w02 w03 w04 w12 w13 w14 w24 w34 hD)
 
 /-- Exact transformation of `c₀ p₀ + c₁ p₁` under `om2 / om4` on `V(om0) ∩ V(om3)`:
 swaps `(c₀, c₁) ↦ -(c₁, c₀)`! -/
@@ -955,7 +937,12 @@ private theorem p0p1_ratio_on_om0_om3 (c₀ c₁ w01 w03 w04 w12 w13 w14 w24 w34
   have h1 : (c₀ * ((w01 - w03) * (v02 - w12) * (w13 - v23)) + c₁ * ((w01 - v02) * (w03 - w13) * (w12 - v23))) * (d3 * d0) =
       c₀ * ((w01 - w03) * (d3 * v02 - d3 * w12) * (d0 * w13 - d0 * v23)) +
       c₁ * ((d3 * w01 - d3 * v02) * (w03 - w13) * (d0 * w12 - d0 * v23)) := by ring
-  rw [h1, hv02, hv23]; dsimp only [d0, n0, d3, n3, om0Den, om0Num, om3Den, om3Num]; ring
+  rw [h1, hv02, hv23]
+  dsimp only [d0, n0, d3, n3]
+  rw [om3_diff12, om0_diff13, om3_diff01, om0_diff12]
+  rw [mul_add]
+  conv_rhs => rw [add_comm]
+  congr 1 <;> ac_rfl
 
 /-- Exact transformation of `c₀ p₀ + c₁ p₁` under `om3 / om4` on `V(om0) ∩ V(om2)`:
 preserves `(c₀, c₁)`! -/
@@ -984,7 +971,37 @@ private theorem p0p1_ratio_on_om0_om2 (c₀ c₁ w01 w02 w03 w12 w13 w14 w24 w34
       (c₀ * ((w01 - w03) * (w02 - w12) * (d0 * w13 - d0 * v23)) + c₁ * ((w01 - w02) * (w03 - w13) * (d0 * w12 - d0 * v23))) * (w01 - w14) := by ring
   have h2 : (c₀ * ((w01 - v04) * (w02 - w12) * (w14 - w24)) + c₁ * ((w01 - w02) * (v04 - w14) * (w12 - w24))) * ((w12 - w13) * d2) =
       (c₀ * ((d2 * w01 - d2 * v04) * (w02 - w12) * (w14 - w24)) + c₁ * ((w01 - w02) * (d2 * v04 - d2 * w14) * (w12 - w24))) * (w12 - w13) := by ring
-  rw [h1, h2, hv04, hv23]; dsimp only [d0, n0, d2, n2, om0Den, om0Num, om2Den, om2Num]; ring
+  rw [h1, h2, hv04, hv23]
+  dsimp only [d0, n0, d2, n2]
+  rw [om0_diff13, om0_diff12, om2_diff01, om2_diff14]
+  simp only [add_mul]
+  congr 1 <;> ac_rfl
+
+private theorem om3_div_om4_on_om0_om2 (w01 w02 w03 w12 w13 w14 w24 w34 : K)
+    (hD : om0Den w01 w12 w13 w14 w24 w34 ≠ 0)
+    (hN : om2Den w01 w03 w13 w14 w34 ≠ 0) :
+    let w : Fin 10 → K :=
+      ![w01, w02, w03, om2Num w01 w03 w13 w14 w34 / om2Den w01 w03 w13 w14 w34,
+        w12, w13, w14, om0Num w01 w12 w13 w14 w24 w34 / om0Den w01 w12 w13 w14 w24 w34, w24, w34]
+    eval (wLow3 w) omega6Poly * ((w12 - w13) * om2Den w01 w03 w13 w14 w34) =
+    eval (wLow4 w) omega6Poly * ((w01 - w14) * om0Den w01 w12 w13 w14 w24 w34) := by
+  intro w
+  have h := p0p1_ratio_on_om0_om2 (1 : K) (-1) w01 w02 w03 w12 w13 w14 w24 w34 hD hN
+  simpa only [← om6P0_sub_om6P1, map_sub, one_mul, neg_one_mul, ← sub_eq_add_neg] using h.symm
+
+private theorem om4_on_om0_om3 (w01 w03 w04 w12 w13 w14 w24 w34 : K)
+    (hD : om0Den w01 w12 w13 w14 w24 w34 ≠ 0)
+    (hN : om3Den w01 w04 w12 w14 w24 ≠ 0) :
+    let w : Fin 10 → K :=
+      ![w01, om3Num w01 w04 w12 w14 w24 / om3Den w01 w04 w12 w14 w24, w03, w04,
+        w12, w13, w14, om0Num w01 w12 w13 w14 w24 w34 / om0Den w01 w12 w13 w14 w24 w34, w24, w34]
+    eval (wLow4 w) omega6Poly * (om3Den w01 w04 w12 w14 w24 * om0Den w01 w12 w13 w14 w24 w34) =
+    -(w01 - w12) * (w12 - w13) * (w12 - w24) * (w14 - w24) * eval (wLow2 w) omega6Poly := by
+  intro w
+  have h := p0p1_ratio_on_om0_om3 (1 : K) (-1) w01 w03 w04 w12 w13 w14 w24 w34 hD hN
+  simp only [one_mul, neg_one_mul, ← sub_eq_add_neg] at h
+  rw [← om6P0_sub_om6P1, map_sub, map_sub]
+  linear_combination h
 
 /-- **Non-Homogeneous Quadric Kill:** If `F : MvPolynomial (Fin 3) K` is homogeneous of degree `d`,
 `c₀ + c₁ ≠ 0`, `l₂, l₃, l₄ ≠ 0`, and `F` vanishes at
@@ -3019,6 +3036,15 @@ private theorem om3_const_of_triple_vanish [Infinite K] {d : ℕ}
       _ = 0 := sub_eq_zero.mpr h1
   exact sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_left (neg_ne_zero.mpr hα₂))
 
+private theorem mobius_sub_factor (a c x y r : K) (hd : a - r * c ≠ 0) :
+    (x * a - r * y * c) / (a - r * c) - y = (x - y) * a / (a - r * c) := by
+  field_simp [hd]; ring
+
+private theorem mobius_ratio_factor (a c x y r v : K)
+    (h : (a - r * c) * v = x * a - r * y * c) :
+    (v - x) * a = r * ((v - y) * c) := by
+  linear_combination h
+
 /-! ### Master `Ω₆` Triple-Pole Cancellation Theorem -/
 
 set_option maxHeartbeats 800000 in
@@ -4029,11 +4055,11 @@ theorem omega6_triple_homog_kill [Infinite K] {d : ℕ}
   let w : Fin 10 → K := ![w01, w02, w03, w04, w12, w13, w14, w23, w24, w34]
   have hw04_14 : w04 - w14 ≠ 0 := by
     have hfac : w04 - w14 = (w01 - w14) * a2_mob / (a2_mob - r₂ * c2_mob) := by
-      dsimp only [w04]; field_simp [hden2]; ring
+      exact mobius_sub_factor a2_mob c2_mob w01 w14 r₂ hden2
     rw [hfac]; exact div_ne_zero (mul_ne_zero (sub_ne_zero.mpr h0114) ha2_ne) hden2
   have hw02_01 : w02 - w01 ≠ 0 := by
     have hfac : w02 - w01 = (w12 - w01) * a4_mob / (a4_mob - r₄ * c4_mob) := by
-      dsimp only [w02]; field_simp [hden4]; ring
+      exact mobius_sub_factor a4_mob c4_mob w12 w01 r₄ hden4
     rw [hfac]; exact div_ne_zero (mul_ne_zero (sub_ne_zero.mpr (Ne.symm h0112)) ha4_ne) hden4
   have hp1_2 : eval (wLow2 w) om6P1 ≠ 0 := by
     rw [eval_om6P1]
@@ -4041,34 +4067,40 @@ theorem omega6_triple_homog_kill [Infinite K] {d : ℕ}
         (w04 - w14) * c2_mob := by dsimp only [wLow2, w, c2_mob]; simp; ring
     rw [heq]; exact mul_ne_zero hw04_14 hc2_ne
   have hp0_2 : eval (wLow2 w) om6P0 = r₂ * eval (wLow2 w) om6P1 := by
-    rw [eval_om6P0, eval_om6P1]
     have hmul : (a2_mob - r₂ * c2_mob) * w04 = w01 * a2_mob - r₂ * w14 * c2_mob :=
       mul_div_cancel₀ _ hden2
-    refine mul_left_cancel₀ hden2 ?_
-    have hL : (a2_mob - r₂ * c2_mob) * ((wLow2 w 5 - wLow2 w 3) * (wLow2 w 4 - wLow2 w 2) * (wLow2 w 1 - wLow2 w 0)) =
-        (w01 * (a2_mob - r₂ * c2_mob) - (a2_mob - r₂ * c2_mob) * w04) * (-a2_mob) := by
-      dsimp only [wLow2, w, a2_mob]; simp; ring
-    have hR : (a2_mob - r₂ * c2_mob) * (r₂ * ((wLow2 w 5 - wLow2 w 4) * (wLow2 w 3 - wLow2 w 1) * (wLow2 w 2 - wLow2 w 0))) =
-        r₂ * ((a2_mob - r₂ * c2_mob) * w04 - w14 * (a2_mob - r₂ * c2_mob)) * c2_mob := by
-      dsimp only [wLow2, w, c2_mob]; simp; ring
-    rw [hL, hR, hmul]; ring
+    have hL : eval (wLow2 w) om6P0 = (w04 - w01) * a2_mob := by
+      rw [eval_om6P0]
+      change (w01 - w04) * (w03 - w13) * (w14 - w34) =
+        (w04 - w01) * (-(w03 - w13) * (w14 - w34))
+      ring
+    have hR : eval (wLow2 w) om6P1 = (w04 - w14) * c2_mob := by
+      rw [eval_om6P1]
+      change (w01 - w03) * (w04 - w14) * (w13 - w34) =
+        (w04 - w14) * ((w01 - w03) * (w13 - w34))
+      ac_rfl
+    rw [hL, hR]
+    exact mobius_ratio_factor a2_mob c2_mob w01 w14 r₂ w04 hmul
   have hp1_4 : eval (wLow4 w) om6P1 ≠ 0 := by
     rw [eval_om6P1]
     have heq : (wLow4 w 5 - wLow4 w 4) * (wLow4 w 3 - wLow4 w 1) * (wLow4 w 2 - wLow4 w 0) =
         (w02 - w01) * c4_mob := by dsimp only [wLow4, w, c4_mob]; simp; ring
     rw [heq]; exact mul_ne_zero hw02_01 hc4_ne
   have hp0_4 : eval (wLow4 w) om6P0 = r₄ * eval (wLow4 w) om6P1 := by
-    rw [eval_om6P0, eval_om6P1]
     have hmul : (a4_mob - r₄ * c4_mob) * w02 = w12 * a4_mob - r₄ * w01 * c4_mob :=
       mul_div_cancel₀ _ hden4
-    refine mul_left_cancel₀ hden4 ?_
-    have hL : (a4_mob - r₄ * c4_mob) * ((wLow4 w 5 - wLow4 w 3) * (wLow4 w 4 - wLow4 w 2) * (wLow4 w 1 - wLow4 w 0)) =
-        ((a4_mob - r₄ * c4_mob) * w02 - w12 * (a4_mob - r₄ * c4_mob)) * a4_mob := by
-      dsimp only [wLow4, w, a4_mob]; simp; ring
-    have hR : (a4_mob - r₄ * c4_mob) * (r₄ * ((wLow4 w 5 - wLow4 w 4) * (wLow4 w 3 - wLow4 w 1) * (wLow4 w 2 - wLow4 w 0))) =
-        r₄ * ((a4_mob - r₄ * c4_mob) * w02 - w01 * (a4_mob - r₄ * c4_mob)) * c4_mob := by
-      dsimp only [wLow4, w, c4_mob]; simp; ring
-    rw [hL, hR, hmul]; ring
+    have hL : eval (wLow4 w) om6P0 = (w02 - w12) * a4_mob := by
+      rw [eval_om6P0]
+      change (w01 - w03) * (w02 - w12) * (w13 - w23) =
+        (w02 - w12) * ((w01 - w03) * (w13 - w23))
+      ac_rfl
+    have hR : eval (wLow4 w) om6P1 = (w02 - w01) * c4_mob := by
+      rw [eval_om6P1]
+      change (w01 - w02) * (w03 - w13) * (w12 - w23) =
+        (w02 - w01) * (-(w03 - w13) * (w12 - w23))
+      ring
+    rw [hL, hR]
+    exact mobius_ratio_factor a4_mob c4_mob w12 w01 r₄ w02 hmul
   have hp1_3 : eval (wLow3 w) om6P1 ≠ 0 := by
     rw [eval_om6P1]
     have heq : (wLow3 w 5 - wLow3 w 4) * (wLow3 w 3 - wLow3 w 1) * (wLow3 w 2 - wLow3 w 0) =

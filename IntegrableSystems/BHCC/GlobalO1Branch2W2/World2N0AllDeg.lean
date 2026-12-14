@@ -1,6 +1,7 @@
 module
 
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N0StepA
+import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
 
 /-!
 # World II `|N| = 0` Complete Closure (All Degrees `d ≤ 16`)

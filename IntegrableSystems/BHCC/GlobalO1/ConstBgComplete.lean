@@ -1,31 +1,16 @@
 module
 
 public import IntegrableSystems.BHCC.GlobalO1.GlobalMain
-public import IntegrableSystems.BHCC.SignCornersAllDeg.Main
-public import IntegrableSystems.BHCC.ConstBgAllDeg.OpenTorusMain
-public import IntegrableSystems.BHCC.ZeroGradAllDeg.ZeroGradMain
+import IntegrableSystems.BHCC.GlobalO1.AllDegLayerRoot
+import IntegrableSystems.BHCC.GlobalO1Branch1.Branch1Main
+import IntegrableSystems.BHCC.ZeroGradAllDeg.ZeroGradMain
 
 /-!
-# Complete All-Degree Regular Constant-Background Exclusion for O1 (`d ≤ 16`)
+# Regular constant-root exclusion from Branch I
 
-This module combines the three complete all-degree constant-background tracks into the
-unconditional proof of `RegConstRootExclusionHyp K` over any algebraically closed field `K`
-of characteristic zero:
-
-1. **Zero-gradient boundary (`ZeroGradAllDeg` — 15 strata):**
-   `all_pderiv_ne_zero_at_regular_constantRoot` proves that every partial derivative at a
-   regular constant root of an irreducible, full-support, multiaffine `Consistent5` polynomial
-   is nonzero, forcing the normalized Segre gradient `r` into `(Kˣ)⁴`.
-2. **All 16 sign corners (`SignCornersAllDeg` — `{±1}⁴`):**
-   `not_isBHCCPoly_of_any_signCorner_constantRoot` excludes all 16 sign corners in all
-   degrees `d ≤ 16`.
-3. **Entire open Segre 4-torus (`ConstBgAllDeg` — `(Kˣ)⁴ \ {±1}⁴`):**
-   `not_isBHCCPoly_of_openTorus_constantRoot` excludes every open-torus gradient in all
-   degrees `d ≤ 16`.
-
-As an immediate corollary, we discharge the `RegConstRootExclusionHyp K` interface of
-`GlobalO1.global_o1_master_reduction`, obtaining the **unconditional** global O1 reduction
-`global_o1_unconditional_reduction` for every `IsBHCCPoly P` of arbitrary degree `d ≤ 16`.
+At a constant root the layer discriminant is minus the product of the endpoint
+partials. The zero-gradient boundary theorem makes both factors nonzero, so
+Branch I excludes the polynomial. The global reduction interface is preserved.
 -/
 
 @[expose] public section
@@ -38,22 +23,7 @@ open IntegrableSystems.BHCC.Quadric
 open IntegrableSystems.BHCC.QuadricCert
 open IntegrableSystems.BHCC.AllMinusAllDeg
 open IntegrableSystems.BHCC.AllDegConstBg
-open IntegrableSystems.BHCC.SignCornersAllDeg
-open IntegrableSystems.BHCC.ConstBgAllDeg
 open IntegrableSystems.BHCC.ZeroGradAllDeg
-
-private lemma segreGrad_eq_signGrad {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-    {r : Fin 4 → K} (hsign : ∀ i : Fin 4, r i = 1 ∨ r i = -1) :
-    let s : Fin 4 → Bool := fun i ↦ decide (r i = -1)
-    ∀ v : Vertex 4, segreGrad r (vtxBit v) = signGrad s v := by
-  intro s v
-  unfold segreGrad signGrad
-  refine Finset.prod_congr rfl fun i _ ↦ ?_
-  rw [vtx_vtxBit]
-  cases hvi : v i
-  · simp only [Bool.false_eq_true, ↓reduceIte]
-    rcases hsign i with hi | hi <;> simp [s, signVal, hi]
-  · simp
 
 /-- **Complete All-Degree Regular Constant-Background Exclusion Theorem for O1 (`d ≤ 16`):**
 Over ANY algebraically closed field `K` of characteristic zero, NO `IsBHCCPoly P` of ANY
@@ -66,25 +36,10 @@ theorem not_hasRegularConstantRoot_of_isBHCCPoly {K : Type*} [Field K] [IsAlgClo
   obtain ⟨hma, hsupp, hirr, hcons, _⟩ := isBHCCPoly_iff_without_e3.mp hbhcc
   have hall_ne : ∀ v : Vertex 4, eval (fun _ ↦ c) (pderiv v P) ≠ 0 :=
     all_pderiv_ne_zero_at_regular_constantRoot hma hcons hirr hsupp hroot hreg
-  have hslope : slope4 (polyFn P) (fun _ ↦ c) ≠ 0 := by
-    rw [ConstantGradient.slope_eq_gradient (hma top4V) c]
-    exact hreg
-  let gtop : K := eval (fun _ ↦ c) (pderiv top4V P)
-  let r : Fin 4 → K := fun i ↦ eval (fun _ ↦ c) (pderiv (lagW3 i) P) / gtop
-  have hgrad : ∀ v : Vertex 4, eval (fun _ ↦ c) (pderiv v P) = gtop * segreGrad r (vtxBit v) := by
-    intro v
-    simpa only [segreGrad, vtx_vtxBit, ConstantGradient.gradient] using
-      ConstantGradient.gradient_segre hma hcons hroot hslope v
-  have hr : ∀ i : Fin 4, r i ≠ 0 := fun i ↦ div_ne_zero (hall_ne (lagW3 i)) hreg
-  by_cases hopen : ∃ i : Fin 4, r i ≠ 1 ∧ r i ≠ -1
-  · exact not_isBHCCPoly_of_openTorus_constantRoot P c gtop hreg hr hopen hbhcc hroot hgrad
-  · push Not at hopen
-    have hsign : ∀ i : Fin 4, r i = 1 ∨ r i = -1 :=
-      fun i ↦ or_iff_not_imp_left.mpr (hopen i)
-    let s : Fin 4 → Bool := fun i ↦ decide (r i = -1)
-    have hgrad_sign : ∀ v : Vertex 4, eval (fun _ ↦ c) (pderiv v P) = gtop * signGrad s v :=
-      fun v ↦ by rw [hgrad v, segreGrad_eq_signGrad hsign v]
-    exact not_isBHCCPoly_of_any_signCorner_constantRoot s P c gtop hreg hbhcc hroot hgrad_sign
+  exact GlobalO1Branch1.not_isBHCCPoly_of_allDegDisc_ne_zero hbhcc (fun hz ↦
+    neg_ne_zero.mpr (mul_ne_zero (hall_ne bot4V) hreg)
+      ((eval_allDegDisc_at_layer_root hma hroot).symm.trans
+        ((congrArg (eval (fun _ ↦ c)) hz).trans (map_zero _))))
 
 /-- Unconditional discharge of the `RegConstRootExclusionHyp K` interface in `GlobalO1`. -/
 theorem regConstRootExclusionHyp (K : Type*) [Field K] [IsAlgClosed K] [CharZero K] :

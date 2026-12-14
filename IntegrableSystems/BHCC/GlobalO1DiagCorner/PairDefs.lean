@@ -2,7 +2,7 @@ module
 
 public import IntegrableSystems.BHCC.GlobalO1.AllDegHomogLimit
 public import IntegrableSystems.BHCC.AllDegConstBg.PlusDefs
-public import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFacesBase
 public import IntegrableSystems.BHCC.AllDegConstBg.PlusJetBridge
 public import IntegrableSystems.BHCC.LayeredBackground
 public import IntegrableSystems.BHCC.PolynomialSeriesCompletion

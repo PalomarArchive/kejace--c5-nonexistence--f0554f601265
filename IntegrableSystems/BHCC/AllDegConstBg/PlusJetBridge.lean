@@ -1,6 +1,6 @@
 module
 
-public import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFaces
+public import IntegrableSystems.BHCC.AllDegConstBg.PlusLinearFacesBase
 public import IntegrableSystems.BHCC.AllMinusAllDeg.JetBridge
 public import IntegrableSystems.BHCC.PolynomialJetTower
 public import IntegrableSystems.BHCC.PolynomialSeriesCompletion

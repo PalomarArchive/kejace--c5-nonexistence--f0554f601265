@@ -1,8 +1,9 @@
+module
+
 /-
 Copyright (c) 2026 DDG Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-module
 
 public import IntegrableSystems.BHCC.GlobalO1.O1OpenAssembly12
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3OneTwoDualDr
@@ -92,13 +93,6 @@ theorem not_isBHCCPoly_of_open_cells6
     (h02 : O1SingCell02 K) (h01 : O1SingCell01 K) (h12 : O1SingCell12 K)
     (h0 : O1SingCell0 K) (h1 : O1SingCell1 K) (hW3ZeroNonzero : O1SingCellW3ZeroNonzero K)
     {P : MvPolynomial (Vertex 4) K} (h : IsBHCCPoly P) : False :=
-  not_isBHCCPoly_of_open_cells12 h02 h01 h12 h0 h1 hW3ZeroNonzero
-    o1DPVCell123
-    (o1DPVCell02_of_singCell02 h02)
-    (o1DPVCell12_of_singCell12 h12)
-    (o1DPVCell01_of_singCell01 h01)
-    (o1DPVCell0_of_singCell0 h0)
-    (o1DPVCell1_of_singCell1 h1)
-    h
+  not_isBHCCPoly_of_sing_cells o1SingCell123 o1SingCell03 h02 h01 h12 h0 h1 hW3ZeroNonzero h
 
 end IntegrableSystems.BHCC.GlobalO1

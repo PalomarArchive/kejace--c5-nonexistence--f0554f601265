@@ -1,67 +1,35 @@
 module
 
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Branch1Main
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2RevPoleAllDeg
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPoleLineClose
+import IntegrableSystems.BHCC.GlobalO1.DPVDirect
+public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DPVDefs
+import IntegrableSystems.BHCC.GlobalO1Branch1.Branch1Main
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2RevPoleAllDeg
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2N1N1PoleR2Main
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSameLift
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2VPoleLineClose
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Split
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2AllW3
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroClose
-public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafHLevel
-public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIIKill
-public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDead
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2DegW3Zero
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotW2ZeroClose
+import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafHLevel
+import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2SubcaseIIKill
+import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIDead
 public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbPart1
-public import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbClose
+import IntegrableSystems.BHCC.GlobalO1LevelInf.LeafBetaH2ClassAconstBranchIIbClose
 public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZCertDispatch
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparsePartialW3N1Close
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcClose
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2PartialW3Cover
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2FlatBotRevS2Ge2S14Orb03
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSparsePartialW3N1Close
+import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2JcClose
 
 /-!
-# O1 Top-Level Assembly over the Currently Open Inputs (`O1OpenAssembly`)
+# O1 assembly from the eight singular cells
 
-Reduces `¬ IsBHCCPoly P` (over any algebraically closed field `K` of characteristic zero) to
-exactly **two** open inputs (`not_isBHCCPoly_of_open2`), using only committed theorems.
+`not_isBHCCPoly_of_sing_cells` assembles the singular hypothesis from its eight
+cells. The top and flat-bottom branches follow from that hypothesis, and
+`dpv_direct_of_sing` closes the double-pole branch on the complement. Together
+with the level and Branch I exclusions this proves the O1 conclusion.
 
-* **Inputs of `O1NarrowAssembly.not_isBHCCPoly_of_narrow_open` now unconditionally discharged:**
-  - Leaf `(β)` `H₁` (`y₀` dead on `S₁`): `LeafBetaCaseBEmpty.gapLeafBeta_of_y0Dead`;
-  - Leaf `(β)` `H₂` Class `(A-nc)`: `LeafBetaH2SubcaseIIKill.gapLeafBetaClassAnc`;
-  - Leaf `(β)` `H₂` Class `(A-const)` (all branches including Branch `(II'b)` Subcase 2B-2):
-    `LeafBetaH2ClassAconstBranchIIbClose.gapLeafBetaClassAconstBranchIIbNarrow_false`
-    → `gapLeafBetaClassAconstBranchIIbNarrow` → `gapLeafBetaClassAconst` → **`gapLeafBeta`**
-    (100% of Leaf `(β)` and `GlobalO1LevelInf` unconditionally discharged!);
-  - S2 `(T)` pole line: `S2T.hypWorldIIS2FifthTopPoleLine_close`, used through
-    `S2T.hypWorldIIS2FifthTop_of_sing_direct` (case `(T)` from case `(G)`);
-  - S2 `(A)` proportional-bottom `wronskian2 Q = 0`:
-    `S2Z.hypWorldIIS2FifthFlatPropBotW2Zero_of_sing` (directly from `HypWorldIIS2FifthSing K`,
-    without the cyclic `DoublePoleVanish` route).
-* **S2 `(A)`:** `hypWorldIIS2_of_top_sing_w2Zero_doublePoleVanish` (with `RevN1` closed) reduces S2 to
-  `(Top, Sing, FlatPropBotW2Zero, DoublePoleVanish)`; `Top` and `FlatPropBotW2Zero` both follow
-  directly from `HypWorldIIS2FifthSing K`; `DoublePoleVanish` reduces to its strict partial-`W₃`
-  stratum by `exists_both_clearedGradX_lagW3_eq_zero_of_doublePoleVanish` (all-`W₃` exclusion) and
-  `hypWorldIIS2DoublePoleVanish_of_allW3_and_partialW3`.
-
-* **The two remaining open inputs (`not_isBHCCPoly_of_open2`):**
-  1. `S2Z.HypWorldIIS2FifthSingPerturbed K` — S2 `(G)` carrying `S2ZClosureBlockedPerturbed Q`
-     (implies `HypWorldIIS2FifthSing K`);
-  2. `S2Z.HypWorldIIS2DoublePoleVanishPartialW3 K` — strict partial-`W₃` stratum of
-     `DoublePoleVanish`.
-
-* **The open cells (`not_isBHCCPoly_of_open_cells`):** the two inputs above are replaced by one
-  explicit hypothesis per remaining open cell of their committed cover theorems
-  (`hypWorldIIS2FifthSingPerturbed_of_open_orbits` with the `singData_*_cert` certificates of
-  `World2S2ZCertDispatch`, and `hypWorldIIS2DoublePoleVanishPartialW3_of_ge2_orbits`):
-  - Sing: `O1SingCell123`, `O1SingCell03`, `O1SingCell02`, `O1SingCell01`, `O1SingCell12`,
-    `O1SingCell0`, `O1SingCell1`, `O1SingCellW3ZeroNonzero`;
-  - DPV (`r ≥ 2`): `O1DPVCell03A0`, `O1DPVCell123`, `O1DPVCell02`, `O1DPVCell12`, `O1DPVCell01`,
-    `O1DPVCell0`, `O1DPVCell1`.
-  Discharged here from committed theorems: Sing `{0,2,3}` (`false_of_sing_w3SuppEq_023` with
-  `S2Jc.false_of_s2GZeroNorm`), Sing `G ≡ 0` (`S2Jc.false_of_singData_zeroGrad`), DPV `{0,2,3}`
-  (`false_of_w3SuppEq_023_r_ge_2`), and DPV `{0,3}` with some `W₂` gradient of `complementPoly Q`
-  nonzero (`false_of_w3SuppEq_03_a_ne_zero_r_ge_2`).
+The older interfaces retain their signatures for standalone callers. Their DPV
+arguments are redundant. The old DPV cover assembly is available separately in
+`O1DPVCoverLegacy`, outside the solution's import cone.
 -/
 
 @[expose] public section
@@ -134,7 +102,7 @@ theorem gapLeafBetaClassAconst {K : Type*} [Field K] [Infinite K] : GapLeafBetaC
 theorem gapLeafBeta {K : Type*} [Field K] [Infinite K] : GapLeafBeta K :=
   gapLeafBeta_of_classAnc_of_classAconst gapLeafBetaClassAnc gapLeafBetaClassAconst
 
-/-- **O1 master reduction to the two remaining open inputs.** For every algebraically closed
+/-- **Compatibility wrapper for the former two-input reduction.** For every algebraically closed
 field `K` of characteristic zero, the two remaining open inputs (S2 `(G)` `Sing` with
 `S2ZClosureBlockedPerturbed`; S2 `DoublePoleVanish` strict partial-`W₃`) imply that no `P` is a
 BHCC polynomial. Leaf `(β)` (including Class `(A-const)` Branch `(II'b)` Subcase 2B-2), S2 `(T)`,
@@ -148,10 +116,7 @@ theorem not_isBHCCPoly_of_open2 {K : Type*} [Field K] [IsAlgClosed K] [CharZero 
   have hTop : HypWorldIIS2FifthTop K := hypWorldIIS2FifthTop_of_sing_direct hSing'
   have hW2Zero : HypWorldIIS2FifthFlatPropBotW2Zero K :=
     hypWorldIIS2FifthFlatPropBotW2Zero_of_sing hSing'
-  have hDPV : HypWorldIIS2DoublePoleVanish K :=
-    hypWorldIIS2DoublePoleVanish_of_allW3_and_partialW3
-      (fun _ ↦ exists_both_clearedGradX_lagW3_eq_zero_of_doublePoleVanish)
-      hPartialW3
+  have hDPV : HypWorldIIS2DoublePoleVanish K := dpv_direct_of_sing hSing'
   have hS2 : HypWorldIIS2 K :=
     hypWorldIIS2_of_top_sing_w2Zero_doublePoleVanish hTop hSing' hW2Zero hDPV
   have hΔ := allDegDisc_ne_zero_of_isBHCCPoly_of_level_N11_S2' hLevel hypWorldIIN11 hS2 h
@@ -326,29 +291,23 @@ theorem hypWorldIIS2FifthSingPerturbed_of_cells {K : Type*} [Field K] [IsAlgClos
     (fun Q h hg0 hnz ↦ hW3ZeroNonzero Q h hg0 hnz (singData_zero_cert h hg0))
     S2Jc.false_of_singData_zeroGrad
 
-/-- The DPV input `HypWorldIIS2DoublePoleVanishPartialW3 K` from its seven open `r ≥ 2` cells.
-The cell `{0,2,3}` and the `a ≠ 0` part of `{0,3}` are discharged by committed theorems. -/
-theorem hypWorldIIS2DoublePoleVanishPartialW3_of_cells {K : Type*} [Field K] [IsAlgClosed K]
-    [CharZero K]
-    (h03A0 : O1DPVCell03A0 K) (h123 : O1DPVCell123 K) (h02 : O1DPVCell02 K)
-    (h12 : O1DPVCell12 K) (h01 : O1DPVCell01 K) (h0 : O1DPVCell0 K) (h1 : O1DPVCell1 K) :
-    HypWorldIIS2DoublePoleVanishPartialW3 K :=
-  hypWorldIIS2DoublePoleVanishPartialW3_of_ge2_orbits
-    (fun _ h hT hr2 ↦ false_of_w3SuppEq_023_r_ge_2 h hT hr2)
-    h123
-    (fun Q h hT hr2 ↦ by
-      by_cases ha : ∃ k₀ : Fin 6, clearedGradX (complementPoly Q) (w2V k₀) ≠ 0
-      · exact false_of_w3SuppEq_03_a_ne_zero_r_ge_2 h hr2 ((hT 0).mpr (by decide))
-          (by by_contra hne; exact absurd ((hT 1).mp hne) (by decide))
-          (by by_contra hne; exact absurd ((hT 2).mp hne) (by decide))
-          ((hT 3).mpr (by decide)) ha
-      · push Not at ha
-        exact h03A0 Q h hT hr2 ha)
-    h02 h12 h01 h0 h1
+/-- The eight singular cells suffice; DPV follows directly on the complement. -/
+theorem not_isBHCCPoly_of_sing_cells {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
+    (h123 : O1SingCell123 K) (h03 : O1SingCell03 K) (h02 : O1SingCell02 K)
+    (h01 : O1SingCell01 K) (h12 : O1SingCell12 K) (h0 : O1SingCell0 K) (h1 : O1SingCell1 K)
+    (hW3ZeroNonzero : O1SingCellW3ZeroNonzero K)
+    {P : MvPolynomial (Vertex 4) K} (h : IsBHCCPoly P) : False := by
+  have hLevel := not_layerPoly_eq_zero_of_isBHCCPoly_of_gapLeafBeta (gapLeafBeta (K := K))
+  have hSing := hypWorldIIS2FifthSing_of_perturbed
+    (hypWorldIIS2FifthSingPerturbed_of_cells h123 h03 h02 h01 h12 h0 h1 hW3ZeroNonzero)
+  have hS2 : HypWorldIIS2 K := hypWorldIIS2_of_top_sing_w2Zero_doublePoleVanish
+    (hypWorldIIS2FifthTop_of_sing_direct hSing) hSing
+    (hypWorldIIS2FifthFlatPropBotW2Zero_of_sing hSing) (dpv_direct_of_sing hSing)
+  exact not_isBHCCPoly_of_allDegDisc_ne_zero h
+    (allDegDisc_ne_zero_of_isBHCCPoly_of_level_N11_S2' hLevel hypWorldIIN11 hS2 h)
 
-/-- **O1 master reduction to the explicit open cells.** For every algebraically closed field `K`
-of characteristic zero, the fifteen open cells (eight Sing cells, seven DPV `r ≥ 2` cells) imply
-that no `P` is a BHCC polynomial. Everything else in O1 is kernel-checked. -/
+/-- Compatibility wrapper for the former fifteen-cell interface; only the eight
+singular cells are needed. -/
 theorem not_isBHCCPoly_of_open_cells {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
     (h123 : O1SingCell123 K) (h03 : O1SingCell03 K) (h02 : O1SingCell02 K)
     (h01 : O1SingCell01 K) (h12 : O1SingCell12 K) (h0 : O1SingCell0 K) (h1 : O1SingCell1 K)
@@ -357,10 +316,6 @@ theorem not_isBHCCPoly_of_open_cells {K : Type*} [Field K] [IsAlgClosed K] [Char
     (h12_r2 : O1DPVCell12 K) (h01_r2 : O1DPVCell01 K) (h0_r2 : O1DPVCell0 K)
     (h1_r2 : O1DPVCell1 K)
     {P : MvPolynomial (Vertex 4) K} (h : IsBHCCPoly P) : False :=
-  not_isBHCCPoly_of_open2
-    (hypWorldIIS2FifthSingPerturbed_of_cells h123 h03 h02 h01 h12 h0 h1 hW3ZeroNonzero)
-    (hypWorldIIS2DoublePoleVanishPartialW3_of_cells h03_r2' h123_r2 h02_r2 h12_r2 h01_r2 h0_r2
-      h1_r2)
-    h
+  not_isBHCCPoly_of_sing_cells h123 h03 h02 h01 h12 h0 h1 hW3ZeroNonzero h
 
 end IntegrableSystems.BHCC.GlobalO1
