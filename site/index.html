@@ -43,7 +43,7 @@
 <hr>
 
 <h2>Abstract</h2>
-<p>We resolve Bobenko&rsquo;s higher-dimensional cube-consistency problem (Problem O1) unconditionally in the negative: over any algebraically closed field <em>K</em> of characteristic zero, <strong>no multiaffine 16-variable polynomial on the four-cube</strong> satisfies the essential consistency-around-the-five-cube specification <code>IsBHCCPoly</code> (absolute irreducibility, generic vertex solvability, five-cube consistency on the ten four-faces, non-liftability along edge potentials E1-edge, and non-linearizability under sublattice Möbius gauge E3-core). Explicit boundary controls show that every clause of the specification is sharp.</p>
+<p>We resolve Bobenko&rsquo;s higher-dimensional cube-consistency problem (Problem O1) unconditionally in the negative: over any algebraically closed field <em>K</em> of characteristic zero, <strong>no arbitrary 16-variable polynomial on the four-cube</strong> (with no a priori degree or multiaffinity assumption; multiaffinity is derived from the predicate) satisfies the essential consistency-around-the-five-cube specification <code>IsBHCCPoly</code> (absolute irreducibility, generic vertex solvability, five-cube consistency on the ten four-faces, non-liftability along edge potentials E1-edge, and non-linearizability under sublattice Möbius gauge E3-core). Explicit boundary controls illustrate the degeneracies rejected by these clauses.</p>
 <p>Read the full paper: <a href="/paper/o1-bhcc.pdf">Four-dimensional scalar lattice equations consistent around the five-cube (PDF)</a>.</p>
 
 <h2>Formalization &amp; Independent Kernel Verification</h2>
@@ -78,8 +78,8 @@ def E3Core (Q : (Vertex 4 → K) → K) (A : AdmissibleData Q) : Prop :=
 
 <hr>
 <section id="playground" aria-labelledby="playground-title">
-<h2 id="playground-title">Interactive Explorer: The 4-Cube Gauge Lattice &amp; Sharp Boundary Controls</h2>
-<p>Rotate the <strong>4-cube (tesseract)</strong> showing its 16 vertices colored by even/odd sublattice parity (on which the M&ouml;bius gauge group $G = \mathrm{GL}_2(K) \times \mathrm{GL}_2(K)$ acts independently) and inspect the <strong>sharp boundary controls</strong> proving no clause of <code>IsBHCCPoly</code> can be dropped.</p>
+<h2 id="playground-title">Interactive Explorer: The 4-Cube Gauge Lattice &amp; Boundary Controls</h2>
+<p>Rotate the <strong>4-cube (tesseract)</strong> showing its 16 vertices colored by even/odd sublattice parity (on which the M&ouml;bius gauge group $G = \mathrm{GL}_2(K) \times \mathrm{GL}_2(K)$ acts independently) and inspect <strong>boundary controls</strong> illustrating the degeneracies excluded by <code>IsBHCCPoly</code>. (Note: over algebraically closed fields of characteristic zero, <code>isBHCCPoly_iff_without_e3</code> proves that E1-edge already implies E3-core on the irreducible admissible locus.)</p>
 
 <div class="viz-grid">
   <div class="viz-card">
@@ -92,7 +92,7 @@ def E3Core (Q : (Vertex 4 → K) → K) (A : AdmissibleData Q) : Prop :=
     <div class="viz-meta">Blue = even parity (<em>g</em><sub>1</sub> &isin; GL<sub>2</sub>) &middot; Amber = odd parity (<em>g</em><sub>2</sub> &isin; GL<sub>2</sub>) &middot; 32 edges, 16 vertices.</div>
   </div>
   <div class="viz-card">
-    <h3>Why Every Clause of <code>IsBHCCPoly</code> Is Necessary</h3>
+    <h3>Boundary Examples Excluded by <code>IsBHCCPoly</code></h3>
     <div class="viz-controls" id="ctrl-buttons"></div>
     <div id="ctrl-detail" class="viz-meta"></div>
     <div id="ctrl-pills" class="ctrl-pills"></div>
@@ -103,7 +103,7 @@ def E3Core (Q : (Vertex 4 → K) → K) (A : AdmissibleData Q) : Prop :=
 <h3>Unconditional Orbit-Elimination Map (0 Open Cells)</h3>
 <svg class="proof-diag" viewBox="0 0 820 175" role="img" aria-label="Problem O1 orbit elimination diagram">
   <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#4a5568"/></marker></defs>
-  <rect x="10" y="56" width="150" height="58" rx="6" fill="#eef4fa" stroke="#2b5797"/><text x="85" y="81" text-anchor="middle" font-size="12" font-weight="600" fill="#1a365d">IsBHCCPoly P</text><text x="85" y="99" text-anchor="middle" font-size="10.5" fill="#334">16-var multiaffine</text>
+  <rect x="10" y="56" width="150" height="58" rx="6" fill="#eef4fa" stroke="#2b5797"/><text x="85" y="81" text-anchor="middle" font-size="12" font-weight="600" fill="#1a365d">IsBHCCPoly P</text><text x="85" y="99" text-anchor="middle" font-size="10.5" fill="#334">arbitrary 16-var P</text>
   <rect x="200" y="12" width="190" height="44" rx="6" fill="#f7fafc" stroke="#4a5568"/><text x="295" y="31" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d3748">Const-Bg &amp; Sign Corners</text><text x="295" y="46" text-anchor="middle" font-size="10" fill="#4a5568">AllMinus, AllDeg, SignCorners</text>
   <rect x="200" y="66" width="190" height="44" rx="6" fill="#f7fafc" stroke="#4a5568"/><text x="295" y="85" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d3748">Branch 1 &amp; Level Strata</text><text x="295" y="100" text-anchor="middle" font-size="10" fill="#4a5568">DiagCorner, LevelIdeal/Prop/Inf</text>
   <rect x="200" y="120" width="190" height="44" rx="6" fill="#f7fafc" stroke="#4a5568"/><text x="295" y="139" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2d3748">Branch 2 World 2</text><text x="295" y="154" text-anchor="middle" font-size="10" fill="#4a5568">SingCell1 + SingCell0 (N01)</text>

@@ -34,33 +34,41 @@ sources:
     authors: ["Kristoffer Josefsson"]
     id: "paper/o1-bhcc.tex (this repository)"
     type: "original-proof"
-    location: "Theorem 1.1"
+    location: "Theorem 1.2"
     relationship: "other"
     note: >-
       The formalization and companion manuscript were developed together;
-      Theorem 1.1 is stated formally as IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly
+      Theorem 1.2 is stated formally as IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly
       in Challenge.lean.
     author_endorsement: "participated"
-  - title: "Discrete Differential Geometry (Oberwolfach Report 20/2008): Problem 14"
+  - title: "Problem 14, in Open Problems in Discrete Differential Geometry (G. Rote, ed.), problem session of the Oberwolfach workshop Discrete Differential Geometry, 2009"
     authors: ["Alexander I. Bobenko"]
-    id: "doi:10.4171/OWR/2008/20"
-    type: "article"
+    id: "https://page.mi.fu-berlin.de/rote/Kram/OWR-DDG09-problems.pdf"
+    type: "other"
     location: "Problem 14"
     relationship: "background"
     note: >-
       Poses the existence problem for multidimensional consistency of scalar
-      lattice equations in dimension four and above.
+      lattice equations in dimension four and above (cited as Problem 1.1 in
+      paper/o1-bhcc.tex).
     author_endorsement: "not-contacted"
 
 related_formalizations: []
 
 status:
   scope: >-
-    Complete unconditional proof of the main theorem (Theorem 1.1:
-    IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly) and every supporting lemma
-    and proposition proved in paper/o1-bhcc.tex over any algebraically closed
-    field of characteristic zero. Zero sorry, zero custom axioms, and zero
-    trusted external evaluation (no native_decide). Non-autonomous, multifield,
+    Complete unconditional proof of the main theorem (Theorem 1.2:
+    IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly) and every step of its proof
+    in Sections 4–6 of paper/o1-bhcc.tex over any algebraically closed field of
+    characteristic zero, together with the companion formal results Theorem 2.2
+    (consistent5_iff_lower_and_pivot), Proposition 3.1 (mmd_consistent5,
+    not_isBHCCPoly_mmd), Theorem 3.3 (tangent_finrank, jacobian_rank,
+    relation_finrank), Theorem 3.4 (weighted_defect, four_defect_relations),
+    and Theorem 7.1 (consistent5_symmetricQuad_iff,
+    not_isBHCCPoly_symmetricQuadPoly). Background Theorem 3.2 (global causal
+    lattice extension on N^5) is not needed for Theorem 1.2 and is not part of
+    this standalone package. Zero sorry, zero custom axioms, and zero trusted
+    external evaluation (no native_decide). Non-autonomous, multifield,
     non-cubic, multivalued, and positive-characteristic extensions are outside
     the theorem's hypotheses and remain open.
   sorry_count: 0
@@ -98,9 +106,15 @@ automation:
 fidelity:
   divergences: >-
     The internal Lean predicate name IsBHCCPoly corresponds to "essential
-    five-cube consistency (EC_5)" in paper/o1-bhcc.tex. All hypotheses
-    (AbsIrreducible, AdmissibleData, GenericIn, Consistent5, E1Edge, E3Core)
-    match Definition 2.1 of the manuscript verbatim.
+    five-cube consistency (EC_5)" in paper/o1-bhcc.tex (combining Consistent5
+    from Definition 2.1, AdmissibleData and GenericIn from Definition 2.3, and
+    AbsIrreducible, E1Edge, and E3Core from Definition 2.4). In Lean, LinearOn
+    forbids any nonzero affine-linear coefficient vector (ell != 0) on the
+    transported admissible domain, matching Definition 2.4 of paper/o1-bhcc.tex.
+    Moreover, IntegrableSystems.BHCC.isBHCCPoly_iff_without_e3 proves that over
+    any algebraically closed field of characteristic zero, E1Edge already
+    implies E3Core on the irreducible admissible locus, so the E3Core clause is
+    redundant in the theorem's setting and does not weaken Theorem 1.2.
 
 review:
   status: "self-assessed"
@@ -114,11 +128,35 @@ review:
 alignment:
   namespace: "IntegrableSystems.BHCC"
   statements:
-    - source: "Theorem 1.1 (Unconditional nonexistence of EC_5 polynomials)"
+    - source: "Theorem 1.2 (Unconditional nonexistence of EC_5 polynomials)"
       lean: "IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly"
       module: "IntegrableSystems.BHCC.GlobalO1.O1Main"
       status: "proved"
-      note: "Exact match to Theorem 1.1 of paper/o1-bhcc.tex."
+      note: "Matches Theorem 1.2 of paper/o1-bhcc.tex (Definitions 2.1, 2.3, 2.4)."
+    - source: "Theorem 2.2 (Exact pivot criterion)"
+      lean: "IntegrableSystems.BHCC.consistent5_iff_lower_and_pivot"
+      module: "IntegrableSystems.BHCC.Consistent5Cross"
+      status: "proved"
+    - source: "Proposition 3.1 (Multiplicative mixed difference boundary control)"
+      lean: "IntegrableSystems.BHCC.not_isBHCCPoly_mmd"
+      module: "IntegrableSystems.BHCC.Spec"
+      status: "proved"
+      note: "Paired with mmd_consistent5, mmd_admissibleData, and mmd_e3Core."
+    - source: "Theorem 3.3 (Tangent space and Jacobian rank)"
+      lean: "IntegrableSystems.BHCC.AffineSourceJacobian.jacobian_rank"
+      module: "IntegrableSystems.BHCC.AffineSourceJacobian"
+      status: "proved"
+      note: "Paired with tangent_finrank and relation_finrank."
+    - source: "Theorem 3.4 (Four defect relations at every order)"
+      lean: "IntegrableSystems.BHCC.AffineSourceDefects.weighted_defect"
+      module: "IntegrableSystems.BHCC.AffineSourceDefects"
+      status: "proved"
+      note: "Paired with AffineSourceJacobian.four_defect_relations."
+    - source: "Theorem 7.1 (S_16-symmetric multiaffine quadrics)"
+      lean: "IntegrableSystems.BHCC.not_isBHCCPoly_symmetricQuadPoly"
+      module: "IntegrableSystems.BHCC.SymmetricQuad"
+      status: "proved"
+      note: "Paired with consistent5_symmetricQuad_iff."
 
 acknowledgements: >-
   Built on Lean 4 and Mathlib. Statement and axiom verification uses lake

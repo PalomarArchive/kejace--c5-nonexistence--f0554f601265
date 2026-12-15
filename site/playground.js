@@ -60,8 +60,8 @@ const CONTROLS = [
   {
     id: 'sbkp', label: 'Facet-Lifted sBKP',
     eq: 'P(x) = sBKP(x|_{v_4=0}) · sBKP(x|_{v_4=1})  (reducible product of 3D facets)',
-    clauses: [['AbsIrreducible', false], ['Admissible', true], ['Consistent5', true], ['E3-core (nonlinear)', true], ['E1-edge (no lift)', true]],
-    witness: 'Fails ONLY AbsIrreducible: lifting an integrable 3D equation as a product of two 3-faces satisfies 5-cube consistency and E1/E3, proving irreducibility cannot be omitted. Kernel-checked: <code>not_isBHCCPoly_sbkpLift</code>.'
+    clauses: [['AbsIrreducible', false], ['Generic Admissible', false], ['Consistent5 (not proved)', false], ['E1-edge (not proved)', false]],
+    witness: 'Fails both AbsIrreducible and generic admissibility (<code>sbkpLift_unrepaired_gap</code> proves no admissible domain is generic in its solution locus; <code>Consistent5</code> and <code>E1Edge</code> are not established for this lift). Kernel-checked: <code>not_isBHCCPoly_sbkpLift</code>.'
   },
   {
     id: 'lin', label: 'Linear Rank-1',

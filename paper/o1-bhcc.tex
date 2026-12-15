@@ -232,18 +232,24 @@ Let $\K$ be an algebraically closed field of characteristic zero. Then no
 polynomial $P\in\K[X_v:v\in V_4]$ is essentially five-cube consistent ($\ECfive$).
 \end{theorem}
 
-Every theorem, proposition, and lemma proved in this paper has been formally
-verified in Lean~4~\cite{deMouraUllrich2021} using only the standard
+Theorem~\ref{thm:main-o1} and every step of its proof (Sections~\ref{sec:global-reduction}--\ref{sec:sing}),
+together with Theorem~\ref{thm:pivot}, Proposition~\ref{prop:mmd},
+Theorems~\ref{thm:jacobian}--\ref{thm:defects}, and Theorem~\ref{thm:symmetric},
+have been formally verified in Lean~4~\cite{deMouraUllrich2021} using only the standard
 foundational axioms, with no unproved assumptions and no trusted external
 evaluation (see also~\cite{ShenGuoLiuZhi2026} for related work on certified
-polynomial reasoning in Lean~4). The standalone Lean~4 formalization is
+polynomial reasoning in Lean~4); background Theorem~\ref{thm:lattice} (global
+causal lattice extension on $\N^5$) is not used in the proof of
+Theorem~\ref{thm:main-o1} and is omitted from the standalone package. The
+standalone Lean~4 formalization is
 available at \url{https://github.com/kejace/c5-nonexistence}. Below we present
 the mathematical architecture and proof mechanisms, referring readers to the
 repository for exhaustive machine-checked case verifications.
 
 The exposition follows the logical structure of the proof.
 Sections~\ref{sec:setting}--\ref{sec:controls} formalize $\ECfive$, verify
-automatic multiaffinity ($d\le 16$) and the necessity of each clause, and
+automatic multiaffinity ($d\le 16$) and illustrate what each clause rejects via
+explicit boundary examples, and
 establish three general structural theorems on causal lattice extension,
 Jacobian rank, and formal defect relations.
 Section~\ref{sec:global-reduction} carries out the global all-degree reduction
@@ -439,8 +445,8 @@ We introduce two essentiality clauses to exclude lower-dimensional reductions
 and disguised linearizations: a polynomial $P\in\K[X_v:v\in V_4]$ satisfies
 \emph{E1-edge} if it admits no potential reduction along any direction, and
 \emph{E3-core} if no parity-wise M\"obius transformation turns it into a
-nondegenerate affine-linear relation $\sum_{v\in V_4} c_v u_v + c = 0$
-(all $c_v\ne 0$) on the transported admissible domain (with a pole-free point).
+nonzero affine-linear relation $\sum_{v\in V_4} c_v u_v + c = 0$
+(with $(c_v)_{v\in V_4}\ne 0$) on the transported admissible domain (with a pole-free point).
 Combining Bobenko's consistency and solvability requirements with these clauses,
 we say that $P$ is \emph{essentially five-cube consistent} (written
 $\ECfive(P)$) if:
@@ -505,10 +511,10 @@ and multifield or multivalued variants are separate problems
 \section{Boundary examples and necessary structure}\label{sec:controls}
 % =====================================================================
 
-\subsection{Boundary examples and necessity of each clause}
+\subsection{Boundary examples illustrating the excluded degeneracies}
 
-Explicit boundary examples verify that each clause of Definition~\ref{def:bhcc}
-rejects the intended degeneracies:
+Explicit boundary examples illustrate the degeneracies rejected by the clauses
+of Definition~\ref{def:bhcc}:
 \begin{proposition}[Consistency does not give essential dimension]\label{prop:mmd}
 Over every infinite field, the multiplicative mixed difference
 \begin{equation}\label{eq:mmd}
