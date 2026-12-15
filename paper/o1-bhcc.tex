@@ -81,8 +81,9 @@ essentially five-cube consistent, without assuming cube symmetry, any a priori
 degree bound, or a regular constant background. The entire proof is formally
 verified in Lean~4 using only the standard foundational axioms.
 
-The proof combines automatic multiaffinity ($d\le 16$), all-degree exclusion of
-regular constant backgrounds, Hamming-layer reduction to the split-layer
+The proof combines automatic multiaffinity ($d\le 16$), Branch~I exclusion
+($\Delta\ne 0$, yielding all-degree exclusion of regular constant backgrounds
+as a corollary), Hamming-layer reduction to the split-layer
 regime, a corner-reversal duality folding the double-pole-vanishing stratum at
 infinity into the finite singular stratum, and an exhaustive elimination of all
 ten direction-reversal orbits of the singular weight-$3$ gradient support via
@@ -256,7 +257,8 @@ explicit boundary examples, and
 establish three general structural theorems on causal lattice extension,
 Jacobian rank, and formal defect relations.
 Section~\ref{sec:global-reduction} carries out the global all-degree reduction
-(ruling out regular constant roots, $\Delta\ne 0$, $F\equiv 0$, and $W_0\ne 0$)
+(ruling out $\Delta\ne 0$---from which regular constant-root exclusion follows
+as a corollary---together with $F\equiv 0$ and $W_0\ne 0$)
 and proves corner-reversal duality (Theorem~\ref{thm:dpv-duality}), reducing
 the problem to the ten singular weight-$3$ support orbits depicted in
 Figure~\ref{fig:architecture}. Section~\ref{sec:methods} develops the four
@@ -606,13 +608,14 @@ No $\ECfive$ polynomial $P$ of any degree $d\le 16$ admits a regular constant
 root.
 \end{theorem}
 
-The proof exhausts $r\in\K^4$ across three strata in all degrees $d\le 16$:
-(1)~the \emph{zero-gradient boundary}, where irreducibility, full support, and
-five-cube consistency force $r\in(\K^\times)^4$;
-(2)~all $16$ \emph{sign corners} $r\in\{\pm 1\}^4$ (including the alternating
-corner), where consistent survivors lie in the one-parameter M\"obius group
-family and violate E1-edge; and
-(3)~the entire \emph{open Segre $4$-torus} $(\K^\times)^4\setminus\{\pm 1\}^4$.
+In the verified proof, Theorem~\ref{thm:constbg} is obtained as a direct
+corollary of the zero-gradient boundary exclusion (forcing $r\in(\K^\times)^4$)
+combined with Branch~I (Theorem~\ref{thm:branch1} below), and is not required
+as an input to the remaining Branch~II elimination. (The repository also
+retains an independent direct exhaustion of the $16$ \emph{sign corners}
+$r\in\{\pm 1\}^4$ and the \emph{open Segre $4$-torus}
+$(\K^\times)^4\setminus\{\pm 1\}^4$ as an alternative route outside the main
+proof's import closure.)
 
 \subsection{Hamming-layer decomposition and Branch~I (\texorpdfstring{$\Delta\ne 0$}{Delta != 0})}
 
@@ -769,14 +772,15 @@ $\ECfive$ to the ten singular weight-$3$ support orbits.
   {$\ECfive(P)$ over an algebraically closed char-$0$ field $\K$\\
    $\implies$ multiaffine, full support ($d\le 16$)};
 
-\node[nd,nodebox] (cb)  at (-5.4,-2.10) {Regular constant root\\ boundary, corners,\\ $4$-torus\\ \emph{Eliminated} (Thm.~\ref{thm:constbg})};
+\node[nd,openbox] (cb)  at (-5.4,-2.10) {Regular constant root\\ corollary of zero-grad\\ \& Branch~I\\ \emph{Eliminated} (Thm.~\ref{thm:constbg})};
 \node[nd,nodebox] (b1)  at (-1.8,-2.10) {Branch~I ($\Delta\ne 0$)\\ $3$-torus, mixed\\ \& diagonal\\ \emph{Eliminated} (Thm.~\ref{thm:branch1})};
 \node[nd,nodebox] (lvl) at ( 1.8,-2.10) {Branch~II ($F\equiv 0$)\\ order strata\\ \& dead slots\\ \emph{Eliminated}};
 \node[nd,nodebox] (b2)  at ( 5.4,-2.10) {Branch~II\\ ($\Delta=0$, $F\not\equiv 0$)\\ split layer $\alpha\ne 0$};
 
-\coordinate (rdrop) at ($(root.south)!0.5!(root.south |- cb.north)$);
-\foreach \x in {cb,b1,lvl,b2}
+\coordinate (rdrop) at ($(root.south)!0.5!(root.south |- b1.north)$);
+\foreach \x in {b1,lvl,b2}
   \draw[arr] (root.south) -- (rdrop) -| (\x.north);
+\draw[arr,densely dashed] (b1.west) -- node[above=1pt,font=\scriptsize] {cor.} (cb.east);
 
 \node[nd3,nodebox] (w1) at ( 1.8,-4.35) {World~I ($W_0\ne 0$)\\ one-step jet rank cascade\\ \emph{Eliminated}};
 \node[nd3,nodebox] (w2) at ( 5.4,-4.35) {World~II ($W_0=0$)\\ non-singular\\ strata excluded};

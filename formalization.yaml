@@ -20,7 +20,8 @@ project:
     inhabited principal open set, and two essentiality clauses (E1-edge and
     E3-core) introduced by the project to exclude rational edge-potential lifts
     and disguised linearizations. The proof combines automatic multiaffinity
-    (degree <= 16), all-degree exclusion of regular constant backgrounds,
+    (degree <= 16), Branch I exclusion (Delta != 0, which also yields
+    all-degree exclusion of regular constant backgrounds as a corollary),
     Hamming-layer reduction to the split-layer regime, corner-reversal duality,
     and complete elimination of all ten direction-reversal orbits of the
     singular weight-3 gradient support.
@@ -63,12 +64,17 @@ status:
     Complete unconditional proof of the main theorem (Theorem 1.2:
     IntegrableSystems.BHCC.GlobalO1.no_bhcc_poly) and every step of its proof
     in Sections 4–6 of paper/o1-bhcc.tex over any algebraically closed field of
-    characteristic zero, together with the companion formal results Theorem 2.2
-    (consistent5_iff_lower_and_pivot), Proposition 3.1 (mmd_consistent5,
-    not_isBHCCPoly_mmd), Theorem 3.3 (tangent_finrank, jacobian_rank,
-    relation_finrank), Theorem 3.4 (weighted_defect, four_defect_relations),
-    and the explicit family a*e_2 + b*e_1 + c of Theorem 7.1
-    (consistent5_symmetricQuad_iff, not_isBHCCPoly_symmetricQuadPoly; the
+    characteristic zero (with Theorem 4.1 on regular constant backgrounds proved
+    in Solution via ConstBgComplete.lean as a corollary of the zero-gradient
+    boundary theorem and Branch I exclusion rather than as a prerequisite stage;
+    the separate sign-corner and open-torus modules SignCornersAllDeg/Main.lean
+    and ConstBgAllDeg/OpenTorusMain.lean provide an alternative route outside
+    the Solution and O1BHCC import closures), together with the companion formal
+    results Theorem 2.2 (consistent5_iff_lower_and_pivot), Proposition 3.1
+    (mmd_consistent5, not_isBHCCPoly_mmd), Theorem 3.3 (tangent_finrank,
+    jacobian_rank, relation_finrank), Theorem 3.4 (weighted_defect,
+    four_defect_relations), and the explicit family a*e_2 + b*e_1 + c of Theorem
+    7.1 (consistent5_symmetricQuad_iff, not_isBHCCPoly_symmetricQuadPoly; the
     reduction from S_16-invariance to a*e_2 + b*e_1 + c is an informal argument
     in paper/o1-bhcc.tex). Background Theorem 3.2 (global causal
     lattice extension on N^5) is not needed for Theorem 1.2 and is not part of
