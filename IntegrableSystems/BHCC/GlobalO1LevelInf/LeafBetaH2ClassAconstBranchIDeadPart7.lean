@@ -1162,18 +1162,23 @@ theorem case3c_kill_K0_dvd_A [Infinite K] {P : MvPolynomial (Vertex 4) K}
     exact (irreducible_X_sub (w3Sub 0)).not_isUnit
       ((coprime_topABSub h.irreducible h.fullSupport hMA).2.2 _ hXA hXB)
   -- `clNo4 S`: cleared evaluation of `S` (`w3Sub 3 ∉ S.vars`) on `U₁` without `lowerA4 4`.
-  let clNo4 (S : MvPolynomial NonTop4 K) : MvPolynomial (InitialVertex 4) K :=
+  let clNo4Gen (LA LB : Fin 5 → MvPolynomial (InitialVertex 4) K) (S : MvPolynomial NonTop4 K) :
+      MvPolynomial (InitialVertex 4) K :=
     ∑ d ∈ S.support, C (S.coeff d) *
       (∏ u ∈ Finset.univ.erase (w3Sub 3),
         if hw : Cube.weight (Fin.insertNth (1 : Fin 5) true u.1) < 4 then
           (X ⟨Fin.insertNth (1 : Fin 5) true u.1, hw⟩ : MvPolynomial (InitialVertex 4) K) ^ d u
         else
           let k := missCoord (Fin.insertNth (1 : Fin 5) true u.1)
-          if d u = 0 then lowerA4 (polyFn P) k else -lowerB4 (polyFn P) k)
-  have hev_clNo4 {S : MvPolynomial NonTop4 K} (hSdeg : ∀ u, S.degreeOf u ≤ 1) (hy3S : w3Sub 3 ∉ S.vars)
-      (a : InitialData 4 K) (haA : ∀ k : Fin 5, k ≠ 1 → k ≠ 4 → eval a (lowerA4 (polyFn P) k) ≠ 0) :
-      eval a (clNo4 S) =
-        (∏ k ∈ (Finset.univ.erase (1 : Fin 5)).erase 4, eval a (lowerA4 (polyFn P) k)) *
+          if d u = 0 then LA k else -LB k)
+  let clNo4 (S : MvPolynomial NonTop4 K) : MvPolynomial (InitialVertex 4) K :=
+    clNo4Gen (lowerA4 (polyFn P)) (lowerB4 (polyFn P)) S
+  have hev_clNo4_gen (LA LB : Fin 5 → MvPolynomial (InitialVertex 4) K)
+      {S : MvPolynomial NonTop4 K} (hSdeg : ∀ u, S.degreeOf u ≤ 1) (hy3S : w3Sub 3 ∉ S.vars)
+      (a : InitialData 4 K) (haA : ∀ k : Fin 5, k ≠ 1 → k ≠ 4 → eval a (LA k) ≠ 0)
+      (hZ : ∀ k : Fin 5, k ≠ 1 → k ≠ 4 → uProf P a 1 (upSlot 1 k) = -eval a (LB k) / eval a (LA k)) :
+      eval a (clNo4Gen LA LB S) =
+        (∏ k ∈ (Finset.univ.erase (1 : Fin 5)).erase 4, eval a (LA k)) *
         eval (update (uProf P a 1) (w3Sub 3) 0) S := by
     have hsum : eval (update (uProf P a 1) (w3Sub 3) 0) S =
         ∑ d ∈ S.support, S.coeff d * ∏ u ∈ Finset.univ.erase (w3Sub 3), (uProf P a 1 u) ^ d u := by
@@ -1188,13 +1193,13 @@ theorem case3c_kill_K0_dvd_A [Infinite K] {P : MvPolynomial (Vertex 4) K}
       · exact Finset.prod_congr rfl fun u hu ↦ by
           rw [map_pow, eval_X, update_of_ne (Finset.mem_erase.mp (hsub hu)).1]
       · intro u _ hu; simp [Finsupp.notMem_support_iff.mp hu]
-    rw [hsum, Finset.mul_sum]; dsimp only [clNo4]; rw [map_sum]
+    rw [hsum, Finset.mul_sum]; dsimp only [clNo4Gen]; rw [map_sum]
     refine Finset.sum_congr rfl fun d hd ↦ ?_
     rw [map_mul, eval_C, map_prod]
     have hden : (∏ u ∈ Finset.univ.erase (w3Sub 3),
         if Cube.weight (Fin.insertNth (1 : Fin 5) true u.1) < 4 then (1 : K)
-        else eval a (lowerA4 (polyFn P) (missCoord (Fin.insertNth (1 : Fin 5) true u.1)))) =
-        ∏ k ∈ (Finset.univ.erase (1 : Fin 5)).erase 4, eval a (lowerA4 (polyFn P) k) := by
+        else eval a (LA (missCoord (Fin.insertNth (1 : Fin 5) true u.1)))) =
+        ∏ k ∈ (Finset.univ.erase (1 : Fin 5)).erase 4, eval a (LA k) := by
       have hsub : ((Finset.univ.erase (1 : Fin 5)).erase 4).image (upSlot 1) ⊆ Finset.univ.erase (w3Sub 3) := by
         intro u hu; obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hu
         refine Finset.mem_erase.mpr ⟨fun heq ↦ (Finset.mem_erase.mp hk).1 ?_, Finset.mem_univ _⟩
@@ -1220,10 +1225,10 @@ theorem case3c_kill_K0_dvd_A [Infinite K] {P : MvPolynomial (Vertex 4) K}
           (X ⟨Fin.insertNth (1 : Fin 5) true u.1, hw⟩ : MvPolynomial (InitialVertex 4) K) ^ d u
         else
           let k := missCoord (Fin.insertNth (1 : Fin 5) true u.1)
-          if d u = 0 then lowerA4 (polyFn P) k else -lowerB4 (polyFn P) k)) =
+          if d u = 0 then LA k else -LB k)) =
         (∏ u ∈ Finset.univ.erase (w3Sub 3),
           if Cube.weight (Fin.insertNth (1 : Fin 5) true u.1) < 4 then (1 : K)
-          else eval a (lowerA4 (polyFn P) (missCoord (Fin.insertNth (1 : Fin 5) true u.1)))) *
+          else eval a (LA (missCoord (Fin.insertNth (1 : Fin 5) true u.1)))) *
         (∏ u ∈ Finset.univ.erase (w3Sub 3), (uProf P a 1 u) ^ d u) := by
       rw [← Finset.prod_mul_distrib]
       refine Finset.prod_congr rfl fun u hu ↦ ?_
@@ -1234,14 +1239,21 @@ theorem case3c_kill_K0_dvd_A [Infinite K] {P : MvPolynomial (Vertex 4) K}
         set k := missCoord (Fin.insertNth 1 true u.1)
         have hk4 : k ≠ 4 := fun h4 ↦ (Finset.mem_erase.mp hu).1 (by rw [heq, h4]; decide)
         have hdu : d u = 0 ∨ d u = 1 := by have hle := (monomial_le_degreeOf u hd).trans (hSdeg u); omega
-        have huZ : uProf P a 1 u = -eval a (lowerB4 (polyFn P) k) / eval a (lowerA4 (polyFn P) k) := by
-          rw [heq, uProf_upSlot P a hk1]; rfl
+        have huZ : uProf P a 1 u = -eval a (LB k) / eval a (LA k) := by
+          rw [heq]; exact hZ k hk1 hk4
         rcases hdu with hd0 | hd1
         · rw [ite_eq_left hd0, hd0, pow_zero, mul_one]
         · rw [ite_eq_right (by omega), hd1, pow_one, map_neg, huZ]
-          have hAk : eval a (lowerA4 (polyFn P) k) ≠ 0 := haA k hk1 hk4
+          have hAk : eval a (LA k) ≠ 0 := haA k hk1 hk4
           field_simp [hAk]
     rw [hpart, hden]; ring
+  have hev_clNo4 {S : MvPolynomial NonTop4 K} (hSdeg : ∀ u, S.degreeOf u ≤ 1) (hy3S : w3Sub 3 ∉ S.vars)
+      (a : InitialData 4 K) (haA : ∀ k : Fin 5, k ≠ 1 → k ≠ 4 → eval a (lowerA4 (polyFn P) k) ≠ 0) :
+      eval a (clNo4 S) =
+        (∏ k ∈ (Finset.univ.erase (1 : Fin 5)).erase 4, eval a (lowerA4 (polyFn P) k)) *
+        eval (update (uProf P a 1) (w3Sub 3) 0) S :=
+    hev_clNo4_gen (lowerA4 (polyFn P)) (lowerB4 (polyFn P)) hSdeg hy3S a haA
+      (fun k hk1 _ ↦ by rw [uProf_upSlot P a hk1]; rfl)
   have hclFull_decomp {R : MvPolynomial NonTop4 K} (hRdeg : ∀ u, R.degreeOf u ≤ 1) :
       clFull P 1 R = lowerA4 (polyFn P) 4 * clNo4 (evalZeroVar (w3Sub 3) R) -
         lowerB4 (polyFn P) 4 * clNo4 (pderiv (w3Sub 3) R) := by

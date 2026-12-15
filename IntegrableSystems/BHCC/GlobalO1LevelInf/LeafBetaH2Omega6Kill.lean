@@ -661,6 +661,75 @@ noncomputable def masterPoly (P : MvPolynomial (Vertex 4) K) (R : MvPolynomial N
     + f false true true * BO3 * BO4 * A2
     - f true true true * BO2 * BO3 * BO4
 
+private theorem eval_masterPoly_gen (a : InitialData 4 K)
+    (f : Bool → Bool → Bool → MvPolynomial (InitialVertex 4) K)
+    (A BO : Fin 5 → MvPolynomial (InitialVertex 4) K)
+    {j2 j3 j4 : Fin 5} (hj2 : j2 = 2) (hj3 : j3 = 3) (hj4 : j4 = 4) :
+    eval a (f false false false * A j2 * A j3 * A j4
+      - f true false false * BO j2 * A j3 * A j4
+      - f false true false * BO j3 * A j2 * A j4
+      - f false false true * BO j4 * A j2 * A j3
+      + f true true false * BO j2 * BO j3 * A j4
+      + f true false true * BO j2 * BO j4 * A j3
+      + f false true true * BO j3 * BO j4 * A j2
+      - f true true true * BO j2 * BO j3 * BO j4) =
+    eval a (f false false false) * eval a (A 2) * eval a (A 3) * eval a (A 4)
+      - eval a (f true false false) * eval a (BO 2) * eval a (A 3) * eval a (A 4)
+      - eval a (f false true false) * eval a (BO 3) * eval a (A 2) * eval a (A 4)
+      - eval a (f false false true) * eval a (BO 4) * eval a (A 2) * eval a (A 3)
+      + eval a (f true true false) * eval a (BO 2) * eval a (BO 3) * eval a (A 4)
+      + eval a (f true false true) * eval a (BO 2) * eval a (BO 4) * eval a (A 3)
+      + eval a (f false true true) * eval a (BO 3) * eval a (BO 4) * eval a (A 2)
+      - eval a (f true true true) * eval a (BO 2) * eval a (BO 3) * eval a (BO 4) := by
+  subst hj2; subst hj3; subst hj4
+  simp only [map_add, map_sub, map_mul]
+
+private theorem eval_masterPoly_eq (P : MvPolynomial (Vertex 4) K) (R : MvPolynomial NonTop4 K)
+    (a : InitialData 4 K) :
+    eval a (masterPoly P R) =
+      eval a (rename up1DirInit (coeffY123 R false false false)) * eval a (A_init P 2) * eval a (A_init P 3) * eval a (A_init P 4)
+      - eval a (rename up1DirInit (coeffY123 R true false false)) * eval a (β_init P 2 * O_init 2) * eval a (A_init P 3) * eval a (A_init P 4)
+      - eval a (rename up1DirInit (coeffY123 R false true false)) * eval a (β_init P 3 * O_init 3) * eval a (A_init P 2) * eval a (A_init P 4)
+      - eval a (rename up1DirInit (coeffY123 R false false true)) * eval a (β_init P 4 * O_init 4) * eval a (A_init P 2) * eval a (A_init P 3)
+      + eval a (rename up1DirInit (coeffY123 R true true false)) * eval a (β_init P 2 * O_init 2) * eval a (β_init P 3 * O_init 3) * eval a (A_init P 4)
+      + eval a (rename up1DirInit (coeffY123 R true false true)) * eval a (β_init P 2 * O_init 2) * eval a (β_init P 4 * O_init 4) * eval a (A_init P 3)
+      + eval a (rename up1DirInit (coeffY123 R false true true)) * eval a (β_init P 3 * O_init 3) * eval a (β_init P 4 * O_init 4) * eval a (A_init P 2)
+      - eval a (rename up1DirInit (coeffY123 R true true true)) * eval a (β_init P 2 * O_init 2) * eval a (β_init P 3 * O_init 3) * eval a (β_init P 4 * O_init 4) := by
+  unfold masterPoly
+  refine eval_masterPoly_gen a (fun b1 b2 b3 ↦ rename up1DirInit (coeffY123 R b1 b2 b3))
+    (A_init P) (fun k ↦ β_init P k * O_init k) ?_ ?_ ?_
+  · rfl
+  · rfl
+  · rfl
+
+private theorem eval_fourTerm_gen (a : InitialData 4 K)
+    (c00 c10 c01 c11 x y u v : MvPolynomial (InitialVertex 4) K) :
+    eval a (c00 * x * y - c10 * u * y - c01 * v * x + c11 * u * v) =
+      eval a c00 * eval a x * eval a y - eval a c10 * eval a u * eval a y -
+        eval a c01 * eval a v * eval a x + eval a c11 * eval a u * eval a v := by
+  simp only [map_add, map_sub, map_mul]
+
+private theorem masterPoly_of_seven_zero
+    (f : Bool → Bool → Bool → MvPolynomial (InitialVertex 4) K)
+    (A BO : Fin 5 → MvPolynomial (InitialVertex 4) K)
+    {j2 j3 j4 : Fin 5} (hj2 : j2 = 2) (hj3 : j3 = 3) (hj4 : j4 = 4)
+    (h0 : f false false false = 0) (h1 : f true false false = 0)
+    (h2 : f false true false = 0) (h3 : f false false true = 0)
+    (h12 : f true true false = 0) (h13 : f true false true = 0)
+    (h23 : f false true true = 0) :
+    f false false false * A j2 * A j3 * A j4
+      - f true false false * BO j2 * A j3 * A j4
+      - f false true false * BO j3 * A j2 * A j4
+      - f false false true * BO j4 * A j2 * A j3
+      + f true true false * BO j2 * BO j3 * A j4
+      + f true false true * BO j2 * BO j4 * A j3
+      + f false true true * BO j3 * BO j4 * A j2
+      - f true true true * BO j2 * BO j3 * BO j4 =
+    -(f true true true * BO 2 * BO 3 * BO 4) := by
+  subst hj2; subst hj3; subst hj4
+  rw [h0, h1, h2, h3, h12, h13, h23]
+  ring
+
 theorem eval_masterPoly_of_O0_zero [Infinite K] {P : MvPolynomial (Vertex 4) K}
     (hMA : IsMultiAffine P)
     (hBfac : ∀ x₀ x₁ w y, eval (w1DiagProfile x₀ x₁ w y) (topBSub P) =
@@ -717,8 +786,8 @@ theorem eval_masterPoly_of_O0_zero [Infinite K] {P : MvPolynomial (Vertex 4) K}
     simp only [Function.comp_apply, up1DirInit, dif_pos hlt, p, collapseUpperProf]
   have hRp : eval p R = eval p (evalZeroVar (w3Sub 0) R) := by
     rw [eval_evalZeroVar, ← hp0, update_eq_self]
-  rw [hRp, evalZeroVar_y0_eq_sum_coeffY123 hR]
-  simp only [masterPoly, map_add, map_sub, map_mul, eval_X, hf_eq, hp1, hp2, hp3]
+  rw [hRp, evalZeroVar_y0_eq_sum_coeffY123 hR, eval_masterPoly_eq]
+  simp only [map_add, map_sub, map_mul, eval_X, hf_eq, hp1, hp2, hp3]
   field_simp [hA2, hA3, hA4]
   ring
 
@@ -1703,15 +1772,18 @@ private theorem all_coeffY123_eq_zero [Infinite K] {P : MvPolynomial (Vertex 4) 
   -- Algebraic factorizations of `masterPoly P R` when `O_m = 0`:
   have hfac2 (a : InitialData 4 K) (hO : eval a (O_init 2) = 0) :
       eval a (masterPoly P R) = eval a A2 * eval a M2 := by
-    simp only [masterPoly, M2, f, A2, A3, A4, BO3, BO4, map_add, map_sub, map_mul, hO, mul_zero]
+    rw [eval_masterPoly_eq, show eval a M2 = _ from eval_fourTerm_gen a _ _ _ _ A3 A4 BO3 BO4]
+    simp only [f, A2, A3, A4, BO2, BO3, BO4, map_mul, hO, mul_zero]
     ring
   have hfac3 (a : InitialData 4 K) (hO : eval a (O_init 3) = 0) :
       eval a (masterPoly P R) = eval a A3 * eval a M3 := by
-    simp only [masterPoly, M3, f, A2, A3, A4, BO2, BO4, map_add, map_sub, map_mul, hO, mul_zero]
+    rw [eval_masterPoly_eq, show eval a M3 = _ from eval_fourTerm_gen a _ _ _ _ A2 A4 BO2 BO4]
+    simp only [f, A2, A3, A4, BO2, BO3, BO4, map_mul, hO, mul_zero]
     ring
   have hfac4 (a : InitialData 4 K) (hO : eval a (O_init 4) = 0) :
       eval a (masterPoly P R) = eval a A4 * eval a M4 := by
-    simp only [masterPoly, M4, f, A2, A3, A4, BO2, BO3, map_add, map_sub, map_mul, hO, mul_zero]
+    rw [eval_masterPoly_eq, show eval a M4 = _ from eval_fourTerm_gen a _ _ _ _ A2 A3 BO2 BO3]
+    simp only [f, A2, A3, A4, BO2, BO3, BO4, map_mul, hO, mul_zero]
     ring
   -- `M_m = 0` on `{O₀ = O_m = 0, ∂_{v₀} O₀ ≠ 0}` for the exact `(m, i0)` pairs we use:
   have hM2_v23 := cancel_Am_on_O0_Om h hAb0 (m := 2) (i0 := 2) (im := 4)
@@ -2353,13 +2425,12 @@ private theorem all_coeffY123_eq_zero [Infinite K] {P : MvPolynomial (Vertex 4) 
   -- Step D6: kill `f₁₂₃` directly from `O_init 0 ∣ masterPoly P R`!
   have hf123 : f true true true = 0 := by
     have hM_eq : masterPoly P R = -(f true true true * BO2 * BO3 * BO4) := by
-      dsimp only [masterPoly]
-      change f false false false * A2 * A3 * A4 - f true false false * BO2 * A3 * A4 -
-        f false true false * BO3 * A2 * A4 - f false false true * BO4 * A2 * A3 +
-        f true true false * BO2 * BO3 * A4 + f true false true * BO2 * BO4 * A3 +
-        f false true true * BO3 * BO4 * A2 - f true true true * BO2 * BO3 * BO4 = _
-      rw [hf0, hf1, hf2, hf3, hf12, hf13, hf23]
-      ring
+      unfold masterPoly
+      refine masterPoly_of_seven_zero f (A_init P) (fun k ↦ β_init P k * O_init k)
+        ?_ ?_ ?_ hf0 hf1 hf2 hf3 hf12 hf13 hf23
+      · rfl
+      · rfl
+      · rfl
     rw [hM_eq, dvd_neg] at hO0_dvd
     have hnot_dvd {Q : MvPolynomial (InitialVertex 4) K} (hQne : Q ≠ 0) (i : Fin 6)
         (hnot : lowerInitSub 0 (lagW2Sub i) ∉ Q.vars) : ¬ O_init 0 ∣ Q := fun hdvd ↦

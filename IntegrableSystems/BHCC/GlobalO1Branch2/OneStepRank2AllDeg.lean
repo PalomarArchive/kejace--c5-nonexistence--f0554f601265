@@ -583,6 +583,68 @@ private theorem eval_pderiv_pderiv_prod_X {S : Finset (Vertex 4)} {v w : Vertex 
       rw [ite_eq_right hvnot, ite_eq_right (fun h ↦ hvS h.1)]
   · rw [ite_eq_right hwS, map_zero, map_zero, ite_eq_right (fun h ↦ hwS h.2)]
 
+private theorem coeff_two_eval₂_PS_of_sum_gen {P : MvPolynomial (Vertex 4) K}
+    (T : Finset (Finset (Vertex 4))) (c : Finset (Vertex 4) → K)
+    (hPsum : P = ∑ S ∈ T, C (c S) * ∏ u ∈ S, X u) (f : Vertex 4 → PowerSeries K) :
+    PowerSeries.coeff 2 (eval₂ PowerSeries.C f P) =
+      (∑ v : Vertex 4, eval (fun w ↦ PowerSeries.coeff 0 (f w)) (pderiv v P) * PowerSeries.coeff 2 (f v)) +
+      (∑ v : Vertex 4, ∑ w ∈ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
+        eval (fun w ↦ PowerSeries.coeff 0 (f w)) (pderiv v (pderiv w P)) * PowerSeries.coeff 1 (f v) * PowerSeries.coeff 1 (f w)) := by
+  classical
+  let f0 : Vertex 4 → K := fun w ↦ PowerSeries.coeff 0 (f w)
+  let f1 : Vertex 4 → K := fun w ↦ PowerSeries.coeff 1 (f w)
+  let f2 : Vertex 4 → K := fun w ↦ PowerSeries.coeff 2 (f w)
+  conv_lhs => rw [hPsum]
+  rw [eval₂_sum, map_sum]
+  have hterm (S : Finset (Vertex 4)) :
+      PowerSeries.coeff 2 (eval₂ PowerSeries.C f (C (c S) * ∏ u ∈ S, X u)) =
+        c S * PowerSeries.coeff 2 (∏ u ∈ S, f u) := by
+    rw [eval₂_mul, eval₂_C, eval₂_prod]
+    have hpr : (∏ u ∈ S, eval₂ PowerSeries.C f (X u)) = ∏ u ∈ S, f u :=
+      Finset.prod_congr rfl fun u _ ↦ eval₂_X _ _ _
+    rw [hpr, PowerSeries.coeff_C_mul]
+  simp_rw [hterm, coeff_two_prod_PS, mul_add, Finset.sum_add_distrib]
+  apply congrArg₂ (· + ·)
+  · have h1 : (∑ S ∈ T, c S *
+        ∑ v ∈ S, (∏ u ∈ S.erase v, f0 u) * f2 v) =
+        ∑ S ∈ T, ∑ v : Vertex 4,
+          c S * (if v ∈ S then ∏ u ∈ S.erase v, f0 u else 0) * f2 v := by
+      refine Finset.sum_congr rfl fun S _ ↦ ?_
+      rw [Finset.mul_sum, ← Finset.sum_subset (Finset.subset_univ S) (fun v _ hv ↦ by simp [hv])]
+      refine Finset.sum_congr rfl fun v hv ↦ by simp [hv, mul_assoc]
+    rw [h1, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ ↦ ?_
+    conv_rhs => rw [hPsum, map_sum, map_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun S _ ↦ ?_
+    rw [pderiv_C_mul, map_mul, eval_C, eval_pderiv_prod_X]
+  · have h2 : (∑ S ∈ T, c S *
+        ∑ v ∈ S, ∑ w ∈ S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
+          (∏ u ∈ (S.erase v).erase w, f0 u) * f1 v * f1 w) =
+        ∑ S ∈ T, ∑ v : Vertex 4,
+          ∑ w ∈ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
+            c S * (if v ∈ S ∧ w ∈ S then ∏ u ∈ (S.erase v).erase w, f0 u else 0) * f1 v * f1 w := by
+      refine Finset.sum_congr rfl fun S _ ↦ ?_
+      rw [Finset.mul_sum]
+      rw [← Finset.sum_subset (Finset.subset_univ S) (fun v _ hv ↦ Finset.sum_eq_zero fun w _ ↦ by simp [hv])]
+      refine Finset.sum_congr rfl fun v hv ↦ ?_
+      rw [Finset.mul_sum]
+      have hsub : S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) ⊆ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) :=
+        Finset.filter_subset_filter _ (Finset.subset_univ S)
+      rw [← Finset.sum_subset hsub (fun w hw hwS ↦ by
+        have hw' : w ∉ S := fun h ↦ hwS (Finset.mem_filter.mpr ⟨h, (Finset.mem_filter.mp hw).2⟩)
+        simp [hw'])]
+      refine Finset.sum_congr rfl fun w hw ↦ ?_
+      have hwS : w ∈ S := (Finset.mem_filter.mp hw).1
+      simp [hv, hwS, mul_assoc]
+    rw [h2, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ ↦ ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun w hw ↦ ?_
+    have hvw : v ≠ w := fun h ↦ by subst h; exact lt_irrefl _ (Finset.mem_filter.mp hw).2
+    conv_rhs => rw [hPsum, map_sum, map_sum, map_sum, Finset.sum_mul, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun S _ ↦ ?_
+    rw [pderiv_C_mul, pderiv_C_mul, map_mul, eval_C, eval_pderiv_pderiv_prod_X hvw]
+
 /-- **Exact Order-`ε²` Multiaffine Singular-Point Formula (ALL degrees `d ≤ 16`):**
 if `P` is multiaffine and ALL 16 partial derivatives of `P` vanish at `f₀ := coeff 0 ∘ f`
 and `coeff 1 (f top4V) = 0`, then `PowerSeries.coeff 2 (eval₂ C f P)` equals the pure
@@ -598,63 +660,12 @@ theorem coeff_two_eval₂_PS_of_isMultiAffine_singular {P : MvPolynomial (Vertex
   let f0 : Vertex 4 → K := fun w ↦ PowerSeries.coeff 0 (f w)
   let f1 : Vertex 4 → K := fun w ↦ PowerSeries.coeff 1 (f w)
   let f2 : Vertex 4 → K := fun w ↦ PowerSeries.coeff 2 (f w)
-  have hPsum := eq_sum_sqExp_of_multiaffine hMA
   have hlhs : PowerSeries.coeff 2 (eval₂ PowerSeries.C f P) =
       (∑ v : Vertex 4, eval f0 (pderiv v P) * f2 v) +
       (∑ v : Vertex 4, ∑ w ∈ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
-        eval f0 (pderiv v (pderiv w P)) * f1 v * f1 w) := by
-    conv_lhs => rw [hPsum]
-    rw [eval₂_sum, map_sum]
-    have hterm (S : Finset (Vertex 4)) :
-        PowerSeries.coeff 2 (eval₂ PowerSeries.C f (C (P.coeff (sqExp S)) * ∏ u ∈ S, X u)) =
-          P.coeff (sqExp S) * PowerSeries.coeff 2 (∏ u ∈ S, f u) := by
-      rw [eval₂_mul, eval₂_C, eval₂_prod]
-      have hpr : (∏ u ∈ S, eval₂ PowerSeries.C f (X u)) = ∏ u ∈ S, f u :=
-        Finset.prod_congr rfl fun u _ ↦ eval₂_X _ _ _
-      rw [hpr, PowerSeries.coeff_C_mul]
-    simp_rw [hterm, coeff_two_prod_PS, mul_add, Finset.sum_add_distrib]
-    apply congrArg₂ (· + ·)
-    · -- First sum: `∑_S c_S * ∑_{v ∈ S} ... = ∑_v (eval f0 (pderiv v P)) * f2 v`
-      have h1 : (∑ S : Finset (Vertex 4), P.coeff (sqExp S) *
-          ∑ v ∈ S, (∏ u ∈ S.erase v, f0 u) * f2 v) =
-          ∑ S : Finset (Vertex 4), ∑ v : Vertex 4,
-            P.coeff (sqExp S) * (if v ∈ S then ∏ u ∈ S.erase v, f0 u else 0) * f2 v := by
-        refine Finset.sum_congr rfl fun S _ ↦ ?_
-        rw [Finset.mul_sum, ← Finset.sum_subset (Finset.subset_univ S) (fun v _ hv ↦ by simp [hv])]
-        refine Finset.sum_congr rfl fun v hv ↦ by simp [hv, mul_assoc]
-      rw [h1, Finset.sum_comm]
-      refine Finset.sum_congr rfl fun v _ ↦ ?_
-      conv_rhs => rw [hPsum, map_sum, map_sum, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun S _ ↦ ?_
-      rw [pderiv_C_mul, map_mul, eval_C, eval_pderiv_prod_X]
-    · -- Second sum: `∑_S c_S * ∑_{v<w in S} ... = ∑_{v<w} (eval f0 (pderiv v (pderiv w P))) * f1 v * f1 w`
-      have h2 : (∑ S : Finset (Vertex 4), P.coeff (sqExp S) *
-          ∑ v ∈ S, ∑ w ∈ S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
-            (∏ u ∈ (S.erase v).erase w, f0 u) * f1 v * f1 w) =
-          ∑ S : Finset (Vertex 4), ∑ v : Vertex 4,
-            ∑ w ∈ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w),
-              P.coeff (sqExp S) * (if v ∈ S ∧ w ∈ S then ∏ u ∈ (S.erase v).erase w, f0 u else 0) * f1 v * f1 w := by
-        refine Finset.sum_congr rfl fun S _ ↦ ?_
-        rw [Finset.mul_sum]
-        rw [← Finset.sum_subset (Finset.subset_univ S) (fun v _ hv ↦ Finset.sum_eq_zero fun w _ ↦ by simp [hv])]
-        refine Finset.sum_congr rfl fun v hv ↦ ?_
-        rw [Finset.mul_sum]
-        have hsub : S.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) ⊆ Finset.univ.filter (fun w ↦ _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey v < _p_GlobalO1Branch2_OneStepRank2AllDeg_vtxKey w) :=
-          Finset.filter_subset_filter _ (Finset.subset_univ S)
-        rw [← Finset.sum_subset hsub (fun w hw hwS ↦ by
-          have hw' : w ∉ S := fun h ↦ hwS (Finset.mem_filter.mpr ⟨h, (Finset.mem_filter.mp hw).2⟩)
-          simp [hw'])]
-        refine Finset.sum_congr rfl fun w hw ↦ ?_
-        have hwS : w ∈ S := (Finset.mem_filter.mp hw).1
-        simp [hv, hwS, mul_assoc]
-      rw [h2, Finset.sum_comm]
-      refine Finset.sum_congr rfl fun v _ ↦ ?_
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun w hw ↦ ?_
-      have hvw : v ≠ w := fun h ↦ by subst h; exact lt_irrefl _ (Finset.mem_filter.mp hw).2
-      conv_rhs => rw [hPsum, map_sum, map_sum, map_sum, Finset.sum_mul, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun S _ ↦ ?_
-      rw [pderiv_C_mul, pderiv_C_mul, map_mul, eval_C, eval_pderiv_pderiv_prod_X hvw]
+        eval f0 (pderiv v (pderiv w P)) * f1 v * f1 w) :=
+    coeff_two_eval₂_PS_of_sum_gen Finset.univ (fun S ↦ P.coeff (sqExp S))
+      (eq_sum_sqExp_of_multiaffine hMA) f
   rw [hlhs]
   have h1zero : (∑ v : Vertex 4, eval f0 (pderiv v P) * f2 v) = 0 :=
     Finset.sum_eq_zero fun v _ ↦ by rw [hsing v, zero_mul]

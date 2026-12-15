@@ -1459,40 +1459,10 @@ theorem monomBinWt_add (μ₁ μ₂ : Vertex 4 →₀ ℕ) :
 
 /-- Cleared upper face polynomial evaluated at an arbitrary polynomial `Z` at `top4V`:
 `Φ (upperB4 i) + Z * Φ (upperA4 i)`. -/
-def upperUZ4 {σ : Type*} (P : MvPolynomial (Vertex 4) K)
+def upperUZ4 {σ : Type} (P : MvPolynomial (Vertex 4) K)
     (Φ : MvPolynomial (InitialVertex 4) K →ₐ[K] MvPolynomial σ K)
     (Z : MvPolynomial σ K) (i : Fin 5) : MvPolynomial σ K :=
   Φ (upperB4 (polyFn P) i) + Z * Φ (upperA4 (polyFn P) i)
-
-private theorem homog4_update_top' {A : Type*} [CommRing A] [Algebra K A]
-    (Q : (Vertex 4 → K) → K) (n d : Vertex 4 → A) (c : A) :
-    homog4 Q (update n top4V c) (update d top4V 1) =
-      c * homog4 Q (update n top4V 1) (update d top4V 1) +
-        (1 - c) * homog4 Q (update n top4V 0) (update d top4V 1) := by
-  simp only [homog4, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
-  have key (a : A) :
-      (∏ v ∈ S, update n top4V a v) * ∏ v ∈ Sᶜ, (update d top4V 1 v - update n top4V a v) =
-        (if top4V ∈ S then a else 1 - a) *
-          ((∏ v ∈ S.erase top4V, n v) * ∏ v ∈ Sᶜ.erase top4V, (d v - n v)) := by
-    have hsub : (fun v ↦ update d top4V 1 v - update n top4V a v) =
-        update (fun v ↦ d v - n v) top4V (1 - a) := by
-      funext v; by_cases hv : v = top4V
-      · subst hv; simp
-      · simp [update_of_ne hv]
-    rw [show (∏ v ∈ Sᶜ, (update d top4V 1 v - update n top4V a v)) =
-        ∏ v ∈ Sᶜ, update (fun v ↦ d v - n v) top4V (1 - a) v from by rw [hsub]]
-    by_cases ht : top4V ∈ S
-    · have ht' : top4V ∉ Sᶜ := by simpa using ht
-      rw [Finset.prod_update_of_mem ht, Finset.prod_update_of_notMem ht',
-        Finset.sdiff_singleton_eq_erase, Finset.erase_eq_of_notMem ht']
-      simp only [ht, ↓reduceIte]; ring
-    · have ht' : top4V ∈ Sᶜ := by simpa using ht
-      rw [Finset.prod_update_of_notMem ht, Finset.prod_update_of_mem ht',
-        Finset.sdiff_singleton_eq_erase, Finset.erase_eq_of_notMem ht]
-      simp only [ht, ↓reduceIte]; ring
-  rw [key c, key 1, key 0]
-  split_ifs <;> ring
 
 private theorem weight_le_four_v4 (v : Vertex 4) : weight v ≤ 4 := by revert v; decide
 private theorem eq_top4V_of_weight_eq_four_v4 (v : Vertex 4) (h : weight v = 4) : v = top4V := by revert v h; decide
@@ -1503,104 +1473,53 @@ private theorem weight_insertNth_false_v4 (r : Fin 5) (v : Vertex 4) :
 private theorem weight_lt_four_of_ne_top4V (v : Vertex 4) (hv : v ≠ top4V) : weight v < 4 := by
   revert v hv; decide
 
-private theorem ring_upperUZ4 {R : Type*} [CommRing R] {b a u a0 a1 z : R}
-    (hB : b = a0) (hA : a = a1 - a0) (hU : u = z * a1 + (1 - z) * a0) :
-    b + z * a = u := by
-  rw [hB, hA, hU]; ring
-
-theorem upperUZ4_eq_homog4 {σ : Type*} (P : MvPolynomial (Vertex 4) K)
+theorem upperUZ4_eq_homog4 {σ : Type} (P : MvPolynomial (Vertex 4) K)
     (Φ : MvPolynomial (InitialVertex 4) K →ₐ[K] MvPolynomial σ K)
     (Z : MvPolynomial σ K) (i : Fin 5) :
     upperUZ4 P Φ Z i =
       homog4 (polyFn P)
         (update (fun v ↦ Φ (upperN4 (polyFn P) 0 i v)) top4V Z)
         (fun v ↦ Φ (upperD4 (polyFn P) 1 i v)) := by
-  have hn (c : MvPolynomial (InitialVertex 4) K) :
-      upperN4 (polyFn P) c i = update (upperN4 (polyFn P) 0 i) top4V c := by
-    ext v; by_cases hv : v = top4V
-    · subst hv; simp [upperN4, insertNth_true_top4, weight_top5]
-    · rw [update_of_ne hv]
-      have hlt : weight v < 4 := weight_lt_four_of_ne_top4V v hv
-      have hw : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) = weight v + 1 :=
-        weight_insertNth_true_v4 i v
-      by_cases h4 : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) = 4
-      · simp [upperN4, h4]
-      · have hlt4 : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) < 4 := by omega
-        simp [upperN4, hlt4]
-  have hd (c : MvPolynomial (InitialVertex 4) K) :
-      upperD4 (polyFn P) c i = update (upperD4 (polyFn P) 1 i) top4V c := by
-    ext v; by_cases hv : v = top4V
-    · subst hv; simp [upperD4, insertNth_true_top4, weight_top5]
-    · rw [update_of_ne hv]
-      have hlt : weight v < 4 := weight_lt_four_of_ne_top4V v hv
-      have hw : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) = weight v + 1 :=
-        weight_insertNth_true_v4 i v
-      by_cases h4 : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) = 4
-      · simp [upperD4, h4]
-      · have hlt4 : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) < 4 := by omega
-        simp [upperD4, hlt4]
   let n0 : Vertex 4 → MvPolynomial σ K := fun v ↦ Φ (upperN4 (polyFn P) 0 i v)
   let d1 : Vertex 4 → MvPolynomial σ K := fun v ↦ Φ (upperD4 (polyFn P) 1 i v)
   have hd1_top : update d1 top4V 1 = d1 := by
     ext v; by_cases hv : v = top4V
     · subst hv; simp [d1, upperD4, insertNth_true_top4, weight_top5]
     · simp [hv]
+  have hn_map (c : MvPolynomial (InitialVertex 4) K) :
+      (fun v ↦ Φ (upperN4 (polyFn P) c i v)) = update n0 top4V (Φ c) := by
+    funext v; by_cases hv : v = top4V
+    · subst hv; simp [upperN4, insertNth_true_top4, weight_top5]
+    · rw [update_of_ne hv]
+      have hlt : weight v < 4 := weight_lt_four_of_ne_top4V v hv
+      have hw : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) = weight v + 1 :=
+        weight_insertNth_true_v4 i v
+      by_cases h4 : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) = 4
+      · simp [n0, upperN4, h4]
+      · have hlt4 : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) < 4 := by omega
+        simp [n0, upperN4, hlt4]
+  have hd_map (c : MvPolynomial (InitialVertex 4) K) :
+      (fun v ↦ Φ (upperD4 (polyFn P) c i v)) = update d1 top4V (Φ c) := by
+    funext v; by_cases hv : v = top4V
+    · subst hv; simp [upperD4, insertNth_true_top4, weight_top5]
+    · rw [update_of_ne hv]
+      have hlt : weight v < 4 := weight_lt_four_of_ne_top4V v hv
+      have hw : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) = weight v + 1 :=
+        weight_insertNth_true_v4 i v
+      by_cases h4 : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) = 4
+      · simp [d1, upperD4, h4]
+      · have hlt4 : weight (Fin.insertNth (α := fun _ ↦ Bool) i true v) < 4 := by omega
+        simp [d1, upperD4, hlt4]
   have hB : Φ (upperB4 (polyFn P) i) = homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-    rw [upperB4, map_homog4, hd1_top]
-    congr 1; funext v; by_cases hv : v = top4V
-    · subst hv; simp [n0, upperN4, insertNth_true_top4, weight_top5]
-    · simp [n0, hv]
-  have hA : Φ (upperA4 (polyFn P) i) =
-      homog4 (polyFn P) (update n0 top4V 1) (update d1 top4V 1) -
-        homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-    have hA_raw : upperA4 (polyFn P) i =
-        homog4 (polyFn P) (update (upperN4 (polyFn P) 0 i) top4V 1)
-          (update (upperD4 (polyFn P) 1 i) top4V 1) -
-        homog4 (polyFn P) (update (upperN4 (polyFn P) 0 i) top4V 0)
-          (update (upperD4 (polyFn P) 1 i) top4V 1) := by
-      rw [upperA4, hn 1, hd 0]
-      simp only [homog4, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun S _ ↦ ?_
-      have key (p q : MvPolynomial (InitialVertex 4) K) :
-          (∏ v ∈ S, update (upperN4 (polyFn P) 0 i) top4V q v) *
-            ∏ v ∈ Sᶜ, (update (upperD4 (polyFn P) 1 i) top4V p v -
-              update (upperN4 (polyFn P) 0 i) top4V q v) =
-            (if top4V ∈ S then q else p - q) *
-              ((∏ v ∈ S.erase top4V, upperN4 (polyFn P) 0 i v) *
-                ∏ v ∈ Sᶜ.erase top4V, (upperD4 (polyFn P) 1 i v - upperN4 (polyFn P) 0 i v)) := by
-        have hsub : (fun v ↦ update (upperD4 (polyFn P) 1 i) top4V p v -
-            update (upperN4 (polyFn P) 0 i) top4V q v) =
-            update (fun v ↦ upperD4 (polyFn P) 1 i v - upperN4 (polyFn P) 0 i v) top4V (p - q) := by
-          funext v; by_cases hv : v = top4V
-          · subst hv; simp
-          · simp [update_of_ne hv]
-        rw [show (∏ v ∈ Sᶜ, (update (upperD4 (polyFn P) 1 i) top4V p v -
-            update (upperN4 (polyFn P) 0 i) top4V q v)) =
-            ∏ v ∈ Sᶜ, update (fun v ↦ upperD4 (polyFn P) 1 i v - upperN4 (polyFn P) 0 i v) top4V (p - q) v from by rw [hsub]]
-        by_cases ht : top4V ∈ S
-        · have ht' : top4V ∉ Sᶜ := by simpa using ht
-          rw [Finset.prod_update_of_mem ht, Finset.prod_update_of_notMem ht',
-            Finset.sdiff_singleton_eq_erase, Finset.erase_eq_of_notMem ht']
-          simp only [ht, ↓reduceIte]; ring
-        · have ht' : top4V ∈ Sᶜ := by simpa using ht
-          rw [Finset.prod_update_of_notMem ht, Finset.prod_update_of_mem ht',
-            Finset.sdiff_singleton_eq_erase, Finset.erase_eq_of_notMem ht]
-          simp only [ht, ↓reduceIte]; ring
-      rw [key 0 1, key 1 1, key 1 0]; split_ifs <;> ring
-    rw [hA_raw, map_sub, map_homog4, map_homog4]
-    have h1 : (fun v ↦ Φ (update (upperN4 (polyFn P) 0 i) top4V 1 v)) = update n0 top4V 1 := by
-      funext v; by_cases hv : v = top4V <;> simp [n0, hv]
-    have h0 : (fun v ↦ Φ (update (upperN4 (polyFn P) 0 i) top4V 0 v)) = update n0 top4V 0 := by
-      funext v; by_cases hv : v = top4V <;> simp [n0, hv]
-    have hd' : (fun v ↦ Φ (update (upperD4 (polyFn P) 1 i) top4V 1 v)) = update d1 top4V 1 := by
-      funext v; by_cases hv : v = top4V <;> simp [d1, hv]
-    rw [h1, h0, hd']
-  have hU : homog4 (polyFn P) (update n0 top4V Z) d1 =
-      Z * homog4 (polyFn P) (update n0 top4V 1) (update d1 top4V 1) +
-        (1 - Z) * homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-    conv_lhs => rw [← hd1_top]
-    exact homog4_update_top' (polyFn P) n0 d1 Z
-  exact ring_upperUZ4 hB hA hU
+    rw [upperB4, map_homog4]
+    exact congrArg₂ (homog4 (polyFn P)) ((hn_map 0).trans (by rw [map_zero])) ((hd_map 1).trans (by rw [map_one]))
+  have hA : Φ (upperA4 (polyFn P) i) = homog4 (polyFn P) (update n0 top4V 1) (update d1 top4V 0) := by
+    rw [upperA4, map_homog4]
+    exact congrArg₂ (homog4 (polyFn P)) ((hn_map 1).trans (by rw [map_one])) ((hd_map 0).trans (by rw [map_zero]))
+  have hU : homog4 (polyFn P) (update n0 top4V Z) d1 = homog4 (polyFn P) (update n0 top4V Z) (update d1 top4V 1) :=
+    congrArg (homog4 (polyFn P) (update n0 top4V Z)) hd1_top.symm
+  rw [upperUZ4, hB, hA, hU]
+  exact homog4_upper_linear (polyFn P) n0 d1 Z
 
 private theorem coeff_zero_Φ_eq_eval {σ : Type*} {x : Fin 4 → K}
     (Φ : MvPolynomial (InitialVertex 4) K →ₐ[K] MvPolynomial σ K)
@@ -1619,7 +1538,7 @@ private theorem coeff_zero_Φ_eq_eval {σ : Type*} {x : Fin 4 → K}
 /-- **Minimal-Order `crossPoly4` Extraction with Polynomial `Z`:**
 for any polynomial `Z : MvPolynomial σ K` and `Φ` specializing to `splitBg5 x` at `0`,
 if both `upperUZ4 P Φ Z i` and `upperUZ4 P Φ Z l` are `SubZero m₀`, their `m₀`-coefficients are EQUAL! -/
-theorem crossPoly4_subZero_Z_eq [Infinite K] {σ : Type*} {m₀ : σ →₀ ℕ}
+theorem crossPoly4_subZero_Z_eq [Infinite K] {σ : Type} {m₀ : σ →₀ ℕ}
     {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P) (hc : Consistent5 (polyFn P))
     (hΔ : allDegDisc P = 0) {x : Fin 4 → K} (hreg : IsSplitRegular P x)
     (Φ : MvPolynomial (InitialVertex 4) K →ₐ[K] MvPolynomial σ K)
@@ -1647,7 +1566,7 @@ theorem crossPoly4_subZero_Z_eq [Infinite K] {σ : Type*} {m₀ : σ →₀ ℕ}
 /-- **Degree-`≤ k` Transport of `Z` across `crossPoly4 = 0`:**
 if `upperUZ4 P Φ₀ Z l` vanishes on all monomials of total degree `≤ k`, then `upperUZ4 P Φ₀ Z i`
 ALSO vanishes on all monomials of total degree `≤ k`! -/
-theorem crossPoly4_degLe_Z_transport [Infinite K] {σ : Type*} [DecidableEq σ]
+theorem crossPoly4_degLe_Z_transport [Infinite K] {σ : Type} [DecidableEq σ]
     {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P) (hc : Consistent5 (polyFn P))
     (hΔ : allDegDisc P = 0) {x : Fin 4 → K} (hreg : IsSplitRegular P x)
     (Φ₀ : MvPolynomial (InitialVertex 4) K →ₐ[K] MvPolynomial σ K)
@@ -2211,11 +2130,11 @@ private theorem coeff_add_eq' {σ : Type*} (p q : MvPolynomial σ K) (m : σ →
     (p + q).coeff m = p.coeff m + q.coeff m :=
   (MvPolynomial.lcoeff K m).map_add p q
 
-private def degLeMaskVec {σ : Type*} (d f r : Vertex 4 → MvPolynomial σ K)
+private def degLeMaskVec {σ : Type} (d f r : Vertex 4 → MvPolynomial σ K)
     (T : Finset (Vertex 4)) : Vertex 4 → MvPolynomial σ K :=
   fun v ↦ if v ∈ T then d v * f v + r v else d v * f v
 
-private theorem degLe_finset_abstract {σ : Type*} [DecidableEq σ] (k : ℕ)
+private theorem degLe_finset_abstract {σ : Type} [DecidableEq σ] (k : ℕ)
     (H : (Vertex 4 → MvPolynomial σ K) → (Vertex 4 → MvPolynomial σ K) → MvPolynomial σ K)
     (base : MvPolynomial σ K) (d f r : Vertex 4 → MvPolynomial σ K)
     (h0 : H (degLeMaskVec d f r ∅) d = base)
@@ -2240,7 +2159,7 @@ private theorem degLe_finset_abstract {σ : Type*} [DecidableEq σ] (k : ℕ)
     have hle : p.1 ≤ m := by rw [← Finset.mem_antidiagonal.mp hp]; exact le_self_add
     rw [hr a p.1 ((mDeg_le_of_le hle).trans hmk), zero_mul]
 
-private theorem homog4_degLe_of_r_degLe [Infinite K] {σ : Type*} [DecidableEq σ] (k : ℕ)
+private theorem homog4_degLe_of_r_degLe [Infinite K] {σ : Type} [DecidableEq σ] (k : ℕ)
     {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
     (n d f r : Vertex 4 → MvPolynomial σ K)
     (hn : ∀ v, n v = d v * f v + r v)

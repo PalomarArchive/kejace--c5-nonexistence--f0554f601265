@@ -2018,11 +2018,12 @@ theorem subcase_4B1_kill [Infinite K] {P : MvPolynomial (Vertex 4) K} (hz : AllZ
     have hpdA : pderiv (w3Sub 2) (A011 P) = A' := by
       rw [hA011_eq, Derivation.leibniz, pderiv_X_self,
         pderiv_eq_zero_of_notMem_vars hA'_012.2.2, smul_eq_mul, smul_eq_mul, mul_zero, zero_add, mul_one]
-    have hclA : clearedUpperEval34 P 2 (A011 P) = -lowerB4 (polyFn P) 3 * clearedUpperEval4 P 2 A' := by
-      unfold clearedUpperEval34; rw [hezA, hpdA]
-      have h0 : clearedUpperEval4 P 2 (0 : MvPolynomial NonTop4 K) = 0 := by simp [clearedUpperEval4]
-      rw [h0, mul_zero, zero_sub, neg_mul]
-    rw [hclA, map_mul, map_neg]
+    have hclA : clearedUpperEval34 P 2 (A011 P) = -lowerB4 (polyFn P) 3 * clearedUpperEval4 P 2 A' :=
+      clearedUpperEval34_of_evalZeroVar_eq_zero hezA hpdA
+    have hez_nm : ∀ x y : MvPolynomial (InitialVertex 4) K,
+        evalZeroVar e23V (-x * y) = -(evalZeroVar e23V x) * evalZeroVar e23V y := fun x y ↦ by
+      rw [map_mul, map_neg]
+    rw [hclA, hez_nm]
     have hB3_ez : evalZeroVar e23V (lowerB4 (polyFn P) 3) =
         X e03V * X w23_3V * X e13V * X w13_3V * rename (lowerInitSub 3) (f10 P) := by
       apply sub_eq_zero.mp; apply funext_zero_of_eval_zero; intro a

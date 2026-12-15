@@ -4214,9 +4214,27 @@ Given `Q` vanishing at `|W|+|M| ≤ 1`, `Q₃₃ = 0`, `Q₂₃ = 0`, and `B` va
 and `∅ {m}` with nonzero weight-2 linear form `L(u_k) = ∑ s, CB {s} ∅ * u_{k,s}`,
 if `zeroFacePoly Q` and `zeroFacePoly B` satisfy the cross-equation for ALL `u` with `∀ j, pa(j) ≠ 0`,
 then ALL FOUR cubic weight-3 coefficients `CQ ∅ M` (`M.card = 3`) vanish! -/
-theorem pa_not_dvd_kill_Z2_deg3
-    {a : Fin 4 → K} (ha_sum : ∑ m : Fin 4, a m = 0) (ha_ne : ∃ m : Fin 4, a m ≠ 0)
-    {p₁ p₂ : K} (hact : ∀ q : Fin 4, IsActiveSlot a p₁ p₂ q)
+private noncomputable def deg3Lpoly (CB : Finset (Fin 6) → Finset (Fin 4) → K) (k : Fin 5) :
+    MvPolynomial Edge5 K :=
+  ∑ s : Fin 6, MvPolynomial.C (CB {s} ∅) * X (faceW2Edge k s)
+
+private noncomputable def deg3Q2poly (CQ : Finset (Fin 6) → Finset (Fin 4) → K) (k : Fin 5) :
+    MvPolynomial Edge5 K :=
+  ∑ W : Finset (Fin 6),
+    if W.card = 2 then MvPolynomial.C (CQ W ∅) * ∏ s ∈ W, X (faceW2Edge k s) else 0
+
+omit [CharZero K] in
+private theorem deg3_finish (CQ : Finset (Fin 6) → Finset (Fin 4) → K)
+    (h0 : CQ ∅ {0, 1, 2} = 0) (h1 : CQ ∅ {0, 1, 3} = 0)
+    (h2 : CQ ∅ {0, 2, 3} = 0) (h3 : CQ ∅ {1, 2, 3} = 0) :
+    ∀ M : Finset (Fin 4), M.card = 3 → CQ ∅ M = 0 := by
+  intro M hM
+  have hc : M = {0, 1, 2} ∨ M = {0, 1, 3} ∨ M = {0, 2, 3} ∨ M = {1, 2, 3} := by
+    revert M hM; decide
+  rcases hc with rfl | rfl | rfl | rfl <;> assumption
+
+private theorem deg3_next_poly
+    {a : Fin 4 → K} (ha_ne : ∃ m : Fin 4, a m ≠ 0) {p₁ p₂ : K}
     {Q B : MvPolynomial (Vertex 4) K} (x₁ x₂ x₃ : K)
     (hQ_le1 : ∀ W M, W.card + M.card ≤ 1 → zeroTopCoeff Q x₁ x₂ x₃ W M = 0)
     (hQ33 : ∀ M : Finset (Fin 4), M.card = 2 → zeroTopCoeff Q x₁ x₂ x₃ ∅ M = 0)
@@ -4232,39 +4250,19 @@ theorem pa_not_dvd_kill_Z2_deg3
           zeroFacePoly Q x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₁ s)) (fun m ↦ qA (k₁.succAbove m)) (fun m ↦ qB (k₁.succAbove m)) *
           zeroFacePoly B x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₂ s)) (fun m ↦ qA (k₂.succAbove m)) (fun m ↦ qB (k₂.succAbove m)) =
           zeroFacePoly Q x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₂ s)) (fun m ↦ qA (k₂.succAbove m)) (fun m ↦ qB (k₂.succAbove m)) *
-          zeroFacePoly B x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₁ s)) (fun m ↦ qA (k₁.succAbove m)) (fun m ↦ qB (k₁.succAbove m))) :
-    ∀ M : Finset (Fin 4), M.card = 3 → zeroTopCoeff Q x₁ x₂ x₃ ∅ M = 0 := by
+          zeroFacePoly B x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₁ s)) (fun m ↦ qA (k₁.succAbove m)) (fun m ↦ qB (k₁.succAbove m)))
+    (k₀ k₁ k₂ : Fin 5) :
+    (deg3Lpoly (zeroTopCoeff B x₁ x₂ x₃) k₀ * clearedFaceG 3 (zeroTopCoeff Q x₁ x₂ x₃) a p₁ p₂ k₁ -
+      deg3Q2poly (zeroTopCoeff Q x₁ x₂ x₃) k₀ * clearedFaceG 2 (zeroTopCoeff B x₁ x₂ x₃) a p₁ p₂ k₁) *
+      clearedFaceG 1 (zeroTopCoeff B x₁ x₂ x₃) a p₁ p₂ k₂ =
+    (deg3Lpoly (zeroTopCoeff B x₁ x₂ x₃) k₀ * clearedFaceG 3 (zeroTopCoeff Q x₁ x₂ x₃) a p₁ p₂ k₂ -
+      deg3Q2poly (zeroTopCoeff Q x₁ x₂ x₃) k₀ * clearedFaceG 2 (zeroTopCoeff B x₁ x₂ x₃) a p₁ p₂ k₂) *
+      clearedFaceG 1 (zeroTopCoeff B x₁ x₂ x₃) a p₁ p₂ k₁ := by
   let CQ := zeroTopCoeff Q x₁ x₂ x₃
   let CB := zeroTopCoeff B x₁ x₂ x₃
-  -- First, for EVERY `u` with `∀ j, pa(j) ≠ 0` AND `L(u_{k₁}) ≠ 0` (or `L(u_{k₂}) ≠ 0`),
-  -- extract the exact next-order (`coeff 3`) equation:
-  -- Notice `faceG 2 CQ u_k r_k = ∑ W (|W|=2), CQ W ∅ ∏ u_{k,s}` is INDEPENDENT of `r_k`!
-  -- And in `zeroFacePoly_coeff_three_of_vanish_le1_Q33`, the `Q₂₃` sum is ZERO by `hQ23`!!
-  -- So at `u` with `∀ j, pa(j) ≠ 0`:
-  -- Let `L_k := ∑ s, CB {s} ∅ * u (faceW2Edge k s)`, `Q2_k := faceG 2 CQ u_k r_k`.
-  -- From `coeff 2 × coeff 1`: `Q2_{k₁} * L_{k₂} = Q2_{k₂} * L_{k₁}`!
-  -- So when `L_{k₀} ≠ 0`, `c := Q2_{k₀} / L_{k₀}` satisfies `Q2_k = c * L_k` for ALL `k`!
-  -- Then `coeff_cross_next_of_prop` gives (after cancelling `(∏ α_{k₁}) * (∏ α_{k₂}) ≠ 0` and noting the `(∏ qA).coeff 1` terms CANCEL IDENTICALLY because `Q2_k - c * L_k = 0`!!):
-  --   `(faceG 3 CQ u_{k₁} r_{k₁} - c * faceG 2 CB u_{k₁} r_{k₁}) * L_{k₂} =`
-  --   `(faceG 3 CQ u_{k₂} r_{k₂} - c * faceG 2 CB u_{k₂} r_{k₂}) * L_{k₁}`!!
-  -- WAIT A SECOND!! STOP AND STARE AT THAT!!
-  -- `(faceG 3 CQ u_{k₁} r_{k₁} - c * faceG 2 CB u_{k₁} r_{k₁}) * L_{k₂} =`
-  -- `(faceG 3 CQ u_{k₂} r_{k₂} - c * faceG 2 CB u_{k₂} r_{k₂}) * L_{k₁}`
-  -- HAS **ZERO `qA` DEPENDENCE AT ALL**!!
-  -- Multiply by `L_{k₀} * (∏ m, α_{k₁, m}) * (∏ m, α_{k₂, m})` and lift to `MvPolynomial Edge5 K`!
-  -- On ANY scaling `u₀ + ε v`:
-  --   - `clearedFaceG 3 CQ` has leading order `ε^{|S| - 3}` (since `Q₃₃₃` has `|M| = 3`!)
-  --   - `clearedFaceG 2 CB` has order `≥ ε^{|S| - 2}` (STRICTLY HIGHER ORDER IN `ε`, SO IT DROPS OUT COMPLETELY!!)
-  -- **SO AT LEADING ORDER IN `ε`, THE ENTIRE `c * faceG 2 CB` TERM VANISHES IDENTICALLY, LEAVING:**
-  --   `q3Eval(CQ; r_{k₁}) * L(u₀_{k₂}) = q3Eval(CQ; r_{k₂}) * L(u₀_{k₁})`!!
-  -- WHICH IS KILLED IN ONE LINE BY `kill_deg3_{omit0,twoZero,omit4,R4}_const`!!
-  let Lpoly (k : Fin 5) : MvPolynomial Edge5 K :=
-    ∑ s : Fin 6, MvPolynomial.C (CB {s} ∅) * X (faceW2Edge k s)
-  let Q2poly (k : Fin 5) : MvPolynomial Edge5 K :=
-    ∑ W : Finset (Fin 6), if W.card = 2 then MvPolynomial.C (CQ W ∅) * ∏ s ∈ W, X (faceW2Edge k s) else 0
   have hQ2_eq (k : Fin 5) (u : Edge5 → K) (r : Fin 4 → K) :
-      faceG 2 CQ (fun s ↦ u (faceW2Edge k s)) r = eval u (Q2poly k) := by
-    unfold faceG Q2poly
+      faceG 2 CQ (fun s ↦ u (faceW2Edge k s)) r = eval u (deg3Q2poly CQ k) := by
+    unfold faceG deg3Q2poly
     rw [map_sum]
     refine Finset.sum_congr rfl fun W _ ↦ ?_
     rw [Finset.sum_eq_single (∅ : Finset (Fin 4))]
@@ -4285,8 +4283,8 @@ theorem pa_not_dvd_kill_Z2_deg3
       · rw [ite_eq_right h2]
     · intro h; exact absurd (Finset.mem_univ ∅) h
   have hL_eq (k : Fin 5) (u : Edge5 → K) (r : Fin 4 → K) :
-      faceG 1 CB (fun s ↦ u (faceW2Edge k s)) r = eval u (Lpoly k) := by
-    unfold faceG Lpoly
+      faceG 1 CB (fun s ↦ u (faceW2Edge k s)) r = eval u (deg3Lpoly CB k) := by
+    unfold faceG deg3Lpoly
     rw [map_sum]
     have hWsub : (Finset.univ.image (fun s : Fin 6 ↦ ({s} : Finset (Fin 6)))) ⊆ Finset.univ := Finset.subset_univ _
     rw [← Finset.sum_subset hWsub]
@@ -4310,910 +4308,986 @@ theorem pa_not_dvd_kill_Z2_deg3
         obtain ⟨m, rfl⟩ := Finset.card_eq_one.mp (show M.card = 1 by omega)
         subst hWe; simp [CB, hB1m m]
       · rw [ite_eq_right h1]
-  -- Cleared polynomial identity for ALL `(k₀, k₁, k₂)`:
-  -- `(Lpoly k₀ * clearedFaceG 3 CQ k₁ - Q2poly k₀ * clearedFaceG 2 CB k₁) * (clearedFaceG 1 CB k₂) =`
-  -- `(Lpoly k₀ * clearedFaceG 3 CQ k₂ - Q2poly k₀ * clearedFaceG 2 CB k₂) * (clearedFaceG 1 CB k₁)`!
-  have hnext_poly (k₀ k₁ k₂ : Fin 5) :
-      (Lpoly k₀ * clearedFaceG 3 CQ a p₁ p₂ k₁ - Q2poly k₀ * clearedFaceG 2 CB a p₁ p₂ k₁) *
-        clearedFaceG 1 CB a p₁ p₂ k₂ =
-      (Lpoly k₀ * clearedFaceG 3 CQ a p₁ p₂ k₂ - Q2poly k₀ * clearedFaceG 2 CB a p₁ p₂ k₂) *
-        clearedFaceG 1 CB a p₁ p₂ k₁ := by
-    let D : MvPolynomial Edge5 K :=
-      (Lpoly k₀ * clearedFaceG 3 CQ a p₁ p₂ k₁ - Q2poly k₀ * clearedFaceG 2 CB a p₁ p₂ k₁) *
-        clearedFaceG 1 CB a p₁ p₂ k₂ -
-      (Lpoly k₀ * clearedFaceG 3 CQ a p₁ p₂ k₂ - Q2poly k₀ * clearedFaceG 2 CB a p₁ p₂ k₂) *
-        clearedFaceG 1 CB a p₁ p₂ k₁
-    suffices hD0 : D = 0 from sub_eq_zero.mp hD0
-    let G : MvPolynomial Edge5 K := Lpoly k₀ * ∏ j : Fin 5, paFace a j
-    have hL0_ne : Lpoly k₀ ≠ 0 := by
-      obtain ⟨s₀, hs₀⟩ := hBw2
-      intro h0
-      have hev := congrArg (MvPolynomial.eval (fun e : Edge5 ↦ if e = faceW2Edge k₀ s₀ then (1 : K) else 0)) h0
-      simp only [Lpoly, map_sum, map_mul, eval_C, eval_X, map_zero, mul_ite, mul_one, mul_zero] at hev
-      have hinj : ∀ s : Fin 6, faceW2Edge k₀ s = faceW2Edge k₀ s₀ ↔ s = s₀ := fun s ↦
-        ⟨fun h ↦ faceW2Edge_injective k₀ h, fun h ↦ h ▸ rfl⟩
-      simp only [hinj, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] at hev
-      exact hs₀ hev
-    have hG_ne : G ≠ 0 := mul_ne_zero hL0_ne (Finset.prod_ne_zero_iff.mpr fun j _ ↦ paFace_ne_zero ha_ne j)
-    have hmul0 : D * G = 0 := by
-      apply MvPolynomial.funext; intro u; rw [map_mul, map_zero]
-      by_cases hG : eval u G = 0
-      · rw [hG, mul_zero]
-      · simp only [G, map_mul, map_prod] at hG
-        have hLk0 : eval u (Lpoly k₀) ≠ 0 := left_ne_zero_of_mul hG
-        have hα : ∀ j : Fin 5, eval u (paFace a j) ≠ 0 := fun j ↦
-          Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul hG) j (Finset.mem_univ j)
-        obtain ⟨qA, hqA0, hcr⟩ := hpoly u hα
-        let qB : Fin 5 → Polynomial K := fun j ↦ Polynomial.C (eval u (qbFace p₁ p₂ j)) * Polynomial.X
-        set fQ : Fin 5 → Polynomial K := fun k ↦
-          zeroFacePoly Q x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k s)) (fun m ↦ qA (k.succAbove m)) (fun m ↦ qB (k.succAbove m))
-        set fB : Fin 5 → Polynomial K := fun k ↦
-          zeroFacePoly B x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k s)) (fun m ↦ qA (k.succAbove m)) (fun m ↦ qB (k.succAbove m))
-        have hfQ_le_eq (k : Fin 5) :=
-          zeroFacePoly_coeff_le (Q := Q) x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k s))
-            (fun m ↦ qA (k.succAbove m)) (fun m ↦ qB (k.succAbove m))
-            (fun m ↦ eval u (paFace a (k.succAbove m)))
-            (fun m ↦ eval u (qbFace p₁ p₂ (k.succAbove m)))
-            (fun m ↦ hα _) (fun m ↦ hqA0 _)
-            (fun m ↦ by simp [qB]) (fun m ↦ by simp [qB])
-            2 (fun W M hlt ↦ hQ_le1 W M (by omega))
-        have hfB_le_eq (k : Fin 5) :=
-          zeroFacePoly_coeff_le (Q := B) x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k s))
-            (fun m ↦ qA (k.succAbove m)) (fun m ↦ qB (k.succAbove m))
-            (fun m ↦ eval u (paFace a (k.succAbove m)))
-            (fun m ↦ eval u (qbFace p₁ p₂ (k.succAbove m)))
-            (fun m ↦ hα _) (fun m ↦ hqA0 _)
-            (fun m ↦ by simp [qB]) (fun m ↦ by simp [qB])
-            1 (fun W M hlt ↦ by
-              have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
-              have hM0 : M = ∅ := Finset.card_eq_zero.mp (by omega)
-              subst hW0; subst hM0; exact hB0)
-        have hfQ_le (k : Fin 5) : ∀ i < 2, (fQ k).coeff i = 0 := by
-          dsimp only [fQ]; exact (hfQ_le_eq k).1
-        have hfB_le (k : Fin 5) : ∀ i < 1, (fB k).coeff i = 0 := by
-          dsimp only [fB]; exact (hfB_le_eq k).1
-        have hcr' (k₁ k₂ : Fin 5) : fQ k₁ * fB k₂ = fQ k₂ * fB k₁ := by
-          simpa only [fQ, fB, qB] using hcr k₁ k₂
-        have hfQ_2 (k : Fin 5) : (fQ k).coeff 2 =
-            (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) * eval u (Q2poly k) := by
-          simpa only [fQ, qB, CQ, hQ2_eq] using (hfQ_le_eq k).2
-        have hfB_1 (k : Fin 5) : (fB k).coeff 1 =
-            (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) * eval u (Lpoly k) := by
-          simpa only [fB, qB, CB, hL_eq] using (hfB_le_eq k).2
-        have hfQ_3 (k : Fin 5) : (fQ k).coeff 3 =
-            eval u (clearedFaceG 3 CQ a p₁ p₂ k) +
-              (∏ m : Fin 4, qA (k.succAbove m)).coeff 1 * eval u (Q2poly k) := by
-          have h3 := zeroFacePoly_coeff_three_of_vanish_le1_Q33 (Q := Q) x₁ x₂ x₃
-            (fun s ↦ u (faceW2Edge k s)) (fun m ↦ qA (k.succAbove m))
-            (fun m ↦ eval u (paFace a (k.succAbove m))) (fun m ↦ eval u (qbFace p₁ p₂ (k.succAbove m)))
-            (fun m ↦ hα _) (fun m ↦ hqA0 _) hQ_le1 hQ33
-          have hsum0 : (∑ s : Fin 6, ∑ m : Fin 4,
-              zeroTopCoeff Q x₁ x₂ x₃ {s} {m} * u (faceW2Edge k s) *
-                (-eval u (qbFace p₁ p₂ (k.succAbove m)) / eval u (paFace a (k.succAbove m))) *
-                ((qA (k.succAbove m)).coeff 1 / eval u (paFace a (k.succAbove m)))) = 0 :=
-            Finset.sum_eq_zero fun s _ ↦ Finset.sum_eq_zero fun m _ ↦ by simp [hQ23 s m]
-          dsimp only [fQ, qB]
-          rw [h3, hsum0, mul_zero, sub_zero, eval_clearedFaceG 3 CQ a p₁ p₂ k u (fun m ↦ hα _), hQ2_eq]
-          ring
-        have hfB_2 (k : Fin 5) : (fB k).coeff 2 =
-            eval u (clearedFaceG 2 CB a p₁ p₂ k) +
-              (∏ m : Fin 4, qA (k.succAbove m)).coeff 1 * eval u (Lpoly k) := by
-          have h2 := zeroFacePoly_coeff_two_of_linear_w2 (A := B) x₁ x₂ x₃
-            (fun s ↦ u (faceW2Edge k s)) (fun m ↦ qA (k.succAbove m))
-            (fun m ↦ eval u (paFace a (k.succAbove m))) (fun m ↦ eval u (qbFace p₁ p₂ (k.succAbove m)))
-            (fun m ↦ hα _) (fun m ↦ hqA0 _) hB0 hB1m
-          dsimp only [fB, qB]
-          rw [h2, eval_clearedFaceG 2 CB a p₁ p₂ k u (fun m ↦ hα _)]
-          have hLs : (∑ s : Fin 6, zeroTopCoeff B x₁ x₂ x₃ {s} ∅ * u (faceW2Edge k s)) = eval u (Lpoly k) := by
-            simp [Lpoly, CB, map_sum, map_mul, eval_C, eval_X]
-          rw [hLs]; ring
-        clear hfQ_le_eq hfB_le_eq
-        clear_value fQ fB
-        let c : K := eval u (Q2poly k₀) / eval u (Lpoly k₀)
-        have hprop (k : Fin 5) : (fQ k).coeff 2 = c * (fB k).coeff 1 := by
-          have h21 := coeff_cross_of_vanish 2 1 (hfQ_le k) (hfQ_le k₀) (hfB_le k) (hfB_le k₀) (hcr' k k₀)
-          rw [hfQ_2 k, hfQ_2 k₀, hfB_1 k, hfB_1 k₀] at h21
-          rw [hfQ_2 k, hfB_1 k]
-          have hp0 : (∏ m : Fin 4, eval u (paFace a (k₀.succAbove m))) ≠ 0 :=
+  let D : MvPolynomial Edge5 K :=
+    (deg3Lpoly CB k₀ * clearedFaceG 3 CQ a p₁ p₂ k₁ - deg3Q2poly CQ k₀ * clearedFaceG 2 CB a p₁ p₂ k₁) *
+      clearedFaceG 1 CB a p₁ p₂ k₂ -
+    (deg3Lpoly CB k₀ * clearedFaceG 3 CQ a p₁ p₂ k₂ - deg3Q2poly CQ k₀ * clearedFaceG 2 CB a p₁ p₂ k₂) *
+      clearedFaceG 1 CB a p₁ p₂ k₁
+  suffices hD0 : D = 0 from sub_eq_zero.mp hD0
+  let G : MvPolynomial Edge5 K := deg3Lpoly CB k₀ * ∏ j : Fin 5, paFace a j
+  have hL0_ne : deg3Lpoly CB k₀ ≠ 0 := by
+    obtain ⟨s₀, hs₀⟩ := hBw2
+    intro h0
+    have hev := congrArg (MvPolynomial.eval (fun e : Edge5 ↦ if e = faceW2Edge k₀ s₀ then (1 : K) else 0)) h0
+    simp only [deg3Lpoly, map_sum, map_mul, eval_C, eval_X, map_zero, mul_ite, mul_one, mul_zero] at hev
+    have hinj : ∀ s : Fin 6, faceW2Edge k₀ s = faceW2Edge k₀ s₀ ↔ s = s₀ := fun s ↦
+      ⟨fun h ↦ faceW2Edge_injective k₀ h, fun h ↦ h ▸ rfl⟩
+    simp only [hinj, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte] at hev
+    exact hs₀ hev
+  have hG_ne : G ≠ 0 := mul_ne_zero hL0_ne (Finset.prod_ne_zero_iff.mpr fun j _ ↦ paFace_ne_zero ha_ne j)
+  have hmul0 : D * G = 0 := by
+    apply MvPolynomial.funext; intro u; rw [map_mul, map_zero]
+    by_cases hG : eval u G = 0
+    · rw [hG, mul_zero]
+    · simp only [G, map_mul, map_prod] at hG
+      have hLk0 : eval u (deg3Lpoly CB k₀) ≠ 0 := left_ne_zero_of_mul hG
+      have hα : ∀ j : Fin 5, eval u (paFace a j) ≠ 0 := fun j ↦
+        Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul hG) j (Finset.mem_univ j)
+      obtain ⟨qA, hqA0, hcr⟩ := hpoly u hα
+      let qB : Fin 5 → Polynomial K := fun j ↦ Polynomial.C (eval u (qbFace p₁ p₂ j)) * Polynomial.X
+      set fQ : Fin 5 → Polynomial K := fun k ↦
+        zeroFacePoly Q x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k s)) (fun m ↦ qA (k.succAbove m)) (fun m ↦ qB (k.succAbove m))
+      set fB : Fin 5 → Polynomial K := fun k ↦
+        zeroFacePoly B x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k s)) (fun m ↦ qA (k.succAbove m)) (fun m ↦ qB (k.succAbove m))
+      have hfQ_le_eq (k : Fin 5) :=
+        zeroFacePoly_coeff_le (Q := Q) x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k s))
+          (fun m ↦ qA (k.succAbove m)) (fun m ↦ qB (k.succAbove m))
+          (fun m ↦ eval u (paFace a (k.succAbove m)))
+          (fun m ↦ eval u (qbFace p₁ p₂ (k.succAbove m)))
+          (fun m ↦ hα _) (fun m ↦ hqA0 _)
+          (fun m ↦ by simp [qB]) (fun m ↦ by simp [qB])
+          2 (fun W M hlt ↦ hQ_le1 W M (by omega))
+      have hfB_le_eq (k : Fin 5) :=
+        zeroFacePoly_coeff_le (Q := B) x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k s))
+          (fun m ↦ qA (k.succAbove m)) (fun m ↦ qB (k.succAbove m))
+          (fun m ↦ eval u (paFace a (k.succAbove m)))
+          (fun m ↦ eval u (qbFace p₁ p₂ (k.succAbove m)))
+          (fun m ↦ hα _) (fun m ↦ hqA0 _)
+          (fun m ↦ by simp [qB]) (fun m ↦ by simp [qB])
+          1 (fun W M hlt ↦ by
+            have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
+            have hM0 : M = ∅ := Finset.card_eq_zero.mp (by omega)
+            subst hW0; subst hM0; exact hB0)
+      have hfQ_le (k : Fin 5) : ∀ i < 2, (fQ k).coeff i = 0 := by
+        dsimp only [fQ]; exact (hfQ_le_eq k).1
+      have hfB_le (k : Fin 5) : ∀ i < 1, (fB k).coeff i = 0 := by
+        dsimp only [fB]; exact (hfB_le_eq k).1
+      have hcr' (k₁ k₂ : Fin 5) : fQ k₁ * fB k₂ = fQ k₂ * fB k₁ := by
+        simpa only [fQ, fB, qB] using hcr k₁ k₂
+      have hfQ_2 (k : Fin 5) : (fQ k).coeff 2 =
+          (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) * eval u (deg3Q2poly CQ k) := by
+        simpa only [fQ, qB, CQ, hQ2_eq] using (hfQ_le_eq k).2
+      have hfB_1 (k : Fin 5) : (fB k).coeff 1 =
+          (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) * eval u (deg3Lpoly CB k) := by
+        simpa only [fB, qB, CB, hL_eq] using (hfB_le_eq k).2
+      have hfQ_3 (k : Fin 5) : (fQ k).coeff 3 =
+          eval u (clearedFaceG 3 CQ a p₁ p₂ k) +
+            (∏ m : Fin 4, qA (k.succAbove m)).coeff 1 * eval u (deg3Q2poly CQ k) := by
+        have h3 := zeroFacePoly_coeff_three_of_vanish_le1_Q33 (Q := Q) x₁ x₂ x₃
+          (fun s ↦ u (faceW2Edge k s)) (fun m ↦ qA (k.succAbove m))
+          (fun m ↦ eval u (paFace a (k.succAbove m))) (fun m ↦ eval u (qbFace p₁ p₂ (k.succAbove m)))
+          (fun m ↦ hα _) (fun m ↦ hqA0 _) hQ_le1 hQ33
+        have hsum0 : (∑ s : Fin 6, ∑ m : Fin 4,
+            zeroTopCoeff Q x₁ x₂ x₃ {s} {m} * u (faceW2Edge k s) *
+              (-eval u (qbFace p₁ p₂ (k.succAbove m)) / eval u (paFace a (k.succAbove m))) *
+              ((qA (k.succAbove m)).coeff 1 / eval u (paFace a (k.succAbove m)))) = 0 :=
+          Finset.sum_eq_zero fun s _ ↦ Finset.sum_eq_zero fun m _ ↦ by simp [hQ23 s m]
+        dsimp only [fQ, qB]
+        rw [h3, hsum0, mul_zero, sub_zero, eval_clearedFaceG 3 CQ a p₁ p₂ k u (fun m ↦ hα _), hQ2_eq]
+        ring
+      have hfB_2 (k : Fin 5) : (fB k).coeff 2 =
+          eval u (clearedFaceG 2 CB a p₁ p₂ k) +
+            (∏ m : Fin 4, qA (k.succAbove m)).coeff 1 * eval u (deg3Lpoly CB k) := by
+        have h2 := zeroFacePoly_coeff_two_of_linear_w2 (A := B) x₁ x₂ x₃
+          (fun s ↦ u (faceW2Edge k s)) (fun m ↦ qA (k.succAbove m))
+          (fun m ↦ eval u (paFace a (k.succAbove m))) (fun m ↦ eval u (qbFace p₁ p₂ (k.succAbove m)))
+          (fun m ↦ hα _) (fun m ↦ hqA0 _) hB0 hB1m
+        dsimp only [fB, qB]
+        rw [h2, eval_clearedFaceG 2 CB a p₁ p₂ k u (fun m ↦ hα _)]
+        have hLs : (∑ s : Fin 6, zeroTopCoeff B x₁ x₂ x₃ {s} ∅ * u (faceW2Edge k s)) = eval u (deg3Lpoly CB k) := by
+          simp [deg3Lpoly, CB, map_sum, map_mul, eval_C, eval_X]
+        rw [hLs]; ring
+      clear hfQ_le_eq hfB_le_eq
+      clear_value fQ fB
+      let c : K := eval u (deg3Q2poly CQ k₀) / eval u (deg3Lpoly CB k₀)
+      have hprop (k : Fin 5) : (fQ k).coeff 2 = c * (fB k).coeff 1 := by
+        have h21 := coeff_cross_of_vanish 2 1 (hfQ_le k) (hfQ_le k₀) (hfB_le k) (hfB_le k₀) (hcr' k k₀)
+        rw [hfQ_2 k, hfQ_2 k₀, hfB_1 k, hfB_1 k₀] at h21
+        rw [hfQ_2 k, hfB_1 k]
+        have hp0 : (∏ m : Fin 4, eval u (paFace a (k₀.succAbove m))) ≠ 0 :=
+          Finset.prod_ne_zero_iff.mpr fun m _ ↦ hα _
+        have hqk : eval u (deg3Q2poly CQ k) * eval u (deg3Lpoly CB k₀) =
+            eval u (deg3Q2poly CQ k₀) * eval u (deg3Lpoly CB k) := by
+          have hpk : (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) ≠ 0 :=
             Finset.prod_ne_zero_iff.mpr fun m _ ↦ hα _
-          have hqk : eval u (Q2poly k) * eval u (Lpoly k₀) = eval u (Q2poly k₀) * eval u (Lpoly k) := by
-            have hpk : (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) ≠ 0 :=
-              Finset.prod_ne_zero_iff.mpr fun m _ ↦ hα _
-            have hfac : ((∏ m : Fin 4, eval u (paFace a (k.succAbove m))) *
-                (∏ m : Fin 4, eval u (paFace a (k₀.succAbove m)))) *
-                (eval u (Q2poly k) * eval u (Lpoly k₀) - eval u (Q2poly k₀) * eval u (Lpoly k)) = 0 := by
-              linear_combination h21
-            exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left (mul_ne_zero hpk hp0))
-          dsimp only [c]; field_simp [hLk0]; linear_combination (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) * hqk
-        have hnext := coeff_cross_next_of_prop 2 1 c (hfQ_le k₁) (hfQ_le k₂) (hfB_le k₁) (hfB_le k₂)
-          (hprop k₁) (hprop k₂) (hcr' k₁ k₂)
-        have hdiff (k : Fin 5) :
-            (fQ k).coeff 3 - c * (fB k).coeff 2 =
-              eval u (clearedFaceG 3 CQ a p₁ p₂ k) - c * eval u (clearedFaceG 2 CB a p₁ p₂ k) := by
-          rw [hfQ_3 k, hfB_2 k]
-          have hQ2_cL : eval u (Q2poly k) = c * eval u (Lpoly k) := by
-            have hp := hprop k
-            rw [hfQ_2 k, hfB_1 k] at hp
-            have hpk : (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) ≠ 0 :=
-              Finset.prod_ne_zero_iff.mpr fun m _ ↦ hα _
-            have hfac : (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) *
-                (eval u (Q2poly k) - c * eval u (Lpoly k)) = 0 := by linear_combination hp
-            exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hpk)
-          rw [hQ2_cL]; ring
-        rw [hdiff k₁, hdiff k₂, hfB_1 k₁, hfB_1 k₂] at hnext
-        have hD0 : eval u D = 0 := by
-          simp only [D, map_sub, map_mul]
-          rw [eval_clearedFaceG 1 CB a p₁ p₂ k₁ u (fun m ↦ hα _),
-            eval_clearedFaceG 1 CB a p₁ p₂ k₂ u (fun m ↦ hα _), hL_eq, hL_eq]
-          have hm := congrArg (fun z ↦ eval u (Lpoly k₀) * z) hnext
-          dsimp only [c] at hm
-          field_simp [hLk0] at hm
-          linear_combination hm
-        rw [hD0, zero_mul]
-    exact (mul_eq_zero.mp hmul0).resolve_right hG_ne
-  -- Now extract the leading `ε` coefficient of `hnext_poly`!
-  -- Notice: for ANY `u₀, v` with `S : Finset (Fin 4)` vanishing `paFace` on `k` (`3 ≤ S.card`):
-  --   `linePoly u₀ v (Lpoly k₀ * clearedFaceG 3 CQ k - Q2poly k₀ * clearedFaceG 2 CB k)`
-  --   vanishes below `S.card - 3`, AND at `coeff (S.card - 3)`:
-  --   `clearedFaceG 2 CB k` vanishes below `S.card - 2 > S.card - 3` (DROPS OUT COMPLETELY!!),
-  --   so `coeff (S.card - 3)` is PURELY `eval u₀ (Lpoly k₀) * (linePoly u₀ v (clearedFaceG 3 CQ k)).coeff (S.card - 3)`!!
+          have hfac : ((∏ m : Fin 4, eval u (paFace a (k.succAbove m))) *
+              (∏ m : Fin 4, eval u (paFace a (k₀.succAbove m)))) *
+              (eval u (deg3Q2poly CQ k) * eval u (deg3Lpoly CB k₀) -
+                eval u (deg3Q2poly CQ k₀) * eval u (deg3Lpoly CB k)) = 0 := by
+            linear_combination h21
+          exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left (mul_ne_zero hpk hp0))
+        dsimp only [c]; field_simp [hLk0]; linear_combination (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) * hqk
+      have hnext := coeff_cross_next_of_prop 2 1 c (hfQ_le k₁) (hfQ_le k₂) (hfB_le k₁) (hfB_le k₂)
+        (hprop k₁) (hprop k₂) (hcr' k₁ k₂)
+      have hdiff (k : Fin 5) :
+          (fQ k).coeff 3 - c * (fB k).coeff 2 =
+            eval u (clearedFaceG 3 CQ a p₁ p₂ k) - c * eval u (clearedFaceG 2 CB a p₁ p₂ k) := by
+        rw [hfQ_3 k, hfB_2 k]
+        have hQ2_cL : eval u (deg3Q2poly CQ k) = c * eval u (deg3Lpoly CB k) := by
+          have hp := hprop k
+          rw [hfQ_2 k, hfB_1 k] at hp
+          have hpk : (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) ≠ 0 :=
+            Finset.prod_ne_zero_iff.mpr fun m _ ↦ hα _
+          have hfac : (∏ m : Fin 4, eval u (paFace a (k.succAbove m))) *
+              (eval u (deg3Q2poly CQ k) - c * eval u (deg3Lpoly CB k)) = 0 := by linear_combination hp
+          exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hpk)
+        rw [hQ2_cL]; ring
+      rw [hdiff k₁, hdiff k₂, hfB_1 k₁, hfB_1 k₂] at hnext
+      have hD0 : eval u D = 0 := by
+        simp only [D, map_sub, map_mul]
+        rw [eval_clearedFaceG 1 CB a p₁ p₂ k₁ u (fun m ↦ hα _),
+          eval_clearedFaceG 1 CB a p₁ p₂ k₂ u (fun m ↦ hα _), hL_eq, hL_eq]
+        have hm := congrArg (fun z ↦ eval u (deg3Lpoly CB k₀) * z) hnext
+        dsimp only [c] at hm
+        field_simp [hLk0] at hm
+        linear_combination hm
+      rw [hD0, zero_mul]
+  exact (mul_eq_zero.mp hmul0).resolve_right hG_ne
+
+omit [CharZero K] in
+private theorem deg3_lead_eq
+    (a : Fin 4 → K) (p₁ p₂ : K) (CQ CB : Finset (Fin 6) → Finset (Fin 4) → K)
+    (hB1m : ∀ m : Fin 4, CB ∅ {m} = 0)
+    (hnext_poly : ∀ k₀ k₁ k₂ : Fin 5,
+      (deg3Lpoly CB k₀ * clearedFaceG 3 CQ a p₁ p₂ k₁ - deg3Q2poly CQ k₀ * clearedFaceG 2 CB a p₁ p₂ k₁) *
+        clearedFaceG 1 CB a p₁ p₂ k₂ =
+      (deg3Lpoly CB k₀ * clearedFaceG 3 CQ a p₁ p₂ k₂ - deg3Q2poly CQ k₀ * clearedFaceG 2 CB a p₁ p₂ k₂) *
+        clearedFaceG 1 CB a p₁ p₂ k₁)
+    (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K) (hLk0 : eval u₀ (deg3Lpoly CB k₀) ≠ 0)
+    (S₁ S₂ : Finset (Fin 4)) (hS₁3 : 3 ≤ S₁.card) (hS₂3 : 3 ≤ S₂.card)
+    (hS₁0 : ∀ m ∈ S₁, eval u₀ (paFace a (k₁.succAbove m)) = 0)
+    (hS₂0 : ∀ m ∈ S₂, eval u₀ (paFace a (k₂.succAbove m)) = 0) :
+    (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₁)).coeff (S₁.card - 3) *
+      (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₂)).coeff S₂.card =
+    (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₂)).coeff (S₂.card - 3) *
+      (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₁)).coeff S₁.card := by
   have hvanQ3 : ∀ W M, W.card + M.card = 3 → 3 < M.card → CQ W M = 0 := fun W M hd hgt ↦ by omega
   have hvanB2 : ∀ W M, W.card + M.card = 2 → 2 < M.card → CB W M = 0 := fun W M hd hgt ↦ by omega
   have hvanB1 : ∀ W M, W.card + M.card = 1 → 0 < M.card → CB W M = 0 := fun W M hd hgt ↦ by
     have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
     obtain ⟨m, rfl⟩ := Finset.card_eq_one.mp (show M.card = 1 by omega)
     subst hW0; exact hB1m m
-  -- Universal extraction from `hnext_poly`: if `Lpoly k₀ (u₀) ≠ 0`, then on `linePoly u₀ v`,
-  -- the leading order `(S₁.card - 3) + S₂.card` gives the EXACT same leading equation as if
-  -- `clearedFaceG 3 CQ k₁ * clearedFaceG 1 CB k₂ = clearedFaceG 3 CQ k₂ * clearedFaceG 1 CB k₁`!
-  have hlead_eq (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K) (hLk0 : eval u₀ (Lpoly k₀) ≠ 0)
-      (S₁ S₂ : Finset (Fin 4)) (hS₁3 : 3 ≤ S₁.card) (hS₂3 : 3 ≤ S₂.card)
-      (hS₁0 : ∀ m ∈ S₁, eval u₀ (paFace a (k₁.succAbove m)) = 0)
-      (hS₂0 : ∀ m ∈ S₂, eval u₀ (paFace a (k₂.succAbove m)) = 0) :
+  have hlp := congrArg (linePoly u₀ v) (hnext_poly k₀ k₁ k₂)
+  simp only [map_mul, map_sub] at hlp
+  have hF (k : Fin 5) (S : Finset (Fin 4)) (hS3 : 3 ≤ S.card)
+      (hS0 : ∀ m ∈ S, eval u₀ (paFace a (k.succAbove m)) = 0) :
+      let F := linePoly u₀ v (deg3Lpoly CB k₀) * linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k) -
+        linePoly u₀ v (deg3Q2poly CQ k₀) * linePoly u₀ v (clearedFaceG 2 CB a p₁ p₂ k)
+      (∀ j < S.card - 3, F.coeff j = 0) ∧
+      F.coeff (S.card - 3) = eval u₀ (deg3Lpoly CB k₀) * (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k)).coeff (S.card - 3) := by
+    have hQ3 := linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ k u₀ v S hS0 3 hS3 hvanQ3
+    have hB2 := linePoly_clearedFaceG_coeff 2 CB a p₁ p₂ k u₀ v S hS0 2 (by omega) hvanB2
+    have hmul_van (A B : Polynomial K) (d : ℕ) (hB : ∀ j < d, B.coeff j = 0) (j : ℕ) (hj : j < d) :
+        (A * B).coeff j = 0 := by
+      rw [Polynomial.coeff_mul]
+      refine Finset.sum_eq_zero fun x hx ↦ ?_
+      rw [Finset.mem_antidiagonal] at hx
+      rw [hB x.2 (by omega), mul_zero]
+    have hmul_lead (A B : Polynomial K) (d : ℕ) (hB : ∀ j < d, B.coeff j = 0) :
+        (A * B).coeff d = A.eval 0 * B.coeff d := by
+      rw [Polynomial.coeff_mul, Finset.sum_eq_single (0, d)]
+      · rw [Polynomial.coeff_zero_eq_eval_zero]
+      · intro x hx hne; rw [Finset.mem_antidiagonal] at hx
+        have hlt : x.2 < d := by by_contra hge; apply hne; ext <;> omega
+        rw [hB x.2 hlt, mul_zero]
+      · intro h; exact absurd (Finset.mem_antidiagonal.mpr (by omega)) h
+    refine ⟨fun j hj ↦ ?_, ?_⟩
+    · rw [Polynomial.coeff_sub, hmul_van _ _ (S.card - 3) hQ3.1 j hj,
+        hmul_van _ _ (S.card - 2) hB2.1 j (by omega), sub_zero]
+    · rw [Polynomial.coeff_sub, hmul_lead _ _ (S.card - 3) hQ3.1, eval_zero_linePoly,
+        hmul_van _ _ (S.card - 2) hB2.1 (S.card - 3) (by omega), sub_zero]
+  have hL (k : Fin 5) (S : Finset (Fin 4)) (hS0 : ∀ m ∈ S, eval u₀ (paFace a (k.succAbove m)) = 0) :
+      ∀ j < S.card, (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k)).coeff j = 0 := by
+    have h := linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ k u₀ v S hS0 0 (Nat.zero_le _) hvanB1
+    simpa using h.1
+  have hF1 := hF k₁ S₁ hS₁3 hS₁0
+  have hF2 := hF k₂ S₂ hS₂3 hS₂0
+  have hL1 := hL k₁ S₁ hS₁0
+  have hL2 := hL k₂ S₂ hS₂0
+  have hmul_coeff (A B : Polynomial K) (a₁ a₂ : ℕ)
+      (hA : ∀ j < a₁, A.coeff j = 0) (hB : ∀ j < a₂, B.coeff j = 0) :
+      (A * B).coeff (a₁ + a₂) = A.coeff a₁ * B.coeff a₂ := by
+    rw [Polynomial.coeff_mul, Finset.sum_eq_single (a₁, a₂)]
+    · intro x hx hne; rw [Finset.mem_antidiagonal] at hx
+      by_cases hlt : x.1 < a₁
+      · rw [hA x.1 hlt, zero_mul]
+      · rw [hB x.2 (by by_contra hge; apply hne; ext <;> omega), mul_zero]
+    · intro h; exact absurd (by simp : (a₁, a₂) ∈ Finset.antidiagonal (a₁ + a₂)) h
+  have hextr := congrArg (fun p : Polynomial K ↦ p.coeff ((S₁.card - 3) + S₂.card)) hlp
+  have hdeg : (S₁.card - 3) + S₂.card = (S₂.card - 3) + S₁.card := by omega
+  rw [hmul_coeff _ _ _ _ hF1.1 hL2, hdeg, hmul_coeff _ _ _ _ hF2.1 hL1, hF1.2, hF2.2] at hextr
+  have hfac : eval u₀ (deg3Lpoly CB k₀) *
+      ((linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₁)).coeff (S₁.card - 3) *
+        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₂)).coeff S₂.card -
+       (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₂)).coeff (S₂.card - 3) *
+        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₁)).coeff S₁.card) = 0 := by
+    linear_combination hextr
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hLk0)
+
+omit [CharZero K] in
+private theorem deg3_lead_univ
+    (a : Fin 4 → K) (p₁ p₂ : K) (CQ CB : Finset (Fin 6) → Finset (Fin 4) → K)
+    (hB1m : ∀ m : Fin 4, CB ∅ {m} = 0)
+    (hlead_eq : ∀ (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K), eval u₀ (deg3Lpoly CB k₀) ≠ 0 →
+      ∀ (S₁ S₂ : Finset (Fin 4)), 3 ≤ S₁.card → 3 ≤ S₂.card →
+      (∀ m ∈ S₁, eval u₀ (paFace a (k₁.succAbove m)) = 0) →
+      (∀ m ∈ S₂, eval u₀ (paFace a (k₂.succAbove m)) = 0) →
       (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₁)).coeff (S₁.card - 3) *
         (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₂)).coeff S₂.card =
       (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₂)).coeff (S₂.card - 3) *
-        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₁)).coeff S₁.card := by
-    have hlp := congrArg (linePoly u₀ v) (hnext_poly k₀ k₁ k₂)
-    simp only [map_mul, map_sub] at hlp
-    have hF (k : Fin 5) (S : Finset (Fin 4)) (hS3 : 3 ≤ S.card)
-        (hS0 : ∀ m ∈ S, eval u₀ (paFace a (k.succAbove m)) = 0) :
-        let F := linePoly u₀ v (Lpoly k₀) * linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k) -
-          linePoly u₀ v (Q2poly k₀) * linePoly u₀ v (clearedFaceG 2 CB a p₁ p₂ k)
-        (∀ j < S.card - 3, F.coeff j = 0) ∧
-        F.coeff (S.card - 3) = eval u₀ (Lpoly k₀) * (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k)).coeff (S.card - 3) := by
-      have hQ3 := linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ k u₀ v S hS0 3 hS3 hvanQ3
-      have hB2 := linePoly_clearedFaceG_coeff 2 CB a p₁ p₂ k u₀ v S hS0 2 (by omega) hvanB2
-      have hmul_van (A B : Polynomial K) (d : ℕ) (hB : ∀ j < d, B.coeff j = 0) (j : ℕ) (hj : j < d) :
-          (A * B).coeff j = 0 := by
-        rw [Polynomial.coeff_mul]
-        refine Finset.sum_eq_zero fun x hx ↦ ?_
-        rw [Finset.mem_antidiagonal] at hx
-        rw [hB x.2 (by omega), mul_zero]
-      have hmul_lead (A B : Polynomial K) (d : ℕ) (hB : ∀ j < d, B.coeff j = 0) :
-          (A * B).coeff d = A.eval 0 * B.coeff d := by
-        rw [Polynomial.coeff_mul, Finset.sum_eq_single (0, d)]
-        · rw [Polynomial.coeff_zero_eq_eval_zero]
-        · intro x hx hne; rw [Finset.mem_antidiagonal] at hx
-          have hlt : x.2 < d := by by_contra hge; apply hne; ext <;> omega
-          rw [hB x.2 hlt, mul_zero]
-        · intro h; exact absurd (Finset.mem_antidiagonal.mpr (by omega)) h
-      refine ⟨fun j hj ↦ ?_, ?_⟩
-      · rw [Polynomial.coeff_sub, hmul_van _ _ (S.card - 3) hQ3.1 j hj,
-          hmul_van _ _ (S.card - 2) hB2.1 j (by omega), sub_zero]
-      · rw [Polynomial.coeff_sub, hmul_lead _ _ (S.card - 3) hQ3.1, eval_zero_linePoly,
-          hmul_van _ _ (S.card - 2) hB2.1 (S.card - 3) (by omega), sub_zero]
-    have hL (k : Fin 5) (S : Finset (Fin 4)) (hS0 : ∀ m ∈ S, eval u₀ (paFace a (k.succAbove m)) = 0) :
-        ∀ j < S.card, (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k)).coeff j = 0 := by
-      have h := linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ k u₀ v S hS0 0 (Nat.zero_le _) hvanB1
-      simpa using h.1
-    have hF1 := hF k₁ S₁ hS₁3 hS₁0
-    have hF2 := hF k₂ S₂ hS₂3 hS₂0
-    have hL1 := hL k₁ S₁ hS₁0
-    have hL2 := hL k₂ S₂ hS₂0
-    have hmul_coeff (A B : Polynomial K) (a₁ a₂ : ℕ)
-        (hA : ∀ j < a₁, A.coeff j = 0) (hB : ∀ j < a₂, B.coeff j = 0) :
-        (A * B).coeff (a₁ + a₂) = A.coeff a₁ * B.coeff a₂ := by
-      rw [Polynomial.coeff_mul, Finset.sum_eq_single (a₁, a₂)]
-      · intro x hx hne; rw [Finset.mem_antidiagonal] at hx
-        by_cases hlt : x.1 < a₁
-        · rw [hA x.1 hlt, zero_mul]
-        · rw [hB x.2 (by by_contra hge; apply hne; ext <;> omega), mul_zero]
-      · intro h; exact absurd (by simp : (a₁, a₂) ∈ Finset.antidiagonal (a₁ + a₂)) h
-    have hextr := congrArg (fun p : Polynomial K ↦ p.coeff ((S₁.card - 3) + S₂.card)) hlp
-    have hdeg : (S₁.card - 3) + S₂.card = (S₂.card - 3) + S₁.card := by omega
-    rw [hmul_coeff _ _ _ _ hF1.1 hL2, hdeg, hmul_coeff _ _ _ _ hF2.1 hL1, hF1.2, hF2.2] at hextr
-    have hfac : eval u₀ (Lpoly k₀) *
-        ((linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₁)).coeff (S₁.card - 3) *
-          (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₂)).coeff S₂.card -
-         (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₂)).coeff (S₂.card - 3) *
-          (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₁)).coeff S₁.card) = 0 := by
-      linear_combination hextr
-    exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hLk0)
-  have hfinish (h0 : CQ ∅ {0, 1, 2} = 0) (h1 : CQ ∅ {0, 1, 3} = 0)
-      (h2 : CQ ∅ {0, 2, 3} = 0) (h3 : CQ ∅ {1, 2, 3} = 0) :
-      ∀ M : Finset (Fin 4), M.card = 3 → CQ ∅ M = 0 := by
-    intro M hM
-    have hc : M = {0, 1, 2} ∨ M = {0, 1, 3} ∨ M = {0, 2, 3} ∨ M = {1, 2, 3} := by revert M hM; decide
-    rcases hc with rfl | rfl | rfl | rfl <;> assumption
-  have hr4 := r4Active_of_all_active hact
-  -- Helper: evaluate `linePoly_clearedFaceG_coeff` at `mMax = 3` and `mMax = 0` to get `q3Eval * L_k`!
-  -- Now run the 4 cases via `zeroSum_four_way_cases` using `kill_deg3_{omit0,twoZero,omit4,R4}_const`!
-  -- Notice: in ALL 4 cases, `hlead_eq` gives the EXACT SAME leading-order relation as `extract_*_of_cleared 3 1 3 0`
-  -- once we plug `u₀, v`! Let's write a 20-line helper `hlead_to_q3L` for `S = univ` (used in `alt` and `R4`)
-  -- and for `omit=0` / `omit=4`!
-  have hlead_univ (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K) (hLk0 : eval u₀ (Lpoly k₀) ≠ 0)
-      (hpa0 : ∀ j : Fin 5, eval u₀ (paFace a j) = 0)
-      (hpa_v : ∀ j : Fin 5, eval v (paFace a j) ≠ 0) :
+        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₁)).coeff S₁.card)
+    (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K) (hLk0 : eval u₀ (deg3Lpoly CB k₀) ≠ 0)
+    (hpa0 : ∀ j : Fin 5, eval u₀ (paFace a j) = 0)
+    (hpa_v : ∀ j : Fin 5, eval v (paFace a j) ≠ 0) :
+    let r : Fin 5 → K := fun j ↦ -eval u₀ (qbFace p₁ p₂ j) / eval v (paFace a j)
+    q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+      (fun m ↦ r (k₁.succAbove m)) * eval u₀ (deg3Lpoly CB k₂) =
+    q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+      (fun m ↦ r (k₂.succAbove m)) * eval u₀ (deg3Lpoly CB k₁) := by
+  intro r
+  have hvanQ3 : ∀ W M, W.card + M.card = 3 → 3 < M.card → CQ W M = 0 := fun W M hd hgt ↦ by omega
+  have hvanB1 : ∀ W M, W.card + M.card = 1 → 0 < M.card → CB W M = 0 := fun W M hd hgt ↦ by
+    have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
+    obtain ⟨m, rfl⟩ := Finset.card_eq_one.mp (show M.card = 1 by omega)
+    subst hW0; exact hB1m m
+  have hl := hlead_eq k₀ k₁ k₂ u₀ v hLk0 Finset.univ Finset.univ (by simp) (by simp)
+    (fun m _ ↦ hpa0 _) (fun m _ ↦ hpa0 _)
+  have hQ (k : Fin 5) :
+      (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k)).coeff ((Finset.univ : Finset (Fin 4)).card - 3) =
+        (∏ m : Fin 4, eval v (paFace a (k.succAbove m))) *
+          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+            (fun m ↦ r (k.succAbove m)) := by
+    have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ k u₀ v Finset.univ
+      (fun m _ ↦ hpa0 _) 3 (by simp) hvanQ3).2
+    rw [hlc]
+    have hcs := coeff_sum_d3_m3 CQ (fun m ↦ eval u₀ (qbFace p₁ p₂ (k.succAbove m)))
+      (fun m ↦ eval v (paFace a (k.succAbove m))) (fun m ↦ hpa_v _) Finset.univ 1
+    simp only [one_mul, Finset.sdiff_self, Finset.prod_empty, mul_one, Finset.mem_univ, ↓reduceIte] at hcs ⊢
+    rw [← hcs]
+    refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
+    by_cases hcond : W.card + M.card = 3 ∧ M.card = 3
+    · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
+      subst hW0; simp [hcond]
+    · simp [hcond]
+  have hL (k : Fin 5) :
+      (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k)).coeff (Finset.univ : Finset (Fin 4)).card =
+        (∏ m : Fin 4, eval v (paFace a (k.succAbove m))) * eval u₀ (deg3Lpoly CB k) := by
+    have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ k u₀ v Finset.univ
+      (fun m _ ↦ hpa0 _) 0 (Nat.zero_le _) hvanB1).2
+    simp only [Nat.sub_zero, Finset.sdiff_self, Finset.prod_empty, mul_one] at hlc
+    rw [hlc]
+    have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge k s))
+      (fun m ↦ eval v (paFace a (k.succAbove m))) Finset.univ 1
+    simp only [one_mul, mul_one, Finset.prod_const_one] at hcs
+    simp only [deg3Lpoly, map_sum, map_mul, eval_C, eval_X]
+    rw [← hcs]
+    refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
+    by_cases hcond : W.card + M.card = 1 ∧ M = ∅
+    · rcases hcond with ⟨h1, rfl⟩; simp
+    · simp [hcond]
+  rw [hQ k₁, hQ k₂, hL k₁, hL k₂] at hl
+  have hne : (∏ m : Fin 4, eval v (paFace a (k₁.succAbove m))) *
+      (∏ m : Fin 4, eval v (paFace a (k₂.succAbove m))) ≠ 0 :=
+    mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun m _ ↦ hpa_v _)
+      (Finset.prod_ne_zero_iff.mpr fun m _ ↦ hpa_v _)
+  have hfac : ((∏ m : Fin 4, eval v (paFace a (k₁.succAbove m))) *
+      (∏ m : Fin 4, eval v (paFace a (k₂.succAbove m)))) *
+      (q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ r (k₁.succAbove m)) * eval u₀ (deg3Lpoly CB k₂) -
+       q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ r (k₂.succAbove m)) * eval u₀ (deg3Lpoly CB k₁)) = 0 := by
+    linear_combination hl
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hne)
+
+private theorem deg3_kill_R4
+    (a : Fin 4 → K) (p₁ p₂ : K) (CQ CB : Finset (Fin 6) → Finset (Fin 4) → K)
+    (hBw2 : ∃ s : Fin 6, CB {s} ∅ ≠ 0)
+    (hlead_univ : ∀ (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K), eval u₀ (deg3Lpoly CB k₀) ≠ 0 →
+      (∀ j : Fin 5, eval u₀ (paFace a j) = 0) → (∀ j : Fin 5, eval v (paFace a j) ≠ 0) →
       let r : Fin 5 → K := fun j ↦ -eval u₀ (qbFace p₁ p₂ j) / eval v (paFace a j)
       q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-        (fun m ↦ r (k₁.succAbove m)) * eval u₀ (Lpoly k₂) =
+        (fun m ↦ r (k₁.succAbove m)) * eval u₀ (deg3Lpoly CB k₂) =
       q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-        (fun m ↦ r (k₂.succAbove m)) * eval u₀ (Lpoly k₁) := by
-    intro r
-    have hl := hlead_eq k₀ k₁ k₂ u₀ v hLk0 Finset.univ Finset.univ (by simp) (by simp)
-      (fun m _ ↦ hpa0 _) (fun m _ ↦ hpa0 _)
-    have hQ (k : Fin 5) :
-        (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k)).coeff ((Finset.univ : Finset (Fin 4)).card - 3) =
-          (∏ m : Fin 4, eval v (paFace a (k.succAbove m))) *
-            q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-              (fun m ↦ r (k.succAbove m)) := by
-      have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ k u₀ v Finset.univ
-        (fun m _ ↦ hpa0 _) 3 (by simp) hvanQ3).2
+        (fun m ↦ r (k₂.succAbove m)) * eval u₀ (deg3Lpoly CB k₁))
+    (cfg : Fin 3) (c : K) (hpR : R4Active cfg p₁ p₂)
+    (ha_cfg : (cfg = 0 ∧ a 0 = c ∧ a 0 ≠ 0 ∧ a 1 = -a 0 ∧ a 2 = 0 ∧ a 3 = 0) ∨
+              (cfg = 1 ∧ a 1 = c ∧ a 0 = 0 ∧ a 1 ≠ 0 ∧ a 2 = -a 1 ∧ a 3 = 0) ∨
+              (cfg = 2 ∧ a 2 = c ∧ a 0 = 0 ∧ a 1 = 0 ∧ a 2 ≠ 0 ∧ a 3 = -a 2)) :
+    ∀ M : Finset (Fin 4), M.card = 3 → CQ ∅ M = 0 := by
+  let kr : Fin 5 := match cfg with | ⟨0, _⟩ => 0 | ⟨1, _⟩ => 2 | ⟨2, _⟩ => 4
+  have hLkr_ne := aeval_paramR4Poly_w2Linear_ne_zero (K := K) cfg hBw2
+  obtain ⟨t, hqb, hLt⟩ := exists_t_R4 cfg c hpR hLkr_ne
+  let u₀ := paramR4 cfg c t 0 0 0 0
+  have hLkr : eval u₀ (deg3Lpoly CB kr) ≠ 0 := by
+    rw [eval_aeval_paramR4Poly cfg c] at hLt
+    rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact hLt
+  have hpa_eval (t' : Fin 6 → K) (al be ga de : K) (j : Fin 5) :
+      eval (paramR4 cfg c t' al be ga de) (paFace a j) = r4Vec cfg al be (be - al) ga de j := by
+    rcases ha_cfg with ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩ | ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩ | ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩
+    · exact paramR4_paFace_0 ha0 ha1 ha2 ha3 t' al be ga de j
+    · exact paramR4_paFace_1 ha0 ha1 ha2 ha3 t' al be ga de j
+    · exact paramR4_paFace_2 ha0 ha1 ha2 ha3 t' al be ga de j
+  have hpa_u0 (j : Fin 5) : eval u₀ (paFace a j) = 0 := by
+    rw [hpa_eval]
+    rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;>
+      rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl <;>
+      simp [r4Vec]
+  let q0 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 0 | ⟨1, _⟩ => 1 | ⟨2, _⟩ => 2))
+  let q1 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 1 | ⟨1, _⟩ => 2 | ⟨2, _⟩ => 3))
+  let q2 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 2 | ⟨1, _⟩ => 3 | ⟨2, _⟩ => 4))
+  let q3 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 3 | ⟨1, _⟩ => 0 | ⟨2, _⟩ => 0))
+  let q4 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 4 | ⟨1, _⟩ => 4 | ⟨2, _⟩ => 1))
+  have hq0 : q0 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
+  have hq1 : q1 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
+  have hq2 : q2 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
+  have hq3 : q3 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
+  have hq4 : q4 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
+  have hdiv_r4 (x y : K) (hx : x ≠ 0) : x / (x / y) = y := by
+    rw [div_div_eq_mul_div, mul_comm, mul_div_cancel_right₀ y hx]
+  have hall (al be y₃ y₄ : K) (hal : al ≠ 0) (hbe : be ≠ 0) (hab : be ≠ al) (k₁ k₂ : Fin 5) :
+      let r := r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) y₃ y₄
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ r (k₁.succAbove m)) * eval u₀ (deg3Lpoly CB k₂) =
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ r (k₂.succAbove m)) * eval u₀ (deg3Lpoly CB k₁) := by
+    have hnz (z₃ z₄ : K) (hz3 : z₃ ≠ 0) (hz4 : z₄ ≠ 0) :
+        let r := r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) z₃ z₄
+        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+          (fun m ↦ r (k₁.succAbove m)) * eval u₀ (deg3Lpoly CB k₂) =
+        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+          (fun m ↦ r (k₂.succAbove m)) * eval u₀ (deg3Lpoly CB k₁) := by
+      let ga := q3 / z₃; let de := q4 / z₄
+      let v : Edge5 → K := paramR4 cfg c 0 al be ga de
+      have hba : be - al ≠ 0 := sub_ne_zero.mpr hab
+      have hga : ga ≠ 0 := div_ne_zero hq3 hz3
+      have hde : de ≠ 0 := div_ne_zero hq4 hz4
+      have hpa_v_ne (j : Fin 5) : eval v (paFace a j) ≠ 0 := by
+        rw [hpa_eval]
+        rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;>
+          rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl <;>
+          simp [r4Vec, hal, hbe, hba, hga, hde]
+      have hl := hlead_univ kr k₁ k₂ u₀ v hLkr hpa_u0 hpa_v_ne
+      have hrat : (fun j : Fin 5 ↦ -eval u₀ (qbFace p₁ p₂ j) / eval v (paFace a j)) =
+          r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) z₃ z₄ := by
+        funext j; rw [hpa_eval]
+        rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;>
+          rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl <;>
+          dsimp only [r4Vec, q0, q1, q2, q3, q4, ga, de, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
+          exact hdiv_r4 _ _ (neg_ne_zero.mpr (hqb _))
+      have hrat' (j : Fin 5) := congrFun hrat j
+      simpa only [hrat'] using hl
+    let Rpoly (j : Fin 5) : MvPolynomial (Fin 2) K :=
+      match cfg with
+      | ⟨0, _⟩ => match j with
+        | ⟨0, _⟩ => MvPolynomial.C (q0 / al) | ⟨1, _⟩ => MvPolynomial.C (q1 / be)
+        | ⟨2, _⟩ => MvPolynomial.C (q2 / (be - al)) | ⟨3, _⟩ => X 0 | ⟨4, _⟩ => X 1
+      | ⟨1, _⟩ => match j with
+        | ⟨0, _⟩ => X 0 | ⟨1, _⟩ => MvPolynomial.C (q0 / al)
+        | ⟨2, _⟩ => MvPolynomial.C (q1 / be) | ⟨3, _⟩ => MvPolynomial.C (q2 / (be - al)) | ⟨4, _⟩ => X 1
+      | ⟨2, _⟩ => match j with
+        | ⟨0, _⟩ => X 0 | ⟨1, _⟩ => X 1 | ⟨2, _⟩ => MvPolynomial.C (q0 / al)
+        | ⟨3, _⟩ => MvPolynomial.C (q1 / be) | ⟨4, _⟩ => MvPolynomial.C (q2 / (be - al))
+    let D : MvPolynomial (Fin 2) K :=
+      q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ Rpoly (k₁.succAbove m)) * MvPolynomial.C (eval u₀ (deg3Lpoly CB k₂)) -
+      q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ Rpoly (k₂.succAbove m)) * MvPolynomial.C (eval u₀ (deg3Lpoly CB k₁))
+    have hev_D (y : Fin 2 → K) : eval y D =
+        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+          (fun m ↦ r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) (y 0) (y 1) (k₁.succAbove m)) * eval u₀ (deg3Lpoly CB k₂) -
+        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+          (fun m ↦ r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) (y 0) (y 1) (k₂.succAbove m)) * eval u₀ (deg3Lpoly CB k₁) := by
+      simp only [D, map_sub, map_mul, eval_C, eval_q3EvalMv]
+      have hr (j : Fin 5) : eval y (Rpoly j) = r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) (y 0) (y 1) j := by
+        rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;>
+          rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl <;>
+          simp only [Rpoly, r4Vec, eval_C, eval_X, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      simp only [hr]
+    have hmul : D * (X 0 * X 1) = 0 := by
+      apply MvPolynomial.funext; intro y; rw [map_mul, map_zero]
+      by_cases hy : y 0 ≠ 0 ∧ y 1 ≠ 0
+      · rw [hev_D, sub_eq_zero.mpr (hnz (y 0) (y 1) hy.1 hy.2), zero_mul]
+      · have hX0 : eval y (X 0 * X 1 : MvPolynomial (Fin 2) K) = 0 := by
+          simp only [map_mul, eval_X]; by_contra hne
+          exact hy ⟨left_ne_zero_of_mul hne, right_ne_zero_of_mul hne⟩
+        rw [hX0, mul_zero]
+    have hD0 : D = 0 := (mul_eq_zero.mp hmul).resolve_right (mul_ne_zero (X_ne_zero 0) (X_ne_zero 1))
+    have h := congrArg (MvPolynomial.eval ![y₃, y₄]) hD0
+    rw [hev_D, map_zero] at h
+    simpa [Matrix.cons_val_zero, Matrix.cons_val_one] using sub_eq_zero.mp h
+  obtain ⟨h0, h1, h2, h3⟩ := kill_deg3_R4_const cfg hq0 hq1 hq2
+    (c := fun k ↦ eval u₀ (deg3Lpoly CB k))
+    (by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact hLkr)
+    hall
+  exact deg3_finish CQ h0 h1 h2 h3
+
+private theorem deg3_kill_omit0
+    {a : Fin 4 → K} (ha_sum : ∑ m : Fin 4, a m = 0)
+    (ha0 : a 0 ≠ 0) (h23 : a 2 ≠ 0 ∨ a 3 ≠ 0)
+    (hnalt : ¬ (a 0 + a 1 = 0 ∧ a 1 + a 2 = 0))
+    {p₁ p₂ : K} (hact : ∀ q : Fin 4, IsActiveSlot a p₁ p₂ q)
+    (CQ CB : Finset (Fin 6) → Finset (Fin 4) → K)
+    (hB1m : ∀ m : Fin 4, CB ∅ {m} = 0)
+    (hBw2 : ∃ s : Fin 6, CB {s} ∅ ≠ 0)
+    (hlead_eq : ∀ (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K), eval u₀ (deg3Lpoly CB k₀) ≠ 0 →
+      ∀ (S₁ S₂ : Finset (Fin 4)), 3 ≤ S₁.card → 3 ≤ S₂.card →
+      (∀ m ∈ S₁, eval u₀ (paFace a (k₁.succAbove m)) = 0) →
+      (∀ m ∈ S₂, eval u₀ (paFace a (k₂.succAbove m)) = 0) →
+      (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₁)).coeff (S₁.card - 3) *
+        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₂)).coeff S₂.card =
+      (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₂)).coeff (S₂.card - 3) *
+        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₁)).coeff S₁.card) :
+    ∀ M : Finset (Fin 4), M.card = 3 → CQ ∅ M = 0 := by
+  have hvanQ3 : ∀ W M, W.card + M.card = 3 → 3 < M.card → CQ W M = 0 := fun W M hd hgt ↦ by omega
+  have hvanB1 : ∀ W M, W.card + M.card = 1 → 0 < M.card → CB W M = 0 := fun W M hd hgt ↦ by
+    have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
+    obtain ⟨m, rfl⟩ := Finset.card_eq_one.mp (show M.card = 1 by omega)
+    subst hW0; exact hB1m m
+  obtain ⟨j, hj, hLj_ne⟩ := exists_w2Linear_ne_zero_paramOmit0 ha0 h23 hBw2
+  obtain ⟨t, hpa0, hqb, hLt⟩ := exists_t_omit0 ha_sum ha0 h23 hnalt hact hLj_ne
+  let u₀ := paramOmit0 a t 0
+  have hLj : eval u₀ (deg3Lpoly CB j) ≠ 0 := by simpa only [u₀, deg3Lpoly, eval_aeval_paramOmit0Poly] using hLt
+  have hnz (r₁ r₂ r₃ r₄ : K) (hr1 : r₁ ≠ 0) (hr2 : r₂ ≠ 0) (hr3 : r₃ ≠ 0) (hr4 : r₄ ≠ 0) :
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB j) =
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m)) * eval u₀ (deg3Lpoly CB 0) := by
+    let qv : Fin 4 → K := fun i ↦ eval u₀ (qbFace p₁ p₂ ((0 : Fin 5).succAbove i))
+    let w : Fin 4 → K := ![(-qv 0) / r₁, (-qv 1) / r₂, (-qv 2) / r₃, (-qv 3) / r₄]
+    have hw : ∀ i : Fin 4, w i ≠ 0 := fun i ↦ by
+      fin_cases i
+      · exact div_ne_zero (neg_ne_zero.mpr (hqb 0)) hr1
+      · exact div_ne_zero (neg_ne_zero.mpr (hqb 1)) hr2
+      · exact div_ne_zero (neg_ne_zero.mpr (hqb 2)) hr3
+      · exact div_ne_zero (neg_ne_zero.mpr (hqb 3)) hr4
+    let v : Edge5 → K := paramOmit0 a 0 w
+    have hpa_u0 (i : Fin 4) : eval u₀ (paFace a ((0 : Fin 5).succAbove i)) = 0 := paramOmit0_paFace ha0 t 0 i
+    have hpa_v (i : Fin 4) : eval v (paFace a ((0 : Fin 5).succAbove i)) = w i := paramOmit0_paFace ha0 0 w i
+    have hS0 : ∀ m ∈ (Finset.univ : Finset (Fin 4)), eval u₀ (paFace a ((0 : Fin 5).succAbove m)) = 0 :=
+      fun m _ ↦ hpa_u0 m
+    have hSj : ∀ m ∈ (Finset.univ.erase (0 : Fin 4)), eval u₀ (paFace a (j.succAbove m)) = 0 := fun m hm ↦ by
+      have hm0 : m ≠ 0 := (Finset.mem_erase.mp hm).1
+      have hex : ∃ i : Fin 4, j.succAbove m = (0 : Fin 5).succAbove i := by
+        rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
+          first | exact absurd rfl hm0 | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
+      obtain ⟨i, hi⟩ := hex; rw [hi]; exact hpa_u0 i
+    have hl := hlead_eq j 0 j u₀ v hLj Finset.univ (Finset.univ.erase 0) (by simp) (by simp) hS0 hSj
+    have hdiv0 (x y : K) (hx : x ≠ 0) : -x / (-x / y) = y := by
+      rw [div_div_eq_mul_div, mul_comm, mul_div_cancel_right₀ y (neg_ne_zero.mpr hx)]
+    have hrat (i : Fin 4) : -qv i / w i = (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove i) := by
+      rcases (by fin_cases i <;> simp : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3) with rfl | rfl | rfl | rfl
+      · exact hdiv0 (qv 0) r₁ (hqb 0)
+      · exact hdiv0 (qv 1) r₂ (hqb 1)
+      · exact hdiv0 (qv 2) r₃ (hqb 2)
+      · exact hdiv0 (qv 3) r₄ (hqb 3)
+    have hQ0 : (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ 0)).coeff ((Finset.univ : Finset (Fin 4)).card - 3) =
+        (∏ m : Fin 4, w m) *
+          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+            (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove m)) := by
+      have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ 0 u₀ v Finset.univ hS0 3 (by simp) hvanQ3).2
       rw [hlc]
-      have hcs := coeff_sum_d3_m3 CQ (fun m ↦ eval u₀ (qbFace p₁ p₂ (k.succAbove m)))
-        (fun m ↦ eval v (paFace a (k.succAbove m))) (fun m ↦ hpa_v _) Finset.univ 1
-      simp only [one_mul, Finset.sdiff_self, Finset.prod_empty, mul_one, Finset.mem_univ, ↓reduceIte] at hcs ⊢
+      have hcs := coeff_sum_d3_m3 CQ qv w hw Finset.univ 1
+      simp only [one_mul, Finset.sdiff_self, Finset.prod_empty, mul_one, Finset.mem_univ, ↓reduceIte, hrat] at hcs ⊢
       rw [← hcs]
       refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-      by_cases hcond : W.card + M.card = 3 ∧ M.card = 3
+      by_cases hc : W.card + M.card = 3 ∧ M.card = 3
       · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
-        subst hW0; simp [hcond]
-      · simp [hcond]
-    have hL (k : Fin 5) :
-        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k)).coeff (Finset.univ : Finset (Fin 4)).card =
-          (∏ m : Fin 4, eval v (paFace a (k.succAbove m))) * eval u₀ (Lpoly k) := by
-      have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ k u₀ v Finset.univ
-        (fun m _ ↦ hpa0 _) 0 (Nat.zero_le _) hvanB1).2
+        subst hW0
+        simp only [hc, Finset.prod_empty, mul_one, qv, hpa_v]
+      · simp [hc]
+    have hL0 : (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ 0)).coeff (Finset.univ : Finset (Fin 4)).card =
+        (∏ m : Fin 4, w m) * eval u₀ (deg3Lpoly CB 0) := by
+      have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ 0 u₀ v Finset.univ hS0 0 (Nat.zero_le _) hvanB1).2
       simp only [Nat.sub_zero, Finset.sdiff_self, Finset.prod_empty, mul_one] at hlc
       rw [hlc]
-      have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge k s))
-        (fun m ↦ eval v (paFace a (k.succAbove m))) Finset.univ 1
+      have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge 0 s)) w Finset.univ 1
       simp only [one_mul, mul_one, Finset.prod_const_one] at hcs
-      simp only [Lpoly, map_sum, map_mul, eval_C, eval_X]
+      have hL_ev : eval u₀ (deg3Lpoly CB 0) = ∑ s : Fin 6, CB {s} ∅ * u₀ (faceW2Edge 0 s) := by
+        simp [deg3Lpoly]
+      rw [hL_ev, ← hcs]
+      refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
+      by_cases hc : W.card + M.card = 1 ∧ M = ∅
+      · rcases hc with ⟨h1, rfl⟩
+        simp only [Finset.card_empty, add_zero, Finset.empty_subset, and_self,
+          Finset.prod_empty, mul_one, Finset.sdiff_empty, hpa_v]
+      · simp [hc]
+    have hjsa0 : j.succAbove 0 = 0 := by rcases hj with rfl | rfl | rfl <;> rfl
+    have hdiff_j : Finset.univ \ (Finset.univ.erase (0 : Fin 4)) = {0} := by decide
+    have hpa_v_j (m : Fin 4) (hm : m ∈ Finset.univ.erase (0 : Fin 4)) :
+        eval v (paFace a (j.succAbove m)) ≠ 0 := by
+      have hm0 : m ≠ 0 := (Finset.mem_erase.mp hm).1
+      have hex : ∃ i : Fin 4, j.succAbove m = (0 : Fin 5).succAbove i := by
+        rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
+          first | exact absurd rfl hm0 | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
+      obtain ⟨i, hi⟩ := hex; rw [hi, hpa_v i]; exact hw i
+    have hrat_j (m : Fin 4) :
+        (if m ∈ Finset.univ.erase (0 : Fin 4) then
+          -eval u₀ (qbFace p₁ p₂ (j.succAbove m)) / eval v (paFace a (j.succAbove m)) else 0) =
+        (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m) := by
+      by_cases hm : m = 0
+      · subst hm; simp [hjsa0]
+      · rw [ite_eq_left (Finset.mem_erase.mpr ⟨hm, Finset.mem_univ _⟩)]
+        have hex : ∃ i : Fin 4, j.succAbove m = (0 : Fin 5).succAbove i := by
+          rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
+            first | exact absurd rfl hm | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
+        obtain ⟨i, hi⟩ := hex; rw [hi, hpa_v i]; exact hrat i
+    have hQj : (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ j)).coeff ((Finset.univ.erase (0 : Fin 4)).card - 3) =
+        eval u₀ (paFace a 0) * (∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m))) *
+          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+            (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m)) := by
+      have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ j u₀ v (Finset.univ.erase 0) hSj 3 (by simp) hvanQ3).2
+      rw [hlc, hdiff_j, Finset.prod_singleton, hjsa0]
+      let wj : Fin 4 → K := fun m ↦ if m = 0 then 1 else eval v (paFace a (j.succAbove m))
+      have hwj : ∀ m : Fin 4, wj m ≠ 0 := fun m ↦ by
+        by_cases hm : m = 0
+        · simp [wj, hm]
+        · simp only [wj, hm, ↓reduceIte]; exact hpa_v_j m (Finset.mem_erase.mpr ⟨hm, Finset.mem_univ _⟩)
+      have hcs := coeff_sum_d3_m3 CQ (fun m ↦ eval u₀ (qbFace p₁ p₂ (j.succAbove m))) wj hwj
+        (Finset.univ.erase 0) (eval u₀ (paFace a 0))
+      have hpr_eq : (∏ m ∈ Finset.univ.erase (0 : Fin 4), wj m) =
+          ∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m)) :=
+        Finset.prod_congr rfl fun m hm ↦ by simp [wj, (Finset.mem_erase.mp hm).1]
+      have harg_eq : (fun m : Fin 4 ↦ if m ∈ Finset.univ.erase (0 : Fin 4) then
+          -eval u₀ (qbFace p₁ p₂ (j.succAbove m)) / wj m else 0) =
+          fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m) := by
+        funext m; rw [← hrat_j m]
+        by_cases hm : m = 0
+        · subst hm; simp
+        · simp [wj, hm]
+      rw [hpr_eq, harg_eq] at hcs
       rw [← hcs]
       refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-      by_cases hcond : W.card + M.card = 1 ∧ M = ∅
-      · rcases hcond with ⟨h1, rfl⟩; simp
-      · simp [hcond]
-    rw [hQ k₁, hQ k₂, hL k₁, hL k₂] at hl
-    have hne : (∏ m : Fin 4, eval v (paFace a (k₁.succAbove m))) *
-        (∏ m : Fin 4, eval v (paFace a (k₂.succAbove m))) ≠ 0 :=
-      mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun m _ ↦ hpa_v _)
-        (Finset.prod_ne_zero_iff.mpr fun m _ ↦ hpa_v _)
-    have hfac : ((∏ m : Fin 4, eval v (paFace a (k₁.succAbove m))) *
-        (∏ m : Fin 4, eval v (paFace a (k₂.succAbove m)))) *
+      by_cases hc : W.card + M.card = 3 ∧ M.card = 3 ∧ M ⊆ Finset.univ.erase 0
+      · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
+        subst hW0; simp only [hc, Finset.prod_empty, mul_one]
+        have hpr_sdiff : (∏ m ∈ Finset.univ.erase (0 : Fin 4) \ M, eval v (paFace a (j.succAbove m))) =
+            ∏ m ∈ Finset.univ.erase (0 : Fin 4) \ M, wj m :=
+          Finset.prod_congr rfl fun m hm ↦ by simp [wj, (Finset.mem_erase.mp (Finset.mem_sdiff.mp hm).1).1]
+        rw [hpr_sdiff]
+      · simp [hc]
+    have hLj_eq : (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ j)).coeff (Finset.univ.erase (0 : Fin 4)).card =
+        eval u₀ (paFace a 0) * (∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m))) *
+          eval u₀ (deg3Lpoly CB j) := by
+      have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ j u₀ v (Finset.univ.erase 0) hSj 0 (Nat.zero_le _) hvanB1).2
+      simp only [Nat.sub_zero, hdiff_j, Finset.prod_singleton, hjsa0] at hlc
+      rw [hlc]
+      have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge j s))
+        (fun m ↦ eval v (paFace a (j.succAbove m))) (Finset.univ.erase 0) (eval u₀ (paFace a 0))
+      have hL_ev : eval u₀ (deg3Lpoly CB j) = ∑ s : Fin 6, CB {s} ∅ * u₀ (faceW2Edge j s) := by simp [deg3Lpoly]
+      rw [hL_ev, ← hcs]
+      refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
+      by_cases hc : W.card + M.card = 1 ∧ M = ∅
+      · rcases hc with ⟨h1, rfl⟩; simp
+      · split_ifs with h
+        · exact absurd ⟨h.1, Finset.card_eq_zero.mp h.2.1⟩ hc
+        · rfl
+    rw [hQ0, hQj, hL0, hLj_eq] at hl
+    have hne : (∏ m : Fin 4, w m) * (eval u₀ (paFace a 0) *
+        ∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m))) ≠ 0 :=
+      mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun m _ ↦ hw m)
+        (mul_ne_zero hpa0 (Finset.prod_ne_zero_iff.mpr fun m hm ↦ hpa_v_j m hm))
+    have hfac : ((∏ m : Fin 4, w m) * (eval u₀ (paFace a 0) *
+        ∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m)))) *
         (q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ r (k₁.succAbove m)) * eval u₀ (Lpoly k₂) -
+          (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB j) -
          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ r (k₂.succAbove m)) * eval u₀ (Lpoly k₁)) = 0 := by
+          (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m)) * eval u₀ (deg3Lpoly CB 0)) = 0 := by
       linear_combination hl
     exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hne)
-  have hR4_z2 (cfg : Fin 3) (c : K) (hpR : R4Active cfg p₁ p₂)
-      (ha_cfg : (cfg = 0 ∧ a 0 = c ∧ a 0 ≠ 0 ∧ a 1 = -a 0 ∧ a 2 = 0 ∧ a 3 = 0) ∨
-                (cfg = 1 ∧ a 1 = c ∧ a 0 = 0 ∧ a 1 ≠ 0 ∧ a 2 = -a 1 ∧ a 3 = 0) ∨
-                (cfg = 2 ∧ a 2 = c ∧ a 0 = 0 ∧ a 1 = 0 ∧ a 2 ≠ 0 ∧ a 3 = -a 2)) :
-      ∀ M : Finset (Fin 4), M.card = 3 → CQ ∅ M = 0 := by
-    let kr : Fin 5 := match cfg with | ⟨0, _⟩ => 0 | ⟨1, _⟩ => 2 | ⟨2, _⟩ => 4
-    have hLkr_ne := aeval_paramR4Poly_w2Linear_ne_zero (K := K) cfg hBw2
-    obtain ⟨t, hqb, hLt⟩ := exists_t_R4 cfg c hpR hLkr_ne
-    let u₀ := paramR4 cfg c t 0 0 0 0
-    have hLkr : eval u₀ (Lpoly kr) ≠ 0 := by
-      rw [eval_aeval_paramR4Poly cfg c] at hLt
-      rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact hLt
-    have hpa_eval (t' : Fin 6 → K) (al be ga de : K) (j : Fin 5) :
-        eval (paramR4 cfg c t' al be ga de) (paFace a j) = r4Vec cfg al be (be - al) ga de j := by
-      rcases ha_cfg with ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩ | ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩ | ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩
-      · exact paramR4_paFace_0 ha0 ha1 ha2 ha3 t' al be ga de j
-      · exact paramR4_paFace_1 ha0 ha1 ha2 ha3 t' al be ga de j
-      · exact paramR4_paFace_2 ha0 ha1 ha2 ha3 t' al be ga de j
-    have hpa_u0 (j : Fin 5) : eval u₀ (paFace a j) = 0 := by
-      rw [hpa_eval]
-      rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;>
-        rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl <;>
-        simp [r4Vec]
-    let q0 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 0 | ⟨1, _⟩ => 1 | ⟨2, _⟩ => 2))
-    let q1 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 1 | ⟨1, _⟩ => 2 | ⟨2, _⟩ => 3))
-    let q2 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 2 | ⟨1, _⟩ => 3 | ⟨2, _⟩ => 4))
-    let q3 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 3 | ⟨1, _⟩ => 0 | ⟨2, _⟩ => 0))
-    let q4 : K := -eval u₀ (qbFace p₁ p₂ (match cfg with | ⟨0, _⟩ => 4 | ⟨1, _⟩ => 4 | ⟨2, _⟩ => 1))
-    have hq0 : q0 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
-    have hq1 : q1 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
-    have hq2 : q2 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
-    have hq3 : q3 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
-    have hq4 : q4 ≠ 0 := by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact neg_ne_zero.mpr (hqb _)
-    have hdiv_r4 (x y : K) (hx : x ≠ 0) : x / (x / y) = y := by
-      rw [div_div_eq_mul_div, mul_comm, mul_div_cancel_right₀ y hx]
-    have hall (al be y₃ y₄ : K) (hal : al ≠ 0) (hbe : be ≠ 0) (hab : be ≠ al) (k₁ k₂ : Fin 5) :
-        let r := r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) y₃ y₄
+  have hall (r₁ r₂ r₃ r₄ : K) :
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB j) =
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m)) * eval u₀ (deg3Lpoly CB 0) := by
+    let Rpoly (i : Fin 5) : MvPolynomial (Fin 4) K :=
+      match i with | ⟨0, _⟩ => 0 | ⟨1, _⟩ => X 0 | ⟨2, _⟩ => X 1 | ⟨3, _⟩ => X 2 | ⟨4, _⟩ => X 3
+    let D : MvPolynomial (Fin 4) K :=
+      q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ Rpoly ((0 : Fin 5).succAbove m)) * MvPolynomial.C (eval u₀ (deg3Lpoly CB j)) -
+      q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ Rpoly (j.succAbove m)) * MvPolynomial.C (eval u₀ (deg3Lpoly CB 0))
+    have hev_D (y : Fin 4 → K) : eval y D =
         q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ r (k₁.succAbove m)) * eval u₀ (Lpoly k₂) =
+          (fun m ↦ (![0, y 0, y 1, y 2, y 3] : Fin 5 → K) ((0 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB j) -
         q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ r (k₂.succAbove m)) * eval u₀ (Lpoly k₁) := by
-      have hnz (z₃ z₄ : K) (hz3 : z₃ ≠ 0) (hz4 : z₄ ≠ 0) :
-          let r := r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) z₃ z₄
+          (fun m ↦ (![0, y 0, y 1, y 2, y 3] : Fin 5 → K) (j.succAbove m)) * eval u₀ (deg3Lpoly CB 0) := by
+      simp only [D, map_sub, map_mul, eval_C, eval_q3EvalMv]
+      have hr (i : Fin 5) : eval y (Rpoly i) = (![0, y 0, y 1, y 2, y 3] : Fin 5 → K) i := by
+        fin_cases i <;> simp [Rpoly]
+      simp only [hr]
+    have hmul : D * (X 0 * X 1 * X 2 * X 3) = 0 := by
+      apply MvPolynomial.funext; intro y; rw [map_mul, map_zero]
+      by_cases hy : y 0 ≠ 0 ∧ y 1 ≠ 0 ∧ y 2 ≠ 0 ∧ y 3 ≠ 0
+      · rw [hev_D, sub_eq_zero.mpr (hnz (y 0) (y 1) (y 2) (y 3) hy.1 hy.2.1 hy.2.2.1 hy.2.2.2), zero_mul]
+      · have hX0 : eval y (X 0 * X 1 * X 2 * X 3 : MvPolynomial (Fin 4) K) = 0 := by
+          simp only [map_mul, eval_X]; by_contra hne
+          exact hy ⟨left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
+            right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
+            right_ne_zero_of_mul (left_ne_zero_of_mul hne), right_ne_zero_of_mul hne⟩
+        rw [hX0, mul_zero]
+    have hD0 : D = 0 := (mul_eq_zero.mp hmul).resolve_right
+      (mul_ne_zero (mul_ne_zero (mul_ne_zero (X_ne_zero 0) (X_ne_zero 1)) (X_ne_zero 2)) (X_ne_zero 3))
+    have h := congrArg (MvPolynomial.eval ![r₁, r₂, r₃, r₄]) hD0
+    rw [hev_D, map_zero] at h
+    simpa [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] using sub_eq_zero.mp h
+  obtain ⟨h0, h1, h2, h3⟩ := kill_deg3_omit0_const hLj hj hall
+  exact deg3_finish CQ h0 h1 h2 h3
+
+private theorem deg3_kill_alt
+    {a : Fin 4 → K} (ha_sum : ∑ m : Fin 4, a m = 0)
+    (ha0 : a 0 ≠ 0) (ha1 : a 1 = -a 0) (ha2 : a 2 = a 0) (ha3 : a 3 = -a 0)
+    {p₁ p₂ : K} (hact : ∀ q : Fin 4, IsActiveSlot a p₁ p₂ q)
+    (CQ CB : Finset (Fin 6) → Finset (Fin 4) → K)
+    (hBw2 : ∃ s : Fin 6, CB {s} ∅ ≠ 0)
+    (hlead_univ : ∀ (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K), eval u₀ (deg3Lpoly CB k₀) ≠ 0 →
+      (∀ j : Fin 5, eval u₀ (paFace a j) = 0) → (∀ j : Fin 5, eval v (paFace a j) ≠ 0) →
+      let r : Fin 5 → K := fun j ↦ -eval u₀ (qbFace p₁ p₂ j) / eval v (paFace a j)
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ r (k₁.succAbove m)) * eval u₀ (deg3Lpoly CB k₂) =
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ r (k₂.succAbove m)) * eval u₀ (deg3Lpoly CB k₁)) :
+    ∀ M : Finset (Fin 4), M.card = 3 → CQ ∅ M = 0 := by
+  have hL0_ne := aeval_paramOmit0Poly_w2Linear_zero_ne_zero a hBw2
+  have hL4_ne := aeval_paramOmit0Poly_w2Linear_four_ne_zero_of_alt ha0 ha1 ha2 ha3 hBw2
+  obtain ⟨t, hqb, hprod⟩ := exists_t_alt ha0 ha1 ha2 ha3 hact (mul_ne_zero hL0_ne hL4_ne)
+  let u₀ := paramOmit0 a t 0
+  have hL0 : eval u₀ (deg3Lpoly CB 0) ≠ 0 := by
+    have := left_ne_zero_of_mul (by simpa only [map_mul] using hprod)
+    simpa only [u₀, deg3Lpoly, eval_aeval_paramOmit0Poly] using this
+  have hL4 : eval u₀ (deg3Lpoly CB 4) ≠ 0 := by
+    have := right_ne_zero_of_mul (by simpa only [map_mul] using hprod)
+    simpa only [u₀, deg3Lpoly, eval_aeval_paramOmit0Poly] using this
+  have hpa_u0 (j : Fin 5) : eval u₀ (paFace a j) = 0 := by
+    rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl
+    · rw [paramOmit0_paFace_zero ha_sum ha0 t 0]; simp [ha1, ha2, ha3]
+    · exact paramOmit0_paFace ha0 t 0 0
+    · exact paramOmit0_paFace ha0 t 0 1
+    · exact paramOmit0_paFace ha0 t 0 2
+    · exact paramOmit0_paFace ha0 t 0 3
+  have halt_eq (w : Fin 4 → K) (hw_alt : w 0 - w 1 + w 2 - w 3 ≠ 0) (hw : ∀ i : Fin 4, w i ≠ 0) :
+      let W5 : Fin 5 → K := ![w 0 - w 1 + w 2 - w 3, w 0, w 1, w 2, w 3]
+      let r : Fin 5 → K := fun j ↦ -eval u₀ (qbFace p₁ p₂ j) / W5 j
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ r ((0 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB 4) =
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ r ((4 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB 0) := by
+    intro W5 r
+    let v : Edge5 → K := paramOmit0 a 0 w
+    have hpa_v (j : Fin 5) : eval v (paFace a j) = W5 j := by
+      rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl
+      · rw [paramOmit0_paFace_zero ha_sum ha0 0 w]
+        simp only [W5, Pi.zero_apply, ha1, ha2, ha3, Matrix.cons_val_zero]; field_simp [ha0]; ring
+      · simpa [W5] using paramOmit0_paFace ha0 0 w 0
+      · simpa [W5] using paramOmit0_paFace ha0 0 w 1
+      · simpa [W5] using paramOmit0_paFace ha0 0 w 2
+      · simpa [W5] using paramOmit0_paFace ha0 0 w 3
+    have hpa_v_ne (j : Fin 5) : eval v (paFace a j) ≠ 0 := by
+      rw [hpa_v]; fin_cases j <;> simp [W5, hw_alt, hw 0, hw 1, hw 2, hw 3]
+    have h := hlead_univ 0 0 4 u₀ v hL0 hpa_u0 hpa_v_ne
+    simpa only [r, hpa_v] using h
+  let q : Fin 5 → K := fun j ↦ -eval u₀ (qbFace p₁ p₂ j)
+  have hq : ∀ j : Fin 5, q j ≠ 0 := fun j ↦ neg_ne_zero.mpr (hqb j)
+  let t0 := CQ ∅ {0, 1, 2}; let t1 := CQ ∅ {0, 1, 3}; let t2 := CQ ∅ {0, 2, 3}; let t3 := CQ ∅ {1, 2, 3}
+  let W0 : MvPolynomial (Fin 4) K := X 0 - X 1 + X 2 - X 3
+  let P4 : MvPolynomial (Fin 4) K :=
+    (MvPolynomial.C (t0 * q 1 * q 2 * q 3 * eval u₀ (deg3Lpoly CB 4)) * (X 3 * W0) +
+     MvPolynomial.C (t1 * q 1 * q 2 * q 4 * eval u₀ (deg3Lpoly CB 4)) * (X 2 * W0) +
+     MvPolynomial.C (t2 * q 1 * q 3 * q 4 * eval u₀ (deg3Lpoly CB 4)) * (X 1 * W0) +
+     MvPolynomial.C (t3 * q 2 * q 3 * q 4 * eval u₀ (deg3Lpoly CB 4)) * (X 0 * W0)) -
+    (MvPolynomial.C (t0 * q 0 * q 1 * q 2 * eval u₀ (deg3Lpoly CB 0)) * (X 2 * X 3) +
+     MvPolynomial.C (t1 * q 0 * q 1 * q 3 * eval u₀ (deg3Lpoly CB 0)) * (X 1 * X 3) +
+     MvPolynomial.C (t2 * q 0 * q 2 * q 3 * eval u₀ (deg3Lpoly CB 0)) * (X 0 * X 3) +
+     MvPolynomial.C (t3 * q 1 * q 2 * q 3 * eval u₀ (deg3Lpoly CB 0)) * (X 3 * W0))
+  have hP4_0 : P4 = 0 := by
+    let D4 : MvPolynomial (Fin 4) K := X 0 * X 1 * X 2 * X 3 * W0
+    have hD4_ne : D4 ≠ 0 := by
+      intro h0
+      have hev := congrArg (MvPolynomial.eval ![1, 1, 1, 2]) h0
+      simp [D4, W0] at hev; norm_num at hev
+    have hmul : P4 * D4 = 0 := by
+      apply MvPolynomial.funext; intro y; rw [map_mul, map_zero]
+      by_cases hy : y 0 ≠ 0 ∧ y 1 ≠ 0 ∧ y 2 ≠ 0 ∧ y 3 ≠ 0 ∧ y 0 - y 1 + y 2 - y 3 ≠ 0
+      · have hr := halt_eq y hy.2.2.2.2 (fun i ↦ by fin_cases i <;> [exact hy.1; exact hy.2.1; exact hy.2.2.1; exact hy.2.2.2.1])
+        have hP0 : eval y P4 = 0 := by
+          simp only [P4, W0, map_sub, map_add, map_mul, eval_C, eval_X]
+          simp only [q3Eval, fin5_sa_00, fin5_sa_01, fin5_sa_02, fin5_sa_03,
+            fin5_sa_40, fin5_sa_41, fin5_sa_42, fin5_sa_43,
+            Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hr
+          have hm := congrArg (fun z ↦ y 0 * y 1 * y 2 * y 3 * (y 0 - y 1 + y 2 - y 3) * z) hr
+          field_simp [hy.1, hy.2.1, hy.2.2.1, hy.2.2.2.1, hy.2.2.2.2] at hm
+          linear_combination hm
+        rw [hP0, zero_mul]
+      · have hD0 : eval y D4 = 0 := by
+          simp only [D4, W0, map_mul, map_sub, map_add, eval_X]; by_contra hne
+          exact hy ⟨left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne))),
+            right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne))),
+            right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
+            right_ne_zero_of_mul (left_ne_zero_of_mul hne), right_ne_zero_of_mul hne⟩
+        rw [hD0, mul_zero]
+    exact (mul_eq_zero.mp hmul).resolve_right hD4_ne
+  have e1 := congrArg (MvPolynomial.eval ![0, 0, 1, 0]) hP4_0
+  have e2 := congrArg (MvPolynomial.eval ![0, 1, 0, 0]) hP4_0
+  have e3 := congrArg (MvPolynomial.eval ![1, 0, 0, 0]) hP4_0
+  have e0 := congrArg (MvPolynomial.eval ![0, 0, 0, 1]) hP4_0
+  simp [-mul_eq_zero, -zero_eq_mul, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff, P4, W0] at e0 e1 e2 e3
+  have ht1 : t1 = 0 :=
+    (mul_eq_zero.mp (by linear_combination e1 : t1 * (q 1 * q 2 * q 4 * eval u₀ (deg3Lpoly CB 4)) = 0)).resolve_right
+      (mul_ne_zero (mul_ne_zero (mul_ne_zero (hq 1) (hq 2)) (hq 4)) hL4)
+  have ht2 : t2 = 0 :=
+    (mul_eq_zero.mp (by linear_combination e2 : t2 * (q 1 * q 3 * q 4 * eval u₀ (deg3Lpoly CB 4)) = 0)).resolve_right
+      (mul_ne_zero (mul_ne_zero (mul_ne_zero (hq 1) (hq 3)) (hq 4)) hL4)
+  have ht3 : t3 = 0 :=
+    (mul_eq_zero.mp (by linear_combination e3 : t3 * (q 2 * q 3 * q 4 * eval u₀ (deg3Lpoly CB 4)) = 0)).resolve_right
+      (mul_ne_zero (mul_ne_zero (mul_ne_zero (hq 2) (hq 3)) (hq 4)) hL4)
+  simp only [ht3] at e0
+  have ht0 : t0 = 0 :=
+    (mul_eq_zero.mp (by linear_combination -e0 : t0 * (q 1 * q 2 * q 3 * eval u₀ (deg3Lpoly CB 4)) = 0)).resolve_right
+      (mul_ne_zero (mul_ne_zero (mul_ne_zero (hq 1) (hq 2)) (hq 3)) hL4)
+  exact deg3_finish CQ ht0 ht1 ht2 ht3
+
+private theorem deg3_kill_omit4
+    {a : Fin 4 → K} (ha_sum : ∑ m : Fin 4, a m = 0)
+    (ha0 : a 0 = 0) (ha1 : a 1 ≠ 0) (ha3 : a 3 ≠ 0)
+    {p₁ p₂ : K} (hact : ∀ q : Fin 4, IsActiveSlot a p₁ p₂ q)
+    (CQ CB : Finset (Fin 6) → Finset (Fin 4) → K)
+    (hB1m : ∀ m : Fin 4, CB ∅ {m} = 0)
+    (hBw2 : ∃ s : Fin 6, CB {s} ∅ ≠ 0)
+    (hlead_eq : ∀ (k₀ k₁ k₂ : Fin 5) (u₀ v : Edge5 → K), eval u₀ (deg3Lpoly CB k₀) ≠ 0 →
+      ∀ (S₁ S₂ : Finset (Fin 4)), 3 ≤ S₁.card → 3 ≤ S₂.card →
+      (∀ m ∈ S₁, eval u₀ (paFace a (k₁.succAbove m)) = 0) →
+      (∀ m ∈ S₂, eval u₀ (paFace a (k₂.succAbove m)) = 0) →
+      (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₁)).coeff (S₁.card - 3) *
+        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₂)).coeff S₂.card =
+      (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ k₂)).coeff (S₂.card - 3) *
+        (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ k₁)).coeff S₁.card) :
+    ∀ M : Finset (Fin 4), M.card = 3 → CQ ∅ M = 0 := by
+  have hvanQ3 : ∀ W M, W.card + M.card = 3 → 3 < M.card → CQ W M = 0 := fun W M hd hgt ↦ by omega
+  have hvanB1 : ∀ W M, W.card + M.card = 1 → 0 < M.card → CB W M = 0 := fun W M hd hgt ↦ by
+    have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
+    obtain ⟨m, rfl⟩ := Finset.card_eq_one.mp (show M.card = 1 by omega)
+    subst hW0; exact hB1m m
+  obtain ⟨j, hj, hLj_ne⟩ := exists_w2Linear_ne_zero_paramOmit4 ha0 ha1 ha3 hBw2
+  obtain ⟨t, hpa4, hqb, hLt⟩ := exists_t_omit4 ha_sum ha0 ha1 ha3 hact hLj_ne
+  let u₀ := paramOmit4 a t 0
+  have hLj : eval u₀ (deg3Lpoly CB j) ≠ 0 := by simpa only [u₀, deg3Lpoly, eval_aeval_paramOmit4Poly] using hLt
+  have hnz (r₀ r₁ r₂ r₃ : K) (hr0 : r₀ ≠ 0) (hr1 : r₁ ≠ 0) (hr2 : r₂ ≠ 0) (hr3 : r₃ ≠ 0) :
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB j) =
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m)) * eval u₀ (deg3Lpoly CB 4) := by
+    let qv : Fin 4 → K := fun i ↦ eval u₀ (qbFace p₁ p₂ ((4 : Fin 5).succAbove i))
+    let w : Fin 4 → K := ![(-qv 0) / r₀, (-qv 1) / r₁, (-qv 2) / r₂, (-qv 3) / r₃]
+    have hw : ∀ i : Fin 4, w i ≠ 0 := fun i ↦ by
+      fin_cases i
+      · exact div_ne_zero (neg_ne_zero.mpr (hqb 0)) hr0
+      · exact div_ne_zero (neg_ne_zero.mpr (hqb 1)) hr1
+      · exact div_ne_zero (neg_ne_zero.mpr (hqb 2)) hr2
+      · exact div_ne_zero (neg_ne_zero.mpr (hqb 3)) hr3
+    let v : Edge5 → K := paramOmit4 a 0 w
+    have hpa_u0 (i : Fin 4) : eval u₀ (paFace a ((4 : Fin 5).succAbove i)) = 0 := paramOmit4_paFace ha3 t 0 i
+    have hpa_v (i : Fin 4) : eval v (paFace a ((4 : Fin 5).succAbove i)) = w i := paramOmit4_paFace ha3 0 w i
+    have hS4 : ∀ m ∈ (Finset.univ : Finset (Fin 4)), eval u₀ (paFace a ((4 : Fin 5).succAbove m)) = 0 :=
+      fun m _ ↦ hpa_u0 m
+    have hSj : ∀ m ∈ (Finset.univ.erase (3 : Fin 4)), eval u₀ (paFace a (j.succAbove m)) = 0 := fun m hm ↦ by
+      have hm3 : m ≠ 3 := (Finset.mem_erase.mp hm).1
+      have hex : ∃ i : Fin 4, j.succAbove m = (4 : Fin 5).succAbove i := by
+        rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
+          first | exact absurd rfl hm3 | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
+      obtain ⟨i, hi⟩ := hex; rw [hi]; exact hpa_u0 i
+    have hl := hlead_eq j 4 j u₀ v hLj Finset.univ (Finset.univ.erase 3) (by simp) (by simp) hS4 hSj
+    have hdiv4 (x y : K) (hx : x ≠ 0) : -x / (-x / y) = y := by
+      rw [div_div_eq_mul_div, mul_comm, mul_div_cancel_right₀ y (neg_ne_zero.mpr hx)]
+    have hrat (i : Fin 4) : -qv i / w i = (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove i) := by
+      rcases (by fin_cases i <;> simp : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3) with rfl | rfl | rfl | rfl
+      · exact hdiv4 (qv 0) r₀ (hqb 0)
+      · exact hdiv4 (qv 1) r₁ (hqb 1)
+      · exact hdiv4 (qv 2) r₂ (hqb 2)
+      · exact hdiv4 (qv 3) r₃ (hqb 3)
+    have hQ4 : (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ 4)).coeff ((Finset.univ : Finset (Fin 4)).card - 3) =
+        (∏ m : Fin 4, w m) *
           q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ r (k₁.succAbove m)) * eval u₀ (Lpoly k₂) =
+            (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) := by
+      have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ 4 u₀ v Finset.univ hS4 3 (by simp) hvanQ3).2
+      rw [hlc]
+      have hcs := coeff_sum_d3_m3 CQ qv w hw Finset.univ 1
+      simp only [one_mul, Finset.sdiff_self, Finset.prod_empty, mul_one, Finset.mem_univ, ↓reduceIte, hrat] at hcs ⊢
+      rw [← hcs]
+      refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
+      by_cases hc : W.card + M.card = 3 ∧ M.card = 3
+      · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
+        subst hW0
+        simp only [hc, Finset.prod_empty, mul_one, qv, hpa_v]
+      · simp [hc]
+    have hL4_eq : (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ 4)).coeff (Finset.univ : Finset (Fin 4)).card =
+        (∏ m : Fin 4, w m) * eval u₀ (deg3Lpoly CB 4) := by
+      have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ 4 u₀ v Finset.univ hS4 0 (Nat.zero_le _) hvanB1).2
+      simp only [Nat.sub_zero, Finset.sdiff_self, Finset.prod_empty, mul_one] at hlc
+      rw [hlc]
+      have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge 4 s)) w Finset.univ 1
+      simp only [one_mul, mul_one, Finset.prod_const_one] at hcs
+      have hL_ev : eval u₀ (deg3Lpoly CB 4) = ∑ s : Fin 6, CB {s} ∅ * u₀ (faceW2Edge 4 s) := by simp [deg3Lpoly]
+      rw [hL_ev, ← hcs]
+      refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
+      by_cases hc : W.card + M.card = 1 ∧ M = ∅
+      · rcases hc with ⟨h1, rfl⟩
+        simp only [Finset.card_empty, add_zero, Finset.empty_subset, and_self,
+          Finset.prod_empty, mul_one, Finset.sdiff_empty, hpa_v]
+      · simp [hc]
+    have hjsa3 : j.succAbove 3 = 4 := by rcases hj with rfl | rfl | rfl <;> rfl
+    have hdiff_j : Finset.univ \ (Finset.univ.erase (3 : Fin 4)) = {3} := by decide
+    have hpa_v_j (m : Fin 4) (hm : m ∈ Finset.univ.erase (3 : Fin 4)) :
+        eval v (paFace a (j.succAbove m)) ≠ 0 := by
+      have hm3 : m ≠ 3 := (Finset.mem_erase.mp hm).1
+      have hex : ∃ i : Fin 4, j.succAbove m = (4 : Fin 5).succAbove i := by
+        rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
+          first | exact absurd rfl hm3 | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
+      obtain ⟨i, hi⟩ := hex; rw [hi, hpa_v i]; exact hw i
+    have hrat_j (m : Fin 4) :
+        (if m ∈ Finset.univ.erase (3 : Fin 4) then
+          -eval u₀ (qbFace p₁ p₂ (j.succAbove m)) / eval v (paFace a (j.succAbove m)) else 0) =
+        (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m) := by
+      by_cases hm : m = 3
+      · subst hm; simp [hjsa3]
+      · rw [ite_eq_left (Finset.mem_erase.mpr ⟨hm, Finset.mem_univ _⟩)]
+        have hex : ∃ i : Fin 4, j.succAbove m = (4 : Fin 5).succAbove i := by
+          rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
+            first | exact absurd rfl hm | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
+        obtain ⟨i, hi⟩ := hex; rw [hi, hpa_v i]; exact hrat i
+    have hQj : (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ j)).coeff ((Finset.univ.erase (3 : Fin 4)).card - 3) =
+        eval u₀ (paFace a 4) * (∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m))) *
           q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ r (k₂.succAbove m)) * eval u₀ (Lpoly k₁) := by
-        let ga := q3 / z₃; let de := q4 / z₄
-        let v : Edge5 → K := paramR4 cfg c 0 al be ga de
-        have hba : be - al ≠ 0 := sub_ne_zero.mpr hab
-        have hga : ga ≠ 0 := div_ne_zero hq3 hz3
-        have hde : de ≠ 0 := div_ne_zero hq4 hz4
-        have hpa_v_ne (j : Fin 5) : eval v (paFace a j) ≠ 0 := by
-          rw [hpa_eval]
-          rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;>
-            rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl <;>
-            simp [r4Vec, hal, hbe, hba, hga, hde]
-        have hl := hlead_univ kr k₁ k₂ u₀ v hLkr hpa_u0 hpa_v_ne
-        have hrat : (fun j : Fin 5 ↦ -eval u₀ (qbFace p₁ p₂ j) / eval v (paFace a j)) =
-            r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) z₃ z₄ := by
-          funext j; rw [hpa_eval]
-          rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;>
-            rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl <;>
-            dsimp only [r4Vec, q0, q1, q2, q3, q4, ga, de, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
-            exact hdiv_r4 _ _ (neg_ne_zero.mpr (hqb _))
-        have hrat' (j : Fin 5) := congrFun hrat j
-        simpa only [hrat'] using hl
-      let Rpoly (j : Fin 5) : MvPolynomial (Fin 2) K :=
-        match cfg with
-        | ⟨0, _⟩ => match j with
-          | ⟨0, _⟩ => MvPolynomial.C (q0 / al) | ⟨1, _⟩ => MvPolynomial.C (q1 / be)
-          | ⟨2, _⟩ => MvPolynomial.C (q2 / (be - al)) | ⟨3, _⟩ => X 0 | ⟨4, _⟩ => X 1
-        | ⟨1, _⟩ => match j with
-          | ⟨0, _⟩ => X 0 | ⟨1, _⟩ => MvPolynomial.C (q0 / al)
-          | ⟨2, _⟩ => MvPolynomial.C (q1 / be) | ⟨3, _⟩ => MvPolynomial.C (q2 / (be - al)) | ⟨4, _⟩ => X 1
-        | ⟨2, _⟩ => match j with
-          | ⟨0, _⟩ => X 0 | ⟨1, _⟩ => X 1 | ⟨2, _⟩ => MvPolynomial.C (q0 / al)
-          | ⟨3, _⟩ => MvPolynomial.C (q1 / be) | ⟨4, _⟩ => MvPolynomial.C (q2 / (be - al))
-      let D : MvPolynomial (Fin 2) K :=
-        q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ Rpoly (k₁.succAbove m)) * MvPolynomial.C (eval u₀ (Lpoly k₂)) -
-        q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ Rpoly (k₂.succAbove m)) * MvPolynomial.C (eval u₀ (Lpoly k₁))
-      have hev_D (y : Fin 2 → K) : eval y D =
-          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) (y 0) (y 1) (k₁.succAbove m)) * eval u₀ (Lpoly k₂) -
-          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) (y 0) (y 1) (k₂.succAbove m)) * eval u₀ (Lpoly k₁) := by
-        simp only [D, map_sub, map_mul, eval_C, eval_q3EvalMv]
-        have hr (j : Fin 5) : eval y (Rpoly j) = r4Vec cfg (q0 / al) (q1 / be) (q2 / (be - al)) (y 0) (y 1) j := by
-          rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;>
-            rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl <;>
-            simp only [Rpoly, r4Vec, eval_C, eval_X, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-        simp only [hr]
-      have hmul : D * (X 0 * X 1) = 0 := by
-        apply MvPolynomial.funext; intro y; rw [map_mul, map_zero]
-        by_cases hy : y 0 ≠ 0 ∧ y 1 ≠ 0
-        · rw [hev_D, sub_eq_zero.mpr (hnz (y 0) (y 1) hy.1 hy.2), zero_mul]
-        · have hX0 : eval y (X 0 * X 1 : MvPolynomial (Fin 2) K) = 0 := by
-            simp only [map_mul, eval_X]; by_contra hne
-            exact hy ⟨left_ne_zero_of_mul hne, right_ne_zero_of_mul hne⟩
-          rw [hX0, mul_zero]
-      have hD0 : D = 0 := (mul_eq_zero.mp hmul).resolve_right (mul_ne_zero (X_ne_zero 0) (X_ne_zero 1))
-      have h := congrArg (MvPolynomial.eval ![y₃, y₄]) hD0
-      rw [hev_D, map_zero] at h
-      simpa [Matrix.cons_val_zero, Matrix.cons_val_one] using sub_eq_zero.mp h
-    obtain ⟨h0, h1, h2, h3⟩ := kill_deg3_R4_const cfg hq0 hq1 hq2
-      (c := fun k ↦ eval u₀ (Lpoly k))
-      (by rcases (by fin_cases cfg <;> simp : cfg = 0 ∨ cfg = 1 ∨ cfg = 2) with rfl | rfl | rfl <;> exact hLkr)
-      hall
-    exact hfinish h0 h1 h2 h3
+            (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m)) := by
+      have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ j u₀ v (Finset.univ.erase 3) hSj 3 (by simp) hvanQ3).2
+      rw [hlc, hdiff_j, Finset.prod_singleton, hjsa3]
+      let wj : Fin 4 → K := fun m ↦ if m = 3 then 1 else eval v (paFace a (j.succAbove m))
+      have hwj : ∀ m : Fin 4, wj m ≠ 0 := fun m ↦ by
+        by_cases hm : m = 3
+        · simp [wj, hm]
+        · simp only [wj, hm, ↓reduceIte]; exact hpa_v_j m (Finset.mem_erase.mpr ⟨hm, Finset.mem_univ _⟩)
+      have hcs := coeff_sum_d3_m3 CQ (fun m ↦ eval u₀ (qbFace p₁ p₂ (j.succAbove m))) wj hwj
+        (Finset.univ.erase 3) (eval u₀ (paFace a 4))
+      have hpr_eq : (∏ m ∈ Finset.univ.erase (3 : Fin 4), wj m) =
+          ∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m)) :=
+        Finset.prod_congr rfl fun m hm ↦ by simp [wj, (Finset.mem_erase.mp hm).1]
+      have harg_eq : (fun m : Fin 4 ↦ if m ∈ Finset.univ.erase (3 : Fin 4) then
+          -eval u₀ (qbFace p₁ p₂ (j.succAbove m)) / wj m else 0) =
+          fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m) := by
+        funext m; rw [← hrat_j m]
+        by_cases hm : m = 3
+        · subst hm; simp
+        · simp [wj, hm]
+      rw [hpr_eq, harg_eq] at hcs
+      rw [← hcs]
+      refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
+      by_cases hc : W.card + M.card = 3 ∧ M.card = 3 ∧ M ⊆ Finset.univ.erase 3
+      · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
+        subst hW0; simp only [hc, Finset.prod_empty, mul_one]
+        have hpr_sdiff : (∏ m ∈ Finset.univ.erase (3 : Fin 4) \ M, eval v (paFace a (j.succAbove m))) =
+            ∏ m ∈ Finset.univ.erase (3 : Fin 4) \ M, wj m :=
+          Finset.prod_congr rfl fun m hm ↦ by simp [wj, (Finset.mem_erase.mp (Finset.mem_sdiff.mp hm).1).1]
+        rw [hpr_sdiff]
+      · simp [hc]
+    have hLj_eq : (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ j)).coeff (Finset.univ.erase (3 : Fin 4)).card =
+        eval u₀ (paFace a 4) * (∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m))) *
+          eval u₀ (deg3Lpoly CB j) := by
+      have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ j u₀ v (Finset.univ.erase 3) hSj 0 (Nat.zero_le _) hvanB1).2
+      simp only [Nat.sub_zero, hdiff_j, Finset.prod_singleton, hjsa3] at hlc
+      rw [hlc]
+      have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge j s))
+        (fun m ↦ eval v (paFace a (j.succAbove m))) (Finset.univ.erase 3) (eval u₀ (paFace a 4))
+      have hL_ev : eval u₀ (deg3Lpoly CB j) = ∑ s : Fin 6, CB {s} ∅ * u₀ (faceW2Edge j s) := by simp [deg3Lpoly]
+      rw [hL_ev, ← hcs]
+      refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
+      by_cases hc : W.card + M.card = 1 ∧ M = ∅
+      · rcases hc with ⟨h1, rfl⟩; simp
+      · split_ifs with h
+        · exact absurd ⟨h.1, Finset.card_eq_zero.mp h.2.1⟩ hc
+        · rfl
+    rw [hQ4, hQj, hL4_eq, hLj_eq] at hl
+    have hne : (∏ m : Fin 4, w m) * (eval u₀ (paFace a 4) *
+        ∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m))) ≠ 0 :=
+      mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun m _ ↦ hw m)
+        (mul_ne_zero hpa4 (Finset.prod_ne_zero_iff.mpr fun m hm ↦ hpa_v_j m hm))
+    have hfac : ((∏ m : Fin 4, w m) * (eval u₀ (paFace a 4) *
+        ∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m)))) *
+        (q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+          (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB j) -
+         q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+          (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m)) * eval u₀ (deg3Lpoly CB 4)) = 0 := by
+      linear_combination hl
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hne)
+  have hall (r₀ r₁ r₂ r₃ : K) :
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB j) =
+      q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m)) * eval u₀ (deg3Lpoly CB 4) := by
+    let Rpoly (i : Fin 5) : MvPolynomial (Fin 4) K :=
+      match i with | ⟨0, _⟩ => X 0 | ⟨1, _⟩ => X 1 | ⟨2, _⟩ => X 2 | ⟨3, _⟩ => X 3 | ⟨4, _⟩ => 0
+    let D : MvPolynomial (Fin 4) K :=
+      q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ Rpoly ((4 : Fin 5).succAbove m)) * MvPolynomial.C (eval u₀ (deg3Lpoly CB j)) -
+      q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+        (fun m ↦ Rpoly (j.succAbove m)) * MvPolynomial.C (eval u₀ (deg3Lpoly CB 4))
+    have hev_D (y : Fin 4 → K) : eval y D =
+        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+          (fun m ↦ (![y 0, y 1, y 2, y 3, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) * eval u₀ (deg3Lpoly CB j) -
+        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
+          (fun m ↦ (![y 0, y 1, y 2, y 3, 0] : Fin 5 → K) (j.succAbove m)) * eval u₀ (deg3Lpoly CB 4) := by
+      simp only [D, map_sub, map_mul, eval_C, eval_q3EvalMv]
+      have hr (i : Fin 5) : eval y (Rpoly i) = (![y 0, y 1, y 2, y 3, 0] : Fin 5 → K) i := by
+        fin_cases i <;> simp [Rpoly]
+      simp only [hr]
+    have hmul : D * (X 0 * X 1 * X 2 * X 3) = 0 := by
+      apply MvPolynomial.funext; intro y; rw [map_mul, map_zero]
+      by_cases hy : y 0 ≠ 0 ∧ y 1 ≠ 0 ∧ y 2 ≠ 0 ∧ y 3 ≠ 0
+      · rw [hev_D, sub_eq_zero.mpr (hnz (y 0) (y 1) (y 2) (y 3) hy.1 hy.2.1 hy.2.2.1 hy.2.2.2), zero_mul]
+      · have hX0 : eval y (X 0 * X 1 * X 2 * X 3 : MvPolynomial (Fin 4) K) = 0 := by
+          simp only [map_mul, eval_X]; by_contra hne
+          exact hy ⟨left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
+            right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
+            right_ne_zero_of_mul (left_ne_zero_of_mul hne), right_ne_zero_of_mul hne⟩
+        rw [hX0, mul_zero]
+    have hD0 : D = 0 := (mul_eq_zero.mp hmul).resolve_right
+      (mul_ne_zero (mul_ne_zero (mul_ne_zero (X_ne_zero 0) (X_ne_zero 1)) (X_ne_zero 2)) (X_ne_zero 3))
+    have h := congrArg (MvPolynomial.eval ![r₀, r₁, r₂, r₃]) hD0
+    rw [hev_D, map_zero] at h
+    simpa [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] using sub_eq_zero.mp h
+  obtain ⟨h0, h1, h2, h3⟩ := kill_deg3_omit4_const hLj hj hall
+  exact deg3_finish CQ h0 h1 h2 h3
+
+theorem pa_not_dvd_kill_Z2_deg3
+    {a : Fin 4 → K} (ha_sum : ∑ m : Fin 4, a m = 0) (ha_ne : ∃ m : Fin 4, a m ≠ 0)
+    {p₁ p₂ : K} (hact : ∀ q : Fin 4, IsActiveSlot a p₁ p₂ q)
+    {Q B : MvPolynomial (Vertex 4) K} (x₁ x₂ x₃ : K)
+    (hQ_le1 : ∀ W M, W.card + M.card ≤ 1 → zeroTopCoeff Q x₁ x₂ x₃ W M = 0)
+    (hQ33 : ∀ M : Finset (Fin 4), M.card = 2 → zeroTopCoeff Q x₁ x₂ x₃ ∅ M = 0)
+    (hQ23 : ∀ (s : Fin 6) (m : Fin 4), zeroTopCoeff Q x₁ x₂ x₃ {s} {m} = 0)
+    (hB0 : zeroTopCoeff B x₁ x₂ x₃ ∅ ∅ = 0)
+    (hB1m : ∀ m : Fin 4, zeroTopCoeff B x₁ x₂ x₃ ∅ {m} = 0)
+    (hBw2 : ∃ s : Fin 6, zeroTopCoeff B x₁ x₂ x₃ {s} ∅ ≠ 0)
+    (hpoly : ∀ u : Edge5 → K, (∀ j : Fin 5, eval u (paFace a j) ≠ 0) →
+      ∃ qA : Fin 5 → Polynomial K,
+        (∀ j : Fin 5, (qA j).eval 0 = eval u (paFace a j)) ∧
+        ∀ k₁ k₂ : Fin 5,
+          let qB : Fin 5 → Polynomial K := fun j ↦ Polynomial.C (eval u (qbFace p₁ p₂ j)) * Polynomial.X
+          zeroFacePoly Q x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₁ s)) (fun m ↦ qA (k₁.succAbove m)) (fun m ↦ qB (k₁.succAbove m)) *
+          zeroFacePoly B x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₂ s)) (fun m ↦ qA (k₂.succAbove m)) (fun m ↦ qB (k₂.succAbove m)) =
+          zeroFacePoly Q x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₂ s)) (fun m ↦ qA (k₂.succAbove m)) (fun m ↦ qB (k₂.succAbove m)) *
+          zeroFacePoly B x₁ x₂ x₃ (fun s ↦ u (faceW2Edge k₁ s)) (fun m ↦ qA (k₁.succAbove m)) (fun m ↦ qB (k₁.succAbove m))) :
+    ∀ M : Finset (Fin 4), M.card = 3 → zeroTopCoeff Q x₁ x₂ x₃ ∅ M = 0 := by
+  have hnext := deg3_next_poly ha_ne x₁ x₂ x₃ hQ_le1 hQ33 hQ23 hB0 hB1m hBw2 hpoly
+  have hlead := deg3_lead_eq a p₁ p₂ (zeroTopCoeff Q x₁ x₂ x₃) (zeroTopCoeff B x₁ x₂ x₃) hB1m hnext
+  have huniv := deg3_lead_univ a p₁ p₂ (zeroTopCoeff Q x₁ x₂ x₃) (zeroTopCoeff B x₁ x₂ x₃) hB1m hlead
+  have hr4 := r4Active_of_all_active hact
   rcases zeroSum_four_way_cases ha_sum ha_ne with
     ⟨ha0, h23, hnalt⟩ | ⟨ha0, ha1, ha2, ha3⟩ | ⟨ha0, ha1, ha3⟩ |
     ⟨ha0, ha1, ha2, ha3⟩ | ⟨ha0, ha1, ha2, ha3⟩ | ⟨ha0, ha1, ha2, ha3⟩
-  · -- Case 1: `omit = 0`!
-    obtain ⟨j, hj, hLj_ne⟩ := exists_w2Linear_ne_zero_paramOmit0 ha0 h23 hBw2
-    obtain ⟨t, hpa0, hqb, hLt⟩ := exists_t_omit0 ha_sum ha0 h23 hnalt hact hLj_ne
-    let u₀ := paramOmit0 a t 0
-    have hLj : eval u₀ (Lpoly j) ≠ 0 := by simpa only [u₀, Lpoly, eval_aeval_paramOmit0Poly] using hLt
-    have hnz (r₁ r₂ r₃ r₄ : K) (hr1 : r₁ ≠ 0) (hr2 : r₂ ≠ 0) (hr3 : r₃ ≠ 0) (hr4 : r₄ ≠ 0) :
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove m)) * eval u₀ (Lpoly j) =
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m)) * eval u₀ (Lpoly 0) := by
-      let qv : Fin 4 → K := fun i ↦ eval u₀ (qbFace p₁ p₂ ((0 : Fin 5).succAbove i))
-      let w : Fin 4 → K := ![(-qv 0) / r₁, (-qv 1) / r₂, (-qv 2) / r₃, (-qv 3) / r₄]
-      have hw : ∀ i : Fin 4, w i ≠ 0 := fun i ↦ by
-        fin_cases i
-        · exact div_ne_zero (neg_ne_zero.mpr (hqb 0)) hr1
-        · exact div_ne_zero (neg_ne_zero.mpr (hqb 1)) hr2
-        · exact div_ne_zero (neg_ne_zero.mpr (hqb 2)) hr3
-        · exact div_ne_zero (neg_ne_zero.mpr (hqb 3)) hr4
-      let v : Edge5 → K := paramOmit0 a 0 w
-      have hj0 : j ≠ 0 := by rcases hj with rfl | rfl | rfl <;> decide
-      have hpa_u0 (i : Fin 4) : eval u₀ (paFace a ((0 : Fin 5).succAbove i)) = 0 := paramOmit0_paFace ha0 t 0 i
-      have hpa_v (i : Fin 4) : eval v (paFace a ((0 : Fin 5).succAbove i)) = w i := paramOmit0_paFace ha0 0 w i
-      have hS0 : ∀ m ∈ (Finset.univ : Finset (Fin 4)), eval u₀ (paFace a ((0 : Fin 5).succAbove m)) = 0 :=
-        fun m _ ↦ hpa_u0 m
-      have hSj : ∀ m ∈ (Finset.univ.erase (0 : Fin 4)), eval u₀ (paFace a (j.succAbove m)) = 0 := fun m hm ↦ by
-        have hm0 : m ≠ 0 := (Finset.mem_erase.mp hm).1
-        have hex : ∃ i : Fin 4, j.succAbove m = (0 : Fin 5).succAbove i := by
-          rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
-            first | exact absurd rfl hm0 | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
-        obtain ⟨i, hi⟩ := hex; rw [hi]; exact hpa_u0 i
-      have hl := hlead_eq j 0 j u₀ v hLj Finset.univ (Finset.univ.erase 0) (by simp) (by simp) hS0 hSj
-      have hdiv0 (x y : K) (hx : x ≠ 0) : -x / (-x / y) = y := by
-        rw [div_div_eq_mul_div, mul_comm, mul_div_cancel_right₀ y (neg_ne_zero.mpr hx)]
-      have hrat (i : Fin 4) : -qv i / w i = (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove i) := by
-        rcases (by fin_cases i <;> simp : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3) with rfl | rfl | rfl | rfl
-        · exact hdiv0 (qv 0) r₁ (hqb 0)
-        · exact hdiv0 (qv 1) r₂ (hqb 1)
-        · exact hdiv0 (qv 2) r₃ (hqb 2)
-        · exact hdiv0 (qv 3) r₄ (hqb 3)
-      have hQ0 : (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ 0)).coeff ((Finset.univ : Finset (Fin 4)).card - 3) =
-          (∏ m : Fin 4, w m) *
-            q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-              (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove m)) := by
-        have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ 0 u₀ v Finset.univ hS0 3 (by simp) hvanQ3).2
-        rw [hlc]
-        have hcs := coeff_sum_d3_m3 CQ qv w hw Finset.univ 1
-        simp only [one_mul, Finset.sdiff_self, Finset.prod_empty, mul_one, Finset.mem_univ, ↓reduceIte, hrat] at hcs ⊢
-        rw [← hcs]
-        refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-        by_cases hc : W.card + M.card = 3 ∧ M.card = 3
-        · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
-          subst hW0
-          simp only [hc, Finset.prod_empty, mul_one, qv, hpa_v]
-        · simp [hc]
-      have hL0 : (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ 0)).coeff (Finset.univ : Finset (Fin 4)).card =
-          (∏ m : Fin 4, w m) * eval u₀ (Lpoly 0) := by
-        have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ 0 u₀ v Finset.univ hS0 0 (Nat.zero_le _) hvanB1).2
-        simp only [Nat.sub_zero, Finset.sdiff_self, Finset.prod_empty, mul_one] at hlc
-        rw [hlc]
-        have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge 0 s)) w Finset.univ 1
-        simp only [one_mul, mul_one, Finset.prod_const_one] at hcs
-        have hL_ev : eval u₀ (Lpoly 0) = ∑ s : Fin 6, CB {s} ∅ * u₀ (faceW2Edge 0 s) := by
-          simp [Lpoly]
-        rw [hL_ev, ← hcs]
-        refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-        by_cases hc : W.card + M.card = 1 ∧ M = ∅
-        · rcases hc with ⟨h1, rfl⟩
-          simp only [Finset.card_empty, add_zero, Finset.empty_subset, and_self,
-            Finset.prod_empty, mul_one, Finset.sdiff_empty, hpa_v]
-        · simp [hc]
-      have hjsa0 : j.succAbove 0 = 0 := by rcases hj with rfl | rfl | rfl <;> rfl
-      have hdiff_j : Finset.univ \ (Finset.univ.erase (0 : Fin 4)) = {0} := by decide
-      have hpa_v_j (m : Fin 4) (hm : m ∈ Finset.univ.erase (0 : Fin 4)) :
-          eval v (paFace a (j.succAbove m)) ≠ 0 := by
-        have hm0 : m ≠ 0 := (Finset.mem_erase.mp hm).1
-        have hex : ∃ i : Fin 4, j.succAbove m = (0 : Fin 5).succAbove i := by
-          rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
-            first | exact absurd rfl hm0 | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
-        obtain ⟨i, hi⟩ := hex; rw [hi, hpa_v i]; exact hw i
-      have hrat_j (m : Fin 4) :
-          (if m ∈ Finset.univ.erase (0 : Fin 4) then
-            -eval u₀ (qbFace p₁ p₂ (j.succAbove m)) / eval v (paFace a (j.succAbove m)) else 0) =
-          (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m) := by
-        by_cases hm : m = 0
-        · subst hm; simp [hjsa0]
-        · rw [ite_eq_left (Finset.mem_erase.mpr ⟨hm, Finset.mem_univ _⟩)]
-          have hex : ∃ i : Fin 4, j.succAbove m = (0 : Fin 5).succAbove i := by
-            rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
-              first | exact absurd rfl hm | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
-          obtain ⟨i, hi⟩ := hex; rw [hi, hpa_v i]; exact hrat i
-      have hQj : (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ j)).coeff ((Finset.univ.erase (0 : Fin 4)).card - 3) =
-          eval u₀ (paFace a 0) * (∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m))) *
-            q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-              (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m)) := by
-        have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ j u₀ v (Finset.univ.erase 0) hSj 3 (by simp) hvanQ3).2
-        rw [hlc, hdiff_j, Finset.prod_singleton, hjsa0]
-        let wj : Fin 4 → K := fun m ↦ if m = 0 then 1 else eval v (paFace a (j.succAbove m))
-        have hwj : ∀ m : Fin 4, wj m ≠ 0 := fun m ↦ by
-          by_cases hm : m = 0
-          · simp [wj, hm]
-          · simp only [wj, hm, ↓reduceIte]; exact hpa_v_j m (Finset.mem_erase.mpr ⟨hm, Finset.mem_univ _⟩)
-        have hcs := coeff_sum_d3_m3 CQ (fun m ↦ eval u₀ (qbFace p₁ p₂ (j.succAbove m))) wj hwj
-          (Finset.univ.erase 0) (eval u₀ (paFace a 0))
-        have hpr_eq : (∏ m ∈ Finset.univ.erase (0 : Fin 4), wj m) =
-            ∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m)) :=
-          Finset.prod_congr rfl fun m hm ↦ by simp [wj, (Finset.mem_erase.mp hm).1]
-        have harg_eq : (fun m : Fin 4 ↦ if m ∈ Finset.univ.erase (0 : Fin 4) then
-            -eval u₀ (qbFace p₁ p₂ (j.succAbove m)) / wj m else 0) =
-            fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m) := by
-          funext m; rw [← hrat_j m]
-          by_cases hm : m = 0
-          · subst hm; simp
-          · simp [wj, hm]
-        rw [hpr_eq, harg_eq] at hcs
-        rw [← hcs]
-        refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-        by_cases hc : W.card + M.card = 3 ∧ M.card = 3 ∧ M ⊆ Finset.univ.erase 0
-        · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
-          subst hW0; simp only [hc, Finset.prod_empty, mul_one]
-          have hpr_sdiff : (∏ m ∈ Finset.univ.erase (0 : Fin 4) \ M, eval v (paFace a (j.succAbove m))) =
-              ∏ m ∈ Finset.univ.erase (0 : Fin 4) \ M, wj m :=
-            Finset.prod_congr rfl fun m hm ↦ by simp [wj, (Finset.mem_erase.mp (Finset.mem_sdiff.mp hm).1).1]
-          rw [hpr_sdiff]
-        · simp [hc]
-      have hLj_eq : (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ j)).coeff (Finset.univ.erase (0 : Fin 4)).card =
-          eval u₀ (paFace a 0) * (∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m))) *
-            eval u₀ (Lpoly j) := by
-        have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ j u₀ v (Finset.univ.erase 0) hSj 0 (Nat.zero_le _) hvanB1).2
-        simp only [Nat.sub_zero, hdiff_j, Finset.prod_singleton, hjsa0] at hlc
-        rw [hlc]
-        have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge j s))
-          (fun m ↦ eval v (paFace a (j.succAbove m))) (Finset.univ.erase 0) (eval u₀ (paFace a 0))
-        have hL_ev : eval u₀ (Lpoly j) = ∑ s : Fin 6, CB {s} ∅ * u₀ (faceW2Edge j s) := by simp [Lpoly]
-        rw [hL_ev, ← hcs]
-        refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-        by_cases hc : W.card + M.card = 1 ∧ M = ∅
-        · rcases hc with ⟨h1, rfl⟩; simp
-        · split_ifs with h
-          · exact absurd ⟨h.1, Finset.card_eq_zero.mp h.2.1⟩ hc
-          · rfl
-      rw [hQ0, hQj, hL0, hLj_eq] at hl
-      have hne : (∏ m : Fin 4, w m) * (eval u₀ (paFace a 0) *
-          ∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m))) ≠ 0 :=
-        mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun m _ ↦ hw m)
-          (mul_ne_zero hpa0 (Finset.prod_ne_zero_iff.mpr fun m hm ↦ hpa_v_j m hm))
-      have hfac : ((∏ m : Fin 4, w m) * (eval u₀ (paFace a 0) *
-          ∏ m ∈ Finset.univ.erase (0 : Fin 4), eval v (paFace a (j.succAbove m)))) *
-          (q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove m)) * eval u₀ (Lpoly j) -
-           q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m)) * eval u₀ (Lpoly 0)) = 0 := by
-        linear_combination hl
-      exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hne)
-    -- Lift `hnz` from `(K×)⁴` to all `K⁴` and call `kill_deg3_omit0_const`!
-    have hall (r₁ r₂ r₃ r₄ : K) :
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) ((0 : Fin 5).succAbove m)) * eval u₀ (Lpoly j) =
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ (![0, r₁, r₂, r₃, r₄] : Fin 5 → K) (j.succAbove m)) * eval u₀ (Lpoly 0) := by
-      let Rpoly (i : Fin 5) : MvPolynomial (Fin 4) K :=
-        match i with | ⟨0, _⟩ => 0 | ⟨1, _⟩ => X 0 | ⟨2, _⟩ => X 1 | ⟨3, _⟩ => X 2 | ⟨4, _⟩ => X 3
-      let D : MvPolynomial (Fin 4) K :=
-        q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ Rpoly ((0 : Fin 5).succAbove m)) * MvPolynomial.C (eval u₀ (Lpoly j)) -
-        q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ Rpoly (j.succAbove m)) * MvPolynomial.C (eval u₀ (Lpoly 0))
-      have hev_D (y : Fin 4 → K) : eval y D =
-          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ (![0, y 0, y 1, y 2, y 3] : Fin 5 → K) ((0 : Fin 5).succAbove m)) * eval u₀ (Lpoly j) -
-          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ (![0, y 0, y 1, y 2, y 3] : Fin 5 → K) (j.succAbove m)) * eval u₀ (Lpoly 0) := by
-        simp only [D, map_sub, map_mul, eval_C, eval_q3EvalMv]
-        have hr (i : Fin 5) : eval y (Rpoly i) = (![0, y 0, y 1, y 2, y 3] : Fin 5 → K) i := by
-          fin_cases i <;> simp [Rpoly]
-        simp only [hr]
-      have hmul : D * (X 0 * X 1 * X 2 * X 3) = 0 := by
-        apply MvPolynomial.funext; intro y; rw [map_mul, map_zero]
-        by_cases hy : y 0 ≠ 0 ∧ y 1 ≠ 0 ∧ y 2 ≠ 0 ∧ y 3 ≠ 0
-        · rw [hev_D, sub_eq_zero.mpr (hnz (y 0) (y 1) (y 2) (y 3) hy.1 hy.2.1 hy.2.2.1 hy.2.2.2), zero_mul]
-        · have hX0 : eval y (X 0 * X 1 * X 2 * X 3 : MvPolynomial (Fin 4) K) = 0 := by
-            simp only [map_mul, eval_X]; by_contra hne
-            exact hy ⟨left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
-              right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
-              right_ne_zero_of_mul (left_ne_zero_of_mul hne), right_ne_zero_of_mul hne⟩
-          rw [hX0, mul_zero]
-      have hD0 : D = 0 := (mul_eq_zero.mp hmul).resolve_right
-        (mul_ne_zero (mul_ne_zero (mul_ne_zero (X_ne_zero 0) (X_ne_zero 1)) (X_ne_zero 2)) (X_ne_zero 3))
-      have h := congrArg (MvPolynomial.eval ![r₁, r₂, r₃, r₄]) hD0
-      rw [hev_D, map_zero] at h
-      simpa [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] using sub_eq_zero.mp h
-    obtain ⟨h0, h1, h2, h3⟩ := kill_deg3_omit0_const hLj hj hall
-    exact hfinish h0 h1 h2 h3
-  · -- Case 2: alternating `a`! BOTH `L_0 ≠ 0` AND `L_4 ≠ 0`!
-    have hL0_ne := aeval_paramOmit0Poly_w2Linear_zero_ne_zero a hBw2
-    have hL4_ne := aeval_paramOmit0Poly_w2Linear_four_ne_zero_of_alt ha0 ha1 ha2 ha3 hBw2
-    obtain ⟨t, hqb, hprod⟩ := exists_t_alt ha0 ha1 ha2 ha3 hact (mul_ne_zero hL0_ne hL4_ne)
-    let u₀ := paramOmit0 a t 0
-    have hL0 : eval u₀ (Lpoly 0) ≠ 0 := by
-      have := left_ne_zero_of_mul (by simpa only [map_mul] using hprod)
-      simpa only [u₀, Lpoly, eval_aeval_paramOmit0Poly] using this
-    have hL4 : eval u₀ (Lpoly 4) ≠ 0 := by
-      have := right_ne_zero_of_mul (by simpa only [map_mul] using hprod)
-      simpa only [u₀, Lpoly, eval_aeval_paramOmit0Poly] using this
-    have hpa_u0 (j : Fin 5) : eval u₀ (paFace a j) = 0 := by
-      rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl
-      · rw [paramOmit0_paFace_zero ha_sum ha0 t 0]; simp [ha1, ha2, ha3]
-      · exact paramOmit0_paFace ha0 t 0 0
-      · exact paramOmit0_paFace ha0 t 0 1
-      · exact paramOmit0_paFace ha0 t 0 2
-      · exact paramOmit0_paFace ha0 t 0 3
-    have halt_eq (w : Fin 4 → K) (hw_alt : w 0 - w 1 + w 2 - w 3 ≠ 0) (hw : ∀ i : Fin 4, w i ≠ 0) :
-        let W5 : Fin 5 → K := ![w 0 - w 1 + w 2 - w 3, w 0, w 1, w 2, w 3]
-        let r : Fin 5 → K := fun j ↦ -eval u₀ (qbFace p₁ p₂ j) / W5 j
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ r ((0 : Fin 5).succAbove m)) * eval u₀ (Lpoly 4) =
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ r ((4 : Fin 5).succAbove m)) * eval u₀ (Lpoly 0) := by
-      intro W5 r
-      let v : Edge5 → K := paramOmit0 a 0 w
-      have hpa_v (j : Fin 5) : eval v (paFace a j) = W5 j := by
-        rcases (by fin_cases j <;> simp : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) with rfl | rfl | rfl | rfl | rfl
-        · rw [paramOmit0_paFace_zero ha_sum ha0 0 w]
-          simp only [W5, Pi.zero_apply, ha1, ha2, ha3, Matrix.cons_val_zero]; field_simp [ha0]; ring
-        · simpa [W5] using paramOmit0_paFace ha0 0 w 0
-        · simpa [W5] using paramOmit0_paFace ha0 0 w 1
-        · simpa [W5] using paramOmit0_paFace ha0 0 w 2
-        · simpa [W5] using paramOmit0_paFace ha0 0 w 3
-      have hpa_v_ne (j : Fin 5) : eval v (paFace a j) ≠ 0 := by
-        rw [hpa_v]; fin_cases j <;> simp [W5, hw_alt, hw 0, hw 1, hw 2, hw 3]
-      have h := hlead_univ 0 0 4 u₀ v hL0 hpa_u0 hpa_v_ne
-      simpa only [r, hpa_v] using h
-    -- Use `kill_deg3_twoZero_const` by sending 2 of the 5 `W5` to `O(1)` and 3 to `O(s)`!
-    -- Even faster: just clear denominators of `halt_eq` as a 4-var polynomial in `(w0, w1, w2, w3)` — ONLY 10 LINES!!
-    -- Look! `r_0 = [q1/w0, q2/w1, q3/w2, q4/w3]`, `r_4 = [q0/(w0-w1+w2-w3), q1/w0, q2/w1, q3/w2]`!
-    -- Multiply `halt_eq` by `w0 * w1 * w2 * w3 * (w0 - w1 + w2 - w3)`!
-    --   - At `w = (0, 0, 0, 1)` (Wait: set `w0=1, w1=1, w2=1, w3=0`!):
-    --     ONLY `t1*q1*q2*q4*w2*(w0-w1+w2-w3) + t2*q1*q3*q4*w1*(...) + t3*q2*q3*q4*w0*(...)` survive?
-    --   - EVEN SIMPLER: Set TWO of `(w0, w1, w2, w3)` to `0`!!
-    --     1. `(w0, w1, w2, w3) = (0, 0, 0, 1)` → `w0-w1+w2-w3 = -1 ≠ 0`!
-    --        ONLY `t0 * q1 * q2 * q3 * (1) * (-1) * L4 = 0` ⇒ **`t0 = 0`**!!
-    --     2. `(w0, w1, w2, w3) = (0, 0, 1, 0)` → `w0-w1+w2-w3 = 1 ≠ 0`!
-    --        ONLY `t1 * q1 * q2 * q4 * (1) * (1) * L4 = 0` ⇒ **`t1 = 0`**!!
-    --     3. `(w0, w1, w2, w3) = (0, 1, 0, 0)` → `w0-w1+w2-w3 = -1 ≠ 0`!
-    --        ONLY `t2 * q1 * q3 * q4 * (1) * (-1) * L4 = 0` ⇒ **`t2 = 0`**!!
-    --     4. `(w0, w1, w2, w3) = (1, 0, 0, 0)` → `w0-w1+w2-w3 = 1 ≠ 0`!
-    --        ONLY `t3 * q2 * q3 * q4 * (1) * (1) * L4 = 0` ⇒ **`t3 = 0`**!!
-    -- **WHOA!! STOP EVERYTHING!! FOUR `{0, 1}` EVALUATIONS OF `P4` KILL ALL FOUR `t0, t1, t2, t3` IN 4 LINES!!**
-    let q : Fin 5 → K := fun j ↦ -eval u₀ (qbFace p₁ p₂ j)
-    have hq : ∀ j : Fin 5, q j ≠ 0 := fun j ↦ neg_ne_zero.mpr (hqb j)
-    let t0 := CQ ∅ {0, 1, 2}; let t1 := CQ ∅ {0, 1, 3}; let t2 := CQ ∅ {0, 2, 3}; let t3 := CQ ∅ {1, 2, 3}
-    let W0 : MvPolynomial (Fin 4) K := X 0 - X 1 + X 2 - X 3
-    let P4 : MvPolynomial (Fin 4) K :=
-      (MvPolynomial.C (t0 * q 1 * q 2 * q 3 * eval u₀ (Lpoly 4)) * (X 3 * W0) +
-       MvPolynomial.C (t1 * q 1 * q 2 * q 4 * eval u₀ (Lpoly 4)) * (X 2 * W0) +
-       MvPolynomial.C (t2 * q 1 * q 3 * q 4 * eval u₀ (Lpoly 4)) * (X 1 * W0) +
-       MvPolynomial.C (t3 * q 2 * q 3 * q 4 * eval u₀ (Lpoly 4)) * (X 0 * W0)) -
-      (MvPolynomial.C (t0 * q 0 * q 1 * q 2 * eval u₀ (Lpoly 0)) * (X 2 * X 3) +
-       MvPolynomial.C (t1 * q 0 * q 1 * q 3 * eval u₀ (Lpoly 0)) * (X 1 * X 3) +
-       MvPolynomial.C (t2 * q 0 * q 2 * q 3 * eval u₀ (Lpoly 0)) * (X 0 * X 3) +
-       MvPolynomial.C (t3 * q 1 * q 2 * q 3 * eval u₀ (Lpoly 0)) * (X 3 * W0))
-    have hP4_0 : P4 = 0 := by
-      let D4 : MvPolynomial (Fin 4) K := X 0 * X 1 * X 2 * X 3 * W0
-      have hD4_ne : D4 ≠ 0 := by
-        intro h0
-        have hev := congrArg (MvPolynomial.eval ![1, 1, 1, 2]) h0
-        simp [D4, W0] at hev; norm_num at hev
-      have hmul : P4 * D4 = 0 := by
-        apply MvPolynomial.funext; intro y; rw [map_mul, map_zero]
-        by_cases hy : y 0 ≠ 0 ∧ y 1 ≠ 0 ∧ y 2 ≠ 0 ∧ y 3 ≠ 0 ∧ y 0 - y 1 + y 2 - y 3 ≠ 0
-        · have hr := halt_eq y hy.2.2.2.2 (fun i ↦ by fin_cases i <;> [exact hy.1; exact hy.2.1; exact hy.2.2.1; exact hy.2.2.2.1])
-          have hP0 : eval y P4 = 0 := by
-            simp only [P4, W0, map_sub, map_add, map_mul, eval_C, eval_X]
-            simp only [q3Eval, fin5_sa_00, fin5_sa_01, fin5_sa_02, fin5_sa_03,
-              fin5_sa_40, fin5_sa_41, fin5_sa_42, fin5_sa_43,
-              Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hr
-            have hm := congrArg (fun z ↦ y 0 * y 1 * y 2 * y 3 * (y 0 - y 1 + y 2 - y 3) * z) hr
-            field_simp [hy.1, hy.2.1, hy.2.2.1, hy.2.2.2.1, hy.2.2.2.2] at hm
-            linear_combination hm
-          rw [hP0, zero_mul]
-        · have hD0 : eval y D4 = 0 := by
-            simp only [D4, W0, map_mul, map_sub, map_add, eval_X]; by_contra hne
-            exact hy ⟨left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne))),
-              right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne))),
-              right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
-              right_ne_zero_of_mul (left_ne_zero_of_mul hne), right_ne_zero_of_mul hne⟩
-          rw [hD0, mul_zero]
-      exact (mul_eq_zero.mp hmul).resolve_right hD4_ne
-    -- Wait: at `(0, 0, 0, 1)`, BOTH `t0 * L4` and `t3 * L0` survive (since both have `X 3 * W0`)!
-    -- So kill `t1, t2, t3` FIRST at `(0,0,1,0)`, `(0,1,0,0)`, `(1,0,0,0)` (where `X 3 = 0` kills the ENTIRE RHS!!),
-    -- AND THEN `(0, 0, 0, 1)` kills `t0`!!
-    have e1 := congrArg (MvPolynomial.eval ![0, 0, 1, 0]) hP4_0
-    have e2 := congrArg (MvPolynomial.eval ![0, 1, 0, 0]) hP4_0
-    have e3 := congrArg (MvPolynomial.eval ![1, 0, 0, 0]) hP4_0
-    have e0 := congrArg (MvPolynomial.eval ![0, 0, 0, 1]) hP4_0
-    simp [-mul_eq_zero, -zero_eq_mul, -mul_eq_mul_right_iff, -mul_eq_mul_left_iff, P4, W0] at e0 e1 e2 e3
-    have ht1 : t1 = 0 :=
-      (mul_eq_zero.mp (by linear_combination e1 : t1 * (q 1 * q 2 * q 4 * eval u₀ (Lpoly 4)) = 0)).resolve_right
-        (mul_ne_zero (mul_ne_zero (mul_ne_zero (hq 1) (hq 2)) (hq 4)) hL4)
-    have ht2 : t2 = 0 :=
-      (mul_eq_zero.mp (by linear_combination e2 : t2 * (q 1 * q 3 * q 4 * eval u₀ (Lpoly 4)) = 0)).resolve_right
-        (mul_ne_zero (mul_ne_zero (mul_ne_zero (hq 1) (hq 3)) (hq 4)) hL4)
-    have ht3 : t3 = 0 :=
-      (mul_eq_zero.mp (by linear_combination e3 : t3 * (q 2 * q 3 * q 4 * eval u₀ (Lpoly 4)) = 0)).resolve_right
-        (mul_ne_zero (mul_ne_zero (mul_ne_zero (hq 2) (hq 3)) (hq 4)) hL4)
-    simp only [ht3] at e0
-    have ht0 : t0 = 0 :=
-      (mul_eq_zero.mp (by linear_combination -e0 : t0 * (q 1 * q 2 * q 3 * eval u₀ (Lpoly 4)) = 0)).resolve_right
-        (mul_ne_zero (mul_ne_zero (mul_ne_zero (hq 1) (hq 2)) (hq 3)) hL4)
-    exact hfinish ht0 ht1 ht2 ht3
-  · -- Case 3: `omit = 4`! Exact mirror of `omit = 0`!
-    obtain ⟨j, hj, hLj_ne⟩ := exists_w2Linear_ne_zero_paramOmit4 ha0 ha1 ha3 hBw2
-    obtain ⟨t, hpa4, hqb, hLt⟩ := exists_t_omit4 ha_sum ha0 ha1 ha3 hact hLj_ne
-    let u₀ := paramOmit4 a t 0
-    have hLj : eval u₀ (Lpoly j) ≠ 0 := by simpa only [u₀, Lpoly, eval_aeval_paramOmit4Poly] using hLt
-    have hnz (r₀ r₁ r₂ r₃ : K) (hr0 : r₀ ≠ 0) (hr1 : r₁ ≠ 0) (hr2 : r₂ ≠ 0) (hr3 : r₃ ≠ 0) :
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) * eval u₀ (Lpoly j) =
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m)) * eval u₀ (Lpoly 4) := by
-      let qv : Fin 4 → K := fun i ↦ eval u₀ (qbFace p₁ p₂ ((4 : Fin 5).succAbove i))
-      let w : Fin 4 → K := ![(-qv 0) / r₀, (-qv 1) / r₁, (-qv 2) / r₂, (-qv 3) / r₃]
-      have hw : ∀ i : Fin 4, w i ≠ 0 := fun i ↦ by
-        fin_cases i
-        · exact div_ne_zero (neg_ne_zero.mpr (hqb 0)) hr0
-        · exact div_ne_zero (neg_ne_zero.mpr (hqb 1)) hr1
-        · exact div_ne_zero (neg_ne_zero.mpr (hqb 2)) hr2
-        · exact div_ne_zero (neg_ne_zero.mpr (hqb 3)) hr3
-      let v : Edge5 → K := paramOmit4 a 0 w
-      have hpa_u0 (i : Fin 4) : eval u₀ (paFace a ((4 : Fin 5).succAbove i)) = 0 := paramOmit4_paFace ha3 t 0 i
-      have hpa_v (i : Fin 4) : eval v (paFace a ((4 : Fin 5).succAbove i)) = w i := paramOmit4_paFace ha3 0 w i
-      have hS4 : ∀ m ∈ (Finset.univ : Finset (Fin 4)), eval u₀ (paFace a ((4 : Fin 5).succAbove m)) = 0 :=
-        fun m _ ↦ hpa_u0 m
-      have hSj : ∀ m ∈ (Finset.univ.erase (3 : Fin 4)), eval u₀ (paFace a (j.succAbove m)) = 0 := fun m hm ↦ by
-        have hm3 : m ≠ 3 := (Finset.mem_erase.mp hm).1
-        have hex : ∃ i : Fin 4, j.succAbove m = (4 : Fin 5).succAbove i := by
-          rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
-            first | exact absurd rfl hm3 | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
-        obtain ⟨i, hi⟩ := hex; rw [hi]; exact hpa_u0 i
-      have hl := hlead_eq j 4 j u₀ v hLj Finset.univ (Finset.univ.erase 3) (by simp) (by simp) hS4 hSj
-      have hdiv4 (x y : K) (hx : x ≠ 0) : -x / (-x / y) = y := by
-        rw [div_div_eq_mul_div, mul_comm, mul_div_cancel_right₀ y (neg_ne_zero.mpr hx)]
-      have hrat (i : Fin 4) : -qv i / w i = (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove i) := by
-        rcases (by fin_cases i <;> simp : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3) with rfl | rfl | rfl | rfl
-        · exact hdiv4 (qv 0) r₀ (hqb 0)
-        · exact hdiv4 (qv 1) r₁ (hqb 1)
-        · exact hdiv4 (qv 2) r₂ (hqb 2)
-        · exact hdiv4 (qv 3) r₃ (hqb 3)
-      have hQ4 : (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ 4)).coeff ((Finset.univ : Finset (Fin 4)).card - 3) =
-          (∏ m : Fin 4, w m) *
-            q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-              (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) := by
-        have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ 4 u₀ v Finset.univ hS4 3 (by simp) hvanQ3).2
-        rw [hlc]
-        have hcs := coeff_sum_d3_m3 CQ qv w hw Finset.univ 1
-        simp only [one_mul, Finset.sdiff_self, Finset.prod_empty, mul_one, Finset.mem_univ, ↓reduceIte, hrat] at hcs ⊢
-        rw [← hcs]
-        refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-        by_cases hc : W.card + M.card = 3 ∧ M.card = 3
-        · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
-          subst hW0
-          simp only [hc, Finset.prod_empty, mul_one, qv, hpa_v]
-        · simp [hc]
-      have hL4_eq : (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ 4)).coeff (Finset.univ : Finset (Fin 4)).card =
-          (∏ m : Fin 4, w m) * eval u₀ (Lpoly 4) := by
-        have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ 4 u₀ v Finset.univ hS4 0 (Nat.zero_le _) hvanB1).2
-        simp only [Nat.sub_zero, Finset.sdiff_self, Finset.prod_empty, mul_one] at hlc
-        rw [hlc]
-        have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge 4 s)) w Finset.univ 1
-        simp only [one_mul, mul_one, Finset.prod_const_one] at hcs
-        have hL_ev : eval u₀ (Lpoly 4) = ∑ s : Fin 6, CB {s} ∅ * u₀ (faceW2Edge 4 s) := by simp [Lpoly]
-        rw [hL_ev, ← hcs]
-        refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-        by_cases hc : W.card + M.card = 1 ∧ M = ∅
-        · rcases hc with ⟨h1, rfl⟩
-          simp only [Finset.card_empty, add_zero, Finset.empty_subset, and_self,
-            Finset.prod_empty, mul_one, Finset.sdiff_empty, hpa_v]
-        · simp [hc]
-      have hjsa3 : j.succAbove 3 = 4 := by rcases hj with rfl | rfl | rfl <;> rfl
-      have hdiff_j : Finset.univ \ (Finset.univ.erase (3 : Fin 4)) = {3} := by decide
-      have hpa_v_j (m : Fin 4) (hm : m ∈ Finset.univ.erase (3 : Fin 4)) :
-          eval v (paFace a (j.succAbove m)) ≠ 0 := by
-        have hm3 : m ≠ 3 := (Finset.mem_erase.mp hm).1
-        have hex : ∃ i : Fin 4, j.succAbove m = (4 : Fin 5).succAbove i := by
-          rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
-            first | exact absurd rfl hm3 | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
-        obtain ⟨i, hi⟩ := hex; rw [hi, hpa_v i]; exact hw i
-      have hrat_j (m : Fin 4) :
-          (if m ∈ Finset.univ.erase (3 : Fin 4) then
-            -eval u₀ (qbFace p₁ p₂ (j.succAbove m)) / eval v (paFace a (j.succAbove m)) else 0) =
-          (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m) := by
-        by_cases hm : m = 3
-        · subst hm; simp [hjsa3]
-        · rw [ite_eq_left (Finset.mem_erase.mpr ⟨hm, Finset.mem_univ _⟩)]
-          have hex : ∃ i : Fin 4, j.succAbove m = (4 : Fin 5).succAbove i := by
-            rcases hj with rfl | rfl | rfl <;> fin_cases m <;>
-              first | exact absurd rfl hm | exact ⟨0, rfl⟩ | exact ⟨1, rfl⟩ | exact ⟨2, rfl⟩ | exact ⟨3, rfl⟩
-          obtain ⟨i, hi⟩ := hex; rw [hi, hpa_v i]; exact hrat i
-      have hQj : (linePoly u₀ v (clearedFaceG 3 CQ a p₁ p₂ j)).coeff ((Finset.univ.erase (3 : Fin 4)).card - 3) =
-          eval u₀ (paFace a 4) * (∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m))) *
-            q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-              (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m)) := by
-        have hlc := (linePoly_clearedFaceG_coeff 3 CQ a p₁ p₂ j u₀ v (Finset.univ.erase 3) hSj 3 (by simp) hvanQ3).2
-        rw [hlc, hdiff_j, Finset.prod_singleton, hjsa3]
-        let wj : Fin 4 → K := fun m ↦ if m = 3 then 1 else eval v (paFace a (j.succAbove m))
-        have hwj : ∀ m : Fin 4, wj m ≠ 0 := fun m ↦ by
-          by_cases hm : m = 3
-          · simp [wj, hm]
-          · simp only [wj, hm, ↓reduceIte]; exact hpa_v_j m (Finset.mem_erase.mpr ⟨hm, Finset.mem_univ _⟩)
-        have hcs := coeff_sum_d3_m3 CQ (fun m ↦ eval u₀ (qbFace p₁ p₂ (j.succAbove m))) wj hwj
-          (Finset.univ.erase 3) (eval u₀ (paFace a 4))
-        have hpr_eq : (∏ m ∈ Finset.univ.erase (3 : Fin 4), wj m) =
-            ∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m)) :=
-          Finset.prod_congr rfl fun m hm ↦ by simp [wj, (Finset.mem_erase.mp hm).1]
-        have harg_eq : (fun m : Fin 4 ↦ if m ∈ Finset.univ.erase (3 : Fin 4) then
-            -eval u₀ (qbFace p₁ p₂ (j.succAbove m)) / wj m else 0) =
-            fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m) := by
-          funext m; rw [← hrat_j m]
-          by_cases hm : m = 3
-          · subst hm; simp
-          · simp [wj, hm]
-        rw [hpr_eq, harg_eq] at hcs
-        rw [← hcs]
-        refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-        by_cases hc : W.card + M.card = 3 ∧ M.card = 3 ∧ M ⊆ Finset.univ.erase 3
-        · have hW0 : W = ∅ := Finset.card_eq_zero.mp (by omega)
-          subst hW0; simp only [hc, Finset.prod_empty, mul_one]
-          have hpr_sdiff : (∏ m ∈ Finset.univ.erase (3 : Fin 4) \ M, eval v (paFace a (j.succAbove m))) =
-              ∏ m ∈ Finset.univ.erase (3 : Fin 4) \ M, wj m :=
-            Finset.prod_congr rfl fun m hm ↦ by simp [wj, (Finset.mem_erase.mp (Finset.mem_sdiff.mp hm).1).1]
-          rw [hpr_sdiff]
-        · simp [hc]
-      have hLj_eq : (linePoly u₀ v (clearedFaceG 1 CB a p₁ p₂ j)).coeff (Finset.univ.erase (3 : Fin 4)).card =
-          eval u₀ (paFace a 4) * (∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m))) *
-            eval u₀ (Lpoly j) := by
-        have hlc := (linePoly_clearedFaceG_coeff 1 CB a p₁ p₂ j u₀ v (Finset.univ.erase 3) hSj 0 (Nat.zero_le _) hvanB1).2
-        simp only [Nat.sub_zero, hdiff_j, Finset.prod_singleton, hjsa3] at hlc
-        rw [hlc]
-        have hcs := coeff_sum_d1_m0 CB (fun s ↦ u₀ (faceW2Edge j s))
-          (fun m ↦ eval v (paFace a (j.succAbove m))) (Finset.univ.erase 3) (eval u₀ (paFace a 4))
-        have hL_ev : eval u₀ (Lpoly j) = ∑ s : Fin 6, CB {s} ∅ * u₀ (faceW2Edge j s) := by simp [Lpoly]
-        rw [hL_ev, ← hcs]
-        refine Finset.sum_congr rfl fun W _ ↦ Finset.sum_congr rfl fun M _ ↦ ?_
-        by_cases hc : W.card + M.card = 1 ∧ M = ∅
-        · rcases hc with ⟨h1, rfl⟩; simp
-        · split_ifs with h
-          · exact absurd ⟨h.1, Finset.card_eq_zero.mp h.2.1⟩ hc
-          · rfl
-      rw [hQ4, hQj, hL4_eq, hLj_eq] at hl
-      have hne : (∏ m : Fin 4, w m) * (eval u₀ (paFace a 4) *
-          ∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m))) ≠ 0 :=
-        mul_ne_zero (Finset.prod_ne_zero_iff.mpr fun m _ ↦ hw m)
-          (mul_ne_zero hpa4 (Finset.prod_ne_zero_iff.mpr fun m hm ↦ hpa_v_j m hm))
-      have hfac : ((∏ m : Fin 4, w m) * (eval u₀ (paFace a 4) *
-          ∏ m ∈ Finset.univ.erase (3 : Fin 4), eval v (paFace a (j.succAbove m)))) *
-          (q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) * eval u₀ (Lpoly j) -
-           q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m)) * eval u₀ (Lpoly 4)) = 0 := by
-        linear_combination hl
-      exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hne)
-    have hall (r₀ r₁ r₂ r₃ : K) :
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) * eval u₀ (Lpoly j) =
-        q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ (![r₀, r₁, r₂, r₃, 0] : Fin 5 → K) (j.succAbove m)) * eval u₀ (Lpoly 4) := by
-      let Rpoly (i : Fin 5) : MvPolynomial (Fin 4) K :=
-        match i with | ⟨0, _⟩ => X 0 | ⟨1, _⟩ => X 1 | ⟨2, _⟩ => X 2 | ⟨3, _⟩ => X 3 | ⟨4, _⟩ => 0
-      let D : MvPolynomial (Fin 4) K :=
-        q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ Rpoly ((4 : Fin 5).succAbove m)) * MvPolynomial.C (eval u₀ (Lpoly j)) -
-        q3EvalMv (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-          (fun m ↦ Rpoly (j.succAbove m)) * MvPolynomial.C (eval u₀ (Lpoly 4))
-      have hev_D (y : Fin 4 → K) : eval y D =
-          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ (![y 0, y 1, y 2, y 3, 0] : Fin 5 → K) ((4 : Fin 5).succAbove m)) * eval u₀ (Lpoly j) -
-          q3Eval (CQ ∅ {0, 1, 2}) (CQ ∅ {0, 1, 3}) (CQ ∅ {0, 2, 3}) (CQ ∅ {1, 2, 3})
-            (fun m ↦ (![y 0, y 1, y 2, y 3, 0] : Fin 5 → K) (j.succAbove m)) * eval u₀ (Lpoly 4) := by
-        simp only [D, map_sub, map_mul, eval_C, eval_q3EvalMv]
-        have hr (i : Fin 5) : eval y (Rpoly i) = (![y 0, y 1, y 2, y 3, 0] : Fin 5 → K) i := by
-          fin_cases i <;> simp [Rpoly]
-        simp only [hr]
-      have hmul : D * (X 0 * X 1 * X 2 * X 3) = 0 := by
-        apply MvPolynomial.funext; intro y; rw [map_mul, map_zero]
-        by_cases hy : y 0 ≠ 0 ∧ y 1 ≠ 0 ∧ y 2 ≠ 0 ∧ y 3 ≠ 0
-        · rw [hev_D, sub_eq_zero.mpr (hnz (y 0) (y 1) (y 2) (y 3) hy.1 hy.2.1 hy.2.2.1 hy.2.2.2), zero_mul]
-        · have hX0 : eval y (X 0 * X 1 * X 2 * X 3 : MvPolynomial (Fin 4) K) = 0 := by
-            simp only [map_mul, eval_X]; by_contra hne
-            exact hy ⟨left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
-              right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hne)),
-              right_ne_zero_of_mul (left_ne_zero_of_mul hne), right_ne_zero_of_mul hne⟩
-          rw [hX0, mul_zero]
-      have hD0 : D = 0 := (mul_eq_zero.mp hmul).resolve_right
-        (mul_ne_zero (mul_ne_zero (mul_ne_zero (X_ne_zero 0) (X_ne_zero 1)) (X_ne_zero 2)) (X_ne_zero 3))
-      have h := congrArg (MvPolynomial.eval ![r₀, r₁, r₂, r₃]) hD0
-      rw [hev_D, map_zero] at h
-      simpa [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] using sub_eq_zero.mp h
-    obtain ⟨h0, h1, h2, h3⟩ := kill_deg3_omit4_const hLj hj hall
-    exact hfinish h0 h1 h2 h3
-  · exact hR4_z2 0 (a 0) (hr4.1 ⟨ha0, ha1, ha2, ha3⟩) (Or.inl ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩)
-  · exact hR4_z2 1 (a 1) (hr4.2.1 ⟨ha0, ha1, ha2, ha3⟩) (Or.inr (Or.inl ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩))
-  · exact hR4_z2 2 (a 2) (hr4.2.2 ⟨ha0, ha1, ha2, ha3⟩) (Or.inr (Or.inr ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩))
+  · exact deg3_kill_omit0 ha_sum ha0 h23 hnalt hact _ _ hB1m hBw2 hlead
+  · exact deg3_kill_alt ha_sum ha0 ha1 ha2 ha3 hact _ _ hBw2 huniv
+  · exact deg3_kill_omit4 ha_sum ha0 ha1 ha3 hact _ _ hB1m hBw2 hlead
+  · exact deg3_kill_R4 a p₁ p₂ _ _ hBw2 huniv 0 (a 0) (hr4.1 ⟨ha0, ha1, ha2, ha3⟩) (Or.inl ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩)
+  · exact deg3_kill_R4 a p₁ p₂ _ _ hBw2 huniv 1 (a 1) (hr4.2.1 ⟨ha0, ha1, ha2, ha3⟩) (Or.inr (Or.inl ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩))
+  · exact deg3_kill_R4 a p₁ p₂ _ _ hBw2 huniv 2 (a 2) (hr4.2.2 ⟨ha0, ha1, ha2, ha3⟩) (Or.inr (Or.inr ⟨rfl, rfl, ha0, ha1, ha2, ha3⟩))
 
 end PaNotDvdKillers
 

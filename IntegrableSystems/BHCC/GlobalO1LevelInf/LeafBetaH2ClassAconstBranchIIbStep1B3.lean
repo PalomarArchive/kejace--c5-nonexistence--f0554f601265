@@ -2342,7 +2342,8 @@ theorem subcase_4B4c_kill [Infinite K] {P : MvPolynomial (Vertex 4) K} (hz : All
   -- Now split on Case A (`evalZeroVar u3SubB A110' = 0`) vs Case B (`≠ 0`)!
   by_cases hu3_A110' : evalZeroVar u3SubB A110' = 0
   · -- **Case A (`u_3 ∣ A110'`):** `u_3 ∣ A101'` and `u_3 ∣ A111_1` → `u_3 ∣ A` and `u_3 ∣ B`, contradicting `not_X_dvd_of_allDeg`!
-    have hcl0 : clearedUpperEval4 P 1 (evalZeroVar u3SubB A110') = 0 := by rw [hu3_A110']; simp [clearedUpperEval4]
+    have hcl0 : clearedUpperEval4 P 1 (evalZeroVar u3SubB A110') = 0 := by
+      rw [hu3_A110']; unfold clearedUpperEval4; rw [MvPolynomial.support_zero, Finset.sum_empty]
     have hw13_f01 : evalZeroVar w13_3V (rename (lowerInitSub 2) (f01 P)) = rename (lowerInitSub 2) (f01 P) :=
       evalZeroVar_rename_lower_of_notMem (by decide : lowerInitSub 2 w13SubB = w13_3V) hf01_dead.2.2.2.2
     have hu3_A101' : evalZeroVar u3SubB A101' = 0 := by

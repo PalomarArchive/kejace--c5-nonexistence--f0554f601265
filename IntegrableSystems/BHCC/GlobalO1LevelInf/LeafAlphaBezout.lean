@@ -183,24 +183,34 @@ private theorem lagW3_weight_lt3_false (k : Fin 4) :
     ¬ Cube.weight (lagW3 k) < 3 := by
   revert k; decide
 
-theorem eval_clearedUpper1 {P : MvPolynomial (Vertex 4) K} {Q : MvPolynomial NonTop4 K}
+private theorem eval_clearedUpper1_gen
+    (LA LB : Fin 5 → MvPolynomial (InitialVertex 4) K)
+    {j2 j3 j4 : Fin 5} (hj2 : j2 = 2) (hj3 : j3 = 3) (hj4 : j4 = 4)
+    {Q : MvPolynomial NonTop4 K}
     (hQMA : ∀ v : NonTop4, Q.degreeOf v ≤ 1)
     (hnot0 : w3_0Sub ∉ Q.vars)
     (a : InitialData 4 K)
-    (hA2 : eval a (lowerA4 (polyFn P) 2) ≠ 0)
-    (hA3 : eval a (lowerA4 (polyFn P) 3) ≠ 0)
-    (hA4 : eval a (lowerA4 (polyFn P) 4) ≠ 0) :
-    eval a (clearedUpper1 P Q) =
-      eval a (lowerA4 (polyFn P) 2) * eval a (lowerA4 (polyFn P) 3) * eval a (lowerA4 (polyFn P) 4) *
+    (hA2 : eval a (LA 2) ≠ 0)
+    (hA3 : eval a (LA 3) ≠ 0)
+    (hA4 : eval a (LA 4) ≠ 0) :
+    eval a (∑ m ∈ Q.support, C (Q.coeff m) *
+      (if m ⟨lagW3 1, lagW3_ne_top4V 1⟩ = 0 then LA j2 else -LB j2) *
+      (if m ⟨lagW3 2, lagW3_ne_top4V 2⟩ = 0 then LA j3 else -LB j3) *
+      (if m ⟨lagW3 3, lagW3_ne_top4V 3⟩ = 0 then LA j4 else -LB j4) *
+      ∏ v ∈ (Finset.univ.filter fun v : NonTop4 ↦ Cube.weight v.1 < 3),
+        if hw : Cube.weight (Fin.insertNth (1 : Fin 5) true v.1) < 4 then
+          (X ⟨Fin.insertNth (1 : Fin 5) true v.1, hw⟩ : MvPolynomial (InitialVertex 4) K) ^ (m v)
+        else 1) =
+      eval a (LA 2) * eval a (LA 3) * eval a (LA 4) *
         eval (fun v : NonTop4 ↦
           if hw : Cube.weight (Fin.insertNth (1 : Fin 5) true v.1) < 4 then a ⟨_, hw⟩
-          else -eval a (lowerB4 (polyFn P) (missCoord (Fin.insertNth (1 : Fin 5) true v.1))) /
-                eval a (lowerA4 (polyFn P) (missCoord (Fin.insertNth (1 : Fin 5) true v.1)))) Q := by
+          else -eval a (LB (missCoord (Fin.insertNth (1 : Fin 5) true v.1))) /
+                eval a (LA (missCoord (Fin.insertNth (1 : Fin 5) true v.1)))) Q := by
+  subst hj2; subst hj3; subst hj4
   let prof : NonTop4 → K := fun v ↦
     if hw : Cube.weight (Fin.insertNth (1 : Fin 5) true v.1) < 4 then a ⟨_, hw⟩
-    else -eval a (lowerB4 (polyFn P) (missCoord (Fin.insertNth (1 : Fin 5) true v.1))) /
-          eval a (lowerA4 (polyFn P) (missCoord (Fin.insertNth (1 : Fin 5) true v.1)))
-  dsimp only [clearedUpper1]
+    else -eval a (LB (missCoord (Fin.insertNth (1 : Fin 5) true v.1))) /
+          eval a (LA (missCoord (Fin.insertNth (1 : Fin 5) true v.1)))
   rw [map_sum]
   conv_rhs => rw [Q.as_sum, map_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun m hm ↦ ?_
@@ -210,16 +220,16 @@ theorem eval_clearedUpper1 {P : MvPolynomial (Vertex 4) K} {Q : MvPolynomial Non
     exact hnot0 ((mem_vars_iff_mem_support _).mpr ⟨m, hm, Finsupp.mem_support_iff.mpr hne⟩)
   have hprof_k (k : Fin 4) :
       prof ⟨lagW3 k, lagW3_ne_top4V k⟩ =
-        -eval a (lowerB4 (polyFn P) ((1 : Fin 5).succAbove k)) /
-          eval a (lowerA4 (polyFn P) ((1 : Fin 5).succAbove k)) := by
+        -eval a (LB ((1 : Fin 5).succAbove k)) /
+          eval a (LA ((1 : Fin 5).succAbove k)) := by
     dsimp only [prof]
     have hnot : ¬ Cube.weight (Fin.insertNth (1 : Fin 5) true (lagW3 k)) < 4 := by
       revert k; decide
     simp only [hnot, ↓reduceDIte, missCoord_upper1_lagW3]
   have hterm (k : Fin 4) (j : Fin 5) (hj : (1 : Fin 5).succAbove k = j)
-      (hAj : eval a (lowerA4 (polyFn P) j) ≠ 0) :
-      eval a (if m ⟨lagW3 k, lagW3_ne_top4V k⟩ = 0 then lowerA4 (polyFn P) j else -lowerB4 (polyFn P) j) =
-        eval a (lowerA4 (polyFn P) j) * (prof ⟨lagW3 k, lagW3_ne_top4V k⟩) ^ (m ⟨lagW3 k, lagW3_ne_top4V k⟩) := by
+      (hAj : eval a (LA j) ≠ 0) :
+      eval a (if m ⟨lagW3 k, lagW3_ne_top4V k⟩ = 0 then LA j else -LB j) =
+        eval a (LA j) * (prof ⟨lagW3 k, lagW3_ne_top4V k⟩) ^ (m ⟨lagW3 k, lagW3_ne_top4V k⟩) := by
     have hle := hm_le ⟨lagW3 k, lagW3_ne_top4V k⟩
     rw [hprof_k k, hj]
     rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hle with h0 | h1
@@ -286,6 +296,26 @@ theorem eval_clearedUpper1 {P : MvPolynomial (Vertex 4) K} {Q : MvPolynomial Non
   rw [map_mul, map_mul, map_mul, map_mul, eval_C, hprod_lt3, hprod_eval,
     hterm 1 2 (by decide) hA2, hterm 2 3 (by decide) hA3, hterm 3 4 (by decide) hA4]
   ring
+
+theorem eval_clearedUpper1 {P : MvPolynomial (Vertex 4) K} {Q : MvPolynomial NonTop4 K}
+    (hQMA : ∀ v : NonTop4, Q.degreeOf v ≤ 1)
+    (hnot0 : w3_0Sub ∉ Q.vars)
+    (a : InitialData 4 K)
+    (hA2 : eval a (lowerA4 (polyFn P) 2) ≠ 0)
+    (hA3 : eval a (lowerA4 (polyFn P) 3) ≠ 0)
+    (hA4 : eval a (lowerA4 (polyFn P) 4) ≠ 0) :
+    eval a (clearedUpper1 P Q) =
+      eval a (lowerA4 (polyFn P) 2) * eval a (lowerA4 (polyFn P) 3) * eval a (lowerA4 (polyFn P) 4) *
+        eval (fun v : NonTop4 ↦
+          if hw : Cube.weight (Fin.insertNth (1 : Fin 5) true v.1) < 4 then a ⟨_, hw⟩
+          else -eval a (lowerB4 (polyFn P) (missCoord (Fin.insertNth (1 : Fin 5) true v.1))) /
+                eval a (lowerA4 (polyFn P) (missCoord (Fin.insertNth (1 : Fin 5) true v.1)))) Q := by
+  unfold clearedUpper1
+  refine eval_clearedUpper1_gen (lowerA4 (polyFn P)) (lowerB4 (polyFn P))
+    ?_ ?_ ?_ hQMA hnot0 a hA2 hA3 hA4
+  · rfl
+  · rfl
+  · rfl
 
 /-- Exact linear expansion of `upperA4 (polyFn P) 1` and `upperB4 (polyFn P) 1` in
 `(lowerA4 (polyFn P) 0, lowerB4 (polyFn P) 0)`. -/

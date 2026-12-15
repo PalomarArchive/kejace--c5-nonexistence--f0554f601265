@@ -781,10 +781,8 @@ private theorem subcase_4B2_step4b [Infinite K] {P : MvPolynomial (Vertex 4) K} 
         pderiv_eq_zero_of_notMem_vars hg11_dead.2.2.1]
       simp only [smul_eq_mul, mul_zero, zero_add, add_zero, mul_one]
     have hclB2 : clearedUpperEval34 P 2 (B111 P) = -lowerB4 (polyFn P) 3 * clearedUpperEval4 P 2 B2' := by
-      unfold clearedUpperEval34
       have hez : evalZeroVar (w3Sub 2) (B111 P) = 0 := by rw [hB111_eq]; simp [evalZeroVar_X_self]
-      rw [hez, hB2'_pd]; have h0 : clearedUpperEval4 P 2 (0 : MvPolynomial NonTop4 K) = 0 := by simp [clearedUpperEval4]
-      rw [h0, mul_zero, zero_sub, neg_mul]
+      exact clearedUpperEval34_of_evalZeroVar_eq_zero hez hB2'_pd
     have hlin := lin_coeffs_eq_zero_outside
       (c * a e13V * a w13_3V * a w23_3V * eval (upperProf P a 2) (g10 P) *
         (eval (a ∘ lowerInitSub 2) B2' * eval (a ∘ lowerInitSub 3) (g10 P) -

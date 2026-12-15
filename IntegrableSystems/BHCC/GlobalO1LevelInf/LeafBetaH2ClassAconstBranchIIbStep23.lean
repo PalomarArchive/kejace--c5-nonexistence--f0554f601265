@@ -859,7 +859,11 @@ private theorem step2_case22_not_E2 [Infinite K] {P : MvPolynomial (Vertex 4) K}
   have hA_ne : ∀ m : Fin 5, lowerA4 (polyFn P) m ≠ 0 := fun m ↦ by
     rw [lowerA4_eq_rename_topASub hMA]; exact rename_lowerInitSub_ne_zero m (topASub_ne_zero_of_allDeg hb.cand)
   have hA001 : A001 P ≠ 0 := fun h0 ↦ by
-    have hcl0 : clearedUpperEval34 P 2 (A001 P) = 0 := by rw [h0]; simp [clearedUpperEval34, clearedUpperEval4]
+    have hcl0 : clearedUpperEval34 P 2 (A001 P) = 0 := by
+      rw [h0]; unfold clearedUpperEval34; rw [map_zero, map_zero]
+      have h4 : clearedUpperEval4 P 2 (0 : MvPolynomial NonTop4 K) = 0 := by
+        unfold clearedUpperEval4; rw [MvPolynomial.support_zero, Finset.sum_empty]
+      rw [h4, mul_zero, mul_zero, sub_zero]
     rw [hcl0, mul_zero] at hE2
     exact mul_ne_zero (rename_lowerInitSub_ne_zero 1 hb.hA0ne)
       (clearedUpperEval34_ne_zero hb.cand (by decide) (by decide) hb.A010_deg hA010
@@ -1801,7 +1805,8 @@ private theorem step2_case22_not_E3 [Infinite K] {P : MvPolynomial (Vertex 4) K}
   have hA_ne : ∀ m : Fin 5, lowerA4 (polyFn P) m ≠ 0 := fun m ↦ by
     rw [lowerA4_eq_rename_topASub hMA]; exact rename_lowerInitSub_ne_zero m (topASub_ne_zero_of_allDeg hb.cand)
   have hA001 : A001 P ≠ 0 := fun h0 ↦ by
-    have hcl0 : clearedUpperEval P 3 (A001 P) = 0 := by rw [h0]; simp [clearedUpperEval]
+    have hcl0 : clearedUpperEval P 3 (A001 P) = 0 := by
+      rw [h0]; unfold clearedUpperEval; rw [MvPolynomial.support_zero, Finset.sum_empty]
     rw [hcl0, mul_zero] at hE3
     exact mul_ne_zero (rename_lowerInitSub_ne_zero 1 hb.hA0ne)
       (clearedUpperEval_ne_zero hb.cand 3 hb.A010_deg hA010) hE3
@@ -2420,7 +2425,8 @@ private theorem step2_case22_not_E4 [Infinite K] {P : MvPolynomial (Vertex 4) K}
   have hA_ne : ∀ m : Fin 5, lowerA4 (polyFn P) m ≠ 0 := fun m ↦ by
     rw [lowerA4_eq_rename_topASub hMA]; exact rename_lowerInitSub_ne_zero m (topASub_ne_zero_of_allDeg hb.cand)
   have hA001 : A001 P ≠ 0 := fun h0 ↦ by
-    have hcl0 : clearedUpperEval P 4 (A001 P) = 0 := by rw [h0]; simp [clearedUpperEval]
+    have hcl0 : clearedUpperEval P 4 (A001 P) = 0 := by
+      rw [h0]; unfold clearedUpperEval; rw [MvPolynomial.support_zero, Finset.sum_empty]
     rw [hcl0, mul_zero] at hE4
     exact mul_ne_zero (rename_lowerInitSub_ne_zero 1 hb.hA0ne)
       (clearedUpperEval_ne_zero hb.cand 4 hb.A010_deg hA010) hE4
@@ -2919,7 +2925,11 @@ theorem step2_case22 [Infinite K] {P : MvPolynomial (Vertex 4) K} (hb : BranchII
           hb.A001_deg hb.A001_dead.1 hb.A001_dead.2.1 a (haA 3) (haA 4)]
       linear_combination eval a (lowerA4 (polyFn P) 3) * eval a (lowerA4 (polyFn P) 4) * hmul
     by_cases hA001_0 : A001 P = 0
-    · have hcl0 : clearedUpperEval34 P 2 (A001 P) = 0 := by rw [hA001_0]; simp [clearedUpperEval34, clearedUpperEval4]
+    · have hcl0 : clearedUpperEval34 P 2 (A001 P) = 0 := by
+        rw [hA001_0]; unfold clearedUpperEval34; rw [map_zero, map_zero]
+        have h4 : clearedUpperEval4 P 2 (0 : MvPolynomial NonTop4 K) = 0 := by
+          unfold clearedUpperEval4; rw [MvPolynomial.support_zero, Finset.sum_empty]
+        rw [h4, mul_zero, mul_zero, sub_zero]
       rw [hcl0, mul_zero] at hpoly
       exact mul_ne_zero (rename_lowerInitSub_ne_zero 1 hb.hA0ne)
         (clearedUpperEval34_ne_zero hb.cand (by decide) (by decide) hb.A010_deg hA010

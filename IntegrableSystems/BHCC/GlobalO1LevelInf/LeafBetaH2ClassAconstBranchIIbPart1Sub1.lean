@@ -759,7 +759,7 @@ theorem evalZeroVar_eq_self_of_notMem [Infinite K] {σ : Type*} [DecidableEq σ]
 /-- Helper: `clearedUpperEval P r 0 = 0`. -/
 theorem clearedUpperEval_zero (P : MvPolynomial (Vertex 4) K) (r : Fin 5) :
     clearedUpperEval P r (0 : MvPolynomial NonTop4 K) = 0 := by
-  simp [clearedUpperEval]
+  unfold clearedUpperEval; rw [MvPolynomial.support_zero, Finset.sum_empty]
 
 /-- Helper: `upperProf P a r u = a (upperInitSub r u)` whenever `u` is not an `upSlot r m`. -/
 theorem upperProf_of_not_upSlot (P : MvPolynomial (Vertex 4) K) (a : InitialData 4 K) (r : Fin 5)

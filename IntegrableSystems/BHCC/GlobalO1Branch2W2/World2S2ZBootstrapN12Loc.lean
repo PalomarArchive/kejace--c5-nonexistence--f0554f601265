@@ -552,11 +552,23 @@ theorem n12Forward0_chartW (Q : MvPolynomial (Vertex 4) K) :
   · simp [n12Forward0, n12ChartW, n12ForwardChartVal, n12InitW, n12Retained]
 
 omit [Infinite K] in
+private theorem n12ForwardChartVal_lag_eq (Q : MvPolynomial (Vertex 4) K)
+    {q₁ q₂ : Fin 4} (hq : q₁ = q₂) :
+    (-(algebraMap (InitRing K) (InitN12Local Q) (lowerB4 (polyFn Q) (n12Companion q₁)))) *
+        regularInv (n12Init_slope_isUnit Q (n12Companion q₁)) =
+      (-(algebraMap (InitRing K) (InitN12Local Q) (lowerB4 (polyFn Q) (n12Companion q₂)))) *
+        regularInv (n12Init_slope_isUnit Q (n12Companion q₂)) := by
+  subst hq; rfl
+
+omit [Infinite K] in
 theorem n12Forward0_chartZ (Q : MvPolynomial (Vertex 4) K) (q : Fin 4) :
     n12Forward0 Q (n12ChartZ q) =
       -algebraMap (InitRing K) (InitN12Local Q) (lowerB4 (polyFn Q) (n12Companion q)) *
         regularInv (n12Init_slope_isUnit Q (n12Companion q)) := by
-  fin_cases q <;> simp only [n12Forward0, n12ChartZ, aeval_X, n12ForwardChartVal] <;> rfl
+  simp only [n12Forward0, n12ChartZ, aeval_X, n12ForwardChartVal]
+  have hlt : ¬ (q.val + 11 < 11) := by omega
+  rw [dif_neg hlt]
+  exact n12ForwardChartVal_lag_eq Q (Fin.ext (by simp))
 
 omit [Infinite K] in
 /-- `n12Pull (n12InitW Q) (n12InitU Q)` is simply `algebraMap : InitRing K →ₐ[K] InitN12Local Q`. -/
@@ -870,7 +882,9 @@ theorem n12LocalInverse_comp_forward {Q : MvPolynomial (Vertex 4) K} (hMA : IsMu
             n12DirectColumn ⟨r.val, hr⟩ := by simp [initialColumn, v5InitIdx_v5Init]
         rw [hidx, n12Fill_direct]
         simp [n12Target2W, n12Target1W, n12ChartW]
-      · simp only [n12ForwardChartVal, hr, ↓reduceDIte]
+      · simp only [n12ForwardChartVal]
+        rw [dif_neg hr]
+        rw [n12ForwardChartVal_lag_eq Q (q₂ := ⟨r.val - 11, by omega⟩) (Fin.ext rfl)]
         have hlag := n12LocalInverse_lag hMA ⟨r.val - 11, by omega⟩
         rw [hlag]
         simp only [n12Target2Z, n12Target1Z, n12ChartZ]

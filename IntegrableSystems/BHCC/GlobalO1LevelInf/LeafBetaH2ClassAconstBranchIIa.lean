@@ -5172,8 +5172,10 @@ private theorem branchIIa_not_two_D_zero [Infinite K] {P : MvPolynomial (Vertex 
     ring
   intro r₁ r₂ hr₁ hr₂ hne ⟨hDr₁, hDr₂⟩
   have hA111_ne : A₁₁_1 ≠ 0 := fun h0 ↦ by
+    have hcl0 : clearedUpperEval P r₁ (0 : MvPolynomial NonTop4 K) = 0 := by
+      unfold clearedUpperEval; rw [MvPolynomial.support_zero, Finset.sum_empty]
     have hDr₁' : D r₁ = clearedUpperEval P r₁ A₁₀_0 * rename (lowerInitSub 1) A₁ := by
-      simp [D, h0, clearedUpperEval]
+      dsimp only [D]; rw [h0, hcl0, zero_mul, sub_zero]
     exact mul_ne_zero (clearedUpperEval_ne_zero h r₁ hA₁₀_0_deg hA100_ne) (hA₁_L_ne 1) (hDr₁'.symm.trans hDr₁)
   -- From `D r = 0`, `A₁₀⁰ / A₁₁¹` is independent of all four `y₀, y₁, y₂, y₃`!
   have hW_A100 : ∀ j : Fin 4, pairWronskian A₁₀_0 A₁₁_1 (w3Sub j) = 0 := by

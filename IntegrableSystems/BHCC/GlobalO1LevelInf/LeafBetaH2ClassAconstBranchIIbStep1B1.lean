@@ -1501,11 +1501,8 @@ private theorem subcase_4B2_step3a [Infinite K] {P : MvPolynomial (Vertex 4) K} 
       rename (lowerInitSub 2) (A011 P) * X e03V * rename (lowerInitSub 0) B2' *
         clearedUpperEval34 P 0 (A110 P) * clearedUpperEval4 P 2 B2' := by
     have hclB (r : Fin 5) : clearedUpperEval34 P r (B111 P) = -lowerB4 (polyFn P) 3 * clearedUpperEval4 P r B2' := by
-      unfold clearedUpperEval34
       have hez : evalZeroVar (w3Sub 2) (B111 P) = 0 := by rw [hB111_eq]; simp [evalZeroVar_X_self]
-      rw [hez, hB2'_pd]
-      have h0 : clearedUpperEval4 P r (0 : MvPolynomial NonTop4 K) = 0 := by simp [clearedUpperEval4]
-      rw [h0, mul_zero, zero_sub, neg_mul]
+      exact clearedUpperEval34_of_evalZeroVar_eq_zero hez hB2'_pd
     have hL2B : rename (lowerInitSub 2) (B111 P) = X e23V * rename (lowerInitSub 2) B2' := by
       rw [hB111_eq, map_mul, rename_X, show lowerInitSub 2 (w3Sub 2) = e23V by decide]
     have hL0B : rename (lowerInitSub 0) (B111 P) = X e03V * rename (lowerInitSub 0) B2' := by
@@ -1979,10 +1976,8 @@ private theorem subcase_4B2_step3b [Infinite K] {P : MvPolynomial (Vertex 4) K} 
             X e23V * rename (lowerInitSub 3) B2' * clearedUpperEval4 P 2 (g01 P)) +
         rename (lowerInitSub 2) (A011 P) * rename (lowerInitSub 0) B2' * clearedUpperEval4 P 0 A110' *
           rename (lowerInitSub 3) B2' * clearedUpperEval4 P 2 (f01 P) = 0 := by
-      have hcl0A110 : clearedUpperEval34 P 0 (A110 P) = -lowerB4 (polyFn P) 3 * clearedUpperEval4 P 0 A110' := by
-        unfold clearedUpperEval34
-        rw [hA110_y2]; have h0 : clearedUpperEval4 P 0 (0 : MvPolynomial NonTop4 K) = 0 := by simp [clearedUpperEval4]
-        rw [h0, mul_zero, zero_sub, neg_mul]
+      have hcl0A110 : clearedUpperEval34 P 0 (A110 P) = -lowerB4 (polyFn P) 3 * clearedUpperEval4 P 0 A110' :=
+        clearedUpperEval34_of_evalZeroVar_eq_zero hA110_y2 rfl
       have hL0A110 : rename (lowerInitSub 0) (A110 P) = X e03V * rename (lowerInitSub 0) A110' := by
         rw [hA110_fac, map_mul, rename_X, show lowerInitSub 0 (w3Sub 2) = e03V by decide]
       have h4_red :

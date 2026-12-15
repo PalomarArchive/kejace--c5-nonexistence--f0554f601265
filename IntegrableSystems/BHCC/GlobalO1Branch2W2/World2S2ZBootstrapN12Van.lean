@@ -708,11 +708,20 @@ theorem n12_sigma01_restriction_of_van12 [CharZero K] {Q : MvPolynomial (Vertex 
         · have hjc : j = 12 ∨ j = 13 := by
             have := j.isLt; have := hlt; omega
           rcases hjc with rfl | rfl
-          · exact hd1_0
-          · exact hd15_0
+          · dsimp only [J, Matrix.of_apply]
+            rw [show n12Dep14Rows 11 = 11 by decide,
+              show n12Dep14Cols col 12 = 1 by rcases hcol with rfl | rfl | rfl | rfl <;> decide]
+            exact hd1_0
+          · dsimp only [J, Matrix.of_apply]
+            rw [show n12Dep14Rows 11 = 11 by decide,
+              show n12Dep14Cols col 13 = 15 by rcases hcol with rfl | rfl | rfl | rfl <;> decide]
+            exact hd15_0
         · have hj13 : j = 13 := by
             ext; have := j.isLt; have := hlt; omega
           subst hj13
+          dsimp only [J, Matrix.of_apply]
+          rw [show n12Dep14Rows 12 = 13 by decide,
+            show n12Dep14Cols col 13 = 15 by rcases hcol with rfl | rfl | rfl | rfl <;> decide]
           exact hd15_2
     have hprod0 : (∏ i : Fin 14, J i i) = 0 := by
       rw [← Matrix.det_of_isLowerTriangular J htri]
@@ -726,9 +735,18 @@ theorem n12_sigma01_restriction_of_van12 [CharZero K] {Q : MvPolynomial (Vertex 
       exact absurd (h1.symm.trans hi0) one_ne_zero
     · have hic : i = 11 ∨ i = 12 ∨ i = 13 := by omega
       rcases hic with rfl | rfl | rfl
-      · exact hi0
-      · exact (hd1_2 hi0).elim
-      · exact (hd15_1 hi0).elim
+      · dsimp only [J, Matrix.of_apply] at hi0
+        rw [show n12Dep14Rows 11 = 11 by decide,
+          show n12Dep14Cols col 11 = col by rcases hcol with rfl | rfl | rfl | rfl <;> decide] at hi0
+        exact hi0
+      · dsimp only [J, Matrix.of_apply] at hi0
+        rw [show n12Dep14Rows 12 = 13 by decide,
+          show n12Dep14Cols col 12 = 1 by rcases hcol with rfl | rfl | rfl | rfl <;> decide] at hi0
+        exact (hd1_2 hi0).elim
+      · dsimp only [J, Matrix.of_apply] at hi0
+        rw [show n12Dep14Rows 13 = 12 by decide,
+          show n12Dep14Cols col 13 = 15 by rcases hcol with rfl | rfl | rfl | rfl <;> decide] at hi0
+        exact (hd15_1 hi0).elim
   -- Show `fracDeriv t (z₀) = 0` for ALL `t ∉ Set.range (sigma11ToDelta19 ∘ n12ReducedIndex)`
   let ι : Fin 7 → Fin 19 := sigma11ToDelta19 ∘ n12ReducedIndex
   have hι : Function.Injective ι := sigma11ToDelta19_injective.comp n12ReducedIndex_injective
@@ -761,9 +779,17 @@ theorem n12_sigma01_restriction_of_van12 [CharZero K] {Q : MvPolynomial (Vertex 
   -- Clear fractions to polynomial identity in `Delta12Ring K`
   have hcross19 : (-delta12InitHom (lowerB4 (polyFn Q) 0)) * rename ι S =
       rename ι R * delta12InitHom (lowerA4 (polyFn Q) 0) := by
+    have hpsi11 : psi1DeltaCoord Q 11 =
+        algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) 0)) /
+          algebraMap (Delta12Ring K) (Delta12Frac K) (delta12InitHom (lowerA4 (polyFn Q) 0)) := by
+      unfold psi1DeltaCoord
+      rw [dif_neg (by decide : ¬ (11 : Fin 15).val < 11)]
+      refine congrArg (fun m : Fin 5 ↦
+        algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) m)) /
+          algebraMap (Delta12Ring K) (Delta12Frac K) (delta12InitHom (lowerA4 (polyFn Q) m))) ?_
+      decide
     have he := hfrac
-    change algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) 0)) /
-        algebraMap (Delta12Ring K) (Delta12Frac K) (delta12InitHom (lowerA4 (polyFn Q) 0)) = _ at he
+    rw [hpsi11] at he
     have hmul : algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) 0)) *
         algebraMap (Delta12Ring K) (Delta12Frac K) (rename ι S) =
         algebraMap (Delta12Ring K) (Delta12Frac K) (rename ι R) *

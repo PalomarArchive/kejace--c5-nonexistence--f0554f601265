@@ -2248,6 +2248,327 @@ private theorem specTopAt11_eq_zero_of_clearEval [IsAlgClosed K] [CharZero K]
     (specTopAt11 i' r₂ r₃ c₀ R).totalDegree (specTopAt11 i' r₂ r₃ c₀ R) le_rfl
     (isMultiAffine_specTopAt11 hMAR i' r₂ r₃ c₀) hclear11_zero
 
+private theorem mul_add_mul_eq_zero_g {S : Type*} [CommRing S] {p s b a c : S}
+    (h : b + c * a = 0) : p * (s * b + c * (s * a)) = 0 := by
+  linear_combination p * s * h
+
+private theorem cross_elim_of_prop_g {S : Type*} [CommRing S] {ai al bi bl c : S}
+    (hcr : bi * al - bl * ai = 0) (hp : bi + c * ai = 0) :
+    ai * (bl + c * al) = 0 := by
+  linear_combination -hcr + al * hp
+
+private theorem scale_mul_add_eq_zero_g {S : Type*} [CommRing S] {s r d c : S}
+    (h : s * r + c * (s * d) = 0) : s * (r + c * d) = 0 := by
+  linear_combination h
+
+private theorem upper4_i_eq_topProfile_g {R : MvPolynomial (Vertex 4) K} (hMAR : IsMultiAffine R)
+    (r₁ r₂ r₃ : K) (i : Fin 5) (b : FreeVert i → K) :
+    upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) i =
+      topProfile r₁ r₂ r₃
+        (fun q ↦ eval b (-restBi i r₁ r₂ r₃ (lowerB4 (polyFn R) (i.succAbove q))) /
+          eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) (i.succAbove q)))) 0 := by
+  have hQMAR : MultiAffine4 (polyFn R) := multiAffine4_polyFn hMAR
+  funext u
+  have hle := Cube.CountingCompletion.weight_le u
+  have hwt : Cube.weight (Fin.insertNth i true u : Vertex 5) = Cube.weight u + 1 := wt_ins_true_g i u
+  have hcases : Cube.weight u = 0 ∨ Cube.weight u = 1 ∨ Cube.weight u = 2 ∨
+      Cube.weight u = 3 ∨ Cube.weight u = 4 := by omega
+  unfold upper4 ext1
+  rcases hcases with h | h | h | h | h
+  · have htrue : (Fin.insertNth i true u : Vertex 5) i = true :=
+      Fin.insertNth_apply_same (α := fun _ ↦ Bool) i true u
+    have hlt : Cube.weight (Fin.insertNth i true u : Vertex 5) < 4 := by omega
+    have h1 : Cube.weight (Fin.insertNth i true u : Vertex 5) = 1 := by omega
+    simp only [hlt, ↓reduceDIte]
+    simp only [extendBi, htrue, Bool.true_eq_false, ↓reduceDIte, layBi, h1, h,
+      topProfile, ↓reduceIte]
+  · have htrue : (Fin.insertNth i true u : Vertex 5) i = true :=
+      Fin.insertNth_apply_same (α := fun _ ↦ Bool) i true u
+    have hlt : Cube.weight (Fin.insertNth i true u : Vertex 5) < 4 := by omega
+    have h2 : Cube.weight (Fin.insertNth i true u : Vertex 5) = 2 := by omega
+    simp only [hlt, ↓reduceDIte]
+    simp only [extendBi, htrue, Bool.true_eq_false, ↓reduceDIte, layBi, h2, h,
+      topProfile, Nat.reduceEqDiff, ↓reduceIte]
+  · have htrue : (Fin.insertNth i true u : Vertex 5) i = true :=
+      Fin.insertNth_apply_same (α := fun _ ↦ Bool) i true u
+    have hlt : Cube.weight (Fin.insertNth i true u : Vertex 5) < 4 := by omega
+    have h3 : Cube.weight (Fin.insertNth i true u : Vertex 5) = 3 := by omega
+    simp only [hlt, ↓reduceDIte]
+    simp only [extendBi, htrue, Bool.true_eq_false, ↓reduceDIte, layBi, h3, h,
+      topProfile, Nat.reduceEqDiff, ↓reduceIte]
+  · have h4 : Cube.weight (Fin.insertNth i true u : Vertex 5) = 4 := by omega
+    have hlt : ¬ Cube.weight (Fin.insertNth i true u : Vertex 5) < 4 := by omega
+    have hmiss : missCoord (Fin.insertNth i true u : Vertex 5) = i.succAbove (lagW3Idx u) :=
+      missCoord_ins_true_wt3_g i u h
+    simp only [hlt, ↓reduceDIte]
+    simp only [h4, ↓reduceIte, hmiss, topProfile, h, Nat.reduceEqDiff,
+      lowerVal4, solve4, lower4_update_top, map_neg, eval_restBi, eval_lowerB4 hQMAR,
+      eval_lowerA4 hQMAR]
+  · have hlt : ¬ Cube.weight (Fin.insertNth i true u : Vertex 5) < 4 := by omega
+    have h4 : Cube.weight (Fin.insertNth i true u : Vertex 5) ≠ 4 := by omega
+    simp only [hlt, ↓reduceDIte, h4, ↓reduceIte, topProfile, h, Nat.reduceEqDiff]
+
+private theorem restBi_upper_i_prop_g [Infinite K] {R : MvPolynomial (Vertex 4) K}
+    (hMAR : IsMultiAffine R) (r₁ r₂ r₃ c₀ : K) (i : Fin 5)
+    (hAm_ne : ∀ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m) ≠ 0)
+    (hprop_c₀ : topB R r₁ r₂ r₃ + C c₀ * topA R r₁ r₂ r₃ = 0) :
+    restBi i r₁ r₂ r₃ (upperB4 (polyFn R) i) + C c₀ * restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) = 0 := by
+  have hQMAR : MultiAffine4 (polyFn R) := multiAffine4_polyFn hMAR
+  have hslope_eq (w : Vertex 4 → K) : slope4 (polyFn R) w = eval w (pderiv top4V R) := by
+    unfold slope4 polyFn
+    have h1 := eval_update_of_degreeOf_le_one (hMAR top4V) w 1
+    linear_combination h1
+  have hprod_ne : (∏ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun m _ ↦ hAm_ne m
+  suffices hmul : (∏ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) *
+      (restBi i r₁ r₂ r₃ (upperB4 (polyFn R) i) + C c₀ * restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i)) = 0 from
+    (mul_eq_zero.mp hmul).resolve_left hprod_ne
+  refine MvPolynomial.funext fun b ↦ ?_
+  rw [map_zero, map_mul, map_prod]
+  by_cases hlow : ∀ m : Fin 5, eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0
+  · have hlow' : ∀ m : Fin 5, slope4 (polyFn R) (lower4 (extendBi i r₁ r₂ r₃ b) m) ≠ 0 := fun m ↦ by
+      rw [← eval_lowerA4 hQMAR, ← eval_restBi]; exact hlow m
+    rw [map_add, map_mul, eval_C, eval_restBi, eval_restBi,
+      eval_upperB4 hQMAR _ hlow', eval_upperA4 hQMAR _ hlow', hslope_eq,
+      upper4_i_eq_topProfile_g hMAR r₁ r₂ r₃ i b]
+    set y : Fin 4 → K :=
+      fun q ↦ eval b (-restBi i r₁ r₂ r₃ (lowerB4 (polyFn R) (i.succAbove q))) /
+        eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) (i.succAbove q)))
+    have hB : polyFn R (topProfile r₁ r₂ r₃ y 0) = eval y (topB R r₁ r₂ r₃) :=
+      (eval_topB R r₁ r₂ r₃ y).symm
+    have hA : eval (topProfile r₁ r₂ r₃ y 0) (pderiv top4V R) = eval y (topA R r₁ r₂ r₃) :=
+      (eval_topA R r₁ r₂ r₃ y).symm
+    have hy0 := congrArg (eval y) hprop_c₀
+    rw [map_zero, map_add, map_mul, eval_C] at hy0
+    rw [hB, hA]
+    exact mul_add_mul_eq_zero_g hy0
+  · push Not at hlow
+    obtain ⟨m, hm⟩ := hlow
+    rw [Finset.prod_eq_zero (Finset.mem_univ m) hm, zero_mul]
+
+private theorem restBi_upperA_i_eq_clearEval_g [Infinite K] {R : MvPolynomial (Vertex 4) K}
+    (hMAR : IsMultiAffine R) (r₁ r₂ r₃ : K) (i : Fin 5)
+    (hAm_ne : ∀ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m) ≠ 0) :
+    restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) =
+      clearEval (fun q : Fin 4 ↦ -restBi i r₁ r₂ r₃ (lowerB4 (polyFn R) (i.succAbove q)))
+        (fun q : Fin 4 ↦ restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) (i.succAbove q)))
+        (topA R r₁ r₂ r₃) := by
+  have hQMAR : MultiAffine4 (polyFn R) := multiAffine4_polyFn hMAR
+  have hslope_eq (w : Vertex 4 → K) : slope4 (polyFn R) w = eval w (pderiv top4V R) := by
+    unfold slope4 polyFn
+    have h1 := eval_update_of_degreeOf_le_one (hMAR top4V) w 1
+    linear_combination h1
+  have hprod_ne : (∏ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun m _ ↦ hAm_ne m
+  apply sub_eq_zero.mp
+  suffices hmul : (∏ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) *
+      (restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) -
+        clearEval (fun q : Fin 4 ↦ -restBi i r₁ r₂ r₃ (lowerB4 (polyFn R) (i.succAbove q)))
+          (fun q : Fin 4 ↦ restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) (i.succAbove q)))
+          (topA R r₁ r₂ r₃)) = 0 from
+    (mul_eq_zero.mp hmul).resolve_left hprod_ne
+  refine MvPolynomial.funext fun b ↦ ?_
+  rw [map_zero, map_mul, map_prod]
+  by_cases hlow : ∀ m : Fin 5, eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0
+  · have hlow' : ∀ m : Fin 5, slope4 (polyFn R) (lower4 (extendBi i r₁ r₂ r₃ b) m) ≠ 0 := fun m ↦ by
+      rw [← eval_lowerA4 hQMAR, ← eval_restBi]; exact hlow m
+    rw [map_sub, eval_restBi, eval_upperA4 hQMAR _ hlow', hslope_eq,
+      upper4_i_eq_topProfile_g hMAR r₁ r₂ r₃ i b,
+      eval_clearEval (isMultiAffine_topA hMAR r₁ r₂ r₃) b (fun q ↦ hlow (i.succAbove q)),
+      ← eval_topA]
+    have hscale : upperScale4 (polyFn R) (extendBi i r₁ r₂ r₃ b) i =
+        ∏ q : Fin 4, eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) (i.succAbove q))) := by
+      unfold upperScale4
+      have hsplit : (∏ v : Vertex 4, eval (extendBi i r₁ r₂ r₃ b) (upperD4 (polyFn R) 1 i v)) =
+          (∏ v ∈ Finset.univ.filter (fun v : Vertex 4 ↦ Cube.weight v = 3),
+            eval (extendBi i r₁ r₂ r₃ b) (upperD4 (polyFn R) 1 i v)) *
+          (∏ v ∈ Finset.univ.filter (fun v : Vertex 4 ↦ ¬ Cube.weight v = 3),
+            eval (extendBi i r₁ r₂ r₃ b) (upperD4 (polyFn R) 1 i v)) :=
+        (Finset.prod_filter_mul_prod_filter_not Finset.univ _ _).symm
+      rw [hsplit]
+      have hnon3 : (∏ v ∈ Finset.univ.filter (fun v : Vertex 4 ↦ ¬ Cube.weight v = 3),
+          eval (extendBi i r₁ r₂ r₃ b) (upperD4 (polyFn R) 1 i v)) = 1 := by
+        refine Finset.prod_eq_one fun v hv ↦ ?_
+        have hne3 : Cube.weight v ≠ 3 := (Finset.mem_filter.mp hv).2
+        have hwt : Cube.weight (Fin.insertNth i true v : Vertex 5) = Cube.weight v + 1 := wt_ins_true_g i v
+        have hne4 : Cube.weight (Fin.insertNth i true v : Vertex 5) ≠ 4 := by omega
+        unfold upperD4
+        by_cases hlt : Cube.weight (Fin.insertNth i true v : Vertex 5) < 4
+        · simp [hlt]
+        · simp [hlt, hne4]
+      rw [hnon3, mul_one]
+      refine Finset.prod_bij (fun v _ ↦ lagW3Idx v) ?_ ?_ ?_ ?_
+      · intro _ _; exact Finset.mem_univ _
+      · intro v₁ hv₁ v₂ hv₂ heq
+        exact wt3_eq_of_lagW3Idx_eq_g v₁ v₂ (Finset.mem_filter.mp hv₁).2 (Finset.mem_filter.mp hv₂).2 heq
+      · intro q _
+        exact ⟨lagW3 q, Finset.mem_filter.mpr ⟨Finset.mem_univ _, wt_lagW3_g q⟩, lagW3Idx_lagW3_g q⟩
+      · intro v hv
+        have h3 := (Finset.mem_filter.mp hv).2
+        have hwt : Cube.weight (Fin.insertNth i true v : Vertex 5) = 4 := by rw [wt_ins_true_g, h3]
+        have hlt : ¬ Cube.weight (Fin.insertNth i true v : Vertex 5) < 4 := by omega
+        have hmiss : missCoord (Fin.insertNth i true v : Vertex 5) = i.succAbove (lagW3Idx v) :=
+          missCoord_ins_true_wt3_g i v h3
+        unfold upperD4
+        simp only [hlt, ↓reduceIte]
+        simp only [hwt, ↓reduceIte, hmiss, eval_restBi]
+    rw [hscale, sub_self, mul_zero]
+  · push Not at hlow; obtain ⟨m, hm⟩ := hlow
+    rw [Finset.prod_eq_zero (Finset.mem_univ m) hm, zero_mul]
+
+private theorem biN11_of_ge7_g {R : MvPolynomial (Vertex 4) K} (r₁ r₂ r₃ : K)
+    (i l : Fin 5) (hli : l ≠ i) (k : Fin 11) (hk : ¬ k.val < 7) (q : Fin 4) (hq : q.val = k.val - 7) :
+    biN11 R r₁ r₂ r₃ i l hli k = -restBi i r₁ r₂ r₃ (lowerB4 (polyFn R) (l.succAbove q)) := by
+  unfold biN11
+  simp only [hk, ↓reduceDIte]
+  exact congrArg (fun j : Fin 4 ↦ -restBi i r₁ r₂ r₃ (lowerB4 (polyFn R) (l.succAbove j)))
+    (Fin.ext hq.symm)
+
+private theorem biD11_of_ge7_g {R : MvPolynomial (Vertex 4) K} (r₁ r₂ r₃ : K)
+    (i l : Fin 5) (k : Fin 11) (hk : ¬ k.val < 7) (q : Fin 4) (hq : q.val = k.val - 7) :
+    biD11 R r₁ r₂ r₃ i l k = restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) (l.succAbove q)) := by
+  unfold biD11
+  simp only [hk, ↓reduceDIte]
+  exact congrArg (fun j : Fin 4 ↦ restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) (l.succAbove j)))
+    (Fin.ext hq.symm)
+
+private theorem freeVert11_of_ge7_g (i' : Fin 4) (k : Fin 11) (hk : ¬ k.val < 7)
+    (q : Fin 4) (hq : q.val = k.val - 7) :
+    freeVert11 i' k = lagW3 q := by
+  unfold freeVert11
+  simp only [hk, ↓reduceDIte]
+  exact congrArg lagW3 (Fin.ext hq.symm)
+
+private theorem upper4_lagW3_eq_g {R : MvPolynomial (Vertex 4) K}
+    (hMAR : IsMultiAffine R) (r₁ r₂ r₃ : K) (i l : Fin 5) (b : FreeVert i → K) (q : Fin 4) :
+    eval b (-restBi i r₁ r₂ r₃ (lowerB4 (polyFn R) (l.succAbove q))) /
+      eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) (l.succAbove q))) =
+    upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l (lagW3 q) := by
+  have hQMAR : MultiAffine4 (polyFn R) := multiAffine4_polyFn hMAR
+  rw [map_neg, eval_restBi, eval_lowerB4 hQMAR, eval_restBi, eval_lowerA4 hQMAR]
+  unfold upper4 ext1
+  have hwt4 : Cube.weight (Fin.insertNth l true (lagW3 q) : Vertex 5) = 4 :=
+    wt_ins_true_lagW3_g l q
+  have hlt4 : ¬ Cube.weight (Fin.insertNth l true (lagW3 q) : Vertex 5) < 4 := by
+    rw [hwt4]; decide
+  have hmiss : missCoord (Fin.insertNth l true (lagW3 q) : Vertex 5) = l.succAbove q :=
+    missCoord_ins_true_lagW3_g l q
+  rw [dite_eq_right_iff.mpr (fun h ↦ absurd h hlt4)]
+  simp only [hwt4, ↓reduceIte, hmiss, lowerVal4, solve4, lower4_update_top]
+
+private theorem upper4_l_eq_bi11_g {R : MvPolynomial (Vertex 4) K}
+    (hMAR : IsMultiAffine R) (r₁ r₂ r₃ : K) (i l : Fin 5) (hli : l ≠ i) (b : FreeVert i → K) :
+    (fun u : Vertex 4 ↦
+      match freeVert11Idx (partnerIdx i l hli) u with
+      | some k => eval b (biN11 R r₁ r₂ r₃ i l hli k) / eval b (biD11 R r₁ r₂ r₃ i l k)
+      | none => if Cube.weight u = 1 then r₂ else if Cube.weight u = 2 then r₃ else 0) =
+    upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l := by
+  set i' : Fin 4 := partnerIdx i l hli
+  have hi'_eq : l.succAbove i' = i := succAbove_partnerIdx i l hli
+  funext u
+  cases hidx : freeVert11Idx i' u with
+  | some k =>
+    have hu : freeVert11 i' k = u := freeVert11_of_idx_some i' u k hidx
+    subst hu
+    by_cases hk : k.val < 7
+    · dsimp only [freeVert11, biN11, biD11]
+      simp only [hk, ↓reduceDIte, eval_X, map_one, div_one]
+      unfold upper4 ext1
+      simp only [i', free_ins_lt_g i l hli ⟨k.val, hk⟩, ↓reduceDIte, extendBi,
+        free_ins_false_g i l hli ⟨k.val, hk⟩]
+    · set q : Fin 4 := ⟨k.val - 7, by omega⟩
+      dsimp only
+      rw [biN11_of_ge7_g r₁ r₂ r₃ i l hli k hk q rfl,
+        biD11_of_ge7_g r₁ r₂ r₃ i l k hk q rfl,
+        freeVert11_of_ge7_g i' k hk q rfl]
+      exact upper4_lagW3_eq_g hMAR r₁ r₂ r₃ i l b q
+  | none =>
+    have hcond := (freeVert11Idx_none_iff i' u).mp hidx
+    unfold upper4 ext1
+    rcases hcond with rfl | ⟨hw1, hui⟩ | ⟨hw2, hui⟩
+    · have h5 : Cube.weight (Fin.insertNth l true top4V : Vertex 5) = 5 := wt_ins_true_top4V_g l
+      have hlt : ¬ Cube.weight (Fin.insertNth l true top4V : Vertex 5) < 4 := by omega
+      have hne4 : Cube.weight (Fin.insertNth l true top4V : Vertex 5) ≠ 4 := by omega
+      simp [hlt, hne4, show Cube.weight (top4V : Vertex 4) = 4 by decide]
+    · have hwt2 : Cube.weight (Fin.insertNth l true u : Vertex 5) = 2 := by rw [wt_ins_true_g, hw1]
+      have htrue : (Fin.insertNth l true u : Vertex 5) i = true := by
+        rw [← hi'_eq, Fin.insertNth_apply_succAbove]; exact hui
+      simp [hw1, extendBi, htrue, layBi, hwt2]
+    · have hwt3 : Cube.weight (Fin.insertNth l true u : Vertex 5) = 3 := by rw [wt_ins_true_g, hw2]
+      have htrue : (Fin.insertNth l true u : Vertex 5) i = true := by
+        rw [← hi'_eq, Fin.insertNth_apply_succAbove]; exact hui
+      simp [hw2, extendBi, htrue, layBi, hwt3]
+
+private theorem eval_upper4_l_topAtPoly_eq_zero_g {R : MvPolynomial (Vertex 4) K}
+    (hMAR : IsMultiAffine R) (r₁ r₂ r₃ c₀ : K) (i l : Fin 5)
+    (hup_l_zero :
+      restBi i r₁ r₂ r₃ (upperB4 (polyFn R) l) + C c₀ * restBi i r₁ r₂ r₃ (upperA4 (polyFn R) l) = 0)
+    (b : FreeVert i → K)
+    (hlow : ∀ m : Fin 5, eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0) :
+    eval (upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l) (topAtPoly c₀ R) = 0 := by
+  have hQMAR : MultiAffine4 (polyFn R) := multiAffine4_polyFn hMAR
+  have hlow' : ∀ m : Fin 5, slope4 (polyFn R) (lower4 (extendBi i r₁ r₂ r₃ b) m) ≠ 0 := fun m ↦ by
+    rw [← eval_lowerA4 hQMAR, ← eval_restBi]; exact hlow m
+  have hslope_eq (w : Vertex 4 → K) : slope4 (polyFn R) w = eval w (pderiv top4V R) := by
+    unfold slope4 polyFn
+    have h1 := eval_update_of_degreeOf_le_one (hMAR top4V) w 1
+    linear_combination h1
+  have hl_ev := congrArg (eval b) hup_l_zero
+  rw [map_zero, map_add, map_mul, eval_C, eval_restBi, eval_restBi,
+    eval_upperB4 hQMAR _ hlow', eval_upperA4 hQMAR _ hlow', hslope_eq] at hl_ev
+  dsimp only [polyFn] at hl_ev
+  have hsc := upperScale4_ne_zero hQMAR (extendBi i r₁ r₂ r₃ b) hlow' l
+  unfold topAtPoly
+  rw [map_add, map_mul, eval_C, eval_killVarBT, upper4_update_top]
+  exact (mul_eq_zero.mp (scale_mul_add_eq_zero_g hl_ev)).resolve_left hsc
+
+private theorem clearEval_specTopAt11_eq_zero_gen_g [Infinite K] {R : MvPolynomial (Vertex 4) K}
+    (hMAR : IsMultiAffine R) (r₁ r₂ r₃ c₀ : K) (i l : Fin 5) (hli : l ≠ i)
+    (hAm_ne : ∀ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m) ≠ 0)
+    (hN hD : Fin 11 → MvPolynomial (FreeVert i) K)
+    (hD_nz : ∀ b, (∀ m : Fin 5, eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0) →
+      ∀ k : Fin 11, eval b (hD k) ≠ 0)
+    (hpt : ∀ b, (∀ m : Fin 5, eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0) →
+      (fun u : Vertex 4 ↦
+        match freeVert11Idx (partnerIdx i l hli) u with
+        | some k => eval b (hN k) / eval b (hD k)
+        | none => if Cube.weight u = 1 then r₂ else if Cube.weight u = 2 then r₃ else 0) =
+      upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l)
+    (htop : ∀ b, (∀ m : Fin 5, eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0) →
+      eval (upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l) (topAtPoly c₀ R) = 0) :
+    clearEval hN hD (specTopAt11 (partnerIdx i l hli) r₂ r₃ c₀ R) = 0 := by
+  have hprod_ne : (∏ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun m _ ↦ hAm_ne m
+  suffices hmul : (∏ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) *
+      clearEval hN hD (specTopAt11 (partnerIdx i l hli) r₂ r₃ c₀ R) = 0 from
+    (mul_eq_zero.mp hmul).resolve_left hprod_ne
+  refine MvPolynomial.funext fun b ↦ ?_
+  rw [map_zero, map_mul, map_prod]
+  by_cases hlow : ∀ m : Fin 5, eval b (restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m)) ≠ 0
+  · rw [eval_clearEval (isMultiAffine_specTopAt11 hMAR (partnerIdx i l hli) r₂ r₃ c₀) b (hD_nz b hlow),
+      eval_specTopAt11 hMAR (partnerIdx i l hli) r₂ r₃ c₀]
+    exact mul_eq_zero_of_right _ (mul_eq_zero_of_right _
+      ((congrArg (fun f ↦ eval f (topAtPoly c₀ R)) (hpt b hlow)).trans (htop b hlow)))
+  · push Not at hlow; obtain ⟨m, hm⟩ := hlow
+    rw [Finset.prod_eq_zero (Finset.mem_univ m) hm, zero_mul]
+
+private theorem clearEval_specTopAt11_eq_zero_g [Infinite K] {R : MvPolynomial (Vertex 4) K}
+    (hMAR : IsMultiAffine R) (r₁ r₂ r₃ c₀ : K) (i l : Fin 5) (hli : l ≠ i)
+    (hAm_ne : ∀ m : Fin 5, restBi i r₁ r₂ r₃ (lowerA4 (polyFn R) m) ≠ 0)
+    (hup_l_zero :
+      restBi i r₁ r₂ r₃ (upperB4 (polyFn R) l) + C c₀ * restBi i r₁ r₂ r₃ (upperA4 (polyFn R) l) = 0) :
+    clearEval (biN11 R r₁ r₂ r₃ i l hli) (biD11 R r₁ r₂ r₃ i l)
+      (specTopAt11 (partnerIdx i l hli) r₂ r₃ c₀ R) = 0 :=
+  clearEval_specTopAt11_eq_zero_gen_g hMAR r₁ r₂ r₃ c₀ i l hli hAm_ne
+    (biN11 R r₁ r₂ r₃ i l hli) (biD11 R r₁ r₂ r₃ i l)
+    (fun b hlow k ↦ by
+      dsimp only [biD11]
+      split_ifs
+      · simp
+      · exact hlow _)
+    (fun b _ ↦ upper4_l_eq_bi11_g hMAR r₁ r₂ r₃ i l hli b)
+    (fun b hlow ↦ eval_upper4_l_topAtPoly_eq_zero_g hMAR r₁ r₂ r₃ c₀ i l hup_l_zero b hlow)
+
 set_option maxHeartbeats 1600000 in
 /-- **Core Single-Pair `(i, l)` `B_i` Collapse Theorem:**
 Given `Q` in `W2Zero` with `R := complementPoly Q` satisfying `TopPropAt R` everywhere and
@@ -2454,128 +2775,16 @@ theorem exists_specTopAt11_eq_zero_of_w2Zero [IsAlgClosed K] [CharZero K]
   -- Exact proportionality `topB R r₁ r₂ r₃ + C c₀ * topA R r₁ r₂ r₃ = 0`!
   have hprop_c₀ : topB R r₁ r₂ r₃ + C c₀ * topA R r₁ r₂ r₃ = 0 :=
     topB_add_C_mul_topA_eq_zero_of_w0_w2_topPropAt hMAR hΔR hW0R hW2R hTopR hα₀ r₁ r₂
-  -- Helper: pointwise relation between `upperA4/upperB4` and `topA/topB/topAtPoly` on `B_i`!
-  have hslope_eq (w : Vertex 4 → K) : slope4 (polyFn R) w = eval w (pderiv top4V R) := by
-    unfold slope4 polyFn
-    have h1 := eval_update_of_degreeOf_le_one (hMAR top4V) w 1
-    linear_combination h1
-  have hupper_i_eq (b : FreeVert i → K) (_hlow : ∀ m, slope4 (polyFn R) (lower4 (extendBi i r₁ r₂ r₃ b) m) ≠ 0) :
-      upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) i =
-        topProfile r₁ r₂ r₃ (fun q ↦ eval b (B_m (i.succAbove q)) / eval b (A_m (i.succAbove q))) 0 := by
-    funext u
-    have hle := Cube.CountingCompletion.weight_le u
-    have hwt : Cube.weight (Fin.insertNth i true u : Vertex 5) = Cube.weight u + 1 := wt_ins_true_g i u
-    have hcases : Cube.weight u = 0 ∨ Cube.weight u = 1 ∨ Cube.weight u = 2 ∨
-        Cube.weight u = 3 ∨ Cube.weight u = 4 := by omega
-    unfold upper4 ext1
-    rcases hcases with h | h | h | h | h
-    · have htrue : (Fin.insertNth i true u : Vertex 5) i = true := Fin.insertNth_apply_same (α := fun _ ↦ Bool) i true u
-      simp only [extendBi, htrue, Bool.true_eq_false, ↓reduceDIte, layBi, hwt, h,
-        topProfile, ↓reduceIte]
-      norm_num
-    · have htrue : (Fin.insertNth i true u : Vertex 5) i = true := Fin.insertNth_apply_same (α := fun _ ↦ Bool) i true u
-      simp only [extendBi, htrue, Bool.true_eq_false, ↓reduceDIte, layBi, hwt, h,
-        topProfile, ↓reduceIte]
-      norm_num
-    · have htrue : (Fin.insertNth i true u : Vertex 5) i = true := Fin.insertNth_apply_same (α := fun _ ↦ Bool) i true u
-      simp only [extendBi, htrue, Bool.true_eq_false, ↓reduceDIte, layBi, hwt, h,
-        topProfile, ↓reduceIte]
-      norm_num
-    · have h4 : Cube.weight (Fin.insertNth i true u : Vertex 5) = 4 := by omega
-      have hmiss : missCoord (Fin.insertNth i true u : Vertex 5) = i.succAbove (lagW3Idx u) :=
-        missCoord_ins_true_wt3_g i u h
-      simp only [h4, ↓reduceIte, hmiss, topProfile, h, lowerVal4, solve4,
-        lower4_update_top, B_m, A_m, map_neg, eval_restBi, eval_lowerB4 hQMAR, eval_lowerA4 hQMAR]
-      norm_num
-    · have hlt : ¬ Cube.weight (Fin.insertNth i true u : Vertex 5) < 4 := by omega
-      have h4 : Cube.weight (Fin.insertNth i true u : Vertex 5) ≠ 4 := by omega
-      simp only [hlt, ↓reduceDIte, h4, ↓reduceIte, topProfile, h]
-      norm_num
   -- Step 3: `restBi (upperB4 i) + C c₀ * restBi (upperA4 i) = 0`!
   have hup_i_prop :
-      restBi i r₁ r₂ r₃ (upperB4 (polyFn R) i) + C c₀ * restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) = 0 := by
-    have hprod_ne : (∏ m : Fin 5, A_m m) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun m _ ↦ hAm_ne m
-    suffices hmul : (∏ m : Fin 5, A_m m) *
-        (restBi i r₁ r₂ r₃ (upperB4 (polyFn R) i) + C c₀ * restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i)) = 0 from
-      (mul_eq_zero.mp hmul).resolve_left hprod_ne
-    refine MvPolynomial.funext fun b ↦ ?_
-    rw [map_zero, map_mul, map_prod]
-    by_cases hlow : ∀ m : Fin 5, eval b (A_m m) ≠ 0
-    · have hlow' : ∀ m : Fin 5, slope4 (polyFn R) (lower4 (extendBi i r₁ r₂ r₃ b) m) ≠ 0 := fun m ↦ by
-        rw [← eval_lowerA4 hQMAR, ← eval_restBi]; exact hlow m
-      rw [map_add, map_mul, eval_C, eval_restBi, eval_restBi,
-        eval_upperB4 hQMAR _ hlow', eval_upperA4 hQMAR _ hlow', hslope_eq, hupper_i_eq b hlow']
-      set y : Fin 4 → K := fun q ↦ eval b (B_m (i.succAbove q)) / eval b (A_m (i.succAbove q))
-      have hB : polyFn R (topProfile r₁ r₂ r₃ y 0) = eval y (topB R r₁ r₂ r₃) :=
-        (eval_topB R r₁ r₂ r₃ y).symm
-      have hA : eval (topProfile r₁ r₂ r₃ y 0) (pderiv top4V R) = eval y (topA R r₁ r₂ r₃) :=
-        (eval_topA R r₁ r₂ r₃ y).symm
-      have hy0 := congrArg (eval y) hprop_c₀
-      rw [map_zero, map_add, map_mul, eval_C] at hy0
-      rw [hB, hA]
-      linear_combination (∏ m : Fin 5, eval b (A_m m)) * upperScale4 (polyFn R) (extendBi i r₁ r₂ r₃ b) i * hy0
-    · push Not at hlow
-      obtain ⟨m, hm⟩ := hlow
-      rw [Finset.prod_eq_zero (Finset.mem_univ m) hm, zero_mul]
+      restBi i r₁ r₂ r₃ (upperB4 (polyFn R) i) + C c₀ * restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) = 0 :=
+    restBi_upper_i_prop_g hMAR r₁ r₂ r₃ c₀ i hAm_ne hprop_c₀
   -- Step 4: `restBi (upperA4 i) ≠ 0` by comparing with `clearEval` along `pertCurve v₀ 0`!
   have hupA_i_eq_clear :
       restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) =
         clearEval (fun q : Fin 4 ↦ B_m (i.succAbove q)) (fun q : Fin 4 ↦ A_m (i.succAbove q))
-          (topA R r₁ r₂ r₃) := by
-    have hprod_ne : (∏ m : Fin 5, A_m m) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun m _ ↦ hAm_ne m
-    apply sub_eq_zero.mp
-    suffices hmul : (∏ m : Fin 5, A_m m) *
-        (restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) -
-          clearEval (fun q : Fin 4 ↦ B_m (i.succAbove q)) (fun q : Fin 4 ↦ A_m (i.succAbove q))
-            (topA R r₁ r₂ r₃)) = 0 from
-      (mul_eq_zero.mp hmul).resolve_left hprod_ne
-    refine MvPolynomial.funext fun b ↦ ?_
-    rw [map_zero, map_mul, map_prod]
-    by_cases hlow : ∀ m : Fin 5, eval b (A_m m) ≠ 0
-    · have hlow' : ∀ m : Fin 5, slope4 (polyFn R) (lower4 (extendBi i r₁ r₂ r₃ b) m) ≠ 0 := fun m ↦ by
-        rw [← eval_lowerA4 hQMAR, ← eval_restBi]; exact hlow m
-      rw [map_sub, eval_restBi, eval_upperA4 hQMAR _ hlow', hslope_eq, hupper_i_eq b hlow',
-        eval_clearEval (isMultiAffine_topA hMAR r₁ r₂ r₃) b (fun q ↦ hlow (i.succAbove q)),
-        ← eval_topA]
-      have hscale : upperScale4 (polyFn R) (extendBi i r₁ r₂ r₃ b) i =
-          ∏ q : Fin 4, eval b (A_m (i.succAbove q)) := by
-        unfold upperScale4
-        have hsplit : (∏ v : Vertex 4, eval (extendBi i r₁ r₂ r₃ b) (upperD4 (polyFn R) 1 i v)) =
-            (∏ v ∈ Finset.univ.filter (fun v : Vertex 4 ↦ Cube.weight v = 3),
-              eval (extendBi i r₁ r₂ r₃ b) (upperD4 (polyFn R) 1 i v)) *
-            (∏ v ∈ Finset.univ.filter (fun v : Vertex 4 ↦ ¬ Cube.weight v = 3),
-              eval (extendBi i r₁ r₂ r₃ b) (upperD4 (polyFn R) 1 i v)) :=
-          (Finset.prod_filter_mul_prod_filter_not Finset.univ _ _).symm
-        rw [hsplit]
-        have hnon3 : (∏ v ∈ Finset.univ.filter (fun v : Vertex 4 ↦ ¬ Cube.weight v = 3),
-            eval (extendBi i r₁ r₂ r₃ b) (upperD4 (polyFn R) 1 i v)) = 1 := by
-          refine Finset.prod_eq_one fun v hv ↦ ?_
-          have hne3 : Cube.weight v ≠ 3 := (Finset.mem_filter.mp hv).2
-          have hwt : Cube.weight (Fin.insertNth i true v : Vertex 5) = Cube.weight v + 1 := wt_ins_true_g i v
-          have hne4 : Cube.weight (Fin.insertNth i true v : Vertex 5) ≠ 4 := by omega
-          unfold upperD4
-          by_cases hlt : Cube.weight (Fin.insertNth i true v : Vertex 5) < 4
-          · simp [hlt]
-          · simp [hlt, hne4]
-        rw [hnon3, mul_one]
-        refine Finset.prod_bij (fun v _ ↦ lagW3Idx v) ?_ ?_ ?_ ?_
-        · intro _ _; exact Finset.mem_univ _
-        · intro v₁ hv₁ v₂ hv₂ heq
-          exact wt3_eq_of_lagW3Idx_eq_g v₁ v₂ (Finset.mem_filter.mp hv₁).2 (Finset.mem_filter.mp hv₂).2 heq
-        · intro q _
-          exact ⟨lagW3 q, Finset.mem_filter.mpr ⟨Finset.mem_univ _, wt_lagW3_g q⟩, lagW3Idx_lagW3_g q⟩
-        · intro v hv
-          have h3 := (Finset.mem_filter.mp hv).2
-          have hwt : Cube.weight (Fin.insertNth i true v : Vertex 5) = 4 := by rw [wt_ins_true_g, h3]
-          have hlt : ¬ Cube.weight (Fin.insertNth i true v : Vertex 5) < 4 := by omega
-          have hmiss : missCoord (Fin.insertNth i true v : Vertex 5) = i.succAbove (lagW3Idx v) :=
-            missCoord_ins_true_wt3_g i v h3
-          unfold upperD4
-          simp only [hlt, ↓reduceIte]
-          simp only [hwt, ↓reduceIte, hmiss, A_m, eval_restBi]
-      rw [hscale, sub_self, mul_zero]
-    · push Not at hlow; obtain ⟨m, hm⟩ := hlow
-      rw [Finset.prod_eq_zero (Finset.mem_univ m) hm, zero_mul]
+          (topA R r₁ r₂ r₃) :=
+    restBi_upperA_i_eq_clearEval_g hMAR r₁ r₂ r₃ i hAm_ne
   have hupA_i_ne : restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) ≠ 0 := by
     -- Evaluate along `f_ps M := C (oneStepBg5 R x M.1) + pertCurve v₀ 0 M.1`!
     let f_ps : FreeVert i → PowerSeries K :=
@@ -2687,92 +2896,12 @@ theorem exists_specTopAt11_eq_zero_of_w2Zero [IsAlgClosed K] [CharZero K]
     have hcr := congrArg (restBi i r₁ r₂ r₃) (crossPoly4_eq_zero_of_consistent5 hQMAR hCR.consistent i l)
     unfold crossPoly4 at hcr
     simp only [map_sub, map_mul, map_zero] at hcr
-    have hfac : restBi i r₁ r₂ r₃ (upperA4 (polyFn R) i) *
-        (restBi i r₁ r₂ r₃ (upperB4 (polyFn R) l) + C c₀ * restBi i r₁ r₂ r₃ (upperA4 (polyFn R) l)) = 0 := by
-      linear_combination -hcr + restBi i r₁ r₂ r₃ (upperA4 (polyFn R) l) * hup_i_prop
-    exact (mul_eq_zero.mp hfac).resolve_left hupA_i_ne
+    exact (mul_eq_zero.mp (cross_elim_of_prop_g hcr hup_i_prop)).resolve_left hupA_i_ne
   -- Step 6: Identify `restBi (upperB4 l) + C c₀ * restBi (upperA4 l)` with `clearEval (biN11 ...) (biD11 ...) (specTopAt11 ...)`!
-  let N₁₁ : Fin 11 → MvPolynomial (FreeVert i) K := biN11 R r₁ r₂ r₃ i l hli
-  let D₁₁ : Fin 11 → MvPolynomial (FreeVert i) K := biD11 R r₁ r₂ r₃ i l
-  have hclear11_zero : clearEval N₁₁ D₁₁ (specTopAt11 i' r₂ r₃ c₀ R) = 0 := by
-    have hprod_ne : (∏ m : Fin 5, A_m m) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun m _ ↦ hAm_ne m
-    suffices hmul : (∏ m : Fin 5, A_m m) * clearEval N₁₁ D₁₁ (specTopAt11 i' r₂ r₃ c₀ R) = 0 from
-      (mul_eq_zero.mp hmul).resolve_left hprod_ne
-    refine MvPolynomial.funext fun b ↦ ?_
-    rw [map_zero, map_mul, map_prod]
-    by_cases hlow : ∀ m : Fin 5, eval b (A_m m) ≠ 0
-    · have hlow' : ∀ m : Fin 5, slope4 (polyFn R) (lower4 (extendBi i r₁ r₂ r₃ b) m) ≠ 0 := fun m ↦ by
-        rw [← eval_lowerA4 hQMAR, ← eval_restBi]; exact hlow m
-      have hD_b : ∀ k : Fin 11, eval b (D₁₁ k) ≠ 0 := by
-        intro k; dsimp only [D₁₁, biD11]; split_ifs with h
-        · simp
-        · exact hlow _
-      rw [eval_clearEval (isMultiAffine_specTopAt11 hMAR i' r₂ r₃ c₀) b hD_b,
-        eval_specTopAt11 hMAR i' r₂ r₃ c₀]
-      -- Match the evaluation point with `upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l`!
-      have hpt :
-          (fun u : Vertex 4 ↦
-            match freeVert11Idx i' u with
-            | some k => eval b (N₁₁ k) / eval b (D₁₁ k)
-            | none => if Cube.weight u = 1 then r₂ else if Cube.weight u = 2 then r₃ else 0) =
-          upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l := by
-        funext u
-        cases hidx : freeVert11Idx i' u with
-        | some k =>
-          have hu : freeVert11 i' k = u := freeVert11_of_idx_some i' u k hidx
-          subst hu
-          dsimp only [freeVert11, N₁₁, D₁₁, biN11, biD11]
-          by_cases hk : k.val < 7
-          · simp only [hk, ↓reduceDIte, eval_X, map_one, div_one]
-            unfold upper4 ext1
-            simp only [i', free_ins_lt_g i l hli ⟨k.val, hk⟩, ↓reduceDIte, extendBi,
-              free_ins_false_g i l hli ⟨k.val, hk⟩]
-          · simp only [hk, ↓reduceDIte]
-            set q : Fin 4 := ⟨k.val - 7, by omega⟩
-            unfold upper4 ext1
-            have hwt4 : Cube.weight (Fin.insertNth l true (lagW3 q) : Vertex 5) = 4 :=
-              wt_ins_true_lagW3_g l q
-            have hmiss : missCoord (Fin.insertNth l true (lagW3 q) : Vertex 5) = l.succAbove q :=
-              missCoord_ins_true_lagW3_g l q
-            simp only [hwt4, ↓reduceIte, hmiss, lowerVal4, solve4,
-              lower4_update_top, map_neg, eval_restBi, eval_lowerB4 hQMAR, eval_lowerA4 hQMAR]
-            norm_num
-        | none =>
-          have hcond := (freeVert11Idx_none_iff i' u).mp hidx
-          unfold upper4 ext1
-          rcases hcond with rfl | ⟨hw1, hui⟩ | ⟨hw2, hui⟩
-          · have h5 : Cube.weight (Fin.insertNth l true top4V : Vertex 5) = 5 := wt_ins_true_top4V_g l
-            have hlt : ¬ Cube.weight (Fin.insertNth l true top4V : Vertex 5) < 4 := by omega
-            have hne4 : Cube.weight (Fin.insertNth l true top4V : Vertex 5) ≠ 4 := by omega
-            simp [hlt, hne4, show Cube.weight (top4V : Vertex 4) = 4 by decide]
-          · have hwt2 : Cube.weight (Fin.insertNth l true u : Vertex 5) = 2 := by rw [wt_ins_true_g, hw1]
-            have htrue : (Fin.insertNth l true u : Vertex 5) i = true := by
-              rw [← hi'_eq, Fin.insertNth_apply_succAbove]; exact hui
-            simp [hw1, extendBi, htrue, layBi, hwt2]
-          · have hwt3 : Cube.weight (Fin.insertNth l true u : Vertex 5) = 3 := by rw [wt_ins_true_g, hw2]
-            have htrue : (Fin.insertNth l true u : Vertex 5) i = true := by
-              rw [← hi'_eq, Fin.insertNth_apply_succAbove]; exact hui
-            simp [hw2, extendBi, htrue, layBi, hwt3]
-      rw [hpt]
-      -- From `hup_l_zero`, `eval (upper4 ... l) (topAtPoly c₀ R) = 0`!
-      have hl_ev := congrArg (eval b) hup_l_zero
-      rw [map_zero, map_add, map_mul, eval_C, eval_restBi, eval_restBi,
-        eval_upperB4 hQMAR _ hlow', eval_upperA4 hQMAR _ hlow', hslope_eq] at hl_ev
-      change upperScale4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l *
-          eval (upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l) R +
-          c₀ * (upperScale4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l *
-            eval (upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l) (pderiv top4V R)) = 0 at hl_ev
-      have htop_ev : eval (upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l) (topAtPoly c₀ R) = 0 := by
-        have hsc := upperScale4_ne_zero hQMAR (extendBi i r₁ r₂ r₃ b) hlow' l
-        unfold topAtPoly
-        rw [map_add, map_mul, eval_C, eval_killVarBT, upper4_update_top]
-        apply (mul_eq_zero.mp (show upperScale4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l *
-            (eval (upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l) R +
-              c₀ * eval (upper4 (polyFn R) (extendBi i r₁ r₂ r₃ b) l) (pderiv top4V R)) = 0 by
-          linear_combination hl_ev)).resolve_left hsc
-      rw [htop_ev, mul_zero, mul_zero]
-    · push Not at hlow; obtain ⟨m, hm⟩ := hlow
-      rw [Finset.prod_eq_zero (Finset.mem_univ m) hm, zero_mul]
+  have hclear11_zero :
+      clearEval (biN11 R r₁ r₂ r₃ i l hli) (biD11 R r₁ r₂ r₃ i l)
+        (specTopAt11 i' r₂ r₃ c₀ R) = 0 :=
+    clearEval_specTopAt11_eq_zero_g hMAR r₁ r₂ r₃ c₀ i l hli hAm_ne hup_l_zero
   -- Step 7: Extracted `11 × 11` Jacobian collapse (`J₁₁.det = J₄ i' i' * J₃.det ≠ 0`)!
   exact specTopAt11_eq_zero_of_clearEval hQ hΔ hW0R hflat hbot hαR hpq hi_ne2 hclear11_zero
 

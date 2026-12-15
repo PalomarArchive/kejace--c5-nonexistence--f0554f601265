@@ -167,11 +167,16 @@ theorem revInitRing_lowerB4 (Q : MvPolynomial (Vertex 4) K) (m : Fin 5) :
     funext fun _ ↦ map_one _
   rw [h1, h2]
 
+private theorem revInitRing_neg_eq (x : InitRing K) :
+    revInitRing (-x) = -revInitRing x :=
+  map_neg revInitRing x
+
 theorem revInitRing_lowerA4 (Q : MvPolynomial (Vertex 4) K) (m : Fin 5) :
     revInitRing (lowerA4 (polyFn Q) m) = lowerA4 (polyFn (revDirPoly Q)) m.rev := by
-  change revInitRing (homog4 (polyFn Q) (lowerVec4 1 m) 1 - lowerB4 (polyFn Q) m) =
-    homog4 (polyFn (revDirPoly Q)) (lowerVec4 1 m.rev) 1 - lowerB4 (polyFn (revDirPoly Q)) m.rev
-  rw [map_sub, revInitRing_homog4, revInitRing_lowerB4]
+  unfold lowerA4
+  rw [map_sub]
+  refine congrArg₂ HSub.hSub ?_ (revInitRing_lowerB4 Q m)
+  rw [revInitRing_homog4]
   have h1 : (fun v ↦ revInitRing (lowerVec4 (1 : InitRing K) m (revVertex v))) =
       lowerVec4 1 m.rev := funext fun v ↦ by simpa using revInitRing_lowerVec4 (1 : InitRing K) m v
   have h2 : (fun v : Vertex 4 ↦ revInitRing ((1 : Vertex 4 → InitRing K) (revVertex v))) = 1 :=
@@ -195,7 +200,9 @@ private theorem revInitRing_upperN4 (Q : MvPolynomial (Vertex 4) K) (t : InitRin
   · have heq' : weight (Fin.insertNth c.rev true v) = 4 := hw ▸ heq
     have hnot : ¬ weight (Fin.insertNth c true (revVertex v)) < 4 := by omega
     have hnot' : ¬ weight (Fin.insertNth c.rev true v) < 4 := by omega
-    rw [dif_neg hnot, if_pos heq, dif_neg hnot', if_pos heq', map_neg, revInitRing_lowerB4]
+    rw [dif_neg hnot, if_pos heq, dif_neg hnot', if_pos heq', revInitRing_neg_eq]
+    refine congrArg Neg.neg ?_
+    rw [revInitRing_lowerB4]
     have hm := missCoord_revVertex5 (Fin.insertNth c true (revVertex v)) heq
     rw [revVertex_insertNth5, OneStep.revVertex_involutive] at hm
     rw [← hm]

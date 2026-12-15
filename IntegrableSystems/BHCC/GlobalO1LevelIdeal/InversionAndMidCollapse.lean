@@ -80,6 +80,87 @@ private theorem eval_congr_of_vars {σ : Type*} [DecidableEq σ] {p : MvPolynomi
   dsimp only
   rw [h v ((mem_vars_iff_mem_support v).mpr ⟨d, hd, hv⟩)]
 
+/-- Generic exact evaluation of `invertPolyGen P` at `update f t 0` (when `f v ≠ 0` for all `v ≠ t`),
+proved over an abstract finite variable type `σ` so no kernel ever unfolds `Finset (Vertex 4)`. -/
+private theorem eval_invertPolyGen_update_zero {σ : Type*} [Fintype σ] [DecidableEq σ]
+    {P : MvPolynomial σ K} (hMA : ∀ v, P.degreeOf v ≤ 1)
+    (t : σ) (f : σ → K) (hf : ∀ v : σ, v ≠ t → f v ≠ 0) :
+    eval (Function.update f t 0) (invertPolyGen P) =
+      (∏ v ∈ Finset.univ.erase t, f v) *
+        eval (fun v ↦ if v = t then 0 else (f v)⁻¹) (pderiv t P) := by
+  let g : σ → K := fun v ↦ if v = t then 0 else (f v)⁻¹
+  have hpderiv_eq : pderiv t P =
+      ∑ S ∈ (Finset.univ : Finset (Finset σ)).filter (fun S ↦ t ∈ S),
+        C (P.coeff (sqExp S)) * ∏ v ∈ S.erase t, X v := by
+    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
+    rw [map_sum, Finset.sum_filter]
+    refine Finset.sum_congr rfl fun S _ ↦ ?_
+    rw [pderiv_C_mul]
+    by_cases hT : t ∈ S
+    · simp only [hT, ↓reduceIte]
+      congr 1
+      have hsplit : (∏ v ∈ S, (X v : MvPolynomial σ K)) =
+          X t * ∏ v ∈ S.erase t, X v := (Finset.mul_prod_erase S _ hT).symm
+      rw [hsplit, Derivation.leibniz, pderiv_X_self]
+      have h0 : pderiv t (∏ v ∈ S.erase t, (X v : MvPolynomial σ K)) = 0 := by
+        apply pderiv_eq_zero_of_notMem_vars
+        intro hmem
+        have hsub := vars_prod (s := S.erase t) (f := fun v ↦ (X v : MvPolynomial σ K)) hmem
+        obtain ⟨w, hw, htw⟩ := Finset.mem_biUnion.mp hsub
+        rw [vars_X, Finset.mem_singleton] at htw
+        exact (Finset.mem_erase.mp hw).1 htw.symm
+      simp only [h0, smul_eq_mul, mul_zero, mul_one, zero_add]
+    · simp only [hT, ↓reduceIte]
+      have h0 : pderiv t (∏ v ∈ S, (X v : MvPolynomial σ K)) = 0 := by
+        apply pderiv_eq_zero_of_notMem_vars
+        intro hmem
+        have hsub := vars_prod (s := S) (f := fun v ↦ (X v : MvPolynomial σ K)) hmem
+        obtain ⟨w, hw, htw⟩ := Finset.mem_biUnion.mp hsub
+        rw [vars_X, Finset.mem_singleton] at htw
+        exact hT (htw ▸ hw)
+      rw [h0, mul_zero]
+  rw [hpderiv_eq, map_sum, Finset.mul_sum]
+  unfold invertPolyGen
+  rw [map_sum, ← Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset (Finset σ)) (fun S ↦ t ∈ S)]
+  have hrest0 : ∑ S ∈ Finset.univ.filter (fun S : Finset σ ↦ t ∉ S),
+      MvPolynomial.eval (Function.update f t 0) (C (P.coeff (sqExp S)) * ∏ v ∈ Sᶜ, X v) = 0 := by
+    refine Finset.sum_eq_zero fun S hS ↦ ?_
+    have hnot : t ∉ S := (Finset.mem_filter.mp hS).2
+    have hmem : t ∈ Sᶜ := Finset.mem_compl.mpr hnot
+    rw [map_mul, map_prod, Finset.prod_eq_zero hmem (by simp), mul_zero]
+  rw [hrest0, add_zero]
+  refine Finset.sum_congr rfl fun S hS ↦ ?_
+  have hT : t ∈ S := (Finset.mem_filter.mp hS).2
+  simp only [map_mul, eval_C, map_prod, eval_X]
+  have hdisj : Disjoint (S.erase t) Sᶜ := Finset.disjoint_left.mpr fun v hv1 hv2 ↦
+    (Finset.mem_compl.mp hv2) (Finset.mem_of_mem_erase hv1)
+  have hunion : S.erase t ∪ Sᶜ = Finset.univ.erase t := by
+    ext v; simp only [Finset.mem_union, Finset.mem_erase, Finset.mem_compl, Finset.mem_univ, and_true]
+    by_cases hvs : v ∈ S
+    · simp [hvs]
+    · have hvne : v ≠ t := fun h ↦ hvs (h ▸ hT)
+      simp [hvs, hvne]
+  have hpi : (∏ v ∈ Finset.univ.erase t, f v) =
+      (∏ v ∈ S.erase t, f v) * (∏ v ∈ Sᶜ, f v) := by
+    rw [← hunion, Finset.prod_union hdisj]
+  have hSc : (∏ v ∈ Sᶜ, Function.update f t 0 v) = ∏ v ∈ Sᶜ, f v := by
+    refine Finset.prod_congr rfl fun v hv ↦ ?_
+    have hvne : v ≠ t := fun h ↦ (Finset.mem_compl.mp hv) (h ▸ hT)
+    exact Function.update_of_ne hvne _ _
+  have hSer : (∏ v ∈ S.erase t, g v) = ∏ v ∈ S.erase t, (f v)⁻¹ := by
+    refine Finset.prod_congr rfl fun v hv ↦ ?_
+    have hvne : v ≠ t := (Finset.mem_erase.mp hv).1
+    simp [g, hvne]
+  have hcancel : (∏ v ∈ S.erase t, f v) * (∏ v ∈ S.erase t, (f v)⁻¹) = 1 := by
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_eq_one fun v hv ↦ mul_inv_cancel₀ (hf v (Finset.mem_erase.mp hv).1)
+  rw [hSc, hSer, hpi]
+  calc P.coeff (sqExp S) * ∏ v ∈ Sᶜ, f v
+      = ((∏ v ∈ S.erase t, f v) * ∏ v ∈ S.erase t, (f v)⁻¹) *
+          (P.coeff (sqExp S) * ∏ v ∈ Sᶜ, f v) := by rw [hcancel, one_mul]
+    _ = ((∏ v ∈ S.erase t, f v) * ∏ v ∈ Sᶜ, f v) *
+          (P.coeff (sqExp S) * ∏ v ∈ S.erase t, (f v)⁻¹) := by ring
+
 /-- Exact evaluation of `invertPoly P` at `update f top4V 0` (when `f v ≠ 0` for all `v ≠ top4V`):
 it equals `(∏ v ∈ univ.erase top4V, f v) * slope4 (polyFn P) (fun v ↦ if v = top4V then 0 else (f v)⁻¹)`. -/
 theorem eval_invertPoly_update_top4V_zero {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
@@ -87,80 +168,8 @@ theorem eval_invertPoly_update_top4V_zero {P : MvPolynomial (Vertex 4) K} (hMA :
     eval (Function.update f top4V 0) (invertPoly P) =
       (∏ v ∈ Finset.univ.erase top4V, f v) *
         slope4 (polyFn P) (fun v ↦ if v = top4V then 0 else (f v)⁻¹) := by
-  classical
-  let g : Vertex 4 → K := fun v ↦ if v = top4V then 0 else (f v)⁻¹
   rw [slope4_polyFn_eq_pderiv hMA]
-  have hpderiv_eq : pderiv top4V P =
-      ∑ S ∈ (Finset.univ : Finset (Finset (Vertex 4))).filter (fun S ↦ top4V ∈ S),
-        C (P.coeff (sqExp S)) * ∏ v ∈ S.erase top4V, X v := by
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    rw [map_sum, Finset.sum_filter]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [pderiv_C_mul]
-    by_cases hT : top4V ∈ S
-    · simp only [hT, ↓reduceIte]
-      congr 1
-      have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-          X top4V * ∏ v ∈ S.erase top4V, X v := (Finset.mul_prod_erase S _ hT).symm
-      rw [hsplit, Derivation.leibniz, pderiv_X_self]
-      have h0 : pderiv top4V (∏ v ∈ S.erase top4V, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars
-        intro hmem
-        have hsub := vars_prod (s := S.erase top4V) (f := fun v ↦ (X v : MvPolynomial (Vertex 4) K)) hmem
-        obtain ⟨w, hw, htw⟩ := Finset.mem_biUnion.mp hsub
-        rw [vars_X, Finset.mem_singleton] at htw
-        exact (Finset.mem_erase.mp hw).1 htw.symm
-      simp only [h0, smul_eq_mul, mul_zero, mul_one, zero_add]
-    · simp only [hT, ↓reduceIte]
-      have h0 : pderiv top4V (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars
-        intro hmem
-        have hsub := vars_prod (s := S) (f := fun v ↦ (X v : MvPolynomial (Vertex 4) K)) hmem
-        obtain ⟨w, hw, htw⟩ := Finset.mem_biUnion.mp hsub
-        rw [vars_X, Finset.mem_singleton] at htw
-        exact hT (htw ▸ hw)
-      rw [h0, mul_zero]
-  rw [hpderiv_eq, map_sum, Finset.mul_sum]
-  unfold invertPoly invertPolyGen
-  rw [map_sum, ← Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset (Finset (Vertex 4))) (fun S ↦ top4V ∈ S)]
-  have hrest0 : ∑ S ∈ Finset.univ.filter (fun S : Finset (Vertex 4) ↦ top4V ∉ S),
-      MvPolynomial.eval (Function.update f top4V 0) (C (P.coeff (sqExp S)) * ∏ v ∈ Sᶜ, X v) = 0 := by
-    refine Finset.sum_eq_zero fun S hS ↦ ?_
-    have hnot : top4V ∉ S := (Finset.mem_filter.mp hS).2
-    have hmem : top4V ∈ Sᶜ := Finset.mem_compl.mpr hnot
-    rw [map_mul, map_prod, Finset.prod_eq_zero hmem (by simp), mul_zero]
-  rw [hrest0, add_zero]
-  refine Finset.sum_congr rfl fun S hS ↦ ?_
-  have hT : top4V ∈ S := (Finset.mem_filter.mp hS).2
-  simp only [map_mul, eval_C, map_prod, eval_X]
-  have hdisj : Disjoint (S.erase top4V) Sᶜ := Finset.disjoint_left.mpr fun v hv1 hv2 ↦
-    (Finset.mem_compl.mp hv2) (Finset.mem_of_mem_erase hv1)
-  have hunion : S.erase top4V ∪ Sᶜ = Finset.univ.erase top4V := by
-    ext v; simp only [Finset.mem_union, Finset.mem_erase, Finset.mem_compl, Finset.mem_univ, and_true]
-    by_cases hvs : v ∈ S
-    · simp [hvs]
-    · have hvne : v ≠ top4V := fun h ↦ hvs (h ▸ hT)
-      simp [hvs, hvne]
-  have hpi : (∏ v ∈ Finset.univ.erase top4V, f v) =
-      (∏ v ∈ S.erase top4V, f v) * (∏ v ∈ Sᶜ, f v) := by
-    rw [← hunion, Finset.prod_union hdisj]
-  have hSc : (∏ v ∈ Sᶜ, Function.update f top4V 0 v) = ∏ v ∈ Sᶜ, f v := by
-    refine Finset.prod_congr rfl fun v hv ↦ ?_
-    have hvne : v ≠ top4V := fun h ↦ (Finset.mem_compl.mp hv) (h ▸ hT)
-    exact Function.update_of_ne hvne _ _
-  have hSer : (∏ v ∈ S.erase top4V, g v) = ∏ v ∈ S.erase top4V, (f v)⁻¹ := by
-    refine Finset.prod_congr rfl fun v hv ↦ ?_
-    have hvne : v ≠ top4V := (Finset.mem_erase.mp hv).1
-    simp [g, hvne]
-  have hcancel : (∏ v ∈ S.erase top4V, f v) * (∏ v ∈ S.erase top4V, (f v)⁻¹) = 1 := by
-    rw [← Finset.prod_mul_distrib]
-    exact Finset.prod_eq_one fun v hv ↦ mul_inv_cancel₀ (hf v (Finset.mem_erase.mp hv).1)
-  rw [hSc, hSer, hpi]
-  calc P.coeff (sqExp S) * ∏ v ∈ Sᶜ, f v
-      = ((∏ v ∈ S.erase top4V, f v) * ∏ v ∈ S.erase top4V, (f v)⁻¹) *
-          (P.coeff (sqExp S) * ∏ v ∈ Sᶜ, f v) := by rw [hcancel, one_mul]
-    _ = ((∏ v ∈ S.erase top4V, f v) * ∏ v ∈ Sᶜ, f v) *
-          (P.coeff (sqExp S) * ∏ v ∈ S.erase top4V, (f v)⁻¹) := by ring
+  exact eval_invertPolyGen_update_zero hMA top4V f hf
 
 /-- Exact evaluation of `slope4 (polyFn (invertPoly P))` at `update f top4V 0`:
 it equals `(∏ v ∈ univ.erase top4V, f v) * polyFn P (fun v ↦ if v = top4V then 0 else (f v)⁻¹)`. -/

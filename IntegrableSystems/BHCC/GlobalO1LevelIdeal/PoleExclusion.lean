@@ -101,18 +101,19 @@ noncomputable def w3AllDeriv (Q : MvPolynomial (Vertex 4) K) : MvPolynomial (Ver
 noncomputable def w2w3TopDeriv (P : MvPolynomial (Vertex 4) K) (x₁ x₂ x₃ : K) (s : Fin 6) : K :=
   eval (topProfile x₁ x₂ x₃ 0 0) (pderiv (lagW2 s) (w3AllDeriv (pderiv top4V P)))
 
-private theorem pderiv_prod_X (T : Finset (Vertex 4)) (u : Vertex 4) :
-    pderiv u (∏ v ∈ T, (X v : MvPolynomial (Vertex 4) K)) =
+private theorem pderiv_prod_X {σ R : Type*} [DecidableEq σ] [CommSemiring R] [Nontrivial R]
+    (T : Finset σ) (u : σ) :
+    pderiv u (∏ v ∈ T, (X v : MvPolynomial σ R)) =
       if u ∈ T then ∏ v ∈ T.erase u, X v else 0 := by
   by_cases hu : u ∈ T
   · simp only [hu, ↓reduceIte]
-    rw [← Finset.mul_prod_erase T (fun v ↦ (X v : MvPolynomial (Vertex 4) K)) hu,
+    rw [← Finset.mul_prod_erase T (fun v ↦ (X v : MvPolynomial σ R)) hu,
       Derivation.leibniz, pderiv_X_self]
-    have h0 : pderiv u (∏ v ∈ T.erase u, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
+    have h0 : pderiv u (∏ v ∈ T.erase u, (X v : MvPolynomial σ R)) = 0 := by
       apply pderiv_eq_zero_of_notMem_vars
       intro hmem
       obtain ⟨w, hw, htw⟩ := Finset.mem_biUnion.mp
-        (vars_prod (s := T.erase u) (f := fun v ↦ (X v : MvPolynomial (Vertex 4) K)) hmem)
+        (vars_prod (s := T.erase u) (f := fun v ↦ (X v : MvPolynomial σ R)) hmem)
       rw [vars_X, Finset.mem_singleton] at htw
       exact (Finset.mem_erase.mp hw).1 htw.symm
     simp only [h0, smul_eq_mul, mul_zero, mul_one, zero_add]
@@ -120,9 +121,104 @@ private theorem pderiv_prod_X (T : Finset (Vertex 4)) (u : Vertex 4) :
     apply pderiv_eq_zero_of_notMem_vars
     intro hmem
     obtain ⟨w, hw, htw⟩ := Finset.mem_biUnion.mp
-      (vars_prod (s := T) (f := fun v ↦ (X v : MvPolynomial (Vertex 4) K)) hmem)
+      (vars_prod (s := T) (f := fun v ↦ (X v : MvPolynomial σ R)) hmem)
     rw [vars_X, Finset.mem_singleton] at htw
     exact hu (htw ▸ hw)
+
+/-- Generic 4-fold derivative of a squarefree monomial over an abstract variable type `σ`. -/
+private theorem pderiv4_prod_X_gen {σ R : Type*} [DecidableEq σ] [CommSemiring R] [Nontrivial R]
+    (S : Finset σ) (u₁ u₂ u₃ u₄ : σ)
+    (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h14 : u₁ ≠ u₄)
+    (h23 : u₂ ≠ u₃) (h24 : u₂ ≠ u₄) (h34 : u₃ ≠ u₄) :
+    pderiv u₄ (pderiv u₃ (pderiv u₂ (pderiv u₁ (∏ v ∈ S, (X v : MvPolynomial σ R))))) =
+      if u₁ ∈ S ∧ u₂ ∈ S ∧ u₃ ∈ S ∧ u₄ ∈ S then
+        ∏ v ∈ (((S.erase u₁).erase u₂).erase u₃).erase u₄, X v
+      else 0 := by
+  by_cases h1 : u₁ ∈ S
+  · rw [pderiv_prod_X, ite_eq_left h1]
+    by_cases h2 : u₂ ∈ S
+    · have h2' : u₂ ∈ S.erase u₁ := Finset.mem_erase.mpr ⟨h12.symm, h2⟩
+      rw [pderiv_prod_X, ite_eq_left h2']
+      by_cases h3 : u₃ ∈ S
+      · have h3' : u₃ ∈ (S.erase u₁).erase u₂ :=
+          Finset.mem_erase.mpr ⟨h23.symm, Finset.mem_erase.mpr ⟨h13.symm, h3⟩⟩
+        rw [pderiv_prod_X, ite_eq_left h3']
+        by_cases h4 : u₄ ∈ S
+        · have h4' : u₄ ∈ ((S.erase u₁).erase u₂).erase u₃ :=
+            Finset.mem_erase.mpr ⟨h34.symm, Finset.mem_erase.mpr ⟨h24.symm, Finset.mem_erase.mpr ⟨h14.symm, h4⟩⟩⟩
+          rw [pderiv_prod_X, ite_eq_left h4', ite_eq_left ⟨h1, h2, h3, h4⟩]
+        · have h4' : u₄ ∉ ((S.erase u₁).erase u₂).erase u₃ := fun h ↦
+            h4 (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h)))
+          rw [pderiv_prod_X, ite_eq_right h4', ite_eq_right (fun h ↦ h4 h.2.2.2)]
+      · have h3' : u₃ ∉ (S.erase u₁).erase u₂ := fun h ↦
+          h3 (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h))
+        rw [pderiv_prod_X, ite_eq_right h3', map_zero, ite_eq_right (fun h ↦ h3 h.2.2.1)]
+    · have h2' : u₂ ∉ S.erase u₁ := fun h ↦ h2 (Finset.mem_of_mem_erase h)
+      rw [pderiv_prod_X, ite_eq_right h2', map_zero, map_zero, ite_eq_right (fun h ↦ h2 h.2.1)]
+  · rw [pderiv_prod_X, ite_eq_right h1, map_zero, map_zero, map_zero, ite_eq_right (fun h ↦ h1 h.1)]
+
+/-- Generic 5-fold derivative of a squarefree monomial over an abstract variable type `σ`. -/
+private theorem pderiv5_prod_X_gen {σ R : Type*} [DecidableEq σ] [CommSemiring R] [Nontrivial R]
+    (S : Finset σ) (u₁ u₂ u₃ u₄ u₅ : σ)
+    (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h14 : u₁ ≠ u₄) (h15 : u₁ ≠ u₅)
+    (h23 : u₂ ≠ u₃) (h24 : u₂ ≠ u₄) (h25 : u₂ ≠ u₅)
+    (h34 : u₃ ≠ u₄) (h35 : u₃ ≠ u₅) (h45 : u₄ ≠ u₅) :
+    pderiv u₅ (pderiv u₄ (pderiv u₃ (pderiv u₂ (pderiv u₁ (∏ v ∈ S, (X v : MvPolynomial σ R)))))) =
+      if u₁ ∈ S ∧ u₂ ∈ S ∧ u₃ ∈ S ∧ u₄ ∈ S ∧ u₅ ∈ S then
+        ∏ v ∈ ((((S.erase u₁).erase u₂).erase u₃).erase u₄).erase u₅, X v
+      else 0 := by
+  rw [pderiv4_prod_X_gen S u₁ u₂ u₃ u₄ h12 h13 h14 h23 h24 h34]
+  by_cases h14m : u₁ ∈ S ∧ u₂ ∈ S ∧ u₃ ∈ S ∧ u₄ ∈ S
+  · rw [ite_eq_left h14m, pderiv_prod_X]
+    by_cases h5 : u₅ ∈ S
+    · have h5' : u₅ ∈ (((S.erase u₁).erase u₂).erase u₃).erase u₄ :=
+        Finset.mem_erase.mpr ⟨h45.symm, Finset.mem_erase.mpr ⟨h35.symm,
+          Finset.mem_erase.mpr ⟨h25.symm, Finset.mem_erase.mpr ⟨h15.symm, h5⟩⟩⟩⟩
+      rw [ite_eq_left h5', ite_eq_left ⟨h14m.1, h14m.2.1, h14m.2.2.1, h14m.2.2.2, h5⟩]
+    · have h5' : u₅ ∉ (((S.erase u₁).erase u₂).erase u₃).erase u₄ := fun h ↦
+        h5 (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h))))
+      rw [ite_eq_right h5', ite_eq_right (fun h ↦ h5 h.2.2.2.2)]
+  · rw [ite_eq_right h14m, map_zero, ite_eq_right (fun h ↦ h14m ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩)]
+
+private theorem eval_sum_eq_mul_eval_of_multiaffine {σ R : Type*} [Fintype σ] [CommSemiring R]
+    {Q : MvPolynomial σ R} (hMA : ∀ v, Q.degreeOf v ≤ 1)
+    (g : σ → R) (c : R) (p : Finset σ → Polynomial R) (ε : R)
+    (hpt : ∀ S : Finset σ, (p S).eval ε = c * ∏ v ∈ S, g v) :
+    (∑ S : Finset σ, Polynomial.C (Q.coeff (sqExp S)) * p S).eval ε = c * eval g Q := by
+  conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA]
+  simp only [Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C,
+    map_sum, map_mul, eval_C, map_prod, eval_X, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun S _ ↦ ?_
+  rw [hpt S]; ring
+
+private theorem eval_zero_sum_eq_mul_sum {ι R : Type*} [Fintype ι] [CommSemiring R]
+    (c : ι → R) (p : ι → Polynomial R) (a : ι → R) (k : R)
+    (hpt : ∀ i : ι, c i * (p i).eval 0 = k * a i) :
+    (∑ i : ι, Polynomial.C (c i) * p i).eval 0 = k * ∑ i : ι, a i := by
+  rw [Finset.mul_sum, Polynomial.eval_finsetSum]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [Polynomial.eval_mul, Polynomial.eval_C, hpt i]
+
+private theorem eval_pderiv4_of_multiaffine {σ R : Type*} [Fintype σ] [DecidableEq σ] [CommSemiring R]
+    {Q : MvPolynomial σ R} (hMA : ∀ v, Q.degreeOf v ≤ 1)
+    (g : σ → R) (u₁ u₂ u₃ u₄ : σ) (h : Finset σ → R)
+    (hpt : ∀ S : Finset σ,
+      Q.coeff (sqExp S) * eval g (pderiv u₄ (pderiv u₃ (pderiv u₂ (pderiv u₁ (∏ v ∈ S, X v))))) = h S) :
+    eval g (pderiv u₄ (pderiv u₃ (pderiv u₂ (pderiv u₁ Q)))) = ∑ S : Finset σ, h S := by
+  conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
+  simp only [map_sum, pderiv_C_mul, map_mul, eval_C]
+  exact Finset.sum_congr rfl fun S _ ↦ hpt S
+
+private theorem eval_pderiv5_of_multiaffine {σ R : Type*} [Fintype σ] [DecidableEq σ] [CommSemiring R]
+    {Q : MvPolynomial σ R} (hMA : ∀ v, Q.degreeOf v ≤ 1)
+    (g : σ → R) (u₁ u₂ u₃ u₄ u₅ : σ) (h : Finset σ → R)
+    (hpt : ∀ S : Finset σ,
+      Q.coeff (sqExp S) *
+        eval g (pderiv u₅ (pderiv u₄ (pderiv u₃ (pderiv u₂ (pderiv u₁ (∏ v ∈ S, X v)))))) = h S) :
+    eval g (pderiv u₅ (pderiv u₄ (pderiv u₃ (pderiv u₂ (pderiv u₁ Q))))) = ∑ S : Finset σ, h S := by
+  conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
+  simp only [map_sum, pderiv_C_mul, map_mul, eval_C]
+  exact Finset.sum_congr rfl fun S _ ↦ hpt S
 
 /-- Weight-0/1/2 scalar weight of a subset `S : Finset (Vertex 4)` (assuming `top4V ∉ S`). -/
 private def lowWeightVal (S : Finset (Vertex 4)) (x₁ x₂ x₃ : K) : K :=
@@ -223,13 +319,9 @@ private theorem poleFacePoly_eval_ne_zero {Q : MvPolynomial (Vertex 4) K} (hMA :
           else if Cube.weight v = 1 then x₂
           else if Cube.weight v = 2 then x₃ + ε * u6 (lagW2Idx v)
           else if Cube.weight v = 3 then -(qB (lagW3Idx v)).eval ε / (ε * α (lagW3Idx v))
-          else 0) Q := by
-  classical
-  conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-  simp only [poleFacePoly, Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C,
-    map_sum, map_mul, eval_C, map_prod, eval_X, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
-  rw [poleMonomial_eval_ne_zero S x₁ x₂ x₃ u6 α qB hε hα]; ring
+          else 0) Q :=
+  eval_sum_eq_mul_eval_of_multiaffine hMA _ _ _ ε fun S ↦
+    poleMonomial_eval_ne_zero S x₁ x₂ x₃ u6 α qB hε hα
 
 /-- For any subset `S : Finset (Vertex 4)`, the monomial `∏ v ∈ S, topSubstVec x₁ x₂ x₃ 0 v`
 equals `C (lowWeightVal S x₁ x₂ x₃) * ∏ m : Fin 4, (if lagW3 m ∈ S then X m else 1)` (if `top4V ∉ S`)
@@ -287,13 +379,14 @@ private theorem coeff_prod_fin4_ite (p : Fin 4 → Prop) [DecidablePred p] (T : 
   · rw [ite_eq_left (hiff.mpr heq), ite_eq_left heq]
   · rw [ite_eq_right (mt hiff.mp heq), ite_eq_right heq]
 
-private theorem coeff_aeval_sum_sqExp {σ τ R : Type*} [Fintype σ] [CommSemiring R]
+private theorem coeff_aeval_sum_sqExp_eq {σ τ R : Type*} [Fintype σ] [CommSemiring R]
     {Q : MvPolynomial σ R} (hMA : ∀ v, Q.degreeOf v ≤ 1)
-    (f : σ → MvPolynomial τ R) (m : τ →₀ ℕ) :
-    (aeval f Q).coeff m =
-      ∑ S : Finset σ, (aeval f (C (Q.coeff (sqExp S)) * ∏ v ∈ S, X v)).coeff m := by
+    (f : σ → MvPolynomial τ R) (m : τ →₀ ℕ) (h : Finset σ → R)
+    (hpt : ∀ S : Finset σ, (aeval f (C (Q.coeff (sqExp S)) * ∏ v ∈ S, X v)).coeff m = h S) :
+    (aeval f Q).coeff m = ∑ S : Finset σ, h S := by
   conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
   rw [map_sum, coeff_sum]
+  exact Finset.sum_congr rfl fun S _ ↦ hpt S
 
 private theorem coeff_topSubst_monomial (Q : MvPolynomial (Vertex 4) K)
     (x₁ x₂ x₃ : K) (T : Finset (Fin 4)) (S : Finset (Vertex 4)) :
@@ -321,32 +414,34 @@ private theorem coeff_topSubst_sqExp4 {Q : MvPolynomial (Vertex 4) K} (hMA : IsM
       ∑ S : Finset (Vertex 4),
         if top4V ∉ S ∧ (∀ m : Fin 4, lagW3 m ∈ S ↔ m ∈ T) then
           Q.coeff (sqExp S) * lowWeightVal S x₁ x₂ x₃
-        else 0 := by
-  rw [coeff_aeval_sum_sqExp hMA]
-  exact Finset.sum_congr rfl fun S _ ↦ coeff_topSubst_monomial Q x₁ x₂ x₃ T S
+        else 0 :=
+  coeff_aeval_sum_sqExp_eq hMA (topSubstVec x₁ x₂ x₃ 0) (sqExp4 T) _ fun S ↦
+    coeff_topSubst_monomial Q x₁ x₂ x₃ T S
 
 /-- Exact formula for `eval (topProfile x₁ x₂ x₃ 0 0) (w3AllDeriv Q)`! -/
 theorem eval_w3AllDeriv_eq_coeff_univ {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q)
     (x₁ x₂ x₃ : K) :
     eval (topProfile x₁ x₂ x₃ 0 0) (w3AllDeriv Q) =
       (aeval (topSubstVec x₁ x₂ x₃ 0) Q).coeff (sqExp4 Finset.univ) := by
-  classical
   rw [coeff_topSubst_sqExp4 hMA]
-  conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-  simp only [w3AllDeriv, map_sum, pderiv_C_mul, map_mul, eval_C]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
-  have hne01 : lagW3 0 ≠ lagW3 1 := by decide
-  have hne02 : lagW3 0 ≠ lagW3 2 := by decide
-  have hne03 : lagW3 0 ≠ lagW3 3 := by decide
-  have hne12 : lagW3 1 ≠ lagW3 2 := by decide
-  have hne13 : lagW3 1 ≠ lagW3 3 := by decide
-  have hne23 : lagW3 2 ≠ lagW3 3 := by decide
+  unfold w3AllDeriv
+  refine eval_pderiv4_of_multiaffine hMA (topProfile x₁ x₂ x₃ 0 0)
+    (lagW3 3) (lagW3 2) (lagW3 1) (lagW3 0) _ fun S ↦ ?_
+  have hne32 : lagW3 3 ≠ lagW3 2 := by decide
+  have hne31 : lagW3 3 ≠ lagW3 1 := by decide
+  have hne30 : lagW3 3 ≠ lagW3 0 := by decide
+  have hne21 : lagW3 2 ≠ lagW3 1 := by decide
+  have hne20 : lagW3 2 ≠ lagW3 0 := by decide
+  have hne10 : lagW3 1 ≠ lagW3 0 := by decide
+  rw [pderiv4_prod_X_gen S (lagW3 3) (lagW3 2) (lagW3 1) (lagW3 0)
+    hne32 hne31 hne30 hne21 hne20 hne10]
+  have hall_iff : (lagW3 3 ∈ S ∧ lagW3 2 ∈ S ∧ lagW3 1 ∈ S ∧ lagW3 0 ∈ S) ↔
+      (∀ m : Fin 4, lagW3 m ∈ S) := by
+    constructor
+    · rintro ⟨h3, h2, h1, h0⟩ m; fin_cases m <;> assumption
+    · intro h; exact ⟨h 3, h 2, h 1, h 0⟩
   by_cases hall : ∀ m : Fin 4, lagW3 m ∈ S
-  · have h3 := hall 3; have h2 := hall 2; have h1 := hall 1; have h0 := hall 0
-    rw [pderiv_prod_X, ite_eq_left h3, pderiv_prod_X, ite_eq_left (Finset.mem_erase.mpr ⟨hne23, h2⟩),
-      pderiv_prod_X, ite_eq_left (Finset.mem_erase.mpr ⟨hne12, Finset.mem_erase.mpr ⟨hne13, h1⟩⟩),
-      pderiv_prod_X, ite_eq_left (Finset.mem_erase.mpr ⟨hne01, Finset.mem_erase.mpr ⟨hne02, Finset.mem_erase.mpr ⟨hne03, h0⟩⟩⟩),
-      map_prod]
+  · rw [ite_eq_left (hall_iff.mpr hall), map_prod]
     let S' := (((S.erase (lagW3 3)).erase (lagW3 2)).erase (lagW3 1)).erase (lagW3 0)
     have hprod : (∏ v ∈ S', eval (topProfile x₁ x₂ x₃ 0 0) (X v)) =
         ∏ v : Vertex 4, if v ∈ S' then topProfile x₁ x₂ x₃ 0 0 v else 1 := by
@@ -380,25 +475,8 @@ theorem eval_w3AllDeriv_eq_coeff_univ {Q : MvPolynomial (Vertex 4) K} (hMA : IsM
           ∏ s : Fin 6, if lagW2 s ∈ S then x₃ else 1 :=
         Finset.prod_congr rfl fun s _ ↦ by simp [hw2_mem s, topProfile, weight_lagW2 s]
       rw [hb, hp1, hp2]
-  · simp only [Finset.mem_univ, iff_true, hall, and_false, ↓reduceIte]
-    have h0 : pderiv (lagW3 0) (pderiv (lagW3 1) (pderiv (lagW3 2) (pderiv (lagW3 3) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))))) = 0 := by
-      by_cases h3 : lagW3 3 ∈ S
-      · rw [pderiv_prod_X, ite_eq_left h3]
-        by_cases h2 : lagW3 2 ∈ S.erase (lagW3 3)
-        · rw [pderiv_prod_X, ite_eq_left h2]
-          by_cases h1 : lagW3 1 ∈ (S.erase (lagW3 3)).erase (lagW3 2)
-          · rw [pderiv_prod_X, ite_eq_left h1]
-            have h0n : lagW3 0 ∉ ((S.erase (lagW3 3)).erase (lagW3 2)).erase (lagW3 1) := by
-              intro h0; apply hall; intro m; fin_cases m
-              · exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h0))
-              · exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h1)
-              · exact Finset.mem_of_mem_erase h2
-              · exact h3
-            rw [pderiv_prod_X, ite_eq_right h0n]
-          · rw [pderiv_prod_X, ite_eq_right h1, map_zero]
-        · rw [pderiv_prod_X, ite_eq_right h2, map_zero, map_zero]
-      · rw [pderiv_prod_X, ite_eq_right h3, map_zero, map_zero, map_zero]
-    rw [h0, map_zero, mul_zero]
+  · rw [ite_eq_right (mt hall_iff.mp hall), map_zero, mul_zero]
+    simp only [Finset.mem_univ, iff_true, hall, and_false, ↓reduceIte]
 
 /-- Exact formula for `w2w3TopDeriv P x₁ x₂ x₃ s` in the `sqExp S` basis! -/
 private theorem w2w3TopDeriv_eq_sum {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
@@ -411,30 +489,29 @@ private theorem w2w3TopDeriv_eq_sum {P : MvPolynomial (Vertex 4) K} (hMA : IsMul
             (∏ v ∈ w1Set, if v ∈ S then x₂ else 1) *
             (∏ t ∈ Finset.univ.erase s, if lagW2 t ∈ S then x₃ else 1)
         else 0 := by
-  classical
   set Q := pderiv top4V P
   have hQMA : IsMultiAffine Q := fun v ↦ (degreeOf_pderiv_le' top4V v P).trans (hMA v)
-  unfold w2w3TopDeriv
-  change eval (topProfile x₁ x₂ x₃ 0 0) (pderiv (lagW2 s) (w3AllDeriv Q)) = _
-  conv_lhs => rw [eq_sum_sqExp_of_multiaffine hQMA]
-  simp only [w3AllDeriv, map_sum, pderiv_C_mul, map_mul, eval_C]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
-  have hne01 : lagW3 0 ≠ lagW3 1 := by decide
-  have hne02 : lagW3 0 ≠ lagW3 2 := by decide
-  have hne03 : lagW3 0 ≠ lagW3 3 := by decide
-  have hne12 : lagW3 1 ≠ lagW3 2 := by decide
-  have hne13 : lagW3 1 ≠ lagW3 3 := by decide
-  have hne23 : lagW3 2 ≠ lagW3 3 := by decide
-  have hnes (m : Fin 4) : lagW2 s ≠ lagW3 m := fun h ↦ by
-    have := weight_lagW2 s; rw [h, weight_lagW3] at this; omega
+  unfold w2w3TopDeriv w3AllDeriv
+  refine eval_pderiv5_of_multiaffine hQMA (topProfile x₁ x₂ x₃ 0 0)
+    (lagW3 3) (lagW3 2) (lagW3 1) (lagW3 0) (lagW2 s) _ fun S ↦ ?_
+  have hne32 : lagW3 3 ≠ lagW3 2 := by decide
+  have hne31 : lagW3 3 ≠ lagW3 1 := by decide
+  have hne30 : lagW3 3 ≠ lagW3 0 := by decide
+  have hne21 : lagW3 2 ≠ lagW3 1 := by decide
+  have hne20 : lagW3 2 ≠ lagW3 0 := by decide
+  have hne10 : lagW3 1 ≠ lagW3 0 := by decide
+  have hnes (m : Fin 4) : lagW3 m ≠ lagW2 s := fun h ↦ by
+    have := weight_lagW2 s; rw [← h, weight_lagW3] at this; omega
+  rw [pderiv5_prod_X_gen S (lagW3 3) (lagW3 2) (lagW3 1) (lagW3 0) (lagW2 s)
+    hne32 hne31 hne30 (hnes 3) hne21 hne20 (hnes 2) hne10 (hnes 1) (hnes 0)]
+  have hc_iff : (lagW3 3 ∈ S ∧ lagW3 2 ∈ S ∧ lagW3 1 ∈ S ∧ lagW3 0 ∈ S ∧ lagW2 s ∈ S) ↔
+      ((∀ m : Fin 4, lagW3 m ∈ S) ∧ lagW2 s ∈ S) := by
+    constructor
+    · rintro ⟨h3, h2, h1, h0, hs⟩; refine ⟨fun m ↦ ?_, hs⟩; fin_cases m <;> assumption
+    · rintro ⟨hall, hs⟩; exact ⟨hall 3, hall 2, hall 1, hall 0, hs⟩
   by_cases hc : (∀ m : Fin 4, lagW3 m ∈ S) ∧ lagW2 s ∈ S
   · obtain ⟨hall, hs⟩ := hc
-    rw [pderiv_prod_X, ite_eq_left (hall 3),
-      pderiv_prod_X, ite_eq_left (Finset.mem_erase.mpr ⟨hne23, hall 2⟩),
-      pderiv_prod_X, ite_eq_left (Finset.mem_erase.mpr ⟨hne12, Finset.mem_erase.mpr ⟨hne13, hall 1⟩⟩),
-      pderiv_prod_X, ite_eq_left (Finset.mem_erase.mpr ⟨hne01, Finset.mem_erase.mpr ⟨hne02, Finset.mem_erase.mpr ⟨hne03, hall 0⟩⟩⟩),
-      pderiv_prod_X, ite_eq_left (Finset.mem_erase.mpr ⟨hnes 0, Finset.mem_erase.mpr ⟨hnes 1,
-        Finset.mem_erase.mpr ⟨hnes 2, Finset.mem_erase.mpr ⟨hnes 3, hs⟩⟩⟩⟩), map_prod]
+    rw [ite_eq_left (hc_iff.mpr ⟨hall, hs⟩), map_prod]
     let S' := ((((S.erase (lagW3 3)).erase (lagW3 2)).erase (lagW3 1)).erase (lagW3 0)).erase (lagW2 s)
     have hprod : (∏ v ∈ S', eval (topProfile x₁ x₂ x₃ 0 0) (X v)) =
         ∏ v : Vertex 4, if v ∈ S' then topProfile x₁ x₂ x₃ 0 0 v else 1 := by
@@ -479,41 +556,16 @@ private theorem w2w3TopDeriv_eq_sum {P : MvPolynomial (Vertex 4) K} (hMA : IsMul
           simp [hw2_mem t (Finset.mem_erase.mp ht).1, topProfile, weight_lagW2 t]
       rw [hb, hp1, hp2]; ring
   · have hfalse : ¬ (top4V ∉ S ∧ (∀ m : Fin 4, lagW3 m ∈ S) ∧ lagW2 s ∈ S) := fun h ↦ hc h.2
-    simp only [hfalse, ↓reduceIte]
-    have h0 : pderiv (lagW2 s) (pderiv (lagW3 0) (pderiv (lagW3 1) (pderiv (lagW3 2)
-        (pderiv (lagW3 3) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)))))) = 0 := by
-      by_cases h3 : lagW3 3 ∈ S
-      · rw [pderiv_prod_X, ite_eq_left h3]
-        by_cases h2 : lagW3 2 ∈ S.erase (lagW3 3)
-        · rw [pderiv_prod_X, ite_eq_left h2]
-          by_cases h1 : lagW3 1 ∈ (S.erase (lagW3 3)).erase (lagW3 2)
-          · rw [pderiv_prod_X, ite_eq_left h1]
-            by_cases h0' : lagW3 0 ∈ ((S.erase (lagW3 3)).erase (lagW3 2)).erase (lagW3 1)
-            · rw [pderiv_prod_X, ite_eq_left h0']
-              have hns : lagW2 s ∉ (((S.erase (lagW3 3)).erase (lagW3 2)).erase (lagW3 1)).erase (lagW3 0) := by
-                intro hs; apply hc; refine ⟨fun m ↦ ?_, ?_⟩
-                · fin_cases m
-                  · exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h0'))
-                  · exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h1)
-                  · exact Finset.mem_of_mem_erase h2
-                  · exact h3
-                · exact Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hs)))
-              rw [pderiv_prod_X, ite_eq_right hns]
-            · rw [pderiv_prod_X, ite_eq_right h0', map_zero]
-          · rw [pderiv_prod_X, ite_eq_right h1, map_zero, map_zero]
-        · rw [pderiv_prod_X, ite_eq_right h2, map_zero, map_zero, map_zero]
-      · rw [pderiv_prod_X, ite_eq_right h3, map_zero, map_zero, map_zero, map_zero]
-    rw [h0, map_zero, mul_zero]
+    rw [ite_eq_right (mt hc_iff.mp hc), map_zero, mul_zero, ite_eq_right hfalse]
 
 /-- Evaluating `poleFacePoly Q` at `0` yields `(∏ m, -(qB m).eval 0) * (aeval (topSubstVec x₁ x₂ x₃ 0) Q).coeff (sqExp4 univ)`! -/
 private theorem poleFacePoly_eval_zero {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q)
     (x₁ x₂ x₃ : K) (u6 : Fin 6 → K) (α : Fin 4 → K) (qB : Fin 4 → Polynomial K) :
     (poleFacePoly Q x₁ x₂ x₃ u6 α qB).eval 0 =
       (∏ m : Fin 4, (-(qB m).eval 0)) * (aeval (topSubstVec x₁ x₂ x₃ 0) Q).coeff (sqExp4 Finset.univ) := by
-  classical
-  rw [coeff_topSubst_sqExp4 hMA, Finset.mul_sum]
-  simp only [poleFacePoly, Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
+  rw [coeff_topSubst_sqExp4 hMA]
+  unfold poleFacePoly
+  refine eval_zero_sum_eq_mul_sum _ _ _ _ fun S ↦ ?_
   by_cases hT : top4V ∈ S
   · simp [poleMonomial, hT]
   · by_cases hall : ∀ m : Fin 4, lagW3 m ∈ S

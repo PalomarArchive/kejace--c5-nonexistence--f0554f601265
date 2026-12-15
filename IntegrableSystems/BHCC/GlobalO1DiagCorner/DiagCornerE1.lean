@@ -97,32 +97,32 @@ private theorem coeff_QPlus_sqExp' {R : Type*} [CommRing R] (κ : R) (S : Finset
   · rw [ite_eq_right hodd]
     refine Finset.sum_eq_zero fun r _ ↦ by rw [ite_eq_right (by omega)]
 
-private theorem eval_mobiusLevel_QPlus_eq_prod_snd {R : Type*} [CommRing R]
-    (c : Fin 5 → R) (κ : R) (f : Cube.Vertex 4 → R) :
-    eval f (mobiusLevel c (QPlus κ)) =
-      (∏ v : Cube.Vertex 4,
-        (1 + (QuadExt.ofR (κ := κ) (c (wt4 v)) + QuadExt.s) * QuadExt.ofR (f v))).snd := by
-  classical
-  have hprod :
-      (∏ v : Cube.Vertex 4,
-        ((1 : QuadExt R κ) + (QuadExt.ofR (c (wt4 v)) + QuadExt.s) * QuadExt.ofR (f v))) =
-      ∑ S : Finset (Cube.Vertex 4),
+private theorem prod_mobius_quadExt_eq_sum_gen {α R : Type*} [Fintype α] [DecidableEq α] [CommRing R]
+    (κ : R) (w f : α → R) :
+    (∏ v : α, ((1 : QuadExt R κ) + (QuadExt.ofR (w v) + QuadExt.s) * QuadExt.ofR (f v))) =
+      ∑ S : Finset α,
         (QuadExt.s (κ := κ)) ^ S.card *
-          QuadExt.ofR ((∏ v ∈ S, f v) * ∏ v ∈ Sᶜ, (1 + c (wt4 v) * f v)) := by
-    have hsplit : ∀ v : Cube.Vertex 4,
-        ((1 : QuadExt R κ) + (QuadExt.ofR (c (wt4 v)) + QuadExt.s) * QuadExt.ofR (f v)) =
-          QuadExt.s * QuadExt.ofR (f v) + QuadExt.ofR (1 + c (wt4 v) * f v) := by
-      intro v; apply QuadExt.ext <;> simp
-    rw [Finset.prod_congr rfl fun v _ ↦ hsplit v, Finset.prod_add]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    have hcompl : Finset.univ \ S = Sᶜ := by ext v; simp
-    rw [hcompl, Finset.prod_mul_distrib, Finset.prod_const, ← map_prod, ← map_prod,
-      mul_assoc, ← map_mul]
-  rw [hprod, QuadExt.sum_snd]
-  conv_lhs =>
-    simp only [mobiusLevel, mobiusVec, map_sum, map_mul, eval_C, map_prod, eval_X, map_add, map_one]
+          QuadExt.ofR ((∏ v ∈ S, f v) * ∏ v ∈ Sᶜ, (1 + w v * f v)) := by
+  have hsplit : ∀ v : α,
+      ((1 : QuadExt R κ) + (QuadExt.ofR (w v) + QuadExt.s) * QuadExt.ofR (f v)) =
+        QuadExt.s * QuadExt.ofR (f v) + QuadExt.ofR (1 + w v * f v) := by
+    intro v; apply QuadExt.ext <;> simp
+  rw [Finset.prod_congr rfl fun v _ ↦ hsplit v, Finset.prod_add]
   refine Finset.sum_congr rfl fun S _ ↦ ?_
-  rw [coeff_QPlus_sqExp']
+  have hcompl : Finset.univ \ S = Sᶜ := by ext v; simp
+  rw [hcompl, Finset.prod_mul_distrib, Finset.prod_const, ← map_prod, ← map_prod,
+    mul_assoc, ← map_mul]
+
+private theorem eval_mobius_sum_eq_prod_snd_gen {α R : Type*} [Fintype α] [DecidableEq α] [CommRing R]
+    (κ : R) (w f : α → R) (coeffS : Finset α → R)
+    (hcoeff : ∀ S : Finset α, coeffS S = if S.card % 2 = 1 then κ ^ (S.card / 2) else 0) :
+    eval f (∑ S : Finset α,
+        C (coeffS S) * (∏ v ∈ S, X v) * ∏ v ∈ Sᶜ, (1 + C (w v) * X v)) =
+      (∏ v : α,
+        (1 + (QuadExt.ofR (κ := κ) (w v) + QuadExt.s) * QuadExt.ofR (f v))).snd := by
+  rw [prod_mobius_quadExt_eq_sum_gen, QuadExt.sum_snd, map_sum]
+  refine Finset.sum_congr rfl fun S _ ↦ ?_
+  conv_lhs => simp only [map_mul, eval_C, map_prod, eval_X, map_add, map_one, hcoeff S]
   by_cases hodd : S.card % 2 = 1
   · have hcard : S.card = 2 * (S.card / 2) + 1 := by omega
     rw [ite_eq_left hodd]
@@ -132,6 +132,15 @@ private theorem eval_mobiusLevel_QPlus_eq_prod_snd {R : Type*} [CommRing R]
   · have hcard : S.card = 2 * (S.card / 2) := by omega
     rw [ite_eq_right hodd, zero_mul, zero_mul]
     conv_rhs => rw [hcard, QuadExt.s_pow_even, ← map_mul, QuadExt.ofR_snd]
+
+private theorem eval_mobiusLevel_QPlus_eq_prod_snd {R : Type*} [CommRing R]
+    (c : Fin 5 → R) (κ : R) (f : Cube.Vertex 4 → R) :
+    eval f (mobiusLevel c (QPlus κ)) =
+      (∏ v : Cube.Vertex 4,
+        (1 + (QuadExt.ofR (κ := κ) (c (wt4 v)) + QuadExt.s) * QuadExt.ofR (f v))).snd := by
+  classical
+  exact eval_mobius_sum_eq_prod_snd_gen κ (fun v ↦ c (wt4 v)) f
+    (fun S ↦ (QPlus κ).coeff (sqExp S)) (fun S ↦ coeff_QPlus_sqExp' κ S)
 
 private theorem prod_one_add_s_snd_QPlus3' {R : Type*} [CommRing R] (κ : R)
     (z : Cube.Vertex 3 → R) :

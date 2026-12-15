@@ -570,6 +570,351 @@ theorem evalZeroVar_w3Sub0_eq_zero_of_evalW3 [Infinite K] {F : MvPolynomial NonT
 
 /-! ## Section 1. Step 3.2A (`B = y₀ y₁ y₃ · B'`, `y₂ ∤ B'`, with a `W_low`-vanishing factor containing `y₂`) -/
 
+private theorem peel24_and_dvd_aux [Infinite K] {Q : MvPolynomial (Vertex 4) K}
+    (h : TopB0Hyp Q) {Bhat B' P_y : MvPolynomial NonTop4 K}
+    (hBeq : topBSub Q = X (w3Sub 0) * X (w3Sub 3) * Bhat)
+    (hBhat_eq : Bhat = X (w3Sub 1) * B')
+    (hB'_ne : B' ≠ 0)
+    (hB'_vars : ∀ u ∈ B'.vars, Cube.weight u.1 ≤ 2 ∨ u = w3Sub 2)
+    (hPy_irr : Irreducible P_y) (hPy_dvd : P_y ∣ B')
+    (hPy_y2 : w3Sub 2 ∈ P_y.vars)
+    (hMA : IsMultiAffine Q) (hB_ne : topBSub Q ≠ 0)
+    (hB'_deg : ∀ u : NonTop4, B'.degreeOf u ≤ 1)
+    (hPy_deg : ∀ u : NonTop4, P_y.degreeOf u ≤ 1)
+    (hA_y0_ne : evalZeroVar (w3Sub 0) (topASub Q) ≠ 0)
+    (hPy_bit2 : ∀ u ∈ P_y.vars, u.1 2 = false)
+    {v0 : NonTop4} (hv0 : v0 ∈ P_y.vars) (hv0_bit : v0.1 0 = false)
+    (hq₀_eq_P₃ : rename (lowerInitSub 0) P_y = rename (lowerInitSub 3) (rename map03 P_y))
+    (hq₁_eq_P₃' : rename (lowerInitSub 1) P_y = rename (lowerInitSub 3) (rename map13 P_y))
+    (hP₃_irr : Irreducible (rename map03 P_y))
+    (hP₃'_irr : Irreducible (rename map13 P_y))
+    (hP₃_wLow : rename wLowCollapse (rename map03 P_y) = 0)
+    (hP₃'_wLow : rename wLowCollapse (rename map13 P_y) = 0)
+    (hq₀_not_Lm : ∀ (m : Fin 5), m ≠ 0 → m ≠ 3 → ∀ {F : MvPolynomial NonTop4 K}, F ≠ 0 →
+      ¬ rename (lowerInitSub 0) P_y ∣ rename (lowerInitSub m) F)
+    (hq₁_not_Lm : ∀ (m : Fin 5), m ≠ 1 → m ≠ 3 → ∀ {F : MvPolynomial NonTop4 K}, F ≠ 0 →
+      ¬ rename (lowerInitSub 1) P_y ∣ rename (lowerInitSub m) F)
+    (hq₀_not_A : ∀ m : Fin 5, ¬ rename (lowerInitSub 0) P_y ∣ lowerA4 (polyFn Q) m)
+    (hq₁_not_A : ∀ m : Fin 5, ¬ rename (lowerInitSub 1) P_y ∣ lowerA4 (polyFn Q) m)
+    (hq₀_not_BU0 : ¬ rename (lowerInitSub 0) P_y ∣ clearedUpperEval Q 0 B')
+    (hq₁_not_BU1 : ¬ rename (lowerInitSub 1) P_y ∣ clearedUpperEval Q 1 B')
+    (i j_op : Fin 5) (hij : (i = 0 ∧ j_op = 1) ∨ (i = 1 ∧ j_op = 0)) :
+    ∃ G24 : MvPolynomial (InitialVertex 4) K,
+      ¬ rename (lowerInitSub i) P_y ∣ G24 ∧
+      (∀ a : InitialData 4 K, eval a (rename (lowerInitSub i) P_y) = 0 → eval a G24 ≠ 0 →
+        ∀ z₂ z₄ : K, eval (updW3 (a ∘ upperInitMap j_op) ![0, z₂, lowerZ Q id a 3, z₄]) (topASub Q) = 0) ∧
+      (rename (if i = 0 then map03 else map13) P_y) ∣
+        evalZeroVar (if i = 0 then w3Sub 1 else w3Sub 0) (topASub Q) := by
+  classical
+  set P₃ := rename map03 P_y
+  set P₃' := rename map13 P_y
+  set qi := rename (lowerInitSub i) P_y
+  have hqi_irr : Irreducible qi :=
+    irreducible_rename_of_injOn (fun a _ b _ h ↦ lowerInitSub_injective i h) hPy_irr
+  have hqi_prime := UniqueFactorizationMonoid.irreducible_iff_prime.mp hqi_irr
+  have hqi_deg : ∀ w : InitialVertex 4, qi.degreeOf w ≤ 1 := fun w ↦ by
+    by_cases hw : ∃ u : NonTop4, lowerInitSub i u = w
+    · obtain ⟨u, rfl⟩ := hw; rw [degreeOf_rename_of_injective (lowerInitSub_injective i)]; exact hPy_deg u
+    · have hnot : w ∉ qi.vars := fun hm ↦ by
+        obtain ⟨u, _, heq⟩ := Finset.mem_image.mp (vars_rename (lowerInitSub i) P_y hm); exact hw ⟨u, heq⟩
+      rw [notMem_vars_iff_degreeOf_eq_zero.mp hnot]; exact Nat.zero_le 1
+  obtain ⟨w_qi, _, hw_qi_deg⟩ := exists_var_degreeOf_eq_one_of_irred hqi_irr hqi_deg
+  have hqi_not_BUi : ¬ qi ∣ clearedUpperEval Q i B' := by
+    rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hq₀_not_BU0
+    · exact hq₁_not_BU1
+  let G0 : MvPolynomial (InitialVertex 4) K :=
+    (∏ m : Fin 5, lowerA4 (polyFn Q) m) *
+    (∏ m ∈ (Finset.univ.erase i).erase 3, lowerB4 (polyFn Q) m) *
+    clearedUpperEval Q i B'
+  have hqi_not_G0 : ¬ qi ∣ G0 := by
+    intro hdvd
+    rcases hqi_prime.dvd_or_dvd hdvd with h12 | h3
+    · rcases hqi_prime.dvd_or_dvd h12 with hA | hB
+      · obtain ⟨m, _, hm⟩ := (hqi_prime.dvd_finsetProd_iff _).mp hA
+        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · exact hq₀_not_A m hm
+        · exact hq₁_not_A m hm
+      · obtain ⟨m, hm, hqm⟩ := (hqi_prime.dvd_finsetProd_iff _).mp hB
+        have hmi : m ≠ i := (Finset.mem_erase.mp (Finset.mem_erase.mp hm).2).1
+        have hm3 : m ≠ 3 := (Finset.mem_erase.mp hm).1
+        rw [lowerB4_eq_rename_topBSub hMA] at hqm
+        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · exact hq₀_not_Lm m hmi hm3 hB_ne hqm
+        · exact hq₁_not_Lm m hmi hm3 hB_ne hqm
+    · exact hqi_not_BUi h3
+  have hij_ne : i ≠ j_op := by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+  have hups : upSlot j_op i = w3Sub 0 ∧ upSlot j_op 2 = w3Sub 1 ∧
+      upSlot j_op 3 = w3Sub 2 ∧ upSlot j_op 4 = w3Sub 3 ∧
+      upSlot i j_op = w3Sub 0 ∧ upSlot i 2 = w3Sub 1 ∧ upSlot i 4 = w3Sub 3 := by
+    rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+  have hAUj_van : ∀ a : InitialData 4 K, eval a qi = 0 → eval a G0 ≠ 0 →
+      eval (upperProf Q a j_op) (topASub Q) = 0 := by
+    intro a haq haG
+    rw [map_mul, map_mul, map_prod, map_prod] at haG
+    have haA : ∀ m : Fin 5, eval a (lowerA4 (polyFn Q) m) ≠ 0 := fun m ↦
+      Finset.prod_ne_zero_iff.mp (left_ne_zero_of_mul (left_ne_zero_of_mul haG)) m (Finset.mem_univ m)
+    have haB : ∀ m : Fin 5, m ≠ i → m ≠ 3 → eval a (lowerB4 (polyFn Q) m) ≠ 0 := fun m hmi hm3 ↦
+      Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul (left_ne_zero_of_mul haG)) m
+        (Finset.mem_erase.mpr ⟨hm3, Finset.mem_erase.mpr ⟨hmi, Finset.mem_univ m⟩⟩)
+    have haCU := right_ne_zero_of_mul haG
+    rw [eval_clearedUpperEval i hB'_deg a (fun m _ ↦ haA m)] at haCU
+    have hB'Ui_ne : eval (upperProf Q a i) B' ≠ 0 := right_ne_zero_of_mul haCU
+    have hzi : lowerZ Q id a i = 0 := by
+      rw [lowerZ_id_eq hMA]
+      have hBi : eval (a ∘ lowerInitSub i) (topBSub Q) = 0 := by
+        obtain ⟨H, hH⟩ := hPy_dvd
+        have hPyi : eval (a ∘ lowerInitSub i) P_y = 0 := by rw [← eval_rename]; exact haq
+        rw [hBeq, hBhat_eq, hH, map_mul, map_mul, map_mul, map_mul, hPyi, zero_mul, mul_zero, mul_zero]
+      rw [hBi, neg_zero, zero_div]
+    have hzm_ne (m : Fin 5) (hmi : m ≠ i) (hm3 : m ≠ 3) : lowerZ Q id a m ≠ 0 := by
+      rw [lowerZ_id_eq hMA]
+      have h1 := haA m; have h2 := haB m hmi hm3
+      rw [lowerA4_eq_rename_topASub hMA, eval_rename] at h1
+      rw [lowerB4_eq_rename_topBSub hMA, eval_rename] at h2
+      exact div_ne_zero (neg_ne_zero.mpr h2) h1
+    have hBUi_ne : eval (upperProf Q a i) (topBSub Q) ≠ 0 := by
+      rw [hBeq, hBhat_eq, map_mul, map_mul, map_mul, eval_X, eval_X, eval_X,
+        ← hups.2.2.2.2.1, ← hups.2.2.2.2.2.1, ← hups.2.2.2.2.2.2,
+        upperProf_upSlot Q a hij_ne.symm,
+        upperProf_upSlot Q a (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide),
+        upperProf_upSlot Q a (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide)]
+      exact mul_ne_zero (mul_ne_zero (hzm_ne j_op hij_ne.symm (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide))
+          (hzm_ne 4 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) (by decide)))
+        (mul_ne_zero (hzm_ne 2 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) (by decide)) hB'Ui_ne)
+    have hBUj : eval (upperProf Q a j_op) (topBSub Q) = 0 := by
+      rw [hBeq, map_mul, map_mul, eval_X, ← hups.1, upperProf_upSlot Q a hij_ne, hzi, zero_mul, zero_mul]
+    have hcross := cross_upperProf h.cand a i j_op haA
+    rw [hBUj, zero_mul] at hcross
+    exact (mul_eq_zero.mp hcross).resolve_left hBUi_ne
+  -- Peel `z_2` and `z_4` via `edgeY5 j_op 2` and `edgeY5 j_op 4`:
+  have hj2 : (2 : Fin 5) ≠ j_op := by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+  have hj4 : (4 : Fin 5) ≠ j_op := by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+  have he_not_qi (m : Fin 5) (hmi : m ≠ i) (hmj : m ≠ j_op) : edgeY5 j_op m hmj.symm ∉ qi.vars := by
+    intro hm'; obtain ⟨u, _, heq⟩ := Finset.mem_image.mp (vars_rename (lowerInitSub i) P_y hm')
+    have hbi := congrArg (fun x : InitialVertex 4 ↦ x.1 i) heq
+    have h1 : (lowerInitSub i u).1 i = false := by simp [lowerInitSub, lowerInit_val_self]
+    have h2 : (edgeY5 j_op m hmj.symm).1 i = true := by simp [edgeY5_val, hij_ne, hmi.symm]
+    rw [h1, h2] at hbi; exact Bool.false_ne_true hbi
+  have hqi_not_W (m : Fin 5) (hmi : m ≠ i) (hm3 : m ≠ 3) :
+      ¬ qi ∣ rename (lowerInitSub m) (wronskianSub Q (upSlot m j_op)) := by
+    rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hq₀_not_Lm m hmi hm3 (wronskianSub_ne_zero_of_topB0 h _)
+    · exact hq₁_not_Lm m hmi hm3 (wronskianSub_ne_zero_of_topB0 h _)
+  obtain ⟨G2, hqG2, hG2_van⟩ := peel_mobius_on_hypersurface hMA hqi_irr hj2
+    (he_not_qi 2 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) hj2)
+    (hqi_not_W 2 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) (by decide)) hqi_not_G0
+    (fun (_ : Unit) a ↦ upperProf Q a j_op)
+    (fun _ a t _ ↦ upperProf_update_edgeY5 hMA hj2 a t)
+    (fun a haq haG _ ↦ hAUj_van a haq haG)
+  have hup_j2 : upSlot j_op 2 = w3Sub 1 := hups.2.1
+  have hup_j3 : upSlot j_op 3 = w3Sub 2 := hups.2.2.1
+  have hup_j4 : upSlot j_op 4 = w3Sub 3 := hups.2.2.2.1
+  obtain ⟨G24_raw, hqG24_raw, hG24_raw_van⟩ := peel_mobius_on_hypersurface hMA hqi_irr hj4
+    (he_not_qi 4 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) hj4)
+    (hqi_not_W 4 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) (by decide)) hqG2
+    (fun (z₂ : K) a ↦ update (upperProf Q a j_op) (w3Sub 1) z₂)
+    (fun z₂ a t _ ↦ by
+      rw [upperProf_update_edgeY5 hMA hj4 a t, hup_j4]
+      exact Function.update_comm (by decide : w3Sub 3 ≠ w3Sub 1) _ _ _)
+    (fun a haq haG z₂ ↦ by simpa [hup_j2] using hG2_van a haq haG () z₂)
+  let G24 := G24_raw * lowerA4 (polyFn Q) i
+  have hqG24 : ¬ qi ∣ G24 := fun hdvd ↦ (hqi_prime.dvd_or_dvd hdvd).elim hqG24_raw
+    (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hq₀_not_A 0; exact hq₁_not_A 1)
+  have hG24_van : ∀ a : InitialData 4 K, eval a qi = 0 → eval a G24 ≠ 0 → ∀ z₂ z₄ : K,
+      eval (updW3 (a ∘ upperInitMap j_op) ![0, z₂, lowerZ Q id a 3, z₄]) (topASub Q) = 0 := by
+    intro a haq haG z₂ z₄
+    rw [map_mul] at haG
+    have h1 := hG24_raw_van a haq (left_ne_zero_of_mul haG) z₂ z₄
+    have hzi : lowerZ Q id a i = 0 := by
+      rw [lowerZ_id_eq hMA]
+      have hBi : eval (a ∘ lowerInitSub i) (topBSub Q) = 0 := by
+        obtain ⟨H, hH⟩ := hPy_dvd
+        have hPyi : eval (a ∘ lowerInitSub i) P_y = 0 := by rw [← eval_rename]; exact haq
+        rw [hBeq, hBhat_eq, hH, map_mul, map_mul, map_mul, map_mul, hPyi, zero_mul, mul_zero, mul_zero]
+      rw [hBi, neg_zero, zero_div]
+    have harg : updW3 (a ∘ upperInitMap j_op) ![0, z₂, lowerZ Q id a 3, z₄] =
+        update (update (upperProf Q a j_op) (w3Sub 1) z₂) (upSlot j_op 4) z₄ := by
+      funext u
+      by_cases hw : Cube.weight u.1 ≤ 2
+      · have hne1 : u ≠ w3Sub 1 := fun h ↦ by subst h; revert hw; decide
+        have hne4 : u ≠ upSlot j_op 4 := fun h ↦ by subst h; rw [hup_j4] at hw; revert hw; decide
+        rw [updW3_of_le2 _ _ u hw, update_of_ne hne4, update_of_ne hne1]
+        have hlt := upperInitMap_weight_lt4 j_op u hw
+        rw [upperProf_of_lt _ _ _ _ hlt]; simp [Function.comp_apply, upperInitMap, hlt]
+      · have hw3 : Cube.weight u.1 = 3 := by
+          have := (show ∀ v : NonTop4, Cube.weight v.1 < 4 by decide) u; omega
+        have hmem := (show ∀ v : NonTop4, Cube.weight v.1 = 3 →
+          v = w3Sub 0 ∨ v = w3Sub 1 ∨ v = w3Sub 2 ∨ v = w3Sub 3 by decide) u hw3
+        rcases hmem with rfl | rfl | rfl | rfl
+        · conv_rhs => rw [hup_j4, update_of_ne (by decide), update_of_ne (by decide), ← hups.1,
+            upperProf_upSlot Q a hij_ne, hzi]
+          simp [updW3]
+        · simp [hup_j4, updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)]
+        · conv_rhs => rw [hup_j4, update_of_ne (by decide), update_of_ne (by decide), ← hup_j3,
+            upperProf_upSlot Q a (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide)]
+          simp [updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)]
+        · simp [hup_j4, updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)]
+    rwa [harg]
+  -- Prove divisibility `Pi3 ∣ evalZeroVar (w3Sub (1 - i)) (topASub Q)` by contradiction (peeling `z_3` via `edgeY5 j_op 3`):
+  refine ⟨G24, hqG24, hG24_van, ?_⟩
+  by_contra hnot_dvd
+  have hj3 : (3 : Fin 5) ≠ j_op := by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+  have hup3j : upSlot 3 j_op = if i = 0 then w3Sub 1 else w3Sub 0 := by
+    rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
+  -- `¬ qi ∣ rename (lowerInitSub 3) (wronskianSub Q (upSlot 3 j_op))`!
+  have hqi_not_W3 : ¬ qi ∣ rename (lowerInitSub 3) (wronskianSub Q (upSlot 3 j_op)) := by
+    set w_slot := upSlot 3 j_op
+    have hB_w : topBSub Q = X w_slot * pderiv w_slot (topBSub Q) := by
+      have h1 := eq_X_mul_pderiv_add_evalZeroVar (degreeOf_topBSub_le_one hMA w_slot)
+      have h0 : evalZeroVar w_slot (topBSub Q) = 0 := by
+        rw [hup3j]; rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+          (rw [hBeq, hBhat_eq]; simp [evalZeroVar_mul, evalZeroVar_X_self])
+      rwa [h0, add_zero] at h1
+    have hW_eq : wronskianSub Q w_slot = -evalZeroVar w_slot (topASub Q) * pderiv w_slot (topBSub Q) := by
+      rw [wronskianSub]
+      have hA1 := eq_X_mul_pderiv_add_evalZeroVar (degreeOf_topASub_le_one hMA w_slot)
+      set a₁ := pderiv w_slot (topASub Q)
+      set a₀ := evalZeroVar w_slot (topASub Q)
+      set b₁ := pderiv w_slot (topBSub Q)
+      change a₁ * topBSub Q - topASub Q * b₁ = -a₀ * b₁
+      rw [hA1, hB_w]; ring
+    rw [hW_eq, neg_mul, map_neg, dvd_neg, map_mul]
+    intro hdvd
+    rcases hqi_prime.dvd_or_dvd hdvd with hA_div | hB_div
+    · apply hnot_dvd
+      have hqi_L3 : qi = rename (lowerInitSub 3) (rename (if i = 0 then map03 else map13) P_y) := by
+        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · exact hq₀_eq_P₃
+        · exact hq₁_eq_P₃'
+      rw [hqi_L3, hup3j] at hA_div
+      exact dvd_of_rename_dvd_rename_of_injOn (by
+        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · exact hP₃_irr.ne_zero
+        · exact hP₃'_irr.ne_zero) (fun a _ b _ h ↦ lowerInitSub_injective 3 h) hA_div
+    · -- `¬ Pi3 ∣ pderiv w_slot (topBSub Q)` (since `w3Sub 0` or `w3Sub 1` is in `Pi3.vars` and NOT in `pderiv w_slot B`?
+      -- Careful: `pderiv y₁ B = y₀ y₃ B'` DOES contain `y₀`! Only `y₀` is a single variable while `P₃` is irreducible with `≥ 2` vars!)
+      have hqi_L3 : qi = rename (lowerInitSub 3) (rename (if i = 0 then map03 else map13) P_y) := by
+        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hq₀_eq_P₃; exact hq₁_eq_P₃'
+      rw [hqi_L3] at hB_div
+      have hPi3_irr : Irreducible (rename (if i = 0 then map03 else map13) P_y) := by
+        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hP₃_irr; exact hP₃'_irr
+      have hPi3_prime := UniqueFactorizationMonoid.irreducible_iff_prime.mp hPi3_irr
+      have hPi3_wLow : rename wLowCollapse (rename (if i = 0 then map03 else map13) P_y) = 0 := by
+        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hP₃_wLow; exact hP₃'_wLow
+      have hdvd_B := dvd_of_rename_dvd_rename_of_injOn hPi3_irr.ne_zero (fun a _ b _ h ↦ lowerInitSub_injective 3 h) hB_div
+      have hnotX (u : NonTop4) : ¬ rename (if i = 0 then map03 else map13) P_y ∣ (X u : MvPolynomial NonTop4 K) := by
+        have := not_dvd_X_of_wLow_zero (f := id) hPi3_irr hPi3_wLow (fun a _ b _ h ↦ h) u
+        rwa [rename_id] at this
+      have hnotB' : ¬ rename (if i = 0 then map03 else map13) P_y ∣ B' := by
+        intro hd
+        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · have hmem : w3Sub 0 ∈ P₃.vars := by
+            rw [vars_rename_eq_image_of_injOn (fun a ha b hb h ↦ map03_injOn a b (hPy_bit2 a ha) (hPy_bit2 b hb) h)]
+            exact Finset.mem_image.mpr ⟨w3Sub 2, hPy_y2, by decide⟩
+          have hnot : w3Sub 0 ∉ B'.vars := fun hm ↦ by rcases hB'_vars _ hm with hw | hw <;> (revert hw; decide)
+          exact hB'_ne (eq_zero_of_dvd_of_mem_vars_notMem hmem hnot hd)
+        · have hmem : w3Sub 1 ∈ P₃'.vars := by
+            rw [vars_rename_eq_image_of_injOn (fun a ha b hb h ↦ map13_injOn a b (hPy_bit2 a ha) (hPy_bit2 b hb) h)]
+            exact Finset.mem_image.mpr ⟨w3Sub 2, hPy_y2, by decide⟩
+          have hnot : w3Sub 1 ∉ B'.vars := fun hm ↦ by rcases hB'_vars _ hm with hw | hw <;> (revert hw; decide)
+          exact hB'_ne (eq_zero_of_dvd_of_mem_vars_notMem hmem hnot hd)
+      rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      · have hpd : pderiv w_slot (topBSub Q) = X (w3Sub 0) * X (w3Sub 3) * B' := by
+          rw [hup3j, hBeq, hBhat_eq]
+          simp only [↓reduceIte]
+          have hnot1 : w3Sub 1 ∉ (X (w3Sub 0) * X (w3Sub 3) * B').vars := fun hm ↦ by
+            rcases Finset.mem_union.mp (MvPolynomial.vars_mul _ _ hm) with h1 | h2
+            · rcases Finset.mem_union.mp (MvPolynomial.vars_mul _ _ h1) with h11 | h11 <;>
+                (simp [MvPolynomial.vars_X] at h11; revert h11; decide)
+            · rcases hB'_vars _ h2 with hw | hw <;> (revert hw; decide)
+          have hre : X (w3Sub 0) * X (w3Sub 3) * (X (w3Sub 1) * B') =
+              X (w3Sub 1) * (X (w3Sub 0) * X (w3Sub 3) * B') := by ring
+          rw [hre, pderiv_mul', pderiv_X_self, mul_one,
+            MvPolynomial.pderiv_eq_zero_of_notMem_vars hnot1, mul_zero, zero_add]
+        rw [hpd] at hdvd_B
+        exact (hPi3_prime.dvd_or_dvd hdvd_B).elim
+          (fun h1 ↦ (hPi3_prime.dvd_or_dvd h1).elim (hnotX _) (hnotX _)) hnotB'
+      · have hpd : pderiv w_slot (topBSub Q) = X (w3Sub 3) * X (w3Sub 1) * B' := by
+          rw [hup3j, hBeq, hBhat_eq]
+          simp only [(by decide : (1 : Fin 5) ≠ 0), ↓reduceIte]
+          have hnot0 : w3Sub 0 ∉ (X (w3Sub 3) * X (w3Sub 1) * B').vars := fun hm ↦ by
+            rcases Finset.mem_union.mp (MvPolynomial.vars_mul _ _ hm) with h1 | h2
+            · rcases Finset.mem_union.mp (MvPolynomial.vars_mul _ _ h1) with h11 | h11 <;>
+                (simp [MvPolynomial.vars_X] at h11; revert h11; decide)
+            · rcases hB'_vars _ h2 with hw | hw <;> (revert hw; decide)
+          have hre : X (w3Sub 0) * X (w3Sub 3) * (X (w3Sub 1) * B') =
+              X (w3Sub 0) * (X (w3Sub 3) * X (w3Sub 1) * B') := by ring
+          rw [hre, pderiv_mul', pderiv_X_self, mul_one,
+            MvPolynomial.pderiv_eq_zero_of_notMem_vars hnot0, mul_zero, zero_add]
+        rw [hpd] at hdvd_B
+        exact (hPi3_prime.dvd_or_dvd hdvd_B).elim
+          (fun h1 ↦ (hPi3_prime.dvd_or_dvd h1).elim (hnotX _) (hnotX _)) hnotB'
+  -- Peel `z_3` via `edgeY5 j_op 3`:
+  obtain ⟨G3, hqG3, hG3_van⟩ := peel_mobius_on_hypersurface hMA hqi_irr hj3
+    (he_not_qi 3 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) hj3) hqi_not_W3 hqG24
+    (fun (z24 : K × K) a ↦ updW3 (a ∘ upperInitMap j_op) ![0, z24.1, lowerZ Q id a 3, z24.2])
+    (fun z24 a t _ ↦ by
+      funext u
+      by_cases hw : Cube.weight u.1 ≤ 2
+      · have hune : u ≠ upSlot j_op 3 := fun h ↦ by subst h; rw [hups.2.2.1] at hw; revert hw; decide
+        have hne : upperInitMap j_op u ≠ edgeY5 j_op 3 hj3.symm := by
+          intro heq; have hbj := congrArg (fun x : InitialVertex 4 ↦ x.1 j_op) heq
+          have h1 := (show ∀ (k : Fin 5) (x : NonTop4), Cube.weight x.1 ≤ 2 → (upperInitMap k x).1 k = true by decide) j_op u hw
+          have h2 : (edgeY5 j_op 3 hj3.symm).1 j_op = false := by simp [edgeY5_val]
+          rw [h1, h2] at hbj; exact Bool.false_ne_true hbj.symm
+        rw [updW3_of_le2 _ _ u hw, update_of_ne hune, updW3_of_le2 _ _ u hw,
+          Function.comp_apply, Function.comp_apply, update_of_ne hne]
+      · have hw3 : Cube.weight u.1 = 3 := by
+          have := (show ∀ v : NonTop4, Cube.weight v.1 < 4 by decide) u; omega
+        have hmem := (show ∀ v : NonTop4, Cube.weight v.1 = 3 →
+          v = w3Sub 0 ∨ v = w3Sub 1 ∨ v = w3Sub 2 ∨ v = w3Sub 3 by decide) u hw3
+        rcases hmem with rfl | rfl | rfl | rfl <;>
+          simp [hups.2.2.1, updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)])
+    (fun a haq haG z24 ↦ hG24_van a haq haG z24.1 z24.2)
+  -- Now `evalW3 ![0, z₁, z₂, z₃] (topASub Q) = 0` for all `z₁, z₂, z₃` (since `v0` has bit `j_op = false` in `L_i'`!):
+  apply hA_y0_ne
+  refine evalZeroVar_w3Sub0_eq_zero_of_evalW3 (degreeOf_topASub_le_one hMA) fun z₁ z₂ z₃ ↦ ?_
+  have hdvd_ren : qi ∣ rename (upperInitMap j_op) (evalW3 ![0, z₁, z₂, z₃] (topASub Q)) := by
+    refine dvd_of_irred_degreeOf_eq_one_of_eval_zero_outside hqi_irr hw_qi_deg hqG3 fun a haq haG ↦ ?_
+    rw [eval_rename, eval_evalW3]
+    have h1 := hG3_van a haq haG (z₁, z₃) z₂
+    have harg : updW3 (a ∘ upperInitMap j_op) ![0, z₁, z₂, z₃] =
+        update (updW3 (a ∘ upperInitMap j_op) ![0, z₁, lowerZ Q id a 3, z₃]) (upSlot j_op 3) z₂ := by
+      funext u
+      by_cases hw : Cube.weight u.1 ≤ 2
+      · have hune : u ≠ upSlot j_op 3 := fun h ↦ by subst h; rw [hups.2.2.1] at hw; revert hw; decide
+        rw [updW3_of_le2 _ _ u hw, update_of_ne hune, updW3_of_le2 _ _ u hw]
+      · have hw3 : Cube.weight u.1 = 3 := by
+          have := (show ∀ v : NonTop4, Cube.weight v.1 < 4 by decide) u; omega
+        have hmem := (show ∀ v : NonTop4, Cube.weight v.1 = 3 →
+          v = w3Sub 0 ∨ v = w3Sub 1 ∨ v = w3Sub 2 ∨ v = w3Sub 3 by decide) u hw3
+        rcases hmem with rfl | rfl | rfl | rfl <;>
+          simp [hups.2.2.1, updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)]
+    rwa [harg]
+  have hw_mem : lowerInitSub i v0 ∈ qi.vars := by
+    rw [vars_rename_eq_image_of_injOn (fun a _ b _ h ↦ lowerInitSub_injective i h)]
+    exact Finset.mem_image_of_mem _ hv0
+  have hw_bit : (lowerInitSub i v0).1 j_op = false := by
+    rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact (show ∀ x : NonTop4, x.1 0 = false → (lowerInitSub 0 x).1 1 = false by decide) v0 hv0_bit
+    · exact (show ∀ x : NonTop4, x.1 0 = false → (lowerInitSub 1 x).1 0 = false by decide) v0 hv0_bit
+  have hw_not : lowerInitSub i v0 ∉ (rename (upperInitMap j_op) (evalW3 ![0, z₁, z₂, z₃] (topASub Q))).vars := fun hm ↦ by
+    obtain ⟨v, hv, heq⟩ := Finset.mem_image.mp (vars_rename (upperInitMap j_op) _ hm)
+    have hbj := congrArg (fun x : InitialVertex 4 ↦ x.1 j_op) heq
+    have h1 := (show ∀ (k : Fin 5) (x : NonTop4), Cube.weight x.1 ≤ 2 → (upperInitMap k x).1 k = true by decide)
+      j_op v (vars_evalW3_le2 _ _ v hv)
+    rw [h1, hw_bit] at hbj; exact Bool.false_ne_true hbj.symm
+  have h0_ren := eq_zero_of_dvd_of_mem_vars_notMem hw_mem hw_not hdvd_ren
+  let S := {v : NonTop4 // v ∈ (evalW3 ![0, z₁, z₂, z₃] (topASub Q)).vars}
+  obtain ⟨F', hF'⟩ := exists_rename_eq_of_vars_subset (K := K) Subtype.val_injective
+    (p := evalW3 ![0, z₁, z₂, z₃] (topASub Q)) (fun v hv ↦ ⟨⟨v, hv⟩, rfl⟩)
+  have hinjS : Injective (fun v : S ↦ upperInitMap j_op v.1) := fun a b hab ↦
+    Subtype.ext (upperInitMap_inj_on_le2 j_op a.1 b.1
+      (vars_evalW3_le2 _ _ a.1 a.2) (vars_evalW3_le2 _ _ b.1 b.2) hab)
+  rw [← hF', rename_rename] at h0_ren
+  rw [← hF', rename_injective _ hinjS (h0_ren.trans (map_zero _).symm), map_zero]
+
 set_option maxHeartbeats 1200000 in
 theorem false_of_y1_dvd_exists_y2_wLow_factor [Infinite K] {Q : MvPolynomial (Vertex 4) K}
     (h : TopB0Hyp Q) {Bhat B' P_y : MvPolynomial NonTop4 K}
@@ -1503,322 +1848,17 @@ theorem false_of_y1_dvd_exists_y2_wLow_factor [Infinite K] {Q : MvPolynomial (Ve
     -- (a) `G24` with `¬ q_i ∣ G24` such that on `H_i` outside `G24`, for ALL `z₂, z₄ : K`,
     --     `eval (updW3 (a ∘ upperInitMap j_op) ![0, z₂, lowerZ Q id a 3, z₄]) (topASub Q) = 0`;
     -- (b) consequently `P_i3 ∣ evalZeroVar (w3Sub (1 - i)) (topASub Q)`!
-    have hpeel_24_and_dvd (i j_op : Fin 5) (hij : (i = 0 ∧ j_op = 1) ∨ (i = 1 ∧ j_op = 0)) :
-        ∃ G24 : MvPolynomial (InitialVertex 4) K,
-          ¬ rename (lowerInitSub i) P_y ∣ G24 ∧
-          (∀ a : InitialData 4 K, eval a (rename (lowerInitSub i) P_y) = 0 → eval a G24 ≠ 0 →
-            ∀ z₂ z₄ : K, eval (updW3 (a ∘ upperInitMap j_op) ![0, z₂, lowerZ Q id a 3, z₄]) (topASub Q) = 0) ∧
-          (rename (if i = 0 then map03 else map13) P_y) ∣
-            evalZeroVar (if i = 0 then w3Sub 1 else w3Sub 0) (topASub Q) := by
-      set qi := rename (lowerInitSub i) P_y
-      have hqi_irr : Irreducible qi :=
-        irreducible_rename_of_injOn (fun a _ b _ h ↦ lowerInitSub_injective i h) hPy_irr
-      have hqi_prime := UniqueFactorizationMonoid.irreducible_iff_prime.mp hqi_irr
-      have hqi_deg : ∀ w : InitialVertex 4, qi.degreeOf w ≤ 1 := fun w ↦ by
-        by_cases hw : ∃ u : NonTop4, lowerInitSub i u = w
-        · obtain ⟨u, rfl⟩ := hw; rw [degreeOf_rename_of_injective (lowerInitSub_injective i)]; exact hPy_deg u
-        · have hnot : w ∉ qi.vars := fun hm ↦ by
-            obtain ⟨u, _, heq⟩ := Finset.mem_image.mp (vars_rename (lowerInitSub i) P_y hm); exact hw ⟨u, heq⟩
-          rw [notMem_vars_iff_degreeOf_eq_zero.mp hnot]; exact Nat.zero_le 1
-      obtain ⟨w_qi, _, hw_qi_deg⟩ := exists_var_degreeOf_eq_one_of_irred hqi_irr hqi_deg
-      have hqi_not_BUi : ¬ qi ∣ clearedUpperEval Q i B' := by
-        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-        · exact hq₀_not_BU0
-        · exact hq₁_not_BU1
-      let G0 : MvPolynomial (InitialVertex 4) K :=
-        (∏ m : Fin 5, lowerA4 (polyFn Q) m) *
-        (∏ m ∈ (Finset.univ.erase i).erase 3, lowerB4 (polyFn Q) m) *
-        clearedUpperEval Q i B'
-      have hqi_not_G0 : ¬ qi ∣ G0 := by
-        intro hdvd
-        rcases hqi_prime.dvd_or_dvd hdvd with h12 | h3
-        · rcases hqi_prime.dvd_or_dvd h12 with hA | hB
-          · obtain ⟨m, _, hm⟩ := (hqi_prime.dvd_finsetProd_iff _).mp hA
-            rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-            · exact hq₀_not_A m hm
-            · exact hq₁_not_A m hm
-          · obtain ⟨m, hm, hqm⟩ := (hqi_prime.dvd_finsetProd_iff _).mp hB
-            have hmi : m ≠ i := (Finset.mem_erase.mp (Finset.mem_erase.mp hm).2).1
-            have hm3 : m ≠ 3 := (Finset.mem_erase.mp hm).1
-            rw [lowerB4_eq_rename_topBSub hMA] at hqm
-            rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-            · exact hq₀_not_Lm m hmi hm3 hB_ne hqm
-            · exact hq₁_not_Lm m hmi hm3 hB_ne hqm
-        · exact hqi_not_BUi h3
-      have hij_ne : i ≠ j_op := by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
-      have hups : upSlot j_op i = w3Sub 0 ∧ upSlot j_op 2 = w3Sub 1 ∧
-          upSlot j_op 3 = w3Sub 2 ∧ upSlot j_op 4 = w3Sub 3 ∧
-          upSlot i j_op = w3Sub 0 ∧ upSlot i 2 = w3Sub 1 ∧ upSlot i 4 = w3Sub 3 := by
-        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
-      have hAUj_van : ∀ a : InitialData 4 K, eval a qi = 0 → eval a G0 ≠ 0 →
-          eval (upperProf Q a j_op) (topASub Q) = 0 := by
-        intro a haq haG
-        rw [map_mul, map_mul, map_prod, map_prod] at haG
-        have haA : ∀ m : Fin 5, eval a (lowerA4 (polyFn Q) m) ≠ 0 := fun m ↦
-          Finset.prod_ne_zero_iff.mp (left_ne_zero_of_mul (left_ne_zero_of_mul haG)) m (Finset.mem_univ m)
-        have haB : ∀ m : Fin 5, m ≠ i → m ≠ 3 → eval a (lowerB4 (polyFn Q) m) ≠ 0 := fun m hmi hm3 ↦
-          Finset.prod_ne_zero_iff.mp (right_ne_zero_of_mul (left_ne_zero_of_mul haG)) m
-            (Finset.mem_erase.mpr ⟨hm3, Finset.mem_erase.mpr ⟨hmi, Finset.mem_univ m⟩⟩)
-        have haCU := right_ne_zero_of_mul haG
-        rw [eval_clearedUpperEval i hB'_deg a (fun m _ ↦ haA m)] at haCU
-        have hB'Ui_ne : eval (upperProf Q a i) B' ≠ 0 := right_ne_zero_of_mul haCU
-        have hzi : lowerZ Q id a i = 0 := by
-          rw [lowerZ_id_eq hMA]
-          have hBi : eval (a ∘ lowerInitSub i) (topBSub Q) = 0 := by
-            obtain ⟨H, hH⟩ := hPy_dvd
-            have hPyi : eval (a ∘ lowerInitSub i) P_y = 0 := by rw [← eval_rename]; exact haq
-            rw [hBeq, hBhat_eq, hH, map_mul, map_mul, map_mul, map_mul, hPyi, zero_mul, mul_zero, mul_zero]
-          rw [hBi, neg_zero, zero_div]
-        have hzm_ne (m : Fin 5) (hmi : m ≠ i) (hm3 : m ≠ 3) : lowerZ Q id a m ≠ 0 := by
-          rw [lowerZ_id_eq hMA]
-          have h1 := haA m; have h2 := haB m hmi hm3
-          rw [lowerA4_eq_rename_topASub hMA, eval_rename] at h1
-          rw [lowerB4_eq_rename_topBSub hMA, eval_rename] at h2
-          exact div_ne_zero (neg_ne_zero.mpr h2) h1
-        have hBUi_ne : eval (upperProf Q a i) (topBSub Q) ≠ 0 := by
-          rw [hBeq, hBhat_eq, map_mul, map_mul, map_mul, eval_X, eval_X, eval_X,
-            ← hups.2.2.2.2.1, ← hups.2.2.2.2.2.1, ← hups.2.2.2.2.2.2,
-            upperProf_upSlot Q a hij_ne.symm,
-            upperProf_upSlot Q a (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide),
-            upperProf_upSlot Q a (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide)]
-          exact mul_ne_zero (mul_ne_zero (hzm_ne j_op hij_ne.symm (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide))
-              (hzm_ne 4 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) (by decide)))
-            (mul_ne_zero (hzm_ne 2 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) (by decide)) hB'Ui_ne)
-        have hBUj : eval (upperProf Q a j_op) (topBSub Q) = 0 := by
-          rw [hBeq, map_mul, map_mul, eval_X, ← hups.1, upperProf_upSlot Q a hij_ne, hzi, zero_mul, zero_mul]
-        have hcross := cross_upperProf h.cand a i j_op haA
-        rw [hBUj, zero_mul] at hcross
-        exact (mul_eq_zero.mp hcross).resolve_left hBUi_ne
-      -- Peel `z_2` and `z_4` via `edgeY5 j_op 2` and `edgeY5 j_op 4`:
-      have hj2 : (2 : Fin 5) ≠ j_op := by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
-      have hj4 : (4 : Fin 5) ≠ j_op := by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
-      have he_not_qi (m : Fin 5) (hmi : m ≠ i) (hmj : m ≠ j_op) : edgeY5 j_op m hmj.symm ∉ qi.vars := by
-        intro hm'; obtain ⟨u, _, heq⟩ := Finset.mem_image.mp (vars_rename (lowerInitSub i) P_y hm')
-        have hbi := congrArg (fun x : InitialVertex 4 ↦ x.1 i) heq
-        have h1 : (lowerInitSub i u).1 i = false := by simp [lowerInitSub, lowerInit_val_self]
-        have h2 : (edgeY5 j_op m hmj.symm).1 i = true := by simp [edgeY5_val, hij_ne, hmi.symm]
-        rw [h1, h2] at hbi; exact Bool.false_ne_true hbi
-      have hqi_not_W (m : Fin 5) (hmi : m ≠ i) (hm3 : m ≠ 3) :
-          ¬ qi ∣ rename (lowerInitSub m) (wronskianSub Q (upSlot m j_op)) := by
-        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-        · exact hq₀_not_Lm m hmi hm3 (wronskianSub_ne_zero_of_topB0 h _)
-        · exact hq₁_not_Lm m hmi hm3 (wronskianSub_ne_zero_of_topB0 h _)
-      obtain ⟨G2, hqG2, hG2_van⟩ := peel_mobius_on_hypersurface hMA hqi_irr hj2
-        (he_not_qi 2 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) hj2)
-        (hqi_not_W 2 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) (by decide)) hqi_not_G0
-        (fun (_ : Unit) a ↦ upperProf Q a j_op)
-        (fun _ a t _ ↦ upperProf_update_edgeY5 hMA hj2 a t)
-        (fun a haq haG _ ↦ hAUj_van a haq haG)
-      have hup_j2 : upSlot j_op 2 = w3Sub 1 := hups.2.1
-      have hup_j3 : upSlot j_op 3 = w3Sub 2 := hups.2.2.1
-      have hup_j4 : upSlot j_op 4 = w3Sub 3 := hups.2.2.2.1
-      obtain ⟨G24_raw, hqG24_raw, hG24_raw_van⟩ := peel_mobius_on_hypersurface hMA hqi_irr hj4
-        (he_not_qi 4 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) hj4)
-        (hqi_not_W 4 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) (by decide)) hqG2
-        (fun (z₂ : K) a ↦ update (upperProf Q a j_op) (w3Sub 1) z₂)
-        (fun z₂ a t _ ↦ by
-          rw [upperProf_update_edgeY5 hMA hj4 a t, hup_j4]
-          exact Function.update_comm (by decide : w3Sub 3 ≠ w3Sub 1) _ _ _)
-        (fun a haq haG z₂ ↦ by simpa [hup_j2] using hG2_van a haq haG () z₂)
-      let G24 := G24_raw * lowerA4 (polyFn Q) i
-      have hqG24 : ¬ qi ∣ G24 := fun hdvd ↦ (hqi_prime.dvd_or_dvd hdvd).elim hqG24_raw
-        (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hq₀_not_A 0; exact hq₁_not_A 1)
-      have hG24_van : ∀ a : InitialData 4 K, eval a qi = 0 → eval a G24 ≠ 0 → ∀ z₂ z₄ : K,
-          eval (updW3 (a ∘ upperInitMap j_op) ![0, z₂, lowerZ Q id a 3, z₄]) (topASub Q) = 0 := by
-        intro a haq haG z₂ z₄
-        rw [map_mul] at haG
-        have h1 := hG24_raw_van a haq (left_ne_zero_of_mul haG) z₂ z₄
-        have hzi : lowerZ Q id a i = 0 := by
-          rw [lowerZ_id_eq hMA]
-          have hBi : eval (a ∘ lowerInitSub i) (topBSub Q) = 0 := by
-            obtain ⟨H, hH⟩ := hPy_dvd
-            have hPyi : eval (a ∘ lowerInitSub i) P_y = 0 := by rw [← eval_rename]; exact haq
-            rw [hBeq, hBhat_eq, hH, map_mul, map_mul, map_mul, map_mul, hPyi, zero_mul, mul_zero, mul_zero]
-          rw [hBi, neg_zero, zero_div]
-        have harg : updW3 (a ∘ upperInitMap j_op) ![0, z₂, lowerZ Q id a 3, z₄] =
-            update (update (upperProf Q a j_op) (w3Sub 1) z₂) (upSlot j_op 4) z₄ := by
-          funext u
-          by_cases hw : Cube.weight u.1 ≤ 2
-          · have hne1 : u ≠ w3Sub 1 := fun h ↦ by subst h; revert hw; decide
-            have hne4 : u ≠ upSlot j_op 4 := fun h ↦ by subst h; rw [hup_j4] at hw; revert hw; decide
-            rw [updW3_of_le2 _ _ u hw, update_of_ne hne4, update_of_ne hne1]
-            have hlt := upperInitMap_weight_lt4 j_op u hw
-            rw [upperProf_of_lt _ _ _ _ hlt]; simp [Function.comp_apply, upperInitMap, hlt]
-          · have hw3 : Cube.weight u.1 = 3 := by
-              have := (show ∀ v : NonTop4, Cube.weight v.1 < 4 by decide) u; omega
-            have hmem := (show ∀ v : NonTop4, Cube.weight v.1 = 3 →
-              v = w3Sub 0 ∨ v = w3Sub 1 ∨ v = w3Sub 2 ∨ v = w3Sub 3 by decide) u hw3
-            rcases hmem with rfl | rfl | rfl | rfl
-            · conv_rhs => rw [hup_j4, update_of_ne (by decide), update_of_ne (by decide), ← hups.1,
-                upperProf_upSlot Q a hij_ne, hzi]
-              simp [updW3]
-            · simp [hup_j4, updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)]
-            · conv_rhs => rw [hup_j4, update_of_ne (by decide), update_of_ne (by decide), ← hup_j3,
-                upperProf_upSlot Q a (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide)]
-              simp [updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)]
-            · simp [hup_j4, updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)]
-        rwa [harg]
-      -- Prove divisibility `Pi3 ∣ evalZeroVar (w3Sub (1 - i)) (topASub Q)` by contradiction (peeling `z_3` via `edgeY5 j_op 3`):
-      refine ⟨G24, hqG24, hG24_van, ?_⟩
-      by_contra hnot_dvd
-      have hj3 : (3 : Fin 5) ≠ j_op := by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
-      have hup3j : upSlot 3 j_op = if i = 0 then w3Sub 1 else w3Sub 0 := by
-        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
-      -- `¬ qi ∣ rename (lowerInitSub 3) (wronskianSub Q (upSlot 3 j_op))`!
-      have hqi_not_W3 : ¬ qi ∣ rename (lowerInitSub 3) (wronskianSub Q (upSlot 3 j_op)) := by
-        set w_slot := upSlot 3 j_op
-        have hB_w : topBSub Q = X w_slot * pderiv w_slot (topBSub Q) := by
-          have h1 := eq_X_mul_pderiv_add_evalZeroVar (degreeOf_topBSub_le_one hMA w_slot)
-          have h0 : evalZeroVar w_slot (topBSub Q) = 0 := by
-            rw [hup3j]; rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
-              (rw [hBeq, hBhat_eq]; simp [evalZeroVar_mul, evalZeroVar_X_self])
-          rwa [h0, add_zero] at h1
-        have hW_eq : wronskianSub Q w_slot = -evalZeroVar w_slot (topASub Q) * pderiv w_slot (topBSub Q) := by
-          rw [wronskianSub]
-          have hA1 := eq_X_mul_pderiv_add_evalZeroVar (degreeOf_topASub_le_one hMA w_slot)
-          set a₁ := pderiv w_slot (topASub Q)
-          set a₀ := evalZeroVar w_slot (topASub Q)
-          set b₁ := pderiv w_slot (topBSub Q)
-          change a₁ * topBSub Q - topASub Q * b₁ = -a₀ * b₁
-          rw [hA1, hB_w]; ring
-        rw [hW_eq, neg_mul, map_neg, dvd_neg, map_mul]
-        intro hdvd
-        rcases hqi_prime.dvd_or_dvd hdvd with hA_div | hB_div
-        · apply hnot_dvd
-          have hqi_L3 : qi = rename (lowerInitSub 3) (rename (if i = 0 then map03 else map13) P_y) := by
-            rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-            · exact hq₀_eq_P₃
-            · exact hq₁_eq_P₃'
-          rw [hqi_L3, hup3j] at hA_div
-          exact dvd_of_rename_dvd_rename_of_injOn (by
-            rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-            · exact hP₃_irr.ne_zero
-            · exact hP₃'_irr.ne_zero) (fun a _ b _ h ↦ lowerInitSub_injective 3 h) hA_div
-        · -- `¬ Pi3 ∣ pderiv w_slot (topBSub Q)` (since `w3Sub 0` or `w3Sub 1` is in `Pi3.vars` and NOT in `pderiv w_slot B`?
-          -- Careful: `pderiv y₁ B = y₀ y₃ B'` DOES contain `y₀`! Only `y₀` is a single variable while `P₃` is irreducible with `≥ 2` vars!)
-          have hqi_L3 : qi = rename (lowerInitSub 3) (rename (if i = 0 then map03 else map13) P_y) := by
-            rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hq₀_eq_P₃; exact hq₁_eq_P₃'
-          rw [hqi_L3] at hB_div
-          have hPi3_irr : Irreducible (rename (if i = 0 then map03 else map13) P_y) := by
-            rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hP₃_irr; exact hP₃'_irr
-          have hPi3_prime := UniqueFactorizationMonoid.irreducible_iff_prime.mp hPi3_irr
-          have hPi3_wLow : rename wLowCollapse (rename (if i = 0 then map03 else map13) P_y) = 0 := by
-            rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩; exact hP₃_wLow; exact hP₃'_wLow
-          have hdvd_B := dvd_of_rename_dvd_rename_of_injOn hPi3_irr.ne_zero (fun a _ b _ h ↦ lowerInitSub_injective 3 h) hB_div
-          have hnotX (u : NonTop4) : ¬ rename (if i = 0 then map03 else map13) P_y ∣ (X u : MvPolynomial NonTop4 K) := by
-            have := not_dvd_X_of_wLow_zero (f := id) hPi3_irr hPi3_wLow (fun a _ b _ h ↦ h) u
-            rwa [rename_id] at this
-          have hnotB' : ¬ rename (if i = 0 then map03 else map13) P_y ∣ B' := by
-            intro hd
-            rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-            · have hmem : w3Sub 0 ∈ P₃.vars := by
-                rw [vars_rename_eq_image_of_injOn (fun a ha b hb h ↦ map03_injOn a b (hPy_bit2 a ha) (hPy_bit2 b hb) h)]
-                exact Finset.mem_image.mpr ⟨w3Sub 2, hPy_y2, by decide⟩
-              have hnot : w3Sub 0 ∉ B'.vars := fun hm ↦ by rcases hB'_vars _ hm with hw | hw <;> (revert hw; decide)
-              exact hB'_ne (eq_zero_of_dvd_of_mem_vars_notMem hmem hnot hd)
-            · have hmem : w3Sub 1 ∈ P₃'.vars := by
-                rw [vars_rename_eq_image_of_injOn (fun a ha b hb h ↦ map13_injOn a b (hPy_bit2 a ha) (hPy_bit2 b hb) h)]
-                exact Finset.mem_image.mpr ⟨w3Sub 2, hPy_y2, by decide⟩
-              have hnot : w3Sub 1 ∉ B'.vars := fun hm ↦ by rcases hB'_vars _ hm with hw | hw <;> (revert hw; decide)
-              exact hB'_ne (eq_zero_of_dvd_of_mem_vars_notMem hmem hnot hd)
-          rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-          · have hpd : pderiv w_slot (topBSub Q) = X (w3Sub 0) * X (w3Sub 3) * B' := by
-              rw [hup3j, hBeq, hBhat_eq]
-              simp only [↓reduceIte]
-              have hnot1 : w3Sub 1 ∉ (X (w3Sub 0) * X (w3Sub 3) * B').vars := fun hm ↦ by
-                rcases Finset.mem_union.mp (MvPolynomial.vars_mul _ _ hm) with h1 | h2
-                · rcases Finset.mem_union.mp (MvPolynomial.vars_mul _ _ h1) with h11 | h11 <;>
-                    (simp [MvPolynomial.vars_X] at h11; revert h11; decide)
-                · rcases hB'_vars _ h2 with hw | hw <;> (revert hw; decide)
-              have hre : X (w3Sub 0) * X (w3Sub 3) * (X (w3Sub 1) * B') =
-                  X (w3Sub 1) * (X (w3Sub 0) * X (w3Sub 3) * B') := by ring
-              rw [hre, pderiv_mul', pderiv_X_self, mul_one,
-                MvPolynomial.pderiv_eq_zero_of_notMem_vars hnot1, mul_zero, zero_add]
-            rw [hpd] at hdvd_B
-            exact (hPi3_prime.dvd_or_dvd hdvd_B).elim
-              (fun h1 ↦ (hPi3_prime.dvd_or_dvd h1).elim (hnotX _) (hnotX _)) hnotB'
-          · have hpd : pderiv w_slot (topBSub Q) = X (w3Sub 3) * X (w3Sub 1) * B' := by
-              rw [hup3j, hBeq, hBhat_eq]
-              simp only [(by decide : (1 : Fin 5) ≠ 0), ↓reduceIte]
-              have hnot0 : w3Sub 0 ∉ (X (w3Sub 3) * X (w3Sub 1) * B').vars := fun hm ↦ by
-                rcases Finset.mem_union.mp (MvPolynomial.vars_mul _ _ hm) with h1 | h2
-                · rcases Finset.mem_union.mp (MvPolynomial.vars_mul _ _ h1) with h11 | h11 <;>
-                    (simp [MvPolynomial.vars_X] at h11; revert h11; decide)
-                · rcases hB'_vars _ h2 with hw | hw <;> (revert hw; decide)
-              have hre : X (w3Sub 0) * X (w3Sub 3) * (X (w3Sub 1) * B') =
-                  X (w3Sub 0) * (X (w3Sub 3) * X (w3Sub 1) * B') := by ring
-              rw [hre, pderiv_mul', pderiv_X_self, mul_one,
-                MvPolynomial.pderiv_eq_zero_of_notMem_vars hnot0, mul_zero, zero_add]
-            rw [hpd] at hdvd_B
-            exact (hPi3_prime.dvd_or_dvd hdvd_B).elim
-              (fun h1 ↦ (hPi3_prime.dvd_or_dvd h1).elim (hnotX _) (hnotX _)) hnotB'
-      -- Peel `z_3` via `edgeY5 j_op 3`:
-      obtain ⟨G3, hqG3, hG3_van⟩ := peel_mobius_on_hypersurface hMA hqi_irr hj3
-        (he_not_qi 3 (by rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide) hj3) hqi_not_W3 hqG24
-        (fun (z24 : K × K) a ↦ updW3 (a ∘ upperInitMap j_op) ![0, z24.1, lowerZ Q id a 3, z24.2])
-        (fun z24 a t _ ↦ by
-          funext u
-          by_cases hw : Cube.weight u.1 ≤ 2
-          · have hune : u ≠ upSlot j_op 3 := fun h ↦ by subst h; rw [hups.2.2.1] at hw; revert hw; decide
-            have hne : upperInitMap j_op u ≠ edgeY5 j_op 3 hj3.symm := by
-              intro heq; have hbj := congrArg (fun x : InitialVertex 4 ↦ x.1 j_op) heq
-              have h1 := (show ∀ (k : Fin 5) (x : NonTop4), Cube.weight x.1 ≤ 2 → (upperInitMap k x).1 k = true by decide) j_op u hw
-              have h2 : (edgeY5 j_op 3 hj3.symm).1 j_op = false := by simp [edgeY5_val]
-              rw [h1, h2] at hbj; exact Bool.false_ne_true hbj.symm
-            rw [updW3_of_le2 _ _ u hw, update_of_ne hune, updW3_of_le2 _ _ u hw,
-              Function.comp_apply, Function.comp_apply, update_of_ne hne]
-          · have hw3 : Cube.weight u.1 = 3 := by
-              have := (show ∀ v : NonTop4, Cube.weight v.1 < 4 by decide) u; omega
-            have hmem := (show ∀ v : NonTop4, Cube.weight v.1 = 3 →
-              v = w3Sub 0 ∨ v = w3Sub 1 ∨ v = w3Sub 2 ∨ v = w3Sub 3 by decide) u hw3
-            rcases hmem with rfl | rfl | rfl | rfl <;>
-              simp [hups.2.2.1, updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)])
-        (fun a haq haG z24 ↦ hG24_van a haq haG z24.1 z24.2)
-      -- Now `evalW3 ![0, z₁, z₂, z₃] (topASub Q) = 0` for all `z₁, z₂, z₃` (since `v0` has bit `j_op = false` in `L_i'`!):
-      apply hA_y0_ne
-      refine evalZeroVar_w3Sub0_eq_zero_of_evalW3 (degreeOf_topASub_le_one hMA) fun z₁ z₂ z₃ ↦ ?_
-      have hdvd_ren : qi ∣ rename (upperInitMap j_op) (evalW3 ![0, z₁, z₂, z₃] (topASub Q)) := by
-        refine dvd_of_irred_degreeOf_eq_one_of_eval_zero_outside hqi_irr hw_qi_deg hqG3 fun a haq haG ↦ ?_
-        rw [eval_rename, eval_evalW3]
-        have h1 := hG3_van a haq haG (z₁, z₃) z₂
-        have harg : updW3 (a ∘ upperInitMap j_op) ![0, z₁, z₂, z₃] =
-            update (updW3 (a ∘ upperInitMap j_op) ![0, z₁, lowerZ Q id a 3, z₃]) (upSlot j_op 3) z₂ := by
-          funext u
-          by_cases hw : Cube.weight u.1 ≤ 2
-          · have hune : u ≠ upSlot j_op 3 := fun h ↦ by subst h; rw [hups.2.2.1] at hw; revert hw; decide
-            rw [updW3_of_le2 _ _ u hw, update_of_ne hune, updW3_of_le2 _ _ u hw]
-          · have hw3 : Cube.weight u.1 = 3 := by
-              have := (show ∀ v : NonTop4, Cube.weight v.1 < 4 by decide) u; omega
-            have hmem := (show ∀ v : NonTop4, Cube.weight v.1 = 3 →
-              v = w3Sub 0 ∨ v = w3Sub 1 ∨ v = w3Sub 2 ∨ v = w3Sub 3 by decide) u hw3
-            rcases hmem with rfl | rfl | rfl | rfl <;>
-              simp [hups.2.2.1, updW3, (by decide : ∀ a b : Fin 4, a ≠ b → w3Sub a ≠ w3Sub b)]
-        rwa [harg]
-      have hw_mem : lowerInitSub i v0 ∈ qi.vars := by
-        rw [vars_rename_eq_image_of_injOn (fun a _ b _ h ↦ lowerInitSub_injective i h)]
-        exact Finset.mem_image_of_mem _ hv0
-      have hw_bit : (lowerInitSub i v0).1 j_op = false := by
-        rcases hij with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-        · exact (show ∀ x : NonTop4, x.1 0 = false → (lowerInitSub 0 x).1 1 = false by decide) v0 hv0_bit
-        · exact (show ∀ x : NonTop4, x.1 0 = false → (lowerInitSub 1 x).1 0 = false by decide) v0 hv0_bit
-      have hw_not : lowerInitSub i v0 ∉ (rename (upperInitMap j_op) (evalW3 ![0, z₁, z₂, z₃] (topASub Q))).vars := fun hm ↦ by
-        obtain ⟨v, hv, heq⟩ := Finset.mem_image.mp (vars_rename (upperInitMap j_op) _ hm)
-        have hbj := congrArg (fun x : InitialVertex 4 ↦ x.1 j_op) heq
-        have h1 := (show ∀ (k : Fin 5) (x : NonTop4), Cube.weight x.1 ≤ 2 → (upperInitMap k x).1 k = true by decide)
-          j_op v (vars_evalW3_le2 _ _ v hv)
-        rw [h1, hw_bit] at hbj; exact Bool.false_ne_true hbj.symm
-      have h0_ren := eq_zero_of_dvd_of_mem_vars_notMem hw_mem hw_not hdvd_ren
-      let S := {v : NonTop4 // v ∈ (evalW3 ![0, z₁, z₂, z₃] (topASub Q)).vars}
-      obtain ⟨F', hF'⟩ := exists_rename_eq_of_vars_subset (K := K) Subtype.val_injective
-        (p := evalW3 ![0, z₁, z₂, z₃] (topASub Q)) (fun v hv ↦ ⟨⟨v, hv⟩, rfl⟩)
-      have hinjS : Injective (fun v : S ↦ upperInitMap j_op v.1) := fun a b hab ↦
-        Subtype.ext (upperInitMap_inj_on_le2 j_op a.1 b.1
-          (vars_evalW3_le2 _ _ a.1 a.2) (vars_evalW3_le2 _ _ b.1 b.2) hab)
-      rw [← hF', rename_rename] at h0_ren
-      rw [← hF', rename_injective _ hinjS (h0_ren.trans (map_zero _).symm), map_zero]
-    -- Apply `hpeel_24_and_dvd` to `(0, 1)` AND `(1, 0)`:
-    obtain ⟨G24, hqG24, hG24_van, hP3_dvd_Ay1⟩ := hpeel_24_and_dvd 0 1 (Or.inl ⟨rfl, rfl⟩)
-    obtain ⟨_, _, _, hP3'_dvd_Ay0⟩ := hpeel_24_and_dvd 1 0 (Or.inr ⟨rfl, rfl⟩)
+    -- Apply `peel24_and_dvd_aux` to `(0, 1)` AND `(1, 0)`:
+    obtain ⟨G24, hqG24, hG24_van, hP3_dvd_Ay1⟩ :=
+      peel24_and_dvd_aux h hBeq hBhat_eq hB'_ne hB'_vars hPy_irr hPy_dvd hPy_y2
+        hMA hB_ne hB'_deg hPy_deg hA_y0_ne hPy_bit2 hv0 hv0_bit
+        hq₀_eq_P₃ hq₁_eq_P₃' hP₃_irr hP₃'_irr hP₃_wLow hP₃'_wLow
+        hq₀_not_Lm hq₁_not_Lm hq₀_not_A hq₁_not_A hq₀_not_BU0 hq₁_not_BU1 0 1 (Or.inl ⟨rfl, rfl⟩)
+    obtain ⟨_, _, _, hP3'_dvd_Ay0⟩ :=
+      peel24_and_dvd_aux h hBeq hBhat_eq hB'_ne hB'_vars hPy_irr hPy_dvd hPy_y2
+        hMA hB_ne hB'_deg hPy_deg hA_y0_ne hPy_bit2 hv0 hv0_bit
+        hq₀_eq_P₃ hq₁_eq_P₃' hP₃_irr hP₃'_irr hP₃_wLow hP₃'_wLow
+        hq₀_not_Lm hq₁_not_Lm hq₀_not_A hq₁_not_A hq₀_not_BU0 hq₁_not_BU1 1 0 (Or.inr ⟨rfl, rfl⟩)
     simp only [↓reduceIte, (by decide : (1 : Fin 5) ≠ 0)] at hP3_dvd_Ay1 hP3'_dvd_Ay0
     -- Write `topASub Q = A₀₀ + y₀ A₁₀ + y₁ A₀₁ + y₀ y₁ A₁₁` and factor `A₀₀ = P30 Q₁₀ = P30' Q₀₁`:
     set A00 := evalZeroVar (w3Sub 0) (evalZeroVar (w3Sub 1) (topASub Q))

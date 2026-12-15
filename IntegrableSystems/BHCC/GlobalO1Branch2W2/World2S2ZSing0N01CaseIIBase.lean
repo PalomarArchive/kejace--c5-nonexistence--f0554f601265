@@ -646,6 +646,13 @@ theorem z12Coord_free (Q : MvPolynomial (Vertex 4) K) (RF3 SF3 : MvPolynomial (F
     z12Coord Q RF3 SF3 c = Xfrac (K := K) (z12FreeIdx c) := by
   simp [z12Coord, hc]
 
+private theorem psi01DeltaCoord_lag_eq (Q : MvPolynomial (Vertex 4) K) (r : Fin 15) (hr : ¬ r.1 < 11)
+    (m : Fin 5) (hm : (0 : Fin 5).succAbove ⟨r.1 - 11, by omega⟩ = m) :
+    psi01DeltaCoord Q 0 r = delta01Lag Q m := by
+  unfold psi01DeltaCoord
+  simp only [hr, ↓reduceDIte]
+  exact congrArg (delta01Lag Q) hm
+
 /-- `paramV RF SF` vanishes on `n01A15 Q` and `n01B15 Q` (works regardless of whether `F_b = 0`). -/
 theorem caseII_paramV_vanish_AB [CharZero K] [Infinite K]
     {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q) (hI : Irreducible Q)
@@ -704,8 +711,9 @@ theorem caseII_paramV_vanish_AB [CharZero K] [Infinite K]
           exact rename_injective (lowDelta01Col 1) (by decide) (by rw [map_zero]; exact h2))
       have h1 : delta01Lag Q 1 = emb1 (n01Tau Q) := by
         dsimp only [emb1]
-        rw [n01Tau, map_div₀, map_neg, map_neg, liftAlgHomOfAlgIndep_algebraMap, liftAlgHomOfAlgIndep_algebraMap,
-          delta01Lag_eq_rename_full hMA 1, map_neg, map_neg, algebraMap_rename_eq_aeval, algebraMap_rename_eq_aeval]
+        rw [delta01Lag_eq_rename_full hMA 1, n01Tau, map_div₀, map_neg, map_neg,
+          liftAlgHomOfAlgIndep_algebraMap, liftAlgHomOfAlgIndep_algebraMap,
+          map_neg, algebraMap_rename_eq_aeval, algebraMap_rename_eq_aeval]
         rfl
       rw [h1, fracDeriv_lift_eq_of_exclusive _ _ 11 18
         (show (fun r : Fin 15 ↦ algebraMap (Delta01Ring K) (Delta01Frac K) (X (lowDelta01Col 1 r))) 11 =
@@ -740,9 +748,16 @@ theorem caseII_paramV_vanish_AB [CharZero K] [Infinite K]
     · simp [paramVCoord, psi01DeltaCoord, hr, hX, uV]
     · have hrc : r = 11 ∨ r = 12 ∨ r = 13 ∨ r = 14 := by omega
       rcases hrc with rfl | rfl | rfl | rfl
-      · simp [paramVCoord, psi01DeltaCoord, hX, uV]
-      · change subVFrac (evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
-            (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (5 : Fin 13))) = delta01Lag Q 2
+      · have hp : paramVCoord RF SF (11 : Fin 15) = Xfrac (K := K) (12 : Fin 13) := by
+          simp [paramVCoord]
+        have hu12 : uV (12 : Fin 13) = delta01Lag Q 1 := by simp [uV]
+        rw [hp, hX, hu12, psi01DeltaCoord_lag_eq Q 11 (by decide) 1 (by decide)]
+      · rw [psi01DeltaCoord_lag_eq Q 12 (by decide) 2 (by decide)]
+        have hp : paramVCoord RF SF (12 : Fin 15) =
+            evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
+              (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (5 : Fin 13)) := by
+          simp [paramVCoord]
+        rw [hp]
         have hF0 := hF 0
         change subVFrac (evalF4 RF SF (Xfrac 11) (Xfrac 0) (Xfrac 1) (Xfrac 5)) =
           evalF4 RF SF (uV 11) (uV 0) (uV 1) (uV 5) at hF0
@@ -753,8 +768,12 @@ theorem caseII_paramV_vanish_AB [CharZero K] [Infinite K]
         have hu5 : uV 5 = algebraMap (Delta01Ring K) (Delta01Frac K) (X (lowSigma01Col 2 8)) := by simp [uV]; rfl
         have hu11 : uV 11 = algebraMap (Delta01Ring K) (Delta01Frac K) (X 0) := by simp [uV]
         rw [hu11, hu0, hu1, hu5, ← hd2]
-      · change subVFrac (evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
-            (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (6 : Fin 13))) = delta01Lag Q 3
+      · rw [psi01DeltaCoord_lag_eq Q 13 (by decide) 3 (by decide)]
+        have hp : paramVCoord RF SF (13 : Fin 15) =
+            evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
+              (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (6 : Fin 13)) := by
+          simp [paramVCoord]
+        rw [hp]
         have hF1 := hF 1
         change subVFrac (evalF4 RF SF (Xfrac 11) (Xfrac 0) (Xfrac 1) (Xfrac 6)) =
           evalF4 RF SF (uV 11) (uV 0) (uV 1) (uV 6) at hF1
@@ -765,8 +784,12 @@ theorem caseII_paramV_vanish_AB [CharZero K] [Infinite K]
         have hu6 : uV 6 = algebraMap (Delta01Ring K) (Delta01Frac K) (X (lowSigma01Col 3 8)) := by simp [uV]; rfl
         have hu11 : uV 11 = algebraMap (Delta01Ring K) (Delta01Frac K) (X 0) := by simp [uV]
         rw [hu11, hu0, hu1, hu6, ← hd3]
-      · change subVFrac (evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
-            (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (7 : Fin 13))) = delta01Lag Q 4
+      · rw [psi01DeltaCoord_lag_eq Q 14 (by decide) 4 (by decide)]
+        have hp : paramVCoord RF SF (14 : Fin 15) =
+            evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
+              (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (7 : Fin 13)) := by
+          simp [paramVCoord]
+        rw [hp]
         have hF2 := hF 2
         change subVFrac (evalF4 RF SF (Xfrac 11) (Xfrac 0) (Xfrac 1) (Xfrac 7)) =
           evalF4 RF SF (uV 11) (uV 0) (uV 1) (uV 7) at hF2

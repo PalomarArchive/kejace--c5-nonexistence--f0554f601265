@@ -306,6 +306,113 @@ theorem truncRem_coeff_eq_zero_of_open [Infinite K] {P : MvPolynomial (Vertex 4)
 
 end ZariskiDensity
 
+private theorem elim_sum_0_2 {K : Type*} [Field K] (g : Fin 4 → K) (f : Fin 5 → K)
+    {a b i0 i1 i2 : Fin 5} (ha : a = 0) (hb : b = 2)
+    (hi0 : i0 = 0) (hi1 : i1 = 1) (hi2 : i2 = 2)
+    (heq : (∑ q : Fin 4, g q * f (a.succAbove q)) = (∑ q : Fin 4, g q * f (b.succAbove q)))
+    (hg0 : g 0 = 0) (hf0 : f i0 = 0) (hf2 : f i2 = 0) :
+    g 1 * f i1 = 0 := by
+  subst ha hb hi0 hi1 hi2
+  rw [Fin.sum_univ_four, Fin.sum_univ_four] at heq
+  rw [show (0 : Fin 5).succAbove 0 = 1 by decide, show (0 : Fin 5).succAbove 1 = 2 by decide,
+      show (0 : Fin 5).succAbove 2 = 3 by decide, show (0 : Fin 5).succAbove 3 = 4 by decide,
+      show (2 : Fin 5).succAbove 0 = 0 by decide, show (2 : Fin 5).succAbove 1 = 1 by decide,
+      show (2 : Fin 5).succAbove 2 = 3 by decide, show (2 : Fin 5).succAbove 3 = 4 by decide,
+      hg0, hf0, hf2] at heq
+  linear_combination -heq
+
+private theorem elim_sum_0_3 {K : Type*} [Field K] (g : Fin 4 → K) (f : Fin 5 → K)
+    {a b i0 i1 i2 i3 : Fin 5} (ha : a = 0) (hb : b = 3)
+    (hi0 : i0 = 0) (hi1 : i1 = 1) (hi2 : i2 = 2) (hi3 : i3 = 3)
+    (heq : (∑ q : Fin 4, g q * f (a.succAbove q)) = (∑ q : Fin 4, g q * f (b.succAbove q)))
+    (hg0 : g 0 = 0) (hf0 : f i0 = 0) (hf3 : f i3 = 0) :
+    g 1 * f i1 + (g 2 - g 1) * f i2 = 0 := by
+  subst ha hb hi0 hi1 hi2 hi3
+  rw [Fin.sum_univ_four, Fin.sum_univ_four] at heq
+  rw [show (0 : Fin 5).succAbove 0 = 1 by decide, show (0 : Fin 5).succAbove 1 = 2 by decide,
+      show (0 : Fin 5).succAbove 2 = 3 by decide, show (0 : Fin 5).succAbove 3 = 4 by decide,
+      show (3 : Fin 5).succAbove 0 = 0 by decide, show (3 : Fin 5).succAbove 1 = 1 by decide,
+      show (3 : Fin 5).succAbove 2 = 2 by decide, show (3 : Fin 5).succAbove 3 = 4 by decide,
+      hg0, hf0, hf3] at heq
+  linear_combination -heq
+
+private theorem elim_sum_0_4 {K : Type*} [Field K] (g : Fin 4 → K) (f : Fin 5 → K)
+    {a b i0 i1 i2 i3 i4 : Fin 5} (ha : a = 0) (hb : b = 4)
+    (hi0 : i0 = 0) (hi1 : i1 = 1) (hi2 : i2 = 2) (hi3 : i3 = 3) (hi4 : i4 = 4)
+    (heq : (∑ q : Fin 4, g q * f (a.succAbove q)) = (∑ q : Fin 4, g q * f (b.succAbove q)))
+    (hg0 : g 0 = 0) (hf0 : f i0 = 0) (hf4 : f i4 = 0) :
+    g 1 * f i1 + (g 2 - g 1) * f i2 + (g 3 - g 2) * f i3 = 0 := by
+  subst ha hb hi0 hi1 hi2 hi3 hi4
+  rw [Fin.sum_univ_four, Fin.sum_univ_four] at heq
+  rw [show (0 : Fin 5).succAbove 0 = 1 by decide, show (0 : Fin 5).succAbove 1 = 2 by decide,
+      show (0 : Fin 5).succAbove 2 = 3 by decide, show (0 : Fin 5).succAbove 3 = 4 by decide,
+      show (4 : Fin 5).succAbove 0 = 0 by decide, show (4 : Fin 5).succAbove 1 = 1 by decide,
+      show (4 : Fin 5).succAbove 2 = 2 by decide, show (4 : Fin 5).succAbove 3 = 3 by decide,
+      hg0, hf0, hf4] at heq
+  linear_combination -heq
+
+private theorem elim_sum_0_1 {K : Type*} [Field K] (g : Fin 4 → K) (f : Fin 5 → K)
+    {a b i0 i1 : Fin 5} (ha : a = 0) (hb : b = 1) (hi0 : i0 = 0) (hi1 : i1 = 1)
+    (heq : (∑ q : Fin 4, g q * f (a.succAbove q)) = (∑ q : Fin 4, g q * f (b.succAbove q)))
+    (hf0 : f i0 = 0) :
+    g 0 * f i1 = 0 := by
+  subst ha hb hi0 hi1
+  rw [Fin.sum_univ_four, Fin.sum_univ_four] at heq
+  rw [show (0 : Fin 5).succAbove 0 = 1 by decide, show (0 : Fin 5).succAbove 1 = 2 by decide,
+      show (0 : Fin 5).succAbove 2 = 3 by decide, show (0 : Fin 5).succAbove 3 = 4 by decide,
+      show (1 : Fin 5).succAbove 0 = 0 by decide, show (1 : Fin 5).succAbove 1 = 2 by decide,
+      show (1 : Fin 5).succAbove 2 = 3 by decide, show (1 : Fin 5).succAbove 3 = 4 by decide,
+      hf0] at heq
+  linear_combination heq
+
+private theorem elim_sum_1_0 {K : Type*} [Field K] (g : Fin 4 → K) (f : Fin 5 → K)
+    {a b i0 i1 : Fin 5} (ha : a = 1) (hb : b = 0) (hi0 : i0 = 0) (hi1 : i1 = 1)
+    (heq : (∑ q : Fin 4, g q * f (a.succAbove q)) = (∑ q : Fin 4, g q * f (b.succAbove q)))
+    (hf0 : f i0 = 0) :
+    g 0 * f i1 = 0 := by
+  exact elim_sum_0_1 g f hb ha hi0 hi1 heq.symm hf0
+
+private theorem elim_sum_1_3 {K : Type*} [Field K] (g : Fin 4 → K) (f : Fin 5 → K)
+    {a b i2 i3 : Fin 5} (ha : a = 1) (hb : b = 3) (hi2 : i2 = 2) (hi3 : i3 = 3)
+    (heq : (∑ q : Fin 4, g q * f (a.succAbove q)) = (∑ q : Fin 4, g q * f (b.succAbove q)))
+    (hg1 : g 1 = 0) (hf3 : f i3 = 0) :
+    g 2 * f i2 = 0 := by
+  subst ha hb hi2 hi3
+  rw [Fin.sum_univ_four, Fin.sum_univ_four] at heq
+  rw [show (1 : Fin 5).succAbove 0 = 0 by decide, show (1 : Fin 5).succAbove 1 = 2 by decide,
+      show (1 : Fin 5).succAbove 2 = 3 by decide, show (1 : Fin 5).succAbove 3 = 4 by decide,
+      show (3 : Fin 5).succAbove 0 = 0 by decide, show (3 : Fin 5).succAbove 1 = 1 by decide,
+      show (3 : Fin 5).succAbove 2 = 2 by decide, show (3 : Fin 5).succAbove 3 = 4 by decide,
+      hg1, hf3] at heq
+  linear_combination -heq
+
+private theorem elim_sum_1_4 {K : Type*} [Field K] (g : Fin 4 → K) (f : Fin 5 → K)
+    {a b i2 i3 i4 : Fin 5} (ha : a = 1) (hb : b = 4)
+    (hi2 : i2 = 2) (hi3 : i3 = 3) (hi4 : i4 = 4)
+    (heq : (∑ q : Fin 4, g q * f (a.succAbove q)) = (∑ q : Fin 4, g q * f (b.succAbove q)))
+    (hg1 : g 1 = 0) (hf4 : f i4 = 0) :
+    g 2 * f i2 + (g 3 - g 2) * f i3 = 0 := by
+  subst ha hb hi2 hi3 hi4
+  rw [Fin.sum_univ_four, Fin.sum_univ_four] at heq
+  rw [show (1 : Fin 5).succAbove 0 = 0 by decide, show (1 : Fin 5).succAbove 1 = 2 by decide,
+      show (1 : Fin 5).succAbove 2 = 3 by decide, show (1 : Fin 5).succAbove 3 = 4 by decide,
+      show (4 : Fin 5).succAbove 0 = 0 by decide, show (4 : Fin 5).succAbove 1 = 1 by decide,
+      show (4 : Fin 5).succAbove 2 = 2 by decide, show (4 : Fin 5).succAbove 3 = 3 by decide,
+      hg1, hf4] at heq
+  linear_combination -heq
+
+private theorem telescope2 {K : Type*} [CommRing K] {a b x : K} (h : a * x + (b - a) * x = 0) :
+    b * x = 0 := by linear_combination h
+
+private theorem telescope3 {K : Type*} [CommRing K] {a b c x : K}
+    (h : a * x + (b - a) * x + (c - b) * x = 0) : c * x = 0 := by linear_combination h
+
+private theorem telescope3_mid {K : Type*} [CommRing K] {a b c x : K}
+    (h : a * x + (b - a) * x + (c - b) * 0 = 0) : b * x = 0 := by linear_combination h
+
+private theorem telescope3_first {K : Type*} [CommRing K] {a b c x : K}
+    (h : a * x + (b - a) * 0 + (c - b) * 0 = 0) : a * x = 0 := by linear_combination h
+
 /-! ## 2. Unconditional Closure of `m₀ = 0, N = {1, 2, 3}` & `m₀ = 3, N = {0, 1, 2}` (`d ≤ 16`) -/
 
 section CloseM0ZeroAndThree
@@ -693,49 +800,32 @@ theorem truncRem_coeff_eq_zero_of_m0_zero_N123 [Infinite K] {P : MvPolynomial (V
             crossPoly4_trunc_sum_eq hMA hc hΔ 0 hsr k 1 0 l μ α hμ hμ_ne hα (hd_al ▸ hdk)
               drop_on_m0_0_j1 drop_dichot_m0_0_j1 hoff_pure i0_no_off_m0_0_j1
               (l_off_m0_0_j1 l hl) (l_on_m0_0_j1 l hl) (l_lag_const_m0_0_j1 l hl) hLsub hY_ih
-          have hL_zero_of_ex (n : Fin 4) (hn : n ≠ 0) (hex : ∃ b ∈ α.support, b n = true) :
-              Lval n.succ = 0 := by
-            simp only [Lval, coeff_lowerRem_liftJHom hMA 0 x k 1 n.succ (μ + α) hmtop]
+          have hL_zero_of_ex (n : Fin 4) (hn : n ≠ 0) (r : Fin 5) (hr : r = n.succ)
+              (hex : ∃ b ∈ α.support, b n = true) :
+              Lval r = 0 := by
+            simp only [Lval, coeff_lowerRem_liftJHom hMA 0 x k 1 r (μ + α) hmtop]
             obtain ⟨b, hb, hbn⟩ := hex
-            have hnot : ¬ ∀ u ∈ (μ + α).support, (Fin.insertNth (α := fun _ ↦ Bool) 1 false u) n.succ = false := by
+            have hnot : ¬ ∀ u ∈ (μ + α).support, (Fin.insertNth (α := fun _ ↦ Bool) 1 false u) r = false := by
               intro hall
               have hb_mem : b ∈ (μ + α).support :=
                 Finsupp.mem_support_iff.mpr (by have := Finsupp.mem_support_iff.mp hb; simp only [Finsupp.add_apply]; omega)
               have h1 := hall b hb_mem
-              rw [ins1_coord_succ n hn b, hbn] at h1; exact Bool.noConfusion h1
+              rw [hr, ins1_coord_succ n hn b, hbn] at h1; exact Bool.noConfusion h1
             exact ite_eq_right_iff.mpr fun h ↦ absurd h hnot
           -- Case split on `n = 1, 2, 3`!
           rcases hex_bit with hex1 | ⟨h1f, hex2⟩ | ⟨h12f, hex3⟩
           · -- Case `n = 1`: `U_0 - U_2` gives `G_1 * L_1 = 0`!
-            have heq := hsum_eq 2 (Or.inl rfl)
-            simp only [Fin.sum_univ_four] at heq
-            have hL2 : Lval 2 = 0 := hL_zero_of_ex 1 (by decide) hex1
-            have hmul : eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 = 0 := by
-              change eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 1 +
-                  eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 2 +
-                  eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 3 +
-                  eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 =
-                eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 0 +
-                  eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 +
-                  eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 3 +
-                  eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 at heq
-              rw [hG0_eq, hL0, hL2] at heq; linear_combination -heq
+            have hL2 : Lval 2 = 0 := hL_zero_of_ex 1 (by decide) 2 (by decide) hex1
+            have hmul : eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 = 0 :=
+              elim_sum_0_2 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) Lval
+                rfl rfl rfl rfl rfl (hsum_eq 2 (Or.inl rfl)) hG0_eq hL0 hL2
             rw [← hL1]; exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 1 (by decide))
           · -- Case `n = 2`: `U_0 - U_3` gives `G_1 * L_1 + (G_2 - G_1) * L_2 = 0`!
-            have heq := hsum_eq 3 (Or.inr (Or.inl rfl))
-            simp only [Fin.sum_univ_four] at heq
-            have hL3 : Lval 3 = 0 := hL_zero_of_ex 2 (by decide) hex2
+            have hL3 : Lval 3 = 0 := hL_zero_of_ex 2 (by decide) 3 (by decide) hex2
             have hcomb : eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 +
-                (eval (splitProfY P x) (pderiv (lagW3 2) P) - eval (splitProfY P x) (pderiv (lagW3 1) P)) * Lval 2 = 0 := by
-              change eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 1 +
-                  eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 2 +
-                  eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 3 +
-                  eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 =
-                eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 0 +
-                  eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 +
-                  eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 2 +
-                  eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 at heq
-              rw [hG0_eq, hL0, hL3] at heq; linear_combination -heq
+                (eval (splitProfY P x) (pderiv (lagW3 2) P) - eval (splitProfY P x) (pderiv (lagW3 1) P)) * Lval 2 = 0 :=
+              elim_sum_0_3 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) Lval
+                rfl rfl rfl rfl rfl rfl (hsum_eq 3 (Or.inr (Or.inl rfl))) hG0_eq hL0 hL3
             by_cases hμ1 : ∀ a ∈ μ.support, a 1 = false
             · -- Then `Lval 2 = Lval 1`, telescoping to `G_2 * L_1 = 0`!
               have hL2_eq : Lval 2 = Lval 1 := by
@@ -770,7 +860,7 @@ theorem truncRem_coeff_eq_zero_of_m0_zero_N123 [Infinite K] {P : MvPolynomial (V
                       exact hv (hvu ▸ hu)
                     · rw [Finsupp.notMem_support_iff.mp hu, Finsupp.notMem_support_iff.mp hv]
               rw [hL2_eq] at hcomb
-              have hmul : eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 1 = 0 := by linear_combination hcomb
+              have hmul : eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 1 = 0 := telescope2 hcomb
               rw [← hL1]; exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 2 (by decide))
             · -- `∃ a ∈ μ.support, a 1 = true`, so `Lval 2 = 0`, leaving `G_1 * L_1 = 0`!
               push Not at hμ1; obtain ⟨a, ha, ha1⟩ := hμ1
@@ -786,21 +876,12 @@ theorem truncRem_coeff_eq_zero_of_m0_zero_N123 [Infinite K] {P : MvPolynomial (V
               rw [hL2, mul_zero, add_zero] at hcomb
               rw [← hL1]; exact (mul_eq_zero.mp hcomb).resolve_left (hG_ne 1 (by decide))
           · -- Case `n = 3`: `U_0 - U_4` gives `G_1 * L_1 + (G_2 - G_1) * L_2 + (G_3 - G_2) * L_3 = 0`!
-            have heq := hsum_eq 4 (Or.inr (Or.inr rfl))
-            simp only [Fin.sum_univ_four] at heq
-            have hL4 : Lval 4 = 0 := hL_zero_of_ex 3 (by decide) hex3
+            have hL4 : Lval 4 = 0 := hL_zero_of_ex 3 (by decide) 4 (by decide) hex3
             have hcomb : eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 +
                 (eval (splitProfY P x) (pderiv (lagW3 2) P) - eval (splitProfY P x) (pderiv (lagW3 1) P)) * Lval 2 +
-                (eval (splitProfY P x) (pderiv (lagW3 3) P) - eval (splitProfY P x) (pderiv (lagW3 2) P)) * Lval 3 = 0 := by
-              change eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 1 +
-                  eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 2 +
-                  eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 3 +
-                  eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 =
-                eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 0 +
-                  eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 +
-                  eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 2 +
-                  eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 3 at heq
-              rw [hG0_eq, hL0, hL4] at heq; linear_combination -heq
+                (eval (splitProfY P x) (pderiv (lagW3 3) P) - eval (splitProfY P x) (pderiv (lagW3 2) P)) * Lval 3 = 0 :=
+              elim_sum_0_4 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) Lval
+                rfl rfl rfl rfl rfl rfl rfl (hsum_eq 4 (Or.inr (Or.inr rfl))) hG0_eq hL0 hL4
             by_cases hμ1 : ∀ a ∈ μ.support, a 1 = false
             · have hL2_eq : Lval 2 = Lval 1 := by
                 rw [hL1]; simp only [Lval, coeff_lowerRem_liftJHom hMA 0 x k 1 2 (μ + α) hmtop]
@@ -854,7 +935,7 @@ theorem truncRem_coeff_eq_zero_of_m0_zero_N123 [Infinite K] {P : MvPolynomial (V
                       · exfalso; exact hv ((dropMap_injective 1 3 v u u hd (hfix u hu)) ▸ hu)
                       · rw [Finsupp.notMem_support_iff.mp hu, Finsupp.notMem_support_iff.mp hv]
                 rw [hL2_eq, hL3_eq] at hcomb
-                have hmul : eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 1 = 0 := by linear_combination hcomb
+                have hmul : eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 1 = 0 := telescope3 hcomb
                 rw [← hL1]; exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 3 (by decide))
               · -- `∃ a ∈ μ.support, a 2 = true` → `Lval 3 = 0`, `Lval 2 = Lval 1`, giving `G_2 * L_1 = 0`!
                 push Not at hμ2; obtain ⟨a, ha, ha2⟩ := hμ2
@@ -868,7 +949,7 @@ theorem truncRem_coeff_eq_zero_of_m0_zero_N123 [Infinite K] {P : MvPolynomial (V
                     have h1 := hall a ha_mem; rw [ins1_coord3 a, ha2t] at h1; exact Bool.noConfusion h1
                   exact ite_eq_right_iff.mpr fun h ↦ absurd h hnot
                 rw [hL2_eq, hL3] at hcomb
-                have hmul : eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 1 = 0 := by linear_combination hcomb
+                have hmul : eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 1 = 0 := telescope3_mid hcomb
                 rw [← hL1]; exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 2 (by decide))
             · -- `∃ a ∈ μ.support, a 1 = true` → `Lval 2 = 0` AND `Lval 3 = 0` (either inactive or strictly smaller `monomBinWt`)!
               push Not at hμ1; obtain ⟨a, ha, ha1⟩ := hμ1
@@ -896,7 +977,7 @@ theorem truncRem_coeff_eq_zero_of_m0_zero_N123 [Infinite K] {P : MvPolynomial (V
                     (by rw [hdeg_pα, hd_al]; exact hdk) x hαx hAx
                 · rfl
               rw [hL2, hL3] at hcomb
-              have hmul : eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 = 0 := by linear_combination hcomb
+              have hmul : eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 = 0 := telescope3_first hcomb
               rw [← hL1]; exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 1 (by decide))
 
 /-- **UNCONDITIONAL ALL-DEGREE CLOSURE OF `m₀ = 0, N = {1, 2, 3}` (`d ≤ 16`)**:
@@ -1396,19 +1477,10 @@ theorem shiftEval_coeff_off1_eq_zero_of_m0_one_N023 [Infinite K] {P : MvPolynomi
         have hsum := crossPoly4_subZero_split_sum_eq hMA hc hΔ hsr W hW_ne 0 1 hLsub hU0 hU1
         change (∑ q : Fin 4, eval (splitProfY P x) (pderiv (lagW3 q) P) * Lval ((0 : Fin 5).succAbove q)) =
           (∑ q : Fin 4, eval (splitProfY P x) (pderiv (lagW3 q) P) * Lval ((1 : Fin 5).succAbove q)) at hsum
-        simp only [Fin.sum_univ_four] at hsum
         have hL0 : Lval 0 = 0 := hL_zero_of_ex 0 ⟨v₀, hv₀S, by rw [insertNth_one_coord0, hv₀]⟩
-        change eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 1 +
-            eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 2 +
-            eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 3 +
-            eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 =
-          eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 0 +
-            eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 2 +
-            eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 3 +
-            eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 at hsum
-        rw [hL0, hL1] at hsum
-        have hmul : eval (splitProfY P x) (pderiv (lagW3 0) P) *
-            (shiftEval (splitProfX P x) P).coeff (indM S) = 0 := by linear_combination hsum
+        have hmul : eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 1 = 0 :=
+          elim_sum_0_1 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) Lval rfl rfl rfl rfl hsum hL0
+        rw [hL1] at hmul
         exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 0 (by decide))
       · -- Case `∃ v ∈ S, v 2 = true`: `U_1 - U_3` gives `-G_2 * L_2 = 0`!
         have hU3 := hU_of_lt 3 (fun v hv hvr ↦
@@ -1416,19 +1488,10 @@ theorem shiftEval_coeff_off1_eq_zero_of_m0_one_N023 [Infinite K] {P : MvPolynomi
         have hsum := crossPoly4_subZero_split_sum_eq hMA hc hΔ hsr W hW_ne 1 3 hLsub hU1 hU3
         change (∑ q : Fin 4, eval (splitProfY P x) (pderiv (lagW3 q) P) * Lval ((1 : Fin 5).succAbove q)) =
           (∑ q : Fin 4, eval (splitProfY P x) (pderiv (lagW3 q) P) * Lval ((3 : Fin 5).succAbove q)) at hsum
-        simp only [Fin.sum_univ_four] at hsum
         have hL3 : Lval 3 = 0 := hL_zero_of_ex 3 ⟨v₂, hv₂S, by rw [insertNth_one_coord3, hv₂]⟩
-        change eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 0 +
-            eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 2 +
-            eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 3 +
-            eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 =
-          eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 0 +
-            eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 +
-            eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 2 +
-            eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 at hsum
-        rw [hG1, hL3, hL2] at hsum
-        have hmul : eval (splitProfY P x) (pderiv (lagW3 2) P) *
-            (shiftEval (splitProfX P x) P).coeff (indM S) = 0 := by linear_combination -hsum
+        have hmul : eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 2 = 0 :=
+          elim_sum_1_3 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) Lval rfl rfl rfl rfl hsum hG1 hL3
+        rw [hL2] at hmul
         exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 2 (by decide))
       · -- Case `∀ v ∈ S, v 2 = false` and `∃ v ∈ S, v 3 = true`: `U_1 - U_4` gives `-G_3 * L_2 = 0`!
         have hU4 := hU_of_lt 4 (fun v hv hvr ↦
@@ -1436,7 +1499,6 @@ theorem shiftEval_coeff_off1_eq_zero_of_m0_one_N023 [Infinite K] {P : MvPolynomi
         have hsum := crossPoly4_subZero_split_sum_eq hMA hc hΔ hsr W hW_ne 1 4 hLsub hU1 hU4
         change (∑ q : Fin 4, eval (splitProfY P x) (pderiv (lagW3 q) P) * Lval ((1 : Fin 5).succAbove q)) =
           (∑ q : Fin 4, eval (splitProfY P x) (pderiv (lagW3 q) P) * Lval ((4 : Fin 5).succAbove q)) at hsum
-        simp only [Fin.sum_univ_four] at hsum
         have hL4 : Lval 4 = 0 := hL_zero_of_ex 4 ⟨v₃, hv₃S, by rw [insertNth_one_coord4, hv₃]⟩
         have hL3 : Lval 3 = (shiftEval (splitProfX P x) P).coeff (indM S) := by
           have hall3 : ∀ u ∈ W, u.1 3 = false := by
@@ -1451,17 +1513,12 @@ theorem shiftEval_coeff_off1_eq_zero_of_m0_one_N023 [Infinite K] {P : MvPolynomi
               exact ⟨lift1 v (hoff v hv), ⟨⟨v, hv⟩, Finset.mem_attach _ _, rfl⟩,
                 removeNth_three_insertNth_one v (hoff v hv) (h02f v hv).2⟩
           dsimp only [Lval]; rw [ite_eq_left_iff.mpr (fun hc ↦ absurd hall3 hc), hdrop3]
-        change eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 0 +
-            eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 2 +
-            eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 3 +
-            eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 4 =
-          eval (splitProfY P x) (pderiv (lagW3 0) P) * Lval 0 +
-            eval (splitProfY P x) (pderiv (lagW3 1) P) * Lval 1 +
-            eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 2 +
-            eval (splitProfY P x) (pderiv (lagW3 3) P) * Lval 3 at hsum
-        rw [hG1, hL4, hL3, hL2] at hsum
+        have hcomb : eval (splitProfY P x) (pderiv (lagW3 2) P) * Lval 2 +
+            (eval (splitProfY P x) (pderiv (lagW3 3) P) - eval (splitProfY P x) (pderiv (lagW3 2) P)) * Lval 3 = 0 :=
+          elim_sum_1_4 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) Lval rfl rfl rfl rfl rfl hsum hG1 hL4
+        rw [hL2, hL3] at hcomb
         have hmul : eval (splitProfY P x) (pderiv (lagW3 3) P) *
-            (shiftEval (splitProfX P x) P).coeff (indM S) = 0 := by linear_combination -hsum
+            (shiftEval (splitProfX P x) P).coeff (indM S) = 0 := telescope2 hcomb
         exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 3 (by decide))
 
 /-- **Global All-Degree Off-Facet Vanishing (`m₀ = 1, N = {0, 2, 3}`, ALL degrees `d ≤ 16`)**:
@@ -1854,17 +1911,8 @@ theorem truncRem_coeff_eq_zero_of_m0_one_N023 [Infinite K] {P : MvPolynomial (Ve
               by_cases hvt : v = top4V
               · subst hvt; simp [dropMap, hmtop]
               · simp [dropMap_self 1 v hvt]
-            simp only [Fin.sum_univ_four] at heq
-            change eval (splitProfY P x) (pderiv (lagW3 0) P) * L1 0 +
-                eval (splitProfY P x) (pderiv (lagW3 1) P) * L1 2 +
-                eval (splitProfY P x) (pderiv (lagW3 2) P) * L1 3 +
-                eval (splitProfY P x) (pderiv (lagW3 3) P) * L1 4 =
-              eval (splitProfY P x) (pderiv (lagW3 0) P) * L1 1 +
-                eval (splitProfY P x) (pderiv (lagW3 1) P) * L1 2 +
-                eval (splitProfY P x) (pderiv (lagW3 2) P) * L1 3 +
-                eval (splitProfY P x) (pderiv (lagW3 3) P) * L1 4 at heq
-            rw [hL0] at heq
-            have hmul : eval (splitProfY P x) (pderiv (lagW3 0) P) * L1 1 = 0 := by linear_combination -heq
+            have hmul : eval (splitProfY P x) (pderiv (lagW3 0) P) * L1 1 = 0 :=
+              elim_sum_1_0 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) L1 rfl rfl rfl rfl heq hL0
             rw [← hL1_eq]; exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 0 (by decide))
           · -- Case 2 (`∃ b ∈ α.support, b 2 = true`): `j = 2, i₀ = 1, l = 3` (`U_1 = U_3`) → `G_2 * L_2 = 0`!
             let L2 (r : Fin 5) : K :=
@@ -1892,17 +1940,8 @@ theorem truncRem_coeff_eq_zero_of_m0_one_N023 [Infinite K] {P : MvPolynomial (Ve
               by_cases hvt : v = top4V
               · subst hvt; simp [dropMap, hmtop]
               · simp [dropMap_self 2 v hvt]
-            simp only [Fin.sum_univ_four] at heq
-            change eval (splitProfY P x) (pderiv (lagW3 0) P) * L2 0 +
-                eval (splitProfY P x) (pderiv (lagW3 1) P) * L2 2 +
-                eval (splitProfY P x) (pderiv (lagW3 2) P) * L2 3 +
-                eval (splitProfY P x) (pderiv (lagW3 3) P) * L2 4 =
-              eval (splitProfY P x) (pderiv (lagW3 0) P) * L2 0 +
-                eval (splitProfY P x) (pderiv (lagW3 1) P) * L2 1 +
-                eval (splitProfY P x) (pderiv (lagW3 2) P) * L2 2 +
-                eval (splitProfY P x) (pderiv (lagW3 3) P) * L2 4 at heq
-            rw [hG1_eq, hL3] at heq
-            have hmul : eval (splitProfY P x) (pderiv (lagW3 2) P) * L2 2 = 0 := by linear_combination -heq
+            have hmul : eval (splitProfY P x) (pderiv (lagW3 2) P) * L2 2 = 0 :=
+              elim_sum_1_3 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) L2 rfl rfl rfl rfl heq hG1_eq hL3
             rw [← hL2_eq]; exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 2 (by decide))
           · -- Case 3 (`∀ b ∈ α.support, b 2 = false` and `∃ b, b 3 = true`): `j = 2, i₀ = 1, l = 4` (`U_1 = U_4`)!
             let L2 (r : Fin 5) : K :=
@@ -1930,18 +1969,9 @@ theorem truncRem_coeff_eq_zero_of_m0_one_N023 [Infinite K] {P : MvPolynomial (Ve
               by_cases hvt : v = top4V
               · subst hvt; simp [dropMap, hmtop]
               · simp [dropMap_self 2 v hvt]
-            simp only [Fin.sum_univ_four] at heq
             have hcomb : eval (splitProfY P x) (pderiv (lagW3 2) P) * L2 2 +
-                (eval (splitProfY P x) (pderiv (lagW3 3) P) - eval (splitProfY P x) (pderiv (lagW3 2) P)) * L2 3 = 0 := by
-              change eval (splitProfY P x) (pderiv (lagW3 0) P) * L2 0 +
-                  eval (splitProfY P x) (pderiv (lagW3 1) P) * L2 2 +
-                  eval (splitProfY P x) (pderiv (lagW3 2) P) * L2 3 +
-                  eval (splitProfY P x) (pderiv (lagW3 3) P) * L2 4 =
-                eval (splitProfY P x) (pderiv (lagW3 0) P) * L2 0 +
-                  eval (splitProfY P x) (pderiv (lagW3 1) P) * L2 1 +
-                  eval (splitProfY P x) (pderiv (lagW3 2) P) * L2 2 +
-                  eval (splitProfY P x) (pderiv (lagW3 3) P) * L2 3 at heq
-              rw [hG1_eq, hL4] at heq; linear_combination -heq
+                (eval (splitProfY P x) (pderiv (lagW3 3) P) - eval (splitProfY P x) (pderiv (lagW3 2) P)) * L2 3 = 0 :=
+              elim_sum_1_4 (fun q ↦ eval (splitProfY P x) (pderiv (lagW3 q) P)) L2 rfl rfl rfl rfl rfl heq hG1_eq hL4
             by_cases hμ2 : ∀ a ∈ μ.support, a 2 = false
             · have hL3_eq : L2 3 = L2 2 := by
                 rw [hL2_eq]; simp only [L2, coeff_lowerRem_liftJHom hMA 1 x k 2 3 (μ + α) hmtop]
@@ -1968,7 +1998,7 @@ theorem truncRem_coeff_eq_zero_of_m0_one_N023 [Infinite K] {P : MvPolynomial (Ve
                     · exfalso; exact hv ((dropMap_injective 2 3 v u u hd (hfix u hu)) ▸ hu)
                     · rw [Finsupp.notMem_support_iff.mp hu, Finsupp.notMem_support_iff.mp hv]
               rw [hL3_eq] at hcomb
-              have hmul : eval (splitProfY P x) (pderiv (lagW3 3) P) * L2 2 = 0 := by linear_combination hcomb
+              have hmul : eval (splitProfY P x) (pderiv (lagW3 3) P) * L2 2 = 0 := telescope2 hcomb
               rw [← hL2_eq]; exact (mul_eq_zero.mp hmul).resolve_left (hG_ne 3 (by decide))
             · push Not at hμ2; obtain ⟨a, ha, ha2⟩ := hμ2
               have ha2t : a 2 = true := by cases h : a 2 <;> [exact absurd h ha2; rfl]

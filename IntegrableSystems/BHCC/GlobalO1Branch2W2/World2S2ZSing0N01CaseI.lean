@@ -1335,6 +1335,13 @@ def zVCoord (Q : MvPolynomial (Vertex 4) K) (RF SF : MvPolynomial (Fin 4) K) (c 
     aeval uq (revRootNum Q 11) / aeval uq (revRootDen Q 11)
 
 /-- Step 1 of Case (i): `ker(paramV) = ker(psi01Delta Q 0)`, contains `(A₁₅, B₁₅)`, and has height 2. -/
+private theorem psi01DeltaCoord_lag_eq_caseI (Q : MvPolynomial (Vertex 4) K) (r : Fin 15) (hr : ¬ r.1 < 11)
+    (m : Fin 5) (hm : (0 : Fin 5).succAbove ⟨r.1 - 11, by omega⟩ = m) :
+    psi01DeltaCoord Q 0 r = delta01Lag Q m := by
+  unfold psi01DeltaCoord
+  simp only [hr, ↓reduceDIte]
+  exact congrArg (delta01Lag Q) hm
+
 private theorem caseI_paramV_ker_height [CharZero K] [Infinite K]
     {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q) (hI : Irreducible Q)
     (hFull : ∀ v : Vertex 4, Q.degreeOf v = 1)
@@ -1423,9 +1430,16 @@ private theorem caseI_paramV_ker_height [CharZero K] [Infinite K]
     · simp [paramVCoord, psi01DeltaCoord, hr, hX, uV]
     · have hrc : r = 11 ∨ r = 12 ∨ r = 13 ∨ r = 14 := by omega
       rcases hrc with rfl | rfl | rfl | rfl
-      · simp [paramVCoord, psi01DeltaCoord, hX, uV]
-      · change subVFrac (evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
-            (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (5 : Fin 13))) = delta01Lag Q 2
+      · have hp : paramVCoord RF SF (11 : Fin 15) = Xfrac (K := K) (12 : Fin 13) := by
+          simp [paramVCoord]
+        have hu12 : uV (12 : Fin 13) = delta01Lag Q 1 := by simp [uV]
+        rw [hp, hX, hu12, psi01DeltaCoord_lag_eq_caseI Q 11 (by decide) 1 (by decide)]
+      · rw [psi01DeltaCoord_lag_eq_caseI Q 12 (by decide) 2 (by decide)]
+        have hp : paramVCoord RF SF (12 : Fin 15) =
+            evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
+              (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (5 : Fin 13)) := by
+          simp [paramVCoord]
+        rw [hp]
         have hF0 := hF 0
         change subVFrac (evalF4 RF SF (Xfrac 11) (Xfrac 0) (Xfrac 1) (Xfrac 5)) =
           evalF4 RF SF (uV 11) (uV 0) (uV 1) (uV 5) at hF0
@@ -1437,8 +1451,12 @@ private theorem caseI_paramV_ker_height [CharZero K] [Infinite K]
           simp [uV]; rfl
         have hu11 : uV 11 = algebraMap (Delta01Ring K) (Delta01Frac K) (X 0) := by simp [uV]
         rw [hu11, hu0, hu1, hu5, ← hd2]
-      · change subVFrac (evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
-            (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (6 : Fin 13))) = delta01Lag Q 3
+      · rw [psi01DeltaCoord_lag_eq_caseI Q 13 (by decide) 3 (by decide)]
+        have hp : paramVCoord RF SF (13 : Fin 15) =
+            evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
+              (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (6 : Fin 13)) := by
+          simp [paramVCoord]
+        rw [hp]
         have hF1 := hF 1
         change subVFrac (evalF4 RF SF (Xfrac 11) (Xfrac 0) (Xfrac 1) (Xfrac 6)) =
           evalF4 RF SF (uV 11) (uV 0) (uV 1) (uV 6) at hF1
@@ -1450,8 +1468,12 @@ private theorem caseI_paramV_ker_height [CharZero K] [Infinite K]
           simp [uV]; rfl
         have hu11 : uV 11 = algebraMap (Delta01Ring K) (Delta01Frac K) (X 0) := by simp [uV]
         rw [hu11, hu0, hu1, hu6, ← hd3]
-      · change subVFrac (evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
-            (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (7 : Fin 13))) = delta01Lag Q 4
+      · rw [psi01DeltaCoord_lag_eq_caseI Q 14 (by decide) 4 (by decide)]
+        have hp : paramVCoord RF SF (14 : Fin 15) =
+            evalF4 RF SF (Xfrac (K := K) (11 : Fin 13)) (Xfrac (K := K) (0 : Fin 13))
+              (Xfrac (K := K) (1 : Fin 13)) (Xfrac (K := K) (7 : Fin 13)) := by
+          simp [paramVCoord]
+        rw [hp]
         have hF2 := hF 2
         change subVFrac (evalF4 RF SF (Xfrac 11) (Xfrac 0) (Xfrac 1) (Xfrac 7)) =
           evalF4 RF SF (uV 11) (uV 0) (uV 1) (uV 7) at hF2
@@ -1858,19 +1880,20 @@ private theorem caseI_ZV_ker_eq [CharZero K] [Infinite K]
            (rename ![11, 0, 1, ⟨(⟨q.1 - 1, by omega⟩ : Fin 3).1 + 5, by omega⟩] SF)
            (hspecΔ_SF ⟨q.1 - 1, by omega⟩)
   have hzL_Δ_spec (q : Fin 4) : specHom specΔ (zL_Δ q) = delta01Lag Q ((0 : Fin 5).succAbove q) := by
-    fin_cases q
-    · simp [zL_Δ, specΔ, uΔ24]
-    · change specHom specΔ (zL_Δ 1) = delta01Lag Q 2
+    rcases (by omega : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3) with rfl | rfl | rfl | rfl
+    · rw [show (0 : Fin 5).succAbove 0 = 1 by decide]
+      simp [zL_Δ, specΔ, uΔ24]
+    · rw [show (0 : Fin 5).succAbove 1 = 2 by decide]
       simp only [zL_Δ, Fin.val_one, one_ne_zero, ↓reduceDIte, specHom_mkLocal]
       rw [(delta01Lag_eq_evalF4 hMA hA hcross hSF_eval 2 (Or.inl rfl)).1, evalF4]
       simp only [specΔ, aeval_rename]
       congr 1 <;> (congr 2; funext i; fin_cases i <;> simp [uΔ24] <;> rfl)
-    · change specHom specΔ (zL_Δ 2) = delta01Lag Q 3
+    · rw [show (0 : Fin 5).succAbove 2 = 3 by decide]
       simp only [zL_Δ, Fin.val_two, OfNat.ofNat_ne_zero, ↓reduceDIte, specHom_mkLocal]
       rw [(delta01Lag_eq_evalF4 hMA hA hcross hSF_eval 3 (Or.inr (Or.inl rfl))).1, evalF4]
       simp only [specΔ, aeval_rename]
       congr 1 <;> (congr 2; funext i; fin_cases i <;> simp [uΔ24] <;> rfl)
-    · change specHom specΔ (zL_Δ 3) = delta01Lag Q 4
+    · rw [show (0 : Fin 5).succAbove 3 = 4 by decide]
       simp only [zL_Δ, show (3 : Fin 4).1 = 3 from rfl, OfNat.ofNat_ne_zero, ↓reduceDIte, specHom_mkLocal]
       rw [(delta01Lag_eq_evalF4 hMA hA hcross hSF_eval 4 (Or.inr (Or.inr rfl))).1, evalF4]
       simp only [specΔ, aeval_rename]
@@ -2115,10 +2138,13 @@ private theorem caseI_ZV_ker_eq [CharZero K] [Infinite K]
           rw [delta01Lag_eq_rename_full hMA 0, delta01Lag_eq_rename_full hMA 1]
           have h01 : lowDelta01Col 0 = lowDelta01Col 1 := by funext s; revert s; decide
           rw [h01]
-        · rfl
-        · rfl
-        · rfl
-      rw [← hlag, delta01Lag, map_neg]
+        · exact congrArg (delta01Lag Q) (by decide)
+        · exact congrArg (delta01Lag Q) (by decide)
+        · exact congrArg (delta01Lag Q) (by decide)
+      have hneg_alg (p : Delta01Ring K) :
+          algebraMap (Delta01Ring K) (Delta01Frac K) (-p) =
+            -algebraMap (Delta01Ring K) (Delta01Frac K) p := map_neg _ p
+      rw [← hlag, delta01Lag, hneg_alg]
   have hker_eq : RingHom.ker psi1ZV.toRingHom = pV := by
     have hle : RingHom.ker psi1ZV.toRingHom ≤ pV := by
       rw [show pV = RingHom.ker (paramV RF SF).toRingHom from rfl, hpV_eq_delta,

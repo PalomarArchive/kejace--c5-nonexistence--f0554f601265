@@ -1626,46 +1626,9 @@ private theorem taylorR2_clear_upper [Infinite K] {Q : MvPolynomial (Vertex 4) K
     rw [hmap_homog, hn1, hd0]
     have htop_hom : homog4 (polyFn Q) (update n top4V 1) (update d top4V 0) =
         homog4 (polyFn Q) (update n top4V 1) d - homog4 (polyFn Q) (update n top4V 0) d := by
-      unfold homog4
-      rw [← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun s _ ↦ ?_
-      rw [← mul_sub]
-      congr 1
-      by_cases hts : top4V ∈ s
-      · have hnotc : top4V ∉ sᶜ := by simpa using hts
-        have hcomp (t s' : Ser (Vertex 5) K) :
-            ∏ w ∈ sᶜ, (update d top4V s' w - update n top4V t w) = ∏ w ∈ sᶜ, (d w - n w) := by
-          refine Finset.prod_congr rfl fun w hw ↦ ?_
-          have hne : w ≠ top4V := fun h ↦ hnotc (h ▸ hw)
-          rw [update_of_ne hne, update_of_ne hne]
-        have herase (t : Ser (Vertex 5) K) :
-            ∏ w ∈ s.erase top4V, update n top4V t w = ∏ w ∈ s.erase top4V, n w := by
-          refine Finset.prod_congr rfl fun w hw ↦ ?_
-          rw [update_of_ne (Finset.mem_erase.mp hw).1]
-        rw [← Finset.mul_prod_erase s (fun w ↦ update n top4V 1 w) hts,
-          ← Finset.mul_prod_erase s (fun w ↦ update n top4V 0 w) hts,
-          update_self, update_self,
-          herase, herase, hcomp 1 0, ← hd1, hcomp 1 1, hcomp 0 1, hd1]
-        ring
-      · have hinc : top4V ∈ sᶜ := by simpa using hts
-        have hmem (t : Ser (Vertex 5) K) :
-            ∏ w ∈ s, update n top4V t w = ∏ w ∈ s, n w := by
-          refine Finset.prod_congr rfl fun w hw ↦ ?_
-          have hne : w ≠ top4V := fun h ↦ hts (h ▸ hw)
-          rw [update_of_ne hne]
-        have herase (t s' : Ser (Vertex 5) K) :
-            ∏ w ∈ sᶜ.erase top4V, (update d top4V s' w - update n top4V t w) =
-              ∏ w ∈ sᶜ.erase top4V, (d w - n w) := by
-          refine Finset.prod_congr rfl fun w hw ↦ ?_
-          have hne : w ≠ top4V := (Finset.mem_erase.mp hw).1
-          rw [update_of_ne hne, update_of_ne hne]
-        rw [hmem 1, hmem 0,
-          ← Finset.mul_prod_erase sᶜ (fun w ↦ update d top4V 0 w - update n top4V 1 w) hinc,
-          ← Finset.mul_prod_erase sᶜ (fun w ↦ d w - update n top4V 1 w) hinc,
-          ← Finset.mul_prod_erase sᶜ (fun w ↦ d w - update n top4V 0 w) hinc,
-          update_self, update_self, update_self, hdtop,
-          herase 1 0, ← hd1, herase 1 1, herase 0 1, hd1]
-        ring
+      have hupd := homog4_update_top (polyFn Q) n d 1 0
+      rw [one_mul, zero_sub, neg_one_mul, ← sub_eq_add_neg, hd1] at hupd
+      exact hupd
     rw [htop_hom, hhom 1, hhom 0, ← mul_sub, hprod, heval_A]
   · change φ (upperB4 (polyFn Q) i) = _
     unfold upperB4
@@ -1910,6 +1873,22 @@ private theorem delta_lowerA_pair_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) :
   funext v
   rw [delta_lowerVec_r2, delta_lowerVec_r2, lowerCode_pair_r2]
 
+private theorem delta_lowerB_rep_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) (m : Fin 5) :
+    deltaMapR2 c (lowerB4 Q (faceRepR2 c m)) = deltaMapR2 c (lowerB4 Q m) := by
+  unfold faceRepR2
+  split_ifs with hm
+  · subst m
+    exact delta_lowerB_pair_r2 Q c
+  · rfl
+
+private theorem delta_lowerA_rep_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) (m : Fin 5) :
+    deltaMapR2 c (lowerA4 Q (faceRepR2 c m)) = deltaMapR2 c (lowerA4 Q m) := by
+  unfold faceRepR2
+  split_ifs with hm
+  · subst m
+    exact delta_lowerA_pair_r2 Q c
+  · rfl
+
 private theorem delta_upperN_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) (t : InitRingR2 K)
     (m : Fin 5) (v : Vertex 4) :
     deltaMapR2 c (upperN4 Q t m v) =
@@ -1918,11 +1897,10 @@ private theorem delta_upperN_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) (t : In
   unfold upperN4 upperCodeR2
   split_ifs with hlt heq
   · simp [deltaMapR2]
-  · simp only [Option.map_some, Sum.map_inr, Option.elim_some, Sum.elim_inr, map_neg]
-    dsimp only [faceRepR2]
-    split_ifs with h
-    · rw [h, delta_lowerB_pair_r2]
-    · rfl
+  · rw [map_neg]
+    change -deltaMapR2 c (lowerB4 Q (missCoord (Fin.insertNth m true v))) =
+      -deltaMapR2 c (lowerB4 Q (faceRepR2 c (missCoord (Fin.insertNth m true v))))
+    exact congrArg Neg.neg (delta_lowerB_rep_r2 Q c (missCoord (Fin.insertNth m true v))).symm
   · rfl
 
 private theorem delta_upperD_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) (t : InitRingR2 K)
@@ -1933,11 +1911,9 @@ private theorem delta_upperD_r2 (Q : (Vertex 4 → K) → K) (c : Fin 4) (t : In
   unfold upperD4 upperCodeR2
   split_ifs with hlt heq
   · simp
-  · simp only [Option.map_some, Sum.map_inr, Option.elim_some, Sum.elim_inr]
-    dsimp only [faceRepR2]
-    split_ifs with h
-    · rw [h, delta_lowerA_pair_r2]
-    · rfl
+  · change deltaMapR2 c (lowerA4 Q (missCoord (Fin.insertNth m true v))) =
+      deltaMapR2 c (lowerA4 Q (faceRepR2 c (missCoord (Fin.insertNth m true v))))
+    exact (delta_lowerA_rep_r2 Q c (missCoord (Fin.insertNth m true v))).symm
   · rfl
 
 private theorem delta_hatA_r2 (Q : MvPolynomial (Vertex 4) K) (c : Fin 4) :

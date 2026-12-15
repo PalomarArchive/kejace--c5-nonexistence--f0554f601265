@@ -44,6 +44,21 @@ variable {K : Type*} [Field K]
 
 /-! ## 1. Polynomial identity between `clearedCollapseUpper` and `upperA4`/`upperB4` -/
 
+private theorem rename_id_eq_proj (φ : InitialVertex 4 → InitialVertex 4)
+    (x : MvPolynomial (InitialVertex 4) K) :
+    rename φ (rename id x) = rename φ x := by
+  simp [rename_rename, Function.comp_id]
+
+private theorem rename_neg_id_eq_proj (φ : InitialVertex 4 → InitialVertex 4)
+    (x : MvPolynomial (InitialVertex 4) K) :
+    rename φ (-rename id x) = -rename φ x := by
+  simp [map_neg, rename_rename, Function.comp_id]
+
+private theorem eval_neg_rename_eq_proj (a : InitialData 4 K)
+    (φ : InitialVertex 4 → InitialVertex 4) (x : MvPolynomial (InitialVertex 4) K) :
+    eval a (-rename φ x) = -eval (a ∘ φ) x := by
+  rw [map_neg, eval_rename]
+
 theorem rename_clearedCollapseUpper (P : MvPolynomial (Vertex 4) K)
     (φ : InitialVertex 4 → InitialVertex 4) (r : Fin 5) (R : MvPolynomial NonTop4 K) :
     rename φ (clearedCollapseUpper P id r R) = clearedCollapseUpper P φ r R := by
@@ -52,8 +67,8 @@ theorem rename_clearedCollapseUpper (P : MvPolynomial (Vertex 4) K)
   refine Finset.sum_congr rfl fun d _ ↦ congrArg _ (Finset.prod_congr rfl fun v _ ↦ ?_)
   split_ifs with hw hd
   · simp [map_pow, rename_X]
-  · simp [rename_rename, Function.comp_id]
-  · simp [map_neg, rename_rename, Function.comp_id]
+  · exact rename_id_eq_proj φ _
+  · exact rename_neg_id_eq_proj φ _
 
 theorem clearedCollapseUpper_id_topASub [Infinite K] {P : MvPolynomial (Vertex 4) K}
     (h : AllDegCandidate P) (r : Fin 5) :
@@ -235,7 +250,7 @@ theorem eval_clearedCollapseUpper_of_lowerA_zero {P : MvPolynomial (Vertex 4) K}
   have hmc : missCoord (Fin.insertNth r true σ.1) = j₀ := missCoord_upSlot_eq r j₀ hjr
   interval_cases h : d σ
   · simp only [↓reduceIte, hnotlt, ↓reduceDIte, hmc, eval_rename, hA0, zero_mul, mul_zero]
-  · simp only [Nat.reduceEqDiff, ↓reduceIte, hnotlt, ↓reduceDIte, hmc, map_neg, eval_rename]
+  · simp only [Nat.reduceEqDiff, ↓reduceIte, hnotlt, ↓reduceDIte, hmc, eval_neg_rename_eq_proj]
     have htail : (∏ v ∈ Finset.univ.erase σ, eval a (if hw : Cube.weight (Fin.insertNth r true v.1) < 4 then
           X (φ ⟨Fin.insertNth r true v.1, hw⟩) ^ d v
         else
@@ -260,7 +275,7 @@ theorem eval_clearedCollapseUpper_of_lowerA_zero {P : MvPolynomial (Vertex 4) K}
           rw [missCoord_insertNth_true_wt3' r v.1 hw3]; exact Fin.succAbove_ne r _
         interval_cases hdve : d v
         · simp [eval_rename]
-        · simp only [pow_one, Nat.reduceEqDiff, ↓reduceIte, map_neg, eval_rename]
+        · simp only [pow_one, Nat.reduceEqDiff, ↓reduceIte, eval_neg_rename_eq_proj]
           exact (mul_div_cancel₀ _ (hlow_nz _ hne_r hne_j0)).symm
     rw [htail]; ring
 

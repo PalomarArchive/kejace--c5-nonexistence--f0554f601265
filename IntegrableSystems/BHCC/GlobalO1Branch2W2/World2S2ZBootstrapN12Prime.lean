@@ -127,34 +127,73 @@ private theorem n12Upper15Point_lag [Infinite K] {Q : MvPolynomial (Vertex 4) K}
   rw [(eval_layB_A_B hMA x (n12Companion q)).1, (eval_layB_A_B hMA x (n12Companion q)).2,
     (eval_layB_A_B hMA x (n12Companion q')).1, (eval_layB_A_B hMA x (n12Companion q')).2]
 
-/-- Every element of `n12DiagPrime Q` vanishes at the layered upper point `n12Upper15Point Q x`. -/
-theorem eval_n12Upper15Point_eq_zero_of_mem_diagPrime [Infinite K]
-    {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q) (hΔ : allDegDisc Q = 0)
-    {x : Fin 4 → K} (hα : eval (midTriple x) (allDegAlpha Q) ≠ 0)
-    (hA : eval x (allDegA Q) ≠ 0) (hc1 : normC Q x 1 ≠ 0) (hg1 : normG Q x 1 ≠ 0)
-    {P : MvPolynomial (Fin 15) K} (hP : P ∈ n12DiagPrime Q) :
-    eval (n12Upper15Point Q x) P = 0 := by
-  let d : Delta12Ring K := delta12InitHom (n12InitDen Q)
-  have hd_ne : d ≠ 0 := by
-    intro hz
-    have he := congrArg (eval (baseDelta12 x)) hz
-    rw [eval_baseDelta12_delta12InitHom, map_zero] at he
-    exact eval_n12InitDen_ne_zero hMA hΔ hα hA hc1 hg1 he
+private def n12LagIdx (r : Fin 15) : Fin 4 :=
+  ⟨(r.val - 11) % 4, Nat.mod_lt _ (by omega)⟩
+
+private theorem n12LagIdx_val (r : Fin 15) (hr : ¬ r.val < 11) :
+    (n12LagIdx r).val = r.val - 11 := by
+  have hlt : r.val - 11 < 4 := by omega
+  exact Nat.mod_eq_of_lt hlt
+
+private theorem psi1DeltaCoord_lag_eq (Q : MvPolynomial (Vertex 4) K)
+    (r : Fin 15) (hr : ¬ r.val < 11) (q : Fin 4) (hq : q.val = r.val - 11) :
+    psi1DeltaCoord Q r =
+      algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) (n12Companion q))) /
+        algebraMap (Delta12Ring K) (Delta12Frac K) (delta12InitHom (lowerA4 (polyFn Q) (n12Companion q))) := by
+  unfold psi1DeltaCoord
+  simp only [hr, ↓reduceDIte]
+  exact congrArg (fun (q' : Fin 4) ↦
+    algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) (n12Companion q'))) /
+      algebraMap (Delta12Ring K) (Delta12Frac K) (delta12InitHom (lowerA4 (polyFn Q) (n12Companion q'))))
+    (Fin.ext hq.symm)
+
+private theorem toFrac_lag_eq_div {R F L : Type*} [CommRing R] [Field F] [CommRing L]
+    [Algebra R F] [Algebra R L] (toFrac : L →+* F)
+    (htoFrac : ∀ p : R, toFrac (algebraMap R L p) = algebraMap R F p)
+    {a b : R} (hu : IsUnit (algebraMap R L a)) (ha : algebraMap R F a ≠ 0) :
+    toFrac (algebraMap R L b * regularInv hu) = algebraMap R F b / algebraMap R F a := by
+  rw [map_mul, map_regularInv_hom, htoFrac]
+  have hinv : algebraMap R F a * regularInv (hu.map toFrac) = 1 := by
+    simpa only [htoFrac] using mul_regularInv (hu.map toFrac)
+  apply mul_right_cancel₀ ha
+  rw [div_mul_cancel₀ _ ha]
+  calc
+    algebraMap R F b * regularInv (hu.map toFrac) * algebraMap R F a
+        = algebraMap R F b * (algebraMap R F a * regularInv (hu.map toFrac)) := by ring
+    _ = algebraMap R F b * 1 := by rw [hinv]
+    _ = algebraMap R F b := mul_one _
+
+private theorem delta12InitHom_dvd_prod {ι : Type*} (s : Finset ι) (f : ι → InitRing K)
+    {i : ι} (hi : i ∈ s) (g : InitRing K) :
+    delta12InitHom (f i) ∣ delta12InitHom ((∏ j ∈ s, f j) * g) := by
+  rw [map_mul, map_prod]
+  exact (Finset.dvd_prod_of_mem (fun j ↦ delta12InitHom (f j)) hi).trans (dvd_mul_right _ _)
+
+private theorem eval_of_loc_lift [Infinite K]
+    (d : Delta12Ring K) (hd_ne : d ≠ 0)
+    (LA LB : Fin 4 → Delta12Ring K)
+    (hdvd : ∀ q : Fin 4, LA q ∣ d)
+    (hLA_ne : ∀ q : Fin 4, LA q ≠ 0)
+    (evPt : Delta12Ring K →ₐ[K] K) (hevPt_d : IsUnit (evPt d))
+    (pt15 : Fin 15 → K)
+    (hpt_lt : ∀ (r : Fin 15) (hr : r.val < 11), evPt (X (n12Delta12Direct ⟨r.val, hr⟩)) = pt15 r)
+    (hpt_ge : ∀ (r : Fin 15) (_hr : ¬ r.val < 11),
+      evPt (LB (n12LagIdx r)) * (evPt (LA (n12LagIdx r)))⁻¹ = pt15 r)
+    {P : MvPolynomial (Fin 15) K}
+    (hP : aeval (fun r : Fin 15 ↦
+      if hr : r.val < 11 then algebraMap (Delta12Ring K) (Delta12Frac K) (X (n12Delta12Direct ⟨r.val, hr⟩))
+      else algebraMap (Delta12Ring K) (Delta12Frac K) (LB (n12LagIdx r)) /
+        algebraMap (Delta12Ring K) (Delta12Frac K) (LA (n12LagIdx r))) P = 0) :
+    eval pt15 P = 0 := by
   let L := Localization.Away d
-  have hu_low (q : Fin 4) :
-      IsUnit (algebraMap (Delta12Ring K) L (delta12InitHom (lowerA4 (polyFn Q) (n12Companion q)))) :=
-    IsLocalization.Away.isUnit_of_dvd d (by
-      dsimp only [d]
-      rw [n12InitDen, map_mul, map_prod]
-      exact (Finset.dvd_prod_of_mem (fun m ↦ delta12InitHom (lowerA4 (polyFn Q) m))
-        (Finset.mem_univ (n12Companion q))).trans (dvd_mul_right _ _))
+  have hu_low (q : Fin 4) : IsUnit (algebraMap (Delta12Ring K) L (LA q)) :=
+    IsLocalization.Away.isUnit_of_dvd d (hdvd q)
   let coordLoc : Fin 15 → L := fun r ↦
     if hr : r.val < 11 then
       algebraMap (Delta12Ring K) L (X (n12Delta12Direct ⟨r.val, hr⟩))
     else
-      let q : Fin 4 := ⟨r.val - 11, by omega⟩
-      algebraMap (Delta12Ring K) L (-delta12InitHom (lowerB4 (polyFn Q) (n12Companion q))) *
-        regularInv (hu_low q)
+      let q : Fin 4 := n12LagIdx r
+      algebraMap (Delta12Ring K) L (LB q) * regularInv (hu_low q)
   let psiLoc : MvPolynomial (Fin 15) K →ₐ[K] L := aeval coordLoc
   have hd_unit : IsUnit (algebraMap (Delta12Ring K) (Delta12Frac K) d) :=
     isUnit_iff_ne_zero.mpr fun hz ↦ hd_ne
@@ -190,62 +229,98 @@ theorem eval_n12Upper15Point_eq_zero_of_mem_diagPrime [Infinite K]
         _ = b * algebraMap (Delta12Ring K) L (d ^ k₁) * algebraMap (Delta12Ring K) L (d ^ k₂) := by
             rw [map_mul, ← hp₂]; ring
     exact (hu1.mul hu2).mul_right_cancel (by linear_combination hL)
-  have hcomp : toFrac.comp psiLoc = psi1Delta Q := by
-    apply MvPolynomial.algHom_ext
-    intro r
-    simp only [AlgHom.comp_apply, psiLoc, psi1Delta, aeval_X]
-    by_cases hr : r.val < 11
-    · simp only [coordLoc, psi1DeltaCoord, hr, ↓reduceDIte, htoFrac_alg]
-    · simp only [coordLoc, psi1DeltaCoord, hr, ↓reduceDIte]
-      set q : Fin 4 := ⟨r.val - 11, by omega⟩
-      rw [map_mul]
-      change toFrac (algebraMap (Delta12Ring K) L _) * toFrac.toRingHom (regularInv (hu_low q)) = _
-      rw [map_regularInv_hom toFrac.toRingHom, htoFrac_alg]
-      have hinv := mul_regularInv ((hu_low q).map toFrac.toRingHom)
-      have hA_ne : algebraMap (Delta12Ring K) (Delta12Frac K)
-          (delta12InitHom (lowerA4 (polyFn Q) (n12Companion q))) ≠ 0 := by
-        intro hz
-        exact delta12InitHom_lowerA4_ne_zero hMA hA (n12Companion q)
-          (IsFractionRing.injective (Delta12Ring K) (Delta12Frac K) (by simpa using hz))
-      have hinv' : algebraMap (Delta12Ring K) (Delta12Frac K)
-            (delta12InitHom (lowerA4 (polyFn Q) (n12Companion q))) *
-          regularInv ((hu_low q).map toFrac.toRingHom) = 1 := by
-        simpa only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, htoFrac_alg] using hinv
-      apply mul_right_cancel₀ hA_ne
-      rw [div_mul_cancel₀ _ hA_ne]
-      linear_combination
-        algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) (n12Companion q))) *
-          hinv'
-  have hloc0 : psiLoc P = 0 := htoFrac_inj (by
-    rw [map_zero, ← AlgHom.comp_apply, hcomp]
-    exact hP)
-  let evL := delta12LocAtPoint hMA hΔ hα hA hc1 hg1
-  have hevL_alg (p : Delta12Ring K) :
-      evL (algebraMap (Delta12Ring K) L p) = eval (baseDelta12 x) p := by
-    exact (awayLiftAlgHom_algebraMap (S := L) d (aeval (baseDelta12 x)) _ p).trans
-      (congrFun (aeval_eq_eval (baseDelta12 x)) p)
-  have hev_comp : evL.comp psiLoc = aeval (n12Upper15Point Q x) := by
+  have hcomp : toFrac.comp psiLoc = aeval (fun r : Fin 15 ↦
+      if hr : r.val < 11 then algebraMap (Delta12Ring K) (Delta12Frac K) (X (n12Delta12Direct ⟨r.val, hr⟩))
+      else algebraMap (Delta12Ring K) (Delta12Frac K) (LB (n12LagIdx r)) /
+        algebraMap (Delta12Ring K) (Delta12Frac K) (LA (n12LagIdx r))) := by
     apply MvPolynomial.algHom_ext
     intro r
     simp only [AlgHom.comp_apply, psiLoc, aeval_X]
     by_cases hr : r.val < 11
-    · simp only [coordLoc, hr, ↓reduceDIte, hevL_alg, eval_X, baseDelta12, n12Delta12Direct]
-      have hwt_eq : baseInit x (initialColumn (delta19Rep 0 (delta19Index 0 (n12DirectColumn ⟨r.val, hr⟩)))) =
-          baseInit x (initialColumn (n12DirectColumn ⟨r.val, hr⟩)) := by
-        simp [baseInit, layB, w3PerturbInit, initialColumn, weight_delta19Rep_index]
-      rw [hwt_eq]
-      exact n12Upper15Point_direct hMA hΔ hα hA r hr
+    · simp only [coordLoc, hr, ↓reduceDIte, htoFrac_alg]
     · simp only [coordLoc, hr, ↓reduceDIte]
-      set q : Fin 4 := ⟨r.val - 11, by omega⟩
+      set q : Fin 4 := n12LagIdx r
+      have hA_ne : algebraMap (Delta12Ring K) (Delta12Frac K) (LA q) ≠ 0 := fun hz ↦
+        hLA_ne q (IsFractionRing.injective (Delta12Ring K) (Delta12Frac K) (by simpa using hz))
+      exact toFrac_lag_eq_div toFrac.toRingHom htoFrac_alg (hu_low q) hA_ne
+  have hloc0 : psiLoc P = 0 := htoFrac_inj (by
+    rw [map_zero, ← AlgHom.comp_apply, hcomp]
+    exact hP)
+  let evL : L →ₐ[K] K := awayLiftAlgHom d evPt hevPt_d
+  have hevL_alg (p : Delta12Ring K) : evL (algebraMap (Delta12Ring K) L p) = evPt p :=
+    awayLiftAlgHom_algebraMap (S := L) d evPt hevPt_d p
+  have hev_comp : evL.comp psiLoc = aeval pt15 := by
+    apply MvPolynomial.algHom_ext
+    intro r
+    simp only [AlgHom.comp_apply, psiLoc, aeval_X]
+    by_cases hr : r.val < 11
+    · simp only [coordLoc, hr, ↓reduceDIte, hevL_alg]
+      exact hpt_lt r hr
+    · simp only [coordLoc, hr, ↓reduceDIte]
+      set q : Fin 4 := n12LagIdx r
       rw [map_mul]
       change evL (algebraMap (Delta12Ring K) L _) * evL.toRingHom (regularInv (hu_low q)) = _
       rw [map_regularInv (evL.toRingHom) (hu_low q)]
-      simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, hevL_alg, map_neg,
-        eval_baseDelta12_delta12InitHom, eval_lowerA4_derivative hMA, eval_lowerB4_killVarBT hMA]
-      exact n12Upper15Point_lag hMA hΔ hα hA r hr q
+      simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, hevL_alg]
+      exact hpt_ge r hr
   have he := congrArg evL hloc0
   rw [map_zero, ← AlgHom.comp_apply, hev_comp, aeval_eq_eval] at he
   exact he
+
+/-- Every element of `n12DiagPrime Q` vanishes at the layered upper point `n12Upper15Point Q x`. -/
+theorem eval_n12Upper15Point_eq_zero_of_mem_diagPrime [Infinite K]
+    {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q) (hΔ : allDegDisc Q = 0)
+    {x : Fin 4 → K} (hα : eval (midTriple x) (allDegAlpha Q) ≠ 0)
+    (hA : eval x (allDegA Q) ≠ 0) (hc1 : normC Q x 1 ≠ 0) (hg1 : normG Q x 1 ≠ 0)
+    {P : MvPolynomial (Fin 15) K} (hP : P ∈ n12DiagPrime Q) :
+    eval (n12Upper15Point Q x) P = 0 := by
+  have hd_ne : delta12InitHom (n12InitDen Q) ≠ 0 := by
+    intro hz
+    have he := congrArg (eval (baseDelta12 x)) hz
+    rw [eval_baseDelta12_delta12InitHom, map_zero] at he
+    exact eval_n12InitDen_ne_zero hMA hΔ hα hA hc1 hg1 he
+  have hev_d : IsUnit (aeval (baseDelta12 x) (delta12InitHom (n12InitDen Q))) := by
+    rw [aeval_eq_eval, eval_baseDelta12_delta12InitHom]
+    exact isUnit_iff_ne_zero.mpr (eval_n12InitDen_ne_zero hMA hΔ hα hA hc1 hg1)
+  have hP' : aeval (fun r : Fin 15 ↦
+      if hr : r.val < 11 then algebraMap (Delta12Ring K) (Delta12Frac K) (X (n12Delta12Direct ⟨r.val, hr⟩))
+      else algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) (n12Companion (n12LagIdx r)))) /
+        algebraMap (Delta12Ring K) (Delta12Frac K) (delta12InitHom (lowerA4 (polyFn Q) (n12Companion (n12LagIdx r))))) P = 0 := by
+    have hfn : (fun r : Fin 15 ↦
+        if hr : r.val < 11 then algebraMap (Delta12Ring K) (Delta12Frac K) (X (n12Delta12Direct ⟨r.val, hr⟩))
+        else algebraMap (Delta12Ring K) (Delta12Frac K) (-delta12InitHom (lowerB4 (polyFn Q) (n12Companion (n12LagIdx r)))) /
+          algebraMap (Delta12Ring K) (Delta12Frac K) (delta12InitHom (lowerA4 (polyFn Q) (n12Companion (n12LagIdx r))))) =
+        psi1DeltaCoord Q := by
+      funext r
+      by_cases hr : r.val < 11
+      · simp only [psi1DeltaCoord, hr, ↓reduceDIte]
+      · simp only [hr, ↓reduceDIte]
+        exact (psi1DeltaCoord_lag_eq Q r hr (n12LagIdx r) (n12LagIdx_val r hr)).symm
+    rw [hfn]
+    exact hP
+  refine eval_of_loc_lift (delta12InitHom (n12InitDen Q)) hd_ne
+    (fun q ↦ delta12InitHom (lowerA4 (polyFn Q) (n12Companion q)))
+    (fun q ↦ -delta12InitHom (lowerB4 (polyFn Q) (n12Companion q)))
+    (fun q ↦ by
+      unfold n12InitDen
+      exact delta12InitHom_dvd_prod Finset.univ (lowerA4 (polyFn Q))
+        (Finset.mem_univ (n12Companion q)) _)
+    (fun q ↦ delta12InitHom_lowerA4_ne_zero hMA hA (n12Companion q))
+    (aeval (baseDelta12 x)) hev_d (n12Upper15Point Q x) ?_ ?_ hP'
+  · intro r hr
+    rw [aeval_X]
+    simp only [baseDelta12, n12Delta12Direct]
+    have hwt_eq : baseInit x (initialColumn (delta19Rep 0 (delta19Index 0 (n12DirectColumn ⟨r.val, hr⟩)))) =
+        baseInit x (initialColumn (n12DirectColumn ⟨r.val, hr⟩)) := by
+      simp [baseInit, layB, w3PerturbInit, initialColumn, weight_delta19Rep_index]
+    rw [hwt_eq]
+    exact n12Upper15Point_direct hMA hΔ hα hA r hr
+  · intro r hr
+    have hneg_ev (p : Delta12Ring K) : eval (baseDelta12 x) (-p) = -eval (baseDelta12 x) p :=
+      map_neg (eval (baseDelta12 x)) p
+    simp only [aeval_eq_eval, hneg_ev, eval_baseDelta12_delta12InitHom,
+      eval_lowerA4_derivative hMA, eval_lowerB4_killVarBT hMA]
+    exact n12Upper15Point_lag hMA hΔ hα hA r hr (n12LagIdx r)
 
 /-! ### 3-Step Carrier Localization Tower `N12Carrier0 → N12Carrier1 → N12Carrier2 → N12Carrier3` -/
 

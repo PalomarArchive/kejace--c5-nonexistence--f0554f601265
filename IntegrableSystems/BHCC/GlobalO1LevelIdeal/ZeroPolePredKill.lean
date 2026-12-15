@@ -964,44 +964,14 @@ theorem predKill_t1_cross_eq [Infinite K] {P : MvPolynomial (Vertex 4) K}
               (update (fun v ↦ eval init (upperD4 Pfn 0 j v)) top4V 1) -
             homog4 Pfn (update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 0)
               (update (fun v ↦ eval init (upperD4 Pfn 0 j v)) top4V 1) := by
-          unfold homog4; rw [← Finset.sum_sub_distrib]
-          refine Finset.sum_congr rfl fun S _ ↦ ?_
-          by_cases hT : top4V ∈ S
-          · have hTc : top4V ∉ Sᶜ := by simp [hT]
-            have hA : (∏ v ∈ S, eval init (upperN4 Pfn 1 j v)) =
-                ∏ v ∈ S.erase top4V, eval init (upperN4 Pfn 1 j v) := by
-              rw [← Finset.mul_prod_erase S _ hT, hnT, one_mul]
-            have hA1 : (∏ v ∈ S, update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 1 v) =
-                ∏ v ∈ S.erase top4V, eval init (upperN4 Pfn 1 j v) := by
-              rw [← Finset.mul_prod_erase S _ hT, update_self, one_mul]
-              exact Finset.prod_congr rfl fun v hv ↦ update_of_ne (Finset.mem_erase.mp hv).1 _ _
-            have hA0 : (∏ v ∈ S, update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 0 v) = 0 :=
-              Finset.prod_eq_zero hT (by simp)
-            have hB : (∏ v ∈ Sᶜ, (eval init (upperD4 Pfn 0 j v) - eval init (upperN4 Pfn 1 j v))) =
-                ∏ v ∈ Sᶜ, (update (fun v ↦ eval init (upperD4 Pfn 0 j v)) top4V 1 v -
-                  update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 1 v) :=
-              Finset.prod_congr rfl fun v hv ↦ by
-                have hne : v ≠ top4V := fun h ↦ hTc (h ▸ hv); simp [hne]
-            rw [hA, hA1, hA0, hB]; ring
-          · have hTc : top4V ∈ Sᶜ := by simp [hT]
-            have hA : (∏ v ∈ S, update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 1 v) =
-                ∏ v ∈ S, eval init (upperN4 Pfn 1 j v) :=
-              Finset.prod_congr rfl fun v hv ↦ update_of_ne (show v ≠ top4V from fun h ↦ hT (h ▸ hv)) _ _
-            have hA0 : (∏ v ∈ S, update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 0 v) =
-                ∏ v ∈ S, eval init (upperN4 Pfn 1 j v) :=
-              Finset.prod_congr rfl fun v hv ↦ update_of_ne (show v ≠ top4V from fun h ↦ hT (h ▸ hv)) _ _
-            have hB : (∏ v ∈ Sᶜ, (eval init (upperD4 Pfn 0 j v) - eval init (upperN4 Pfn 1 j v))) =
-                -(∏ v ∈ Sᶜ.erase top4V, (eval init (upperD4 Pfn 0 j v) - eval init (upperN4 Pfn 1 j v))) := by
-              rw [← Finset.mul_prod_erase Sᶜ _ hTc, hdT, hnT]; ring
-            have hB1 : (∏ v ∈ Sᶜ, (update (fun v ↦ eval init (upperD4 Pfn 0 j v)) top4V 1 v -
-                update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 1 v)) = 0 :=
-              Finset.prod_eq_zero hTc (by simp)
-            have hB0 : (∏ v ∈ Sᶜ, (update (fun v ↦ eval init (upperD4 Pfn 0 j v)) top4V 1 v -
-                update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 0 v)) =
-                ∏ v ∈ Sᶜ.erase top4V, (eval init (upperD4 Pfn 0 j v) - eval init (upperN4 Pfn 1 j v)) := by
-              rw [← Finset.mul_prod_erase Sᶜ _ hTc, update_self, update_self, sub_zero, one_mul]
-              exact Finset.prod_congr rfl fun v hv ↦ by simp [(Finset.mem_erase.mp hv).1]
-            rw [hA, hA0, hB, hB1, hB0]; ring
+          have h1 : update (fun v ↦ eval init (upperN4 Pfn 1 j v)) top4V 1 =
+              fun v ↦ eval init (upperN4 Pfn 1 j v) := by
+            funext v; by_cases hv : v = top4V <;> simp [hv, hnT]
+          have h0 : update (fun v ↦ eval init (upperD4 Pfn 0 j v)) top4V 0 =
+              fun v ↦ eval init (upperD4 Pfn 0 j v) := by
+            funext v; by_cases hv : v = top4V <;> simp [hv, hdT]
+          conv_lhs => rw [← h1, ← h0]
+          rw [homog4_update_top]; ring
         have hpe : (∏ v : Vertex 4, update (fun v ↦ eval init (upperD4 Pfn 0 j v)) top4V 1 v) =
             ∏ v ∈ Finset.univ.erase top4V, eval init (upperD4 Pfn 1 j v) := by
           rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ top4V), update_self, one_mul]
@@ -1703,67 +1673,213 @@ theorem mv_aeval_aeval {R σ τ ρ : Type*} [CommSemiring R] (g : τ → MvPolyn
     aeval g (aeval f p) = aeval (fun s ↦ aeval g (f s)) p := by
   rw [← AlgHom.comp_apply]; congr 1; apply MvPolynomial.algHom_ext; intro s; simp
 
+/-- Universal chain rule for `pderiv` and `aeval` on ANY multivariate polynomial over an abstract
+finite variable type `σ` (no `Finset (Vertex 4)` expansion). -/
+private theorem pderiv_aeval_eq_sum {σ τ R : Type*} [Fintype σ] [DecidableEq σ] [DecidableEq τ]
+    [CommRing R] (f : σ → MvPolynomial τ R) (j : τ) (P : MvPolynomial σ R) :
+    pderiv j (aeval f P) = ∑ v : σ, aeval f (pderiv v P) * pderiv j (f v) := by
+  induction P using MvPolynomial.induction_on with
+  | C a => simp
+  | add p q hp hq =>
+    simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
+  | mul_X p u hp =>
+    simp only [map_mul, map_add, aeval_X, Derivation.leibniz, hp, smul_eq_mul]
+    have hsingle : (∑ v : σ, (aeval f p * aeval f (pderiv v (X u : MvPolynomial σ R))) * pderiv j (f v)) =
+        aeval f p * pderiv j (f u) := by
+      rw [Finset.sum_eq_single u]
+      · simp
+      · intro v _ hvu
+        rw [pderiv_X_of_ne (Ne.symm hvu), map_zero, mul_zero, zero_mul]
+      · intro h; exact absurd (Finset.mem_univ u) h
+    rw [← hsingle, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun v _ ↦ by ring
+
+private theorem pderiv_aeval_eq_aeval_pderiv_of_unique {σ τ R : Type*} [Fintype σ]
+    [DecidableEq σ] [DecidableEq τ] [CommRing R]
+    (f : σ → MvPolynomial τ R) (j : τ) (w : σ)
+    (hw : pderiv j (f w) = 1) (hother : ∀ v : σ, v ≠ w → pderiv j (f v) = 0)
+    (P : MvPolynomial σ R) :
+    pderiv j (aeval f P) = aeval f (pderiv w P) := by
+  rw [pderiv_aeval_eq_sum, Finset.sum_eq_single w]
+  · rw [hw, mul_one]
+  · intro v _ hvw; rw [hother v hvw, mul_zero]
+  · intro h; exact absurd (Finset.mem_univ w) h
+
+private theorem pderiv_aeval_topSubstVec (x₀ x₁ x₂ : K) (m : Fin 4) (Q : MvPolynomial (Vertex 4) K) :
+    pderiv m (aeval (topSubstVec x₀ x₁ x₂ (0 : K)) Q) =
+      aeval (topSubstVec x₀ x₁ x₂ (0 : K)) (pderiv (lagW3 m) Q) := by
+  refine pderiv_aeval_eq_aeval_pderiv_of_unique _ m (lagW3 m) ?_ ?_ Q
+  · simp [topSubstVec, weight_lagW3, lagW3Idx_lagW3]
+  · intro v hv
+    unfold topSubstVec
+    split_ifs with h0 h1 h2 h3
+    · simp
+    · simp
+    · simp
+    · have hne : lagW3Idx v ≠ m := fun h ↦ hv (by rw [← h, lagW3_lagW3Idx h3])
+      simp [pderiv_X, Pi.single_eq_of_ne hne]
+    · simp
+
+private theorem pderiv_zero_aeval_layer4 (Q : MvPolynomial (Vertex 4) K) :
+    pderiv (0 : Fin 4) (aeval (fun v : Vertex 4 ↦
+      if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+      else if Cube.weight v = 1 then X 1
+      else if Cube.weight v = 2 then X 2
+      else if Cube.weight v = 3 then X 3
+      else 0) Q) =
+      aeval (fun v : Vertex 4 ↦
+        if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+        else if Cube.weight v = 1 then X 1
+        else if Cube.weight v = 2 then X 2
+        else if Cube.weight v = 3 then X 3
+        else 0) (pderiv bot4V Q) := by
+  refine pderiv_aeval_eq_aeval_pderiv_of_unique _ 0 bot4V ?_ ?_ Q
+  · simp [show Cube.weight bot4V = 0 by decide]
+  · intro v hv
+    have hwb : ∀ u : Vertex 4, Cube.weight u = 0 → u = bot4V := by decide
+    have hwn0 : Cube.weight v ≠ 0 := fun h0 ↦ hv (hwb v h0)
+    split_ifs with h0 h1 h2 h3
+    · exact absurd h0 hwn0
+    · simp [pderiv_X]
+    · simp [pderiv_X]
+    · simp [pderiv_X]
+    · simp
+
+private theorem pderiv_inl_zeroTopSubst (x₁ x₂ x₃ : K) (s : Fin 6) (Q : MvPolynomial (Vertex 4) K) :
+    pderiv (Sum.inl s) (zeroTopSubst Q x₁ x₂ x₃) =
+      aeval (zeroTopSubstVec x₁ x₂ x₃) (pderiv (lagW2 s) Q) := by
+  unfold zeroTopSubst
+  refine pderiv_aeval_eq_aeval_pderiv_of_unique _ (Sum.inl s) (lagW2 s) ?_ ?_ Q
+  · simp [zeroTopSubstVec, weight_lagW2, lagW2Idx_lagW2]
+  · intro v hv
+    unfold zeroTopSubstVec
+    split_ifs with h0 h1 h2 h3
+    · simp
+    · simp
+    · have hne : lagW2Idx v ≠ s := fun h ↦ hv (by rw [← h, lagW2_lagW2Idx h2])
+      simp [pderiv_X, Pi.single_eq_of_ne (show (Sum.inl (lagW2Idx v) : Fin 6 ⊕ Fin 4) ≠ Sum.inl s from
+        fun h ↦ hne (Sum.inl.inj h))]
+    · simp [pderiv_X]
+    · simp
+
+private theorem pderiv_inr_zeroTopSubst (x₁ x₂ x₃ : K) (m : Fin 4) (Q : MvPolynomial (Vertex 4) K) :
+    pderiv (Sum.inr m) (zeroTopSubst Q x₁ x₂ x₃) =
+      aeval (zeroTopSubstVec x₁ x₂ x₃) (pderiv (lagW3 m) Q) := by
+  unfold zeroTopSubst
+  refine pderiv_aeval_eq_aeval_pderiv_of_unique _ (Sum.inr m) (lagW3 m) ?_ ?_ Q
+  · simp [zeroTopSubstVec, weight_lagW3, lagW3Idx_lagW3]
+  · intro v hv
+    unfold zeroTopSubstVec
+    split_ifs with h0 h1 h2 h3
+    · simp
+    · simp
+    · simp [pderiv_X]
+    · have hne : lagW3Idx v ≠ m := fun h ↦ hv (by rw [← h, lagW3_lagW3Idx h3])
+      simp [pderiv_X, Pi.single_eq_of_ne (show (Sum.inr (lagW3Idx v) : Fin 6 ⊕ Fin 4) ≠ Sum.inr m from
+        fun h ↦ hne (Sum.inr.inj h))]
+    · simp
+
+private theorem aeval_zeroTop_pderiv_inl (x₁ x₂ x₃ : K) (s : Fin 6) (Q : MvPolynomial (Vertex 4) K) :
+    aeval (topSubstVec x₁ x₂ x₃ (0 : K)) (pderiv (lagW2 s) Q) =
+      aeval (fun i : Fin 6 ⊕ Fin 4 ↦ match i with | Sum.inl _ => (0 : MvPolynomial (Fin 4) K) | Sum.inr j => X j)
+        (pderiv (Sum.inl s) (zeroTopSubst Q x₁ x₂ x₃)) := by
+  rw [pderiv_inl_zeroTopSubst, mv_aeval_aeval]
+  congr 2; funext v; unfold topSubstVec zeroTopSubstVec; split_ifs <;> simp
+
+private theorem aeval_zeroTop_pderiv_inr (x₁ x₂ x₃ : K) (m : Fin 4) (Q : MvPolynomial (Vertex 4) K) :
+    aeval (topSubstVec x₁ x₂ x₃ (0 : K)) (pderiv (lagW3 m) Q) =
+      aeval (fun i : Fin 6 ⊕ Fin 4 ↦ match i with | Sum.inl _ => (0 : MvPolynomial (Fin 4) K) | Sum.inr j => X j)
+        (pderiv (Sum.inr m) (zeroTopSubst Q x₁ x₂ x₃)) := by
+  rw [pderiv_inr_zeroTopSubst, mv_aeval_aeval]
+  congr 2; funext v; unfold topSubstVec zeroTopSubstVec; split_ifs <;> simp
+
+private theorem pderiv1_aeval_layer4 (Q : MvPolynomial (Vertex 4) K) :
+    pderiv (1 : Fin 4) (aeval (fun v : Vertex 4 ↦
+      if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+      else if Cube.weight v = 1 then X 1
+      else if Cube.weight v = 2 then X 2
+      else if Cube.weight v = 3 then X 3
+      else 0) Q) =
+      ∑ i : Fin 4, aeval (fun v : Vertex 4 ↦
+        if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+        else if Cube.weight v = 1 then X 1
+        else if Cube.weight v = 2 then X 2
+        else if Cube.weight v = 3 then X 3
+        else 0) (pderiv (lagW1 i) Q) := by
+  rw [pderiv_aeval_eq_sum]
+  have hw1_sub : (Finset.univ.image lagW1 : Finset (Vertex 4)) =
+      Finset.univ.filter (fun v : Vertex 4 ↦ Cube.weight v = 1) := by decide
+  have hinj : Function.Injective lagW1 := by intro a b h; revert a b h; decide
+  rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.image lagW1))]
+  · rw [Finset.sum_image (fun _ _ _ _ h ↦ hinj h)]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    simp [weight_lagW1]
+  · intro v _ hv
+    rw [hw1_sub, Finset.mem_filter] at hv
+    have hwn1 : Cube.weight v ≠ 1 := fun h ↦ hv ⟨Finset.mem_univ v, h⟩
+    have hpd0 : pderiv (1 : Fin 4) (if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+        else if Cube.weight v = 1 then X 1
+        else if Cube.weight v = 2 then X 2
+        else if Cube.weight v = 3 then X 3 else 0) = 0 := by
+      split_ifs <;> simp_all [pderiv_X]
+    rw [hpd0, mul_zero]
+
+private theorem pderiv2_aeval_layer4 (Q : MvPolynomial (Vertex 4) K) :
+    pderiv (2 : Fin 4) (aeval (fun v : Vertex 4 ↦
+      if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+      else if Cube.weight v = 1 then X 1
+      else if Cube.weight v = 2 then X 2
+      else if Cube.weight v = 3 then X 3
+      else 0) Q) =
+      ∑ s : Fin 6, aeval (fun v : Vertex 4 ↦
+        if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+        else if Cube.weight v = 1 then X 1
+        else if Cube.weight v = 2 then X 2
+        else if Cube.weight v = 3 then X 3
+        else 0) (pderiv (lagW2 s) Q) := by
+  rw [pderiv_aeval_eq_sum]
+  have hw2_sub : (Finset.univ.image lagW2 : Finset (Vertex 4)) =
+      Finset.univ.filter (fun v : Vertex 4 ↦ Cube.weight v = 2) := by decide
+  have hinj : Function.Injective lagW2 := by intro a b h; revert a b h; decide
+  rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.image lagW2))]
+  · rw [Finset.sum_image (fun _ _ _ _ h ↦ hinj h)]
+    refine Finset.sum_congr rfl fun s _ ↦ ?_
+    simp [weight_lagW2]
+  · intro v _ hv
+    rw [hw2_sub, Finset.mem_filter] at hv
+    have hwn2 : Cube.weight v ≠ 2 := fun h ↦ hv ⟨Finset.mem_univ v, h⟩
+    have hpd0 : pderiv (2 : Fin 4) (if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+        else if Cube.weight v = 1 then X 1
+        else if Cube.weight v = 2 then X 2
+        else if Cube.weight v = 3 then X 3 else 0) = 0 := by
+      split_ifs <;> simp_all [pderiv_X]
+    rw [hpd0, mul_zero]
+
+private theorem aeval_layer4_eq_aeval_layerPoly (Q : MvPolynomial (Vertex 4) K) :
+    aeval (fun v : Vertex 4 ↦
+      if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+      else if Cube.weight v = 1 then X 1
+      else if Cube.weight v = 2 then X 2
+      else if Cube.weight v = 3 then X 3
+      else 0) Q =
+      aeval (fun i : Fin 5 ↦ if h : i.val < 4 then (X ⟨i.val, h⟩ : MvPolynomial (Fin 4) K) else 0)
+        (layerPoly Q) := by
+  unfold layerPoly
+  rw [MvPolynomial.rename_eq_aeval, mv_aeval_aeval]
+  congr 2; funext v
+  simp only [Function.comp_apply, aeval_X, weightFin5]
+  have hle := Cube.CountingCompletion.weight_le v
+  have hcases : Cube.weight v = 0 ∨ Cube.weight v = 1 ∨ Cube.weight v = 2 ∨
+      Cube.weight v = 3 ∨ Cube.weight v = 4 := by omega
+  rcases hcases with h | h | h | h | h <;> simp [h]
+
 theorem eval_derivTaylor1BPoly {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
     (w : Vertex 4) (hw : Cube.weight w < 3) (m : Fin 4) (x : Fin 4 → K) :
     eval x (derivTaylor1BPoly P w m) =
       diagTaylor1Vec (x 3) (topB (pderiv w P) (x 0) (x 1) (x 2)) m := by
-  have _ := hw
+  have _ := hMA; have _ := hw
   unfold derivTaylor1BPoly diagTaylor1Vec topB
-  have hpd_comm : pderiv m (aeval (topSubstVec (x 0) (x 1) (x 2) (0 : K)) (pderiv w P)) =
-      aeval (topSubstVec (x 0) (x 1) (x 2) (0 : K)) (pderiv (lagW3 m) (pderiv w P)) := by
-    have hMA' : IsMultiAffine (pderiv w P) := fun v ↦ (degreeOf_pderiv_le' w v P).trans (hMA v)
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA']
-    conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA']
-    rw [map_sum, map_sum, map_sum, map_sum]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [map_mul, aeval_C, algebraMap_eq, pderiv_C_mul, pderiv_C_mul, map_mul, aeval_C, algebraMap_eq]
-    congr 1
-    by_cases hm : lagW3 m ∈ S
-    · have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-          X (lagW3 m) * ∏ v ∈ S.erase (lagW3 m), X v := (Finset.mul_prod_erase S _ hm).symm
-      have hts : topSubstVec (x 0) (x 1) (x 2) (0 : K) (lagW3 m) = X m := by
-        simp [topSubstVec, weight_lagW3, lagW3Idx_lagW3]
-      rw [hsplit, map_mul, aeval_X, hts, Derivation.leibniz, Derivation.leibniz,
-        pderiv_X_self, pderiv_X_self]
-      have h0L : pderiv m (aeval (topSubstVec (x 0) (x 1) (x 2) (0 : K)) (∏ v ∈ S.erase (lagW3 m), (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm
-        unfold topSubstVec at hvm
-        split_ifs at hvm with h0 h1 h2 h3
-        · simp at hvm
-        · simp at hvm
-        · simp at hvm
-        · rw [vars_X, Finset.mem_singleton] at hvm
-          exact (Finset.mem_erase.mp hv).1 (by rw [hvm, lagW3_lagW3Idx h3])
-        · simp at hvm
-      have h0R : pderiv (lagW3 m) (∏ v ∈ S.erase (lagW3 m), (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact (Finset.mem_erase.mp hv).1 hvm.symm
-      rw [h0L, h0R]; simp
-    · have h0L : pderiv m (aeval (topSubstVec (x 0) (x 1) (x 2) (0 : K)) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm
-        unfold topSubstVec at hvm
-        split_ifs at hvm with h0 h1 h2 h3
-        · simp at hvm
-        · simp at hvm
-        · simp at hvm
-        · rw [vars_X, Finset.mem_singleton] at hvm
-          exact hm (by rw [hvm, lagW3_lagW3Idx h3]; exact hv)
-        · simp at hvm
-      have h0R : pderiv (lagW3 m) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact hm (hvm ▸ hv)
-      rw [h0L, h0R, map_zero]
-  rw [hpd_comm, eval_aeval_eq, eval_aeval_eq]
+  rw [pderiv_aeval_topSubstVec, eval_aeval_eq, eval_aeval_eq]
   congr 2; funext v; unfold topSubstVec
   split_ifs <;> simp
 
@@ -1776,61 +1892,7 @@ theorem eval_derivTaylor1BPoly_w2_zero {P : MvPolynomial (Vertex 4) K} (hMA : Is
   have h1 := eval_derivTaylor1BPoly hMA (lagW2 s) (by rw [weight_lagW2]; decide) m ![x₁, x₂, x₃, 0]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h1
   rw [h1]
-  -- Both sides equal `(pderiv (Sum.inr m) (pderiv (Sum.inl s) (zeroTopSubst P x₁ x₂ x₃)))` evaluated at `0`:
-  have hpd_s : aeval (topSubstVec x₁ x₂ x₃ 0) (pderiv (lagW2 s) P) =
-      aeval (fun i : Fin 6 ⊕ Fin 4 ↦ match i with | Sum.inl _ => (0 : MvPolynomial (Fin 4) K) | Sum.inr j => X j)
-        (pderiv (Sum.inl s) (zeroTopSubst P x₁ x₂ x₃)) := by
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    conv_rhs => rw [zeroTopSubst, eq_sum_sqExp_of_multiaffine hMA]
-    rw [map_sum, map_sum, map_sum, map_sum, map_sum]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [pderiv_C_mul, map_mul, aeval_C, algebraMap_eq, map_mul, aeval_C, algebraMap_eq,
-      pderiv_C_mul, map_mul, aeval_C, algebraMap_eq]
-    congr 1
-    by_cases hs : lagW2 s ∈ S
-    · have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-          X (lagW2 s) * ∏ v ∈ S.erase (lagW2 s), X v := (Finset.mul_prod_erase S _ hs).symm
-      have hzs : zeroTopSubstVec x₁ x₂ x₃ (lagW2 s) = MvPolynomial.C x₃ + X (Sum.inl s) := by
-        simp [zeroTopSubstVec, weight_lagW2 s, lagW2Idx_lagW2]
-      rw [hsplit, Derivation.leibniz, pderiv_X_self, map_mul, aeval_X, hzs, Derivation.leibniz]
-      have h0L : pderiv (lagW2 s) (∏ v ∈ S.erase (lagW2 s), (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvs⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvs; exact (Finset.mem_erase.mp hv).1 hvs.symm
-      have h0R : pderiv (Sum.inl s) (aeval (zeroTopSubstVec x₁ x₂ x₃) (∏ v ∈ S.erase (lagW2 s), (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvs⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvs; unfold zeroTopSubstVec at hvs
-        split_ifs at hvs with h0 h1' h2 h3
-        · simp at hvs
-        · simp at hvs
-        · have hsub := vars_add_subset _ _ hvs
-          simp only [vars_C, Finset.empty_union, vars_X, Finset.mem_singleton, Sum.inl.injEq] at hsub
-          exact (Finset.mem_erase.mp hv).1 (by rw [hsub, lagW2_lagW2Idx h2])
-        · simp at hvs
-        · simp at hvs
-      rw [h0L, h0R, map_add (pderiv (Sum.inl s)), pderiv_C, pderiv_X_self, zero_add]
-      simp only [smul_eq_mul, mul_zero, zero_add, mul_one, mv_aeval_aeval]
-      congr 2; funext v; unfold zeroTopSubstVec topSubstVec; split_ifs <;> simp
-    · have h0L : pderiv (lagW2 s) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvs⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvs; exact hs (hvs ▸ hv)
-      have h0R : pderiv (Sum.inl s) (aeval (zeroTopSubstVec x₁ x₂ x₃) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvs⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvs; unfold zeroTopSubstVec at hvs
-        split_ifs at hvs with h0 h1' h2 h3
-        · simp at hvs
-        · simp at hvs
-        · have hsub := vars_add_subset _ _ hvs
-          simp only [vars_C, Finset.empty_union, vars_X, Finset.mem_singleton, Sum.inl.injEq] at hsub
-          exact hs (by rw [hsub, lagW2_lagW2Idx h2]; exact hv)
-        · simp at hvs
-        · simp at hvs
-      rw [h0L, h0R, map_zero, map_zero]
+  have hpd_s := aeval_zeroTop_pderiv_inl x₁ x₂ x₃ s P
   unfold diagTaylor1Vec topB
   rw [hpd_s, zeroTopSubst_eq_sum hMA x₁ x₂ x₃, map_sum, map_sum, map_sum, map_sum]
   rw [Finset.sum_eq_single ({s} : Finset (Fin 6))]
@@ -1931,187 +1993,32 @@ theorem eval_derivTaylor1BPoly_w1_zero {P : MvPolynomial (Vertex 4) K} (hMA : Is
 theorem sum_derivLayerBPoly_w1_eq_zero {P : MvPolynomial (Vertex 4) K}
     (hMA : IsMultiAffine P) (hL : layerPoly P = 0) (x : Fin 4 → K) :
     ∑ i : Fin 4, eval x (derivLayerBPoly P (lagW1 i)) = 0 := by
-  have hpd := congrArg (fun p : MvPolynomial (Fin 5) K ↦ eval ![x 0, x 1, x 2, x 3, 0] (pderiv 1 p)) hL
-  rw [map_zero, map_zero] at hpd
-  have hchain : eval ![x 0, x 1, x 2, x 3, 0] (pderiv 1 (layerPoly P)) =
-      ∑ i : Fin 4, eval x (derivLayerBPoly P (lagW1 i)) := by
-    unfold layerPoly
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    rw [map_sum, map_sum, map_sum]
-    have hsum_w1 (S : Finset (Vertex 4)) :
-        eval ![x 0, x 1, x 2, x 3, 0] (pderiv 1 (MvPolynomial.C (P.coeff (sqExp S)) *
-          ∏ v ∈ S, (X (⟨Cube.weight v, by have := Cube.CountingCompletion.weight_le v; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K))) =
-        ∑ i : Fin 4, eval x (aeval (fun v : Vertex 4 ↦
-          if Cube.weight v = 0 then X 0 else if Cube.weight v = 1 then X 1
-          else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-          (pderiv (lagW1 i) (MvPolynomial.C (P.coeff (sqExp S)) * ∏ v ∈ S, X v))) := by
-      have hderiv_prod : ∀ T : Finset (Vertex 4),
-          eval ![x 0, x 1, x 2, x 3, 0] (pderiv 1 (∏ v ∈ T,
-            (X (⟨Cube.weight v, by have := Cube.CountingCompletion.weight_le v; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K))) =
-          ∑ i : Fin 4, MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-            if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-            else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-            (pderiv (lagW1 i) (∏ v ∈ T, (X v : MvPolynomial (Vertex 4) K)))) := by
-        intro T
-        induction T using Finset.induction_on with
-        | empty => simp
-        | @insert a T ha ih =>
-          rw [Finset.prod_insert ha, Finset.prod_insert ha, Derivation.leibniz, smul_eq_mul, smul_eq_mul,
-            map_add, map_mul, map_mul, ih]
-          simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, Finset.sum_add_distrib, ← Finset.mul_sum]
-          have ha_eval : MvPolynomial.eval ![x 0, x 1, x 2, x 3, 0]
-              (X (⟨Cube.weight a, by have := Cube.CountingCompletion.weight_le a; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K) =
-              MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-                if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-                else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (X a : MvPolynomial (Vertex 4) K)) := by
-            have hle := Cube.CountingCompletion.weight_le a
-            have hcases : Cube.weight a = 0 ∨ Cube.weight a = 1 ∨ Cube.weight a = 2 ∨
-                Cube.weight a = 3 ∨ Cube.weight a = 4 := by omega
-            rcases hcases with h | h | h | h | h <;> simp [h]
-          have hT_eval : MvPolynomial.eval ![x 0, x 1, x 2, x 3, 0]
-              (∏ v ∈ T, (X (⟨Cube.weight v, by have := Cube.CountingCompletion.weight_le v; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K)) =
-              MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-                if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-                else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (∏ v ∈ T, (X v : MvPolynomial (Vertex 4) K))) := by
-            rw [map_prod, map_prod, map_prod]
-            refine Finset.prod_congr rfl fun v _ ↦ ?_
-            have hle := Cube.CountingCompletion.weight_le v
-            have hcases : Cube.weight v = 0 ∨ Cube.weight v = 1 ∨ Cube.weight v = 2 ∨
-                Cube.weight v = 3 ∨ Cube.weight v = 4 := by omega
-            rcases hcases with h | h | h | h | h <;> simp [h]
-          have ha_pd : MvPolynomial.eval ![x 0, x 1, x 2, x 3, 0]
-              (pderiv 1 (X (⟨Cube.weight a, by have := Cube.CountingCompletion.weight_le a; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K)) =
-              ∑ i : Fin 4, MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-                if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-                else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (pderiv (lagW1 i) (X a : MvPolynomial (Vertex 4) K))) := by
-            rw [pderiv_X]
-            by_cases hw1 : Cube.weight a = 1
-            · obtain ⟨i₀, rfl⟩ : ∃ i₀ : Fin 4, a = lagW1 i₀ :=
-                (show ∀ v : Vertex 4, Cube.weight v = 1 → ∃ i₀ : Fin 4, v = lagW1 i₀ by decide) a hw1
-              simp only [weight_lagW1]
-              rw [Finset.sum_eq_single i₀]
-              · simp [pderiv_X]
-              · intro i _ hi
-                have hne : lagW1 i₀ ≠ lagW1 i := fun h ↦ hi (by
-                  have := congrFun h i; simp [lagW1] at this; exact this)
-                simp [pderiv_X, Pi.single_eq_of_ne hne]
-              · intro h; exact absurd (Finset.mem_univ i₀) h
-            · have hne1 : (⟨Cube.weight a, by have := Cube.CountingCompletion.weight_le a; omega⟩ : Fin 5) ≠ 1 := by
-                intro h; apply hw1; exact congrArg Fin.val h
-              rw [Pi.single_eq_of_ne hne1, map_zero]; symm
-              refine Finset.sum_eq_zero fun i _ ↦ ?_
-              have hne : a ≠ lagW1 i := fun h ↦ hw1 (h ▸ weight_lagW1 i)
-              simp [pderiv_X, Pi.single_eq_of_ne hne]
-          rw [ha_eval, hT_eval, ha_pd]
-      rw [pderiv_C_mul, map_mul, eval_C, hderiv_prod S, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ ↦ by
-        rw [pderiv_C_mul, map_mul, aeval_C, algebraMap_eq, map_mul, eval_C]
-    have hstep : (∑ S : Finset (Vertex 4), eval ![x 0, x 1, x 2, x 3, 0] (pderiv 1 (rename weightFin5
-        (MvPolynomial.C (P.coeff (sqExp S)) * ∏ v ∈ S, X v)))) =
-        ∑ S : Finset (Vertex 4), ∑ i : Fin 4, eval x (aeval (fun v : Vertex 4 ↦
-          if Cube.weight v = 0 then X 0 else if Cube.weight v = 1 then X 1
-          else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-          (pderiv (lagW1 i) (MvPolynomial.C (P.coeff (sqExp S)) * ∏ v ∈ S, X v))) :=
-      Finset.sum_congr rfl fun S _ ↦ by
-        simp only [map_mul, MvPolynomial.rename_C, map_prod, MvPolynomial.rename_X]; exact hsum_w1 S
-    rw [hstep, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    unfold derivLayerBPoly
-    conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    simp [map_sum]
-  rw [← hchain, hpd]
+  have _ := hMA
+  have hP0 : aeval (fun v : Vertex 4 ↦
+      if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+      else if Cube.weight v = 1 then X 1
+      else if Cube.weight v = 2 then X 2
+      else if Cube.weight v = 3 then X 3
+      else 0) P = 0 := by
+    rw [aeval_layer4_eq_aeval_layerPoly, hL, map_zero]
+  have hpd := congrArg (fun p : MvPolynomial (Fin 4) K ↦ eval x (pderiv 1 p)) hP0
+  rw [map_zero, map_zero, pderiv1_aeval_layer4, map_sum] at hpd
+  exact hpd
 
 theorem sum_derivLayerBPoly_w2_eq_zero {P : MvPolynomial (Vertex 4) K}
     (hMA : IsMultiAffine P) (hL : layerPoly P = 0) (x : Fin 4 → K) :
     ∑ s : Fin 6, eval x (derivLayerBPoly P (lagW2 s)) = 0 := by
-  have hpd := congrArg (fun p : MvPolynomial (Fin 5) K ↦ eval ![x 0, x 1, x 2, x 3, 0] (pderiv 2 p)) hL
-  rw [map_zero, map_zero] at hpd
-  have hchain : eval ![x 0, x 1, x 2, x 3, 0] (pderiv 2 (layerPoly P)) =
-      ∑ s : Fin 6, eval x (derivLayerBPoly P (lagW2 s)) := by
-    unfold layerPoly
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    rw [map_sum, map_sum, map_sum]
-    have hsum_w2 (S : Finset (Vertex 4)) :
-        eval ![x 0, x 1, x 2, x 3, 0] (pderiv 2 (MvPolynomial.C (P.coeff (sqExp S)) *
-          ∏ v ∈ S, (X (⟨Cube.weight v, by have := Cube.CountingCompletion.weight_le v; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K))) =
-        ∑ s : Fin 6, eval x (aeval (fun v : Vertex 4 ↦
-          if Cube.weight v = 0 then X 0 else if Cube.weight v = 1 then X 1
-          else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-          (pderiv (lagW2 s) (MvPolynomial.C (P.coeff (sqExp S)) * ∏ v ∈ S, X v))) := by
-      have hderiv_prod : ∀ T : Finset (Vertex 4),
-          eval ![x 0, x 1, x 2, x 3, 0] (pderiv 2 (∏ v ∈ T,
-            (X (⟨Cube.weight v, by have := Cube.CountingCompletion.weight_le v; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K))) =
-          ∑ s : Fin 6, MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-            if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-            else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-            (pderiv (lagW2 s) (∏ v ∈ T, (X v : MvPolynomial (Vertex 4) K)))) := by
-        intro T
-        induction T using Finset.induction_on with
-        | empty => simp
-        | @insert a T ha ih =>
-          rw [Finset.prod_insert ha, Finset.prod_insert ha, Derivation.leibniz, smul_eq_mul, smul_eq_mul,
-            map_add, map_mul, map_mul, ih]
-          simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, Finset.sum_add_distrib, ← Finset.mul_sum]
-          have ha_eval : MvPolynomial.eval ![x 0, x 1, x 2, x 3, 0]
-              (X (⟨Cube.weight a, by have := Cube.CountingCompletion.weight_le a; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K) =
-              MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-                if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-                else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (X a : MvPolynomial (Vertex 4) K)) := by
-            have hle := Cube.CountingCompletion.weight_le a
-            have hcases : Cube.weight a = 0 ∨ Cube.weight a = 1 ∨ Cube.weight a = 2 ∨
-                Cube.weight a = 3 ∨ Cube.weight a = 4 := by omega
-            rcases hcases with h | h | h | h | h <;> simp [h]
-          have hT_eval : MvPolynomial.eval ![x 0, x 1, x 2, x 3, 0]
-              (∏ v ∈ T, (X (⟨Cube.weight v, by have := Cube.CountingCompletion.weight_le v; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K)) =
-              MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-                if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-                else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (∏ v ∈ T, (X v : MvPolynomial (Vertex 4) K))) := by
-            rw [map_prod, map_prod, map_prod]
-            refine Finset.prod_congr rfl fun v _ ↦ ?_
-            have hle := Cube.CountingCompletion.weight_le v
-            have hcases : Cube.weight v = 0 ∨ Cube.weight v = 1 ∨ Cube.weight v = 2 ∨
-                Cube.weight v = 3 ∨ Cube.weight v = 4 := by omega
-            rcases hcases with h | h | h | h | h <;> simp [h]
-          have ha_pd : MvPolynomial.eval ![x 0, x 1, x 2, x 3, 0]
-              (pderiv 2 (X (⟨Cube.weight a, by have := Cube.CountingCompletion.weight_le a; omega⟩ : Fin 5) : MvPolynomial (Fin 5) K)) =
-              ∑ s : Fin 6, MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-                if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-                else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (pderiv (lagW2 s) (X a : MvPolynomial (Vertex 4) K))) := by
-            rw [pderiv_X]
-            by_cases hw2 : Cube.weight a = 2
-            · obtain ⟨s₀, rfl⟩ : ∃ s₀ : Fin 6, a = lagW2 s₀ := ⟨lagW2Idx a, (lagW2_lagW2Idx hw2).symm⟩
-              simp only [weight_lagW2]
-              rw [Finset.sum_eq_single s₀]
-              · simp [pderiv_X]
-              · intro s _ hs
-                have hne : lagW2 s₀ ≠ lagW2 s := fun h ↦ hs (by
-                  have := congrArg lagW2Idx h; simpa [lagW2Idx_lagW2] using this.symm)
-                simp [pderiv_X, Pi.single_eq_of_ne hne]
-              · intro h; exact absurd (Finset.mem_univ s₀) h
-            · have hne2 : (⟨Cube.weight a, by have := Cube.CountingCompletion.weight_le a; omega⟩ : Fin 5) ≠ 2 := by
-                intro h; apply hw2; exact congrArg Fin.val h
-              rw [Pi.single_eq_of_ne hne2, map_zero]; symm
-              refine Finset.sum_eq_zero fun s _ ↦ ?_
-              have hne : a ≠ lagW2 s := fun h ↦ hw2 (h ▸ weight_lagW2 s)
-              simp [pderiv_X, Pi.single_eq_of_ne hne]
-          rw [ha_eval, hT_eval, ha_pd]
-      rw [pderiv_C_mul, map_mul, eval_C, hderiv_prod S, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun s _ ↦ by
-        rw [pderiv_C_mul, map_mul, aeval_C, algebraMap_eq, map_mul, eval_C]
-    have hstep : (∑ S : Finset (Vertex 4), eval ![x 0, x 1, x 2, x 3, 0] (pderiv 2 (rename weightFin5
-        (MvPolynomial.C (P.coeff (sqExp S)) * ∏ v ∈ S, X v)))) =
-        ∑ S : Finset (Vertex 4), ∑ s : Fin 6, eval x (aeval (fun v : Vertex 4 ↦
-          if Cube.weight v = 0 then X 0 else if Cube.weight v = 1 then X 1
-          else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-          (pderiv (lagW2 s) (MvPolynomial.C (P.coeff (sqExp S)) * ∏ v ∈ S, X v))) :=
-      Finset.sum_congr rfl fun S _ ↦ by
-        simp only [map_mul, MvPolynomial.rename_C, map_prod, MvPolynomial.rename_X]; exact hsum_w2 S
-    rw [hstep, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun s _ ↦ ?_
-    unfold derivLayerBPoly
-    conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    simp [map_sum]
-  rw [← hchain, hpd]
+  have _ := hMA
+  have hP0 : aeval (fun v : Vertex 4 ↦
+      if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K)
+      else if Cube.weight v = 1 then X 1
+      else if Cube.weight v = 2 then X 2
+      else if Cube.weight v = 3 then X 3
+      else 0) P = 0 := by
+    rw [aeval_layer4_eq_aeval_layerPoly, hL, map_zero]
+  have hpd := congrArg (fun p : MvPolynomial (Fin 4) K ↦ eval x (pderiv 2 p)) hP0
+  rw [map_zero, map_zero, pderiv2_aeval_layer4, map_sum] at hpd
+  exact hpd
 
 /-- Layer-sum vanishing of `derivTaylor1BPoly P (lagW1 i) m` over `i : Fin 4` when `diagTaylor1Vec (topB P) ≡ 0`! -/
 theorem sum_derivTaylor1BPoly_w1_eq_zero [Infinite K] {P : MvPolynomial (Vertex 4) K}
@@ -2119,7 +2026,7 @@ theorem sum_derivTaylor1BPoly_w1_eq_zero [Infinite K] {P : MvPolynomial (Vertex 
     (hB1 : ∀ x₀ x₁ x₂ x₃ m, diagTaylor1Vec x₃ (topB P x₀ x₁ x₂) m = 0)
     (m : Fin 4) (x : Fin 4 → K) :
     ∑ i : Fin 4, eval x (derivTaylor1BPoly P (lagW1 i) m) = 0 := by
-  -- View `diagTaylor1Vec (x 3) (topB P (x 0) t (x 2)) m = 0` as a polynomial in `t` and take `∂/∂t` at `t = x 1`!
+  have _ := hMA
   let g : MvPolynomial (Fin 4) K :=
     aeval (fun v : Vertex 4 ↦
       if Cube.weight v = 0 then X 0 else if Cube.weight v = 1 then X 1
@@ -2129,125 +2036,15 @@ theorem sum_derivTaylor1BPoly_w1_eq_zero [Infinite K] {P : MvPolynomial (Vertex 
     have hev : eval y g = diagTaylor1Vec (y 3) (topB P (y 0) (y 1) (y 2)) m := by
       have h1 : eval y g = eval (fun _ ↦ y 3) (aeval (topSubstVec (y 0) (y 1) (y 2) 0) (pderiv (lagW3 m) P)) := by
         unfold g; rw [eval_aeval_eq, eval_aeval_eq]; congr 2; funext v; unfold topSubstVec; split_ifs <;> simp
-      rw [h1]
-      -- Same commutation as `eval_derivTaylor1BPoly`:
-      have hpd_comm : pderiv m (topB P (y 0) (y 1) (y 2)) =
-          aeval (topSubstVec (y 0) (y 1) (y 2) 0) (pderiv (lagW3 m) P) := by
-        unfold topB; conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-        conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-        rw [map_sum, map_sum, map_sum, map_sum]
-        refine Finset.sum_congr rfl fun S _ ↦ ?_
-        rw [map_mul, aeval_C, algebraMap_eq, pderiv_C_mul, pderiv_C_mul, map_mul, aeval_C, algebraMap_eq]
-        congr 1
-        by_cases hm : lagW3 m ∈ S
-        · have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-              X (lagW3 m) * ∏ v ∈ S.erase (lagW3 m), X v := (Finset.mul_prod_erase S _ hm).symm
-          have hts : topSubstVec (y 0) (y 1) (y 2) (0 : K) (lagW3 m) = X m := by
-            simp [topSubstVec, weight_lagW3, lagW3Idx_lagW3]
-          rw [hsplit, map_mul, aeval_X, hts, Derivation.leibniz, Derivation.leibniz,
-            pderiv_X_self, pderiv_X_self]
-          have h0L : pderiv m (aeval (topSubstVec (y 0) (y 1) (y 2) (0 : K)) (∏ v ∈ S.erase (lagW3 m), (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-            apply pderiv_eq_zero_of_notMem_vars; intro hmem; rw [map_prod] at hmem
-            obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem); rw [aeval_X] at hvm
-            unfold topSubstVec at hvm; split_ifs at hvm with h0 h1' h2 h3
-            · simp at hvm
-            · simp at hvm
-            · simp at hvm
-            · rw [vars_X, Finset.mem_singleton] at hvm
-              exact (Finset.mem_erase.mp hv).1 (by rw [hvm, lagW3_lagW3Idx h3])
-            · simp at hvm
-          have h0R : pderiv (lagW3 m) (∏ v ∈ S.erase (lagW3 m), (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-            apply pderiv_eq_zero_of_notMem_vars; intro hmem
-            obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-            rw [vars_X, Finset.mem_singleton] at hvm; exact (Finset.mem_erase.mp hv).1 hvm.symm
-          rw [h0L, h0R]; simp
-        · have h0L : pderiv m (aeval (topSubstVec (y 0) (y 1) (y 2) (0 : K)) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-            apply pderiv_eq_zero_of_notMem_vars; intro hmem; rw [map_prod] at hmem
-            obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem); rw [aeval_X] at hvm
-            unfold topSubstVec at hvm; split_ifs at hvm with h0 h1' h2 h3
-            · simp at hvm
-            · simp at hvm
-            · simp at hvm
-            · rw [vars_X, Finset.mem_singleton] at hvm
-              exact hm (by rw [hvm, lagW3_lagW3Idx h3]; exact hv)
-            · simp at hvm
-          have h0R : pderiv (lagW3 m) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-            apply pderiv_eq_zero_of_notMem_vars; intro hmem
-            obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-            rw [vars_X, Finset.mem_singleton] at hvm; exact hm (hvm ▸ hv)
-          rw [h0L, h0R, map_zero]
-      rw [← hpd_comm]; rfl
+      rw [h1, ← pderiv_aeval_topSubstVec]; rfl
     rw [hev, hB1, map_zero]
   have hpd := congrArg (fun p : MvPolynomial (Fin 4) K ↦ eval x (pderiv 1 p)) hg0
   rw [map_zero, map_zero] at hpd
-  have hchain : eval x (pderiv 1 g) = ∑ i : Fin 4, eval x (derivTaylor1BPoly P (lagW1 i) m) := by
-    let Qm := pderiv (lagW3 m) P
-    have hMAQ : IsMultiAffine Qm := fun v ↦ (degreeOf_pderiv_le' (lagW3 m) v P).trans (hMA v)
-    have hpd_comm (i : Fin 4) : pderiv (lagW1 i) Qm = pderiv (lagW3 m) (pderiv (lagW1 i) P) :=
-      pderiv_comm' (lagW1 i) (lagW3 m) P
-    dsimp only [g, derivTaylor1BPoly]
-    change eval x (pderiv 1 (aeval _ Qm)) = _
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMAQ]
-    rw [map_sum, map_sum, map_sum]
-    have hterm (S : Finset (Vertex 4)) :
-        eval x (pderiv 1 (aeval (fun v : Vertex 4 ↦
-          if Cube.weight v = 0 then X 0 else if Cube.weight v = 1 then X 1
-          else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-          (MvPolynomial.C (Qm.coeff (sqExp S)) * ∏ v ∈ S, X v))) =
-        ∑ i : Fin 4, eval x (aeval (fun v : Vertex 4 ↦
-          if Cube.weight v = 0 then X 0 else if Cube.weight v = 1 then X 1
-          else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-          (pderiv (lagW1 i) (MvPolynomial.C (Qm.coeff (sqExp S)) * ∏ v ∈ S, X v))) := by
-      rw [map_mul, aeval_C, algebraMap_eq, pderiv_C_mul, map_mul, eval_C]
-      have hprod : ∀ T : Finset (Vertex 4),
-          MvPolynomial.eval x (pderiv 1 (aeval (fun v : Vertex 4 ↦
-            if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-            else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (∏ v ∈ T, (X v : MvPolynomial (Vertex 4) K)))) =
-          ∑ i : Fin 4, MvPolynomial.eval x (aeval (fun v : Vertex 4 ↦
-            if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-            else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0)
-            (pderiv (lagW1 i) (∏ v ∈ T, (X v : MvPolynomial (Vertex 4) K)))) := by
-        intro T
-        induction T using Finset.induction_on with
-        | empty => simp [map_one]
-        | @insert a T ha ih =>
-          simp_rw [Finset.prod_insert ha]
-          rw [map_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul,
-            map_add, map_mul, map_mul, ih]
-          simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, Finset.sum_add_distrib, ← Finset.mul_sum]
-          have ha_pd : eval x (pderiv 1 (aeval (fun v : Vertex 4 ↦
-              if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-              else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (X a : MvPolynomial (Vertex 4) K))) =
-              ∑ i : Fin 4, eval x (aeval (fun v : Vertex 4 ↦
-                if Cube.weight v = 0 then (X 0 : MvPolynomial (Fin 4) K) else if Cube.weight v = 1 then X 1
-                else if Cube.weight v = 2 then X 2 else if Cube.weight v = 3 then X 3 else 0) (pderiv (lagW1 i) (X a : MvPolynomial (Vertex 4) K))) := by
-            rw [aeval_X]
-            by_cases hw1 : Cube.weight a = 1
-            · obtain ⟨i₀, rfl⟩ : ∃ i₀ : Fin 4, a = lagW1 i₀ :=
-                (show ∀ v : Vertex 4, Cube.weight v = 1 → ∃ i₀ : Fin 4, v = lagW1 i₀ by decide) a hw1
-              simp only [weight_lagW1, show (1 : ℕ) ≠ 0 by decide, ↓reduceIte, pderiv_X_self, map_one]
-              rw [Finset.sum_eq_single i₀]
-              · simp [pderiv_X]
-              · intro i _ hi
-                have hne : lagW1 i₀ ≠ lagW1 i := fun h ↦ hi (by have := congrFun h i; simp [lagW1] at this; exact this)
-                simp [pderiv_X, Pi.single_eq_of_ne hne]
-              · intro h; exact absurd (Finset.mem_univ i₀) h
-            · have h0 : pderiv (1 : Fin 4) (if Cube.weight a = 0 then X 0 else if Cube.weight a = 1 then X 1
-                  else if Cube.weight a = 2 then X 2 else if Cube.weight a = 3 then X 3 else 0 : MvPolynomial (Fin 4) K) = 0 := by
-                split_ifs <;> simp [pderiv_X]
-              rw [h0, map_zero]; symm
-              refine Finset.sum_eq_zero fun i _ ↦ ?_
-              have hne : a ≠ lagW1 i := fun h ↦ hw1 (h ▸ weight_lagW1 i)
-              simp [pderiv_X, Pi.single_eq_of_ne hne]
-          rw [ha_pd]
-      rw [hprod S, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ ↦ by simp
-    simp_rw [hterm]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [← hpd_comm i]; conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMAQ]
-    simp [map_sum]
-  rw [← hchain, hpd]
+  rw [pderiv1_aeval_layer4, map_sum] at hpd
+  convert hpd using 1
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  unfold derivTaylor1BPoly
+  rw [pderiv_comm' (lagW3 m) (lagW1 i) P]
 
 /-- Zariski-density helper on `K⁴`: if `fPoly : MvPolynomial (Fin 4) K` vanishes whenever `eval x G ≠ 0`
 (for some nonzero `G`), then `fPoly = 0` identically on all of `K⁴`! -/
@@ -2595,203 +2392,25 @@ theorem derivLayerBPoly_bot4V_eq_zero {P : MvPolynomial (Vertex 4) K}
       else if Cube.weight v = 2 then X 2
       else if Cube.weight v = 3 then X 3
       else (0 : MvPolynomial (Fin 4) K)) P) = derivLayerBPoly P bot4V := by
-    unfold derivLayerBPoly
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    rw [map_sum, map_sum, map_sum, map_sum]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [map_mul, aeval_C, algebraMap_eq, pderiv_C_mul, pderiv_C_mul, map_mul, aeval_C, algebraMap_eq]
-    congr 1
-    by_cases hb : bot4V ∈ S
-    · have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-          X bot4V * ∏ v ∈ S.erase bot4V, X v := (Finset.mul_prod_erase S _ hb).symm
-      rw [hsplit, map_mul, aeval_X, show Cube.weight bot4V = 0 by decide, ite_eq_left rfl,
-        Derivation.leibniz, Derivation.leibniz, pderiv_X_self, pderiv_X_self]
-      have h0L : pderiv (0 : Fin 4) (aeval (fun v : Vertex 4 ↦
-          if Cube.weight v = 0 then X 0
-          else if Cube.weight v = 1 then X 1
-          else if Cube.weight v = 2 then X 2
-          else if Cube.weight v = 3 then X 3
-          else (0 : MvPolynomial (Fin 4) K)) (∏ v ∈ S.erase bot4V, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm
-        have hwb : ∀ u : Vertex 4, Cube.weight u = 0 → u = bot4V := by decide
-        have hwn0 : Cube.weight v ≠ 0 := fun hw0 ↦ (Finset.mem_erase.mp hv).1 (hwb v hw0)
-        split_ifs at hvm with h0 h1 h2 h3
-        · exact hwn0 h0
-        · simp [vars_X] at hvm
-        · simp [vars_X] at hvm
-        · simp [vars_X] at hvm
-        · simp at hvm
-      have h0R : pderiv bot4V (∏ v ∈ S.erase bot4V, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact (Finset.mem_erase.mp hv).1 hvm.symm
-      rw [h0L, h0R]; simp
-    · have h0L : pderiv (0 : Fin 4) (aeval (fun v : Vertex 4 ↦
-          if Cube.weight v = 0 then X 0
-          else if Cube.weight v = 1 then X 1
-          else if Cube.weight v = 2 then X 2
-          else if Cube.weight v = 3 then X 3
-          else (0 : MvPolynomial (Fin 4) K)) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm
-        have hwb : ∀ u : Vertex 4, Cube.weight u = 0 → u = bot4V := by decide
-        have hwn0 : Cube.weight v ≠ 0 := fun hw0 ↦ hb (hwb v hw0 ▸ hv)
-        split_ifs at hvm with h0 h1 h2 h3
-        · exact hwn0 h0
-        · simp [vars_X] at hvm
-        · simp [vars_X] at hvm
-        · simp [vars_X] at hvm
-        · simp at hvm
-      have h0R : pderiv bot4V (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact hb (hvm ▸ hv)
-      rw [h0L, h0R, map_zero]
+    have _ := hMA
+    exact pderiv_zero_aeval_layer4 P
   rw [← hpd, hP0, map_zero]
 
 /-- `pderiv 0 (derivLayerBPoly P w) = derivLayerBPoly (pderiv bot4V P) w` for `w ≠ bot4V`. -/
 theorem pderiv_zero_derivLayerBPoly {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
     (w : Vertex 4) :
     pderiv (0 : Fin 4) (derivLayerBPoly P w) = derivLayerBPoly (pderiv bot4V P) w := by
-  have hMAw : IsMultiAffine (pderiv w P) := fun v ↦ (degreeOf_pderiv_le' w v P).trans (hMA v)
-  have hcomm : pderiv bot4V (pderiv w P) = pderiv w (pderiv bot4V P) := pderiv_comm' _ _ _
+  have _ := hMA
   unfold derivLayerBPoly
-  rw [← hcomm]
-  conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMAw]
-  conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMAw]
-  rw [map_sum, map_sum, map_sum, map_sum]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
-  rw [map_mul, aeval_C, algebraMap_eq, pderiv_C_mul, pderiv_C_mul, map_mul, aeval_C, algebraMap_eq]
-  congr 1
-  by_cases hb : bot4V ∈ S
-  · have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-        X bot4V * ∏ v ∈ S.erase bot4V, X v := (Finset.mul_prod_erase S _ hb).symm
-    rw [hsplit, map_mul, aeval_X, show Cube.weight bot4V = 0 by decide, ite_eq_left rfl,
-      Derivation.leibniz, Derivation.leibniz, pderiv_X_self, pderiv_X_self]
-    have h0L : pderiv (0 : Fin 4) (aeval (fun v : Vertex 4 ↦
-        if Cube.weight v = 0 then X 0
-        else if Cube.weight v = 1 then X 1
-        else if Cube.weight v = 2 then X 2
-        else if Cube.weight v = 3 then X 3
-        else (0 : MvPolynomial (Fin 4) K)) (∏ v ∈ S.erase bot4V, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-      apply pderiv_eq_zero_of_notMem_vars; intro hmem
-      rw [map_prod] at hmem
-      obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-      rw [aeval_X] at hvm
-      have hwb : ∀ u : Vertex 4, Cube.weight u = 0 → u = bot4V := by decide
-      have hwn0 : Cube.weight v ≠ 0 := fun hw0 ↦ (Finset.mem_erase.mp hv).1 (hwb v hw0)
-      split_ifs at hvm with h0 h1 h2 h3
-      · exact hwn0 h0
-      · simp [vars_X] at hvm
-      · simp [vars_X] at hvm
-      · simp [vars_X] at hvm
-      · simp at hvm
-    have h0R : pderiv bot4V (∏ v ∈ S.erase bot4V, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-      apply pderiv_eq_zero_of_notMem_vars; intro hmem
-      obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-      rw [vars_X, Finset.mem_singleton] at hvm
-      exact (Finset.mem_erase.mp hv).1 hvm.symm
-    rw [h0L, h0R]; simp
-  · have h0L : pderiv (0 : Fin 4) (aeval (fun v : Vertex 4 ↦
-        if Cube.weight v = 0 then X 0
-        else if Cube.weight v = 1 then X 1
-        else if Cube.weight v = 2 then X 2
-        else if Cube.weight v = 3 then X 3
-        else (0 : MvPolynomial (Fin 4) K)) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-      apply pderiv_eq_zero_of_notMem_vars; intro hmem
-      rw [map_prod] at hmem
-      obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-      rw [aeval_X] at hvm
-      have hwb : ∀ u : Vertex 4, Cube.weight u = 0 → u = bot4V := by decide
-      have hwn0 : Cube.weight v ≠ 0 := fun hw0 ↦ hb (hwb v hw0 ▸ hv)
-      split_ifs at hvm with h0 h1 h2 h3
-      · exact hwn0 h0
-      · simp [vars_X] at hvm
-      · simp [vars_X] at hvm
-      · simp [vars_X] at hvm
-      · simp at hvm
-    have h0R : pderiv bot4V (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-      apply pderiv_eq_zero_of_notMem_vars; intro hmem
-      obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-      rw [vars_X, Finset.mem_singleton] at hvm
-      exact hb (hvm ▸ hv)
-    rw [h0L, h0R, map_zero]
+  rw [pderiv_zero_aeval_layer4, pderiv_comm' bot4V w P]
 
 /-- `eval ![x₁, x₂, x₃, 0] (derivLayerBPoly Q (lagW2 s)) = zeroTopCoeff Q x₁ x₂ x₃ {s} ∅`
 for any multiaffine `Q`. -/
 theorem eval_derivLayerBPoly_w2_zero {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q)
     (s : Fin 6) (x₁ x₂ x₃ : K) :
     eval ![x₁, x₂, x₃, 0] (derivLayerBPoly Q (lagW2 s)) = zeroTopCoeff Q x₁ x₂ x₃ {s} ∅ := by
-  have hpd_s : aeval (topSubstVec x₁ x₂ x₃ (0 : K)) (pderiv (lagW2 s) Q) =
-      aeval (fun i : Fin 6 ⊕ Fin 4 ↦ match i with | Sum.inl _ => (0 : MvPolynomial (Fin 4) K) | Sum.inr j => X j)
-        (pderiv (Sum.inl s) (zeroTopSubst Q x₁ x₂ x₃)) := by
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    conv_rhs => rw [zeroTopSubst, eq_sum_sqExp_of_multiaffine hMA]
-    rw [map_sum, map_sum, map_sum, map_sum, map_sum]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [pderiv_C_mul, map_mul, aeval_C, algebraMap_eq, map_mul, aeval_C, algebraMap_eq,
-      pderiv_C_mul, map_mul, aeval_C, algebraMap_eq]
-    congr 1
-    by_cases hs : lagW2 s ∈ S
-    · have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-          X (lagW2 s) * ∏ v ∈ S.erase (lagW2 s), X v := (Finset.mul_prod_erase S _ hs).symm
-      rw [hsplit, Derivation.leibniz, pderiv_X_self, map_mul, aeval_X]
-      have hwl : Cube.weight (lagW2 s) = 2 := weight_lagW2 s
-      have hidx : lagW2Idx (lagW2 s) = s := lagW2Idx_lagW2 s
-      simp only [zeroTopSubstVec, hwl, show (2 : ℕ) ≠ 0 by decide, show (2 : ℕ) ≠ 1 by decide, ↓reduceIte, hidx]
-      rw [Derivation.leibniz, map_add (pderiv (Sum.inl s)), pderiv_C, pderiv_X_self, zero_add]
-      have h0L : pderiv (lagW2 s) (∏ v ∈ S.erase (lagW2 s), (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact (Finset.mem_erase.mp hv).1 hvm.symm
-      have h0R : pderiv (Sum.inl s) (aeval (zeroTopSubstVec x₁ x₂ x₃) (∏ v ∈ S.erase (lagW2 s), (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm; unfold zeroTopSubstVec at hvm
-        split_ifs at hvm with h0 h1 h2 h3
-        · simp at hvm
-        · simp at hvm
-        · have hne : lagW2Idx v ≠ s := fun heq ↦
-            (Finset.mem_erase.mp hv).1 (by rw [← heq, lagW2_lagW2Idx h2])
-          have hsub := vars_add_subset (MvPolynomial.C x₃) (X (Sum.inl (lagW2Idx v))) hvm
-          simp only [vars_C, Finset.empty_union, vars_X, Finset.mem_singleton, Sum.inl.injEq] at hsub
-          exact hne hsub.symm
-        · simp [vars_X] at hvm
-        · simp at hvm
-      rw [h0L, h0R, smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
-        mul_zero, zero_add, mul_zero, zero_add, mul_one, mul_one, mv_aeval_aeval]
-      congr 2; funext v
-      unfold topSubstVec zeroTopSubstVec; split_ifs <;> simp
-    · have h0L : pderiv (lagW2 s) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact hs (hvm ▸ hv)
-      have h0R : pderiv (Sum.inl s) (aeval (zeroTopSubstVec x₁ x₂ x₃) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm; unfold zeroTopSubstVec at hvm
-        split_ifs at hvm with h0 h1 h2 h3
-        · simp at hvm
-        · simp at hvm
-        · have hne : lagW2Idx v ≠ s := fun heq ↦ hs (by rw [← heq, lagW2_lagW2Idx h2]; exact hv)
-          have hsub := vars_add_subset (MvPolynomial.C x₃) (X (Sum.inl (lagW2Idx v))) hvm
-          simp only [vars_C, Finset.empty_union, vars_X, Finset.mem_singleton, Sum.inl.injEq] at hsub
-          exact hne hsub.symm
-        · simp [vars_X] at hvm
-        · simp at hvm
-      rw [h0L, h0R, map_zero, map_zero]
+  have _ := hMA
+  have hpd_s := aeval_zeroTop_pderiv_inl x₁ x₂ x₃ s Q
   rw [eval_derivLayerBPoly]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, topB, hpd_s]
   rw [eval_aeval_eq]
@@ -2809,69 +2428,8 @@ for any multiaffine `Q`. -/
 theorem eval_derivLayerBPoly_w3_zero {Q : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine Q)
     (m : Fin 4) (x₁ x₂ x₃ : K) :
     eval ![x₁, x₂, x₃, 0] (derivLayerBPoly Q (lagW3 m)) = zeroTopCoeff Q x₁ x₂ x₃ ∅ {m} := by
-  have hpd_m : aeval (topSubstVec x₁ x₂ x₃ (0 : K)) (pderiv (lagW3 m) Q) =
-      aeval (fun i : Fin 6 ⊕ Fin 4 ↦ match i with | Sum.inl _ => (0 : MvPolynomial (Fin 4) K) | Sum.inr j => X j)
-        (pderiv (Sum.inr m) (zeroTopSubst Q x₁ x₂ x₃)) := by
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    conv_rhs => rw [zeroTopSubst, eq_sum_sqExp_of_multiaffine hMA]
-    rw [map_sum, map_sum, map_sum, map_sum, map_sum]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [pderiv_C_mul, map_mul, aeval_C, algebraMap_eq, map_mul, aeval_C, algebraMap_eq,
-      pderiv_C_mul, map_mul, aeval_C, algebraMap_eq]
-    congr 1
-    by_cases hm : lagW3 m ∈ S
-    · have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-          X (lagW3 m) * ∏ v ∈ S.erase (lagW3 m), X v := (Finset.mul_prod_erase S _ hm).symm
-      rw [hsplit, Derivation.leibniz, pderiv_X_self, map_mul, aeval_X]
-      have hwl : Cube.weight (lagW3 m) = 3 := weight_lagW3 m
-      have hidx : lagW3Idx (lagW3 m) = m := lagW3Idx_lagW3 m
-      simp only [zeroTopSubstVec, hwl, show (3 : ℕ) ≠ 0 by decide, show (3 : ℕ) ≠ 1 by decide,
-        show (3 : ℕ) ≠ 2 by decide, ↓reduceIte, hidx]
-      rw [Derivation.leibniz, pderiv_X_self]
-      have h0L : pderiv (lagW3 m) (∏ v ∈ S.erase (lagW3 m), (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact (Finset.mem_erase.mp hv).1 hvm.symm
-      have h0R : pderiv (Sum.inr m) (aeval (zeroTopSubstVec x₁ x₂ x₃) (∏ v ∈ S.erase (lagW3 m), (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm; unfold zeroTopSubstVec at hvm
-        split_ifs at hvm with h0 h1 h2 h3
-        · simp at hvm
-        · simp at hvm
-        · have hsub := vars_add_subset (MvPolynomial.C x₃) (X (Sum.inl (lagW2Idx v))) hvm
-          simp only [vars_C, Finset.empty_union, vars_X, Finset.mem_singleton] at hsub
-          exact nomatch hsub
-        · have hne : lagW3Idx v ≠ m := fun heq ↦
-            (Finset.mem_erase.mp hv).1 (by rw [← heq, lagW3_lagW3Idx h3])
-          simp [vars_X] at hvm; exact hne hvm.symm
-        · simp at hvm
-      rw [h0L, h0R, smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
-        mul_zero, zero_add, mul_zero, zero_add, mul_one, mul_one, mv_aeval_aeval]
-      congr 2; funext v
-      unfold topSubstVec zeroTopSubstVec; split_ifs <;> simp
-    · have h0L : pderiv (lagW3 m) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact hm (hvm ▸ hv)
-      have h0R : pderiv (Sum.inr m) (aeval (zeroTopSubstVec x₁ x₂ x₃) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm; unfold zeroTopSubstVec at hvm
-        split_ifs at hvm with h0 h1 h2 h3
-        · simp at hvm
-        · simp at hvm
-        · have hsub := vars_add_subset (MvPolynomial.C x₃) (X (Sum.inl (lagW2Idx v))) hvm
-          simp only [vars_C, Finset.empty_union, vars_X, Finset.mem_singleton] at hsub
-          exact nomatch hsub
-        · have hne : lagW3Idx v ≠ m := fun heq ↦ hm (by rw [← heq, lagW3_lagW3Idx h3]; exact hv)
-          simp [vars_X] at hvm; exact hne hvm.symm
-        · simp at hvm
-      rw [h0L, h0R, map_zero, map_zero]
+  have _ := hMA
+  have hpd_m := aeval_zeroTop_pderiv_inr x₁ x₂ x₃ m Q
   rw [eval_derivLayerBPoly]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, topB, hpd_m]
   rw [eval_aeval_eq]
@@ -2888,61 +2446,9 @@ theorem eval_derivLayerBPoly_w3_zero {Q : MvPolynomial (Vertex 4) K} (hMA : IsMu
 theorem eval_derivLayerBPoly_lagW3 {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
     (m : Fin 4) (x : Fin 4 → K) :
     eval x (derivLayerBPoly P (lagW3 m)) = diagTaylor1Vec (x 3) (topB P (x 0) (x 1) (x 2)) m := by
+  have _ := hMA
   unfold derivLayerBPoly diagTaylor1Vec topB
-  have hpd_comm : pderiv m (aeval (topSubstVec (x 0) (x 1) (x 2) (0 : K)) P) =
-      aeval (topSubstVec (x 0) (x 1) (x 2) (0 : K)) (pderiv (lagW3 m) P) := by
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    conv_rhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    rw [map_sum, map_sum, map_sum, map_sum]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [map_mul, aeval_C, algebraMap_eq, pderiv_C_mul, pderiv_C_mul, map_mul, aeval_C, algebraMap_eq]
-    congr 1
-    by_cases hm : lagW3 m ∈ S
-    · have hsplit : (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) =
-          X (lagW3 m) * ∏ v ∈ S.erase (lagW3 m), X v := (Finset.mul_prod_erase S _ hm).symm
-      have hts : topSubstVec (x 0) (x 1) (x 2) (0 : K) (lagW3 m) = X m := by
-        simp [topSubstVec, weight_lagW3, lagW3Idx_lagW3]
-      rw [hsplit, map_mul, aeval_X, hts, Derivation.leibniz, Derivation.leibniz,
-        pderiv_X_self, pderiv_X_self]
-      have h0L : pderiv m (aeval (topSubstVec (x 0) (x 1) (x 2) (0 : K)) (∏ v ∈ S.erase (lagW3 m), (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm
-        unfold topSubstVec at hvm
-        split_ifs at hvm with h0 h1 h2 h3
-        · simp at hvm
-        · simp at hvm
-        · simp at hvm
-        · rw [vars_X, Finset.mem_singleton] at hvm
-          exact (Finset.mem_erase.mp hv).1 (by rw [hvm, lagW3_lagW3Idx h3])
-        · simp at hvm
-      have h0R : pderiv (lagW3 m) (∏ v ∈ S.erase (lagW3 m), (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact (Finset.mem_erase.mp hv).1 hvm.symm
-      rw [h0L, h0R]; simp
-    · have h0L : pderiv m (aeval (topSubstVec (x 0) (x 1) (x 2) (0 : K)) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K))) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        rw [map_prod] at hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [aeval_X] at hvm
-        unfold topSubstVec at hvm
-        split_ifs at hvm with h0 h1 h2 h3
-        · simp at hvm
-        · simp at hvm
-        · simp at hvm
-        · rw [vars_X, Finset.mem_singleton] at hvm
-          exact hm (by rw [hvm, lagW3_lagW3Idx h3]; exact hv)
-        · simp at hvm
-      have h0R : pderiv (lagW3 m) (∏ v ∈ S, (X v : MvPolynomial (Vertex 4) K)) = 0 := by
-        apply pderiv_eq_zero_of_notMem_vars; intro hmem
-        obtain ⟨v, hv, hvm⟩ := Finset.mem_biUnion.mp (vars_prod _ hmem)
-        rw [vars_X, Finset.mem_singleton] at hvm
-        exact hm (hvm ▸ hv)
-      rw [h0L, h0R, map_zero]
-  rw [hpd_comm, eval_aeval_eq, eval_aeval_eq]
+  rw [pderiv_aeval_topSubstVec, eval_aeval_eq, eval_aeval_eq]
   congr 2; funext v; unfold topSubstVec
   split_ifs <;> simp
 
@@ -4054,6 +3560,91 @@ theorem revV5_insertNth (k : Fin 5) (b : Bool) (v : Vertex 4) :
     revV5 (Fin.insertNth k b v) = Fin.insertNth (Fin.rev k) b (revV4 v) := by
   revert k b v; decide
 
+private theorem sum_equiv_finset_homog {β A : Type*} [Fintype β] [DecidableEq β] [CommRing A]
+    (e : β ≃ β) (c₁ c₂ : Finset β → A) (n d : β → A)
+    (hc : ∀ S : Finset β, c₁ (S.map e.toEmbedding) = c₂ S) :
+    (∑ S : Finset β, c₁ S * ((∏ v ∈ S, n v) * ∏ v ∈ Sᶜ, (d v - n v))) =
+    (∑ S : Finset β, c₂ S * ((∏ v ∈ S, n (e v)) * ∏ v ∈ Sᶜ, (d (e v) - n (e v)))) := by
+  let eS : Finset β ≃ Finset β :=
+    { toFun := fun S ↦ S.map e.toEmbedding
+      invFun := fun S ↦ S.map e.symm.toEmbedding
+      left_inv := fun S ↦ by ext v; simp
+      right_inv := fun S ↦ by ext v; simp }
+  rw [← Equiv.sum_comp eS]
+  refine Finset.sum_congr rfl fun S _ ↦ ?_
+  have hp1 : (∏ v ∈ eS S, n v) = ∏ v ∈ S, n (e v) := by simp [eS]
+  have hcomp_s : (eS S)ᶜ = Sᶜ.map e.toEmbedding := by
+    ext v
+    change v ∈ (S.map e.toEmbedding)ᶜ ↔ v ∈ Sᶜ.map e.toEmbedding
+    simp only [Finset.mem_compl, Finset.mem_map, Equiv.coe_toEmbedding]
+    constructor
+    · intro hv; exact ⟨e.symm v, fun hmem ↦ hv ⟨e.symm v, hmem, e.apply_symm_apply v⟩, e.apply_symm_apply v⟩
+    · rintro ⟨w, hw, rfl⟩ ⟨u, hu, heq⟩; exact hw (e.injective heq ▸ hu)
+  have hp2 : (∏ v ∈ (eS S)ᶜ, (d v - n v)) = ∏ v ∈ Sᶜ, (d (e v) - n (e v)) := by
+    rw [hcomp_s, Finset.prod_map]; rfl
+  rw [hp1, hp2]
+  exact congrArg (· * _) (hc S)
+
+private theorem homog4_comp_invol_alg {A : Type*} [CommRing A] [Algebra K A]
+    (f : Vertex 4 → Vertex 4) (hf : Function.Involutive f)
+    (Q₁ Q₂ : (Vertex 4 → K) → K) (n d : Vertex 4 → A)
+    (hQ : ∀ g : Vertex 4 → K, Q₁ g = Q₂ (fun v ↦ g (f v))) :
+    homog4 Q₁ n d = homog4 Q₂ (fun v ↦ n (f v)) (fun v ↦ d (f v)) := by
+  let e : Vertex 4 ≃ Vertex 4 := ⟨f, f, hf, hf⟩
+  have h := sum_equiv_finset_homog e (fun S ↦ algebraMap K A (Q₁ (boolVec4 S)))
+    (fun S ↦ algebraMap K A (Q₂ (boolVec4 S))) n d fun S ↦ by
+      congr 1
+      rw [hQ]
+      congr 1; funext v
+      simp only [boolVec4, Finset.mem_map, Equiv.coe_toEmbedding]
+      have hiff : (∃ a ∈ S, f a = f v) ↔ v ∈ S :=
+        ⟨fun ⟨a, ha, heq⟩ ↦ hf.injective heq ▸ ha, fun hv ↦ ⟨v, hv, rfl⟩⟩
+      change (if ∃ a ∈ S, f a = f v then (1 : K) else 0) = if v ∈ S then 1 else 0
+      simp [hiff]
+  exact h
+
+private theorem map_sum_gen_zppk {ι A B : Type*} [Fintype ι] [AddCommMonoid A] [AddCommMonoid B]
+    {F : Type*} [FunLike F A B] [AddMonoidHomClass F A B]
+    (φ : F) (f : ι → A) (g : ι → B) (h : ∀ i : ι, φ (f i) = g i) :
+    φ (∑ i : ι, f i) = ∑ i : ι, g i := by
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun i _ ↦ h i
+
+private theorem map_homog4_alg_zppk {A B : Type*} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
+    (φ : A →ₐ[K] B) (Q : (Vertex 4 → K) → K) (n d : Vertex 4 → A) :
+    φ (homog4 Q n d) = homog4 Q (fun v ↦ φ (n v)) (fun v ↦ φ (d v)) := by
+  unfold homog4
+  refine map_sum_gen_zppk φ _ _ fun S ↦ ?_
+  simp only [map_mul, map_prod, map_sub, AlgHom.commutes]
+
+private theorem map_homog4_mvPoly_zppk {σ : Type}
+    (φ : MvPolynomial σ K →ₐ[K] MvPolynomial σ K)
+    (Q : (Vertex 4 → K) → K) (n d : Vertex 4 → MvPolynomial σ K) :
+    φ (homog4 Q n d) = homog4 Q (fun v ↦ φ (n v)) (fun v ↦ φ (d v)) := by
+  have hcast : ∀ (H : (Vertex 4 → MvPolynomial σ K) → (Vertex 4 → MvPolynomial σ K) → MvPolynomial σ K),
+      ((fun (A : Type _) [CommRing A] [Algebra K A]
+            (ψ : A →ₐ[K] A) (h' : (Vertex 4 → A) → (Vertex 4 → A) → A) (n' d' : Vertex 4 → A) ↦
+            ψ (h' n' d') = h' (fun v ↦ ψ (n' v)) (fun v ↦ ψ (d' v)))
+          (MvPolynomial σ K) φ H n d) →
+      φ (H n d) = H (fun v ↦ φ (n v)) (fun v ↦ φ (d v)) := fun _ h ↦ h
+  exact hcast (homog4 Q) (map_homog4_alg_zppk φ Q n d)
+
+private theorem rename_neg_eq_zppk {σ : Type} (f : σ → σ) {a b : MvPolynomial σ K}
+    (h : MvPolynomial.rename f a = b) : MvPolynomial.rename f (-a) = -b := by
+  rw [map_neg, h]
+
+private theorem rename_sub_eq_zppk {σ : Type} (f : σ → σ) {a b a' b' : MvPolynomial σ K}
+    (ha : MvPolynomial.rename f a = a') (hb : MvPolynomial.rename f b = b') :
+    MvPolynomial.rename f (a - b) = a' - b' := by
+  rw [map_sub, ha, hb]
+
+private theorem rename_cross_eq_zppk {σ : Type} (f : σ → σ)
+    {a₁ b₁ a₂ b₂ a₁' b₁' a₂' b₂' : MvPolynomial σ K}
+    (ha₁ : MvPolynomial.rename f a₁ = a₁') (hb₁ : MvPolynomial.rename f b₁ = b₁')
+    (ha₂ : MvPolynomial.rename f a₂ = a₂') (hb₂ : MvPolynomial.rename f b₂ = b₂') :
+    MvPolynomial.rename f (a₁ * b₁ - a₂ * b₂) = a₁' * b₁' - a₂' * b₂' := by
+  rw [map_sub, map_mul, map_mul, ha₁, hb₁, ha₂, hb₂]
+
 theorem crossPoly4_revPoly_eq_zero {P : MvPolynomial (Vertex 4) K}
     (hcross : ∀ i j : Fin 5, crossPoly4 (polyFn P) i j = 0) :
     ∀ i j : Fin 5, crossPoly4 (polyFn (revPoly P)) i j = 0 := by
@@ -4063,39 +3654,13 @@ theorem crossPoly4_revPoly_eq_zero {P : MvPolynomial (Vertex 4) K}
   have hpolyFn_rev (f : Vertex 4 → K) : polyFn (revPoly P) f = polyFn P (fun v ↦ f (revV4 v)) := by
     unfold polyFn revPoly; rw [MvPolynomial.eval_rename]; rfl
   have hhom_rev (n d : Vertex 4 → MvPolynomial (InitialVertex 4) K) :
-      homog4 (polyFn (revPoly P)) n d = homog4 (polyFn P) (fun v ↦ n (revV4 v)) (fun v ↦ d (revV4 v)) := by
-    unfold homog4
-    let eV : Vertex 4 ≃ Vertex 4 := Equiv.ofBijective revV4 revV4_bijective
-    let eS : Finset (Vertex 4) ≃ Finset (Vertex 4) :=
-      { toFun := fun S ↦ S.map eV.toEmbedding
-        invFun := fun S ↦ S.map eV.symm.toEmbedding
-        left_inv := fun S ↦ by ext v; simp [eV]
-        right_inv := fun S ↦ by ext v; simp [eV] }
-    rw [← Equiv.sum_comp eS]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    have hbv : (fun v ↦ boolVec4 (K := K) (eS S) (revV4 v)) = boolVec4 (K := K) S := by
-      funext v; simp only [boolVec4, eS, eV]
-      have hiff : (∃ a ∈ S, revV4 a = revV4 v) ↔ v ∈ S :=
-        ⟨fun ⟨a, ha, heq⟩ ↦ revV4_bijective.injective heq ▸ ha, fun hv ↦ ⟨v, hv, rfl⟩⟩
-      simp
-    have hp1 : (∏ v ∈ eS S, n v) = ∏ v ∈ S, n (revV4 v) := by simp [eS, eV]
-    have hcomp_s : (eS S)ᶜ = Sᶜ.map eV.toEmbedding := by
-      ext v; change v ∈ (S.map eV.toEmbedding)ᶜ ↔ v ∈ Sᶜ.map eV.toEmbedding
-      simp only [Finset.mem_compl, Finset.mem_map, eV, Equiv.coe_toEmbedding, Equiv.ofBijective_apply]
-      constructor
-      · intro hv; exact ⟨revV4 v, fun hmem ↦ hv ⟨revV4 v, hmem, revV4_invol v⟩, revV4_invol v⟩
-      · rintro ⟨w, hw, rfl⟩ ⟨u, hu, heq⟩; exact hw (revV4_bijective.injective heq ▸ hu)
-    have hp2 : (∏ v ∈ (eS S)ᶜ, (d v - n v)) = ∏ v ∈ Sᶜ, (d (revV4 v) - n (revV4 v)) := by
-      rw [hcomp_s, Finset.prod_map]; rfl
-    rw [hpolyFn_rev, hbv, hp1, hp2]
-  have hhom_map (f : MvPolynomial (InitialVertex 4) K →ₐ[K] MvPolynomial (InitialVertex 4) K)
-      (Q : (Vertex 4 → K) → K) (n d : Vertex 4 → MvPolynomial (InitialVertex 4) K) :
-      f (homog4 Q n d) = homog4 Q (fun v ↦ f (n v)) (fun v ↦ f (d v)) := by
-    unfold homog4
-    rw [map_sum]
-    refine Finset.sum_congr rfl fun S _ ↦ ?_
-    rw [map_mul, AlgHom.commutes, map_mul, map_prod, map_prod]
-    congr 2; refine Finset.prod_congr rfl fun v _ ↦ by rw [map_sub]
+      homog4 (polyFn (revPoly P)) n d = homog4 (polyFn P) (fun v ↦ n (revV4 v)) (fun v ↦ d (revV4 v)) :=
+    homog4_comp_invol_alg revV4 revV4_invol (polyFn (revPoly P)) (polyFn P) n d hpolyFn_rev
+  have hhom_map (n d : Vertex 4 → MvPolynomial (InitialVertex 4) K) :
+      MvPolynomial.rename revInit5 (homog4 (polyFn P) n d) =
+        homog4 (polyFn P) (fun v ↦ MvPolynomial.rename revInit5 (n v))
+          (fun v ↦ MvPolynomial.rename revInit5 (d v)) :=
+    map_homog4_mvPoly_zppk (MvPolynomial.rename revInit5) (polyFn P) n d
   have hlowV (c : MvPolynomial (InitialVertex 4) K) (hc : MvPolynomial.rename revInit5 c = c)
       (j : Fin 5) (v : Vertex 4) :
       MvPolynomial.rename revInit5 (lowerVec4 c j (revV4 v)) = lowerVec4 c (Fin.rev j) v := by
@@ -4113,17 +3678,17 @@ theorem crossPoly4_revPoly_eq_zero {P : MvPolynomial (Vertex 4) K}
       MvPolynomial.rename revInit5 (lowerB4 (polyFn (revPoly P)) j) = lowerB4 (polyFn P) (Fin.rev j) := by
     unfold lowerB4
     rw [hhom_rev, hhom_map]
-    congr 1
-    · funext v; exact hlowV 0 (map_zero _) j v
-    · funext v; simp
+    exact congrArg₂ (homog4 (polyFn P))
+      (funext fun v ↦ hlowV 0 (map_zero _) j v)
+      (funext fun v ↦ by simp)
   have hlowA (j : Fin 5) :
       MvPolynomial.rename revInit5 (lowerA4 (polyFn (revPoly P)) j) = lowerA4 (polyFn P) (Fin.rev j) := by
     unfold lowerA4
-    rw [map_sub, hlowB j, hhom_rev, hhom_map]
-    refine congrArg (· - lowerB4 (polyFn P) (Fin.rev j)) ?_
-    congr 1
-    · funext v; exact hlowV 1 (map_one _) j v
-    · funext v; simp
+    refine rename_sub_eq_zppk revInit5 ?_ (hlowB j)
+    rw [hhom_rev, hhom_map]
+    exact congrArg₂ (homog4 (polyFn P))
+      (funext fun v ↦ hlowV 1 (map_one _) j v)
+      (funext fun v ↦ by simp)
   have hmiss_rev (j : Fin 5) (v : Vertex 4) (hw4 : Cube.weight (Fin.insertNth j true (revV4 v)) = 4) :
       Fin.rev (missCoord (Fin.insertNth j true (revV4 v))) = missCoord (Fin.insertNth (Fin.rev j) true v) := by
     revert j v hw4; decide
@@ -4142,7 +3707,8 @@ theorem crossPoly4_revPoly_eq_zero {P : MvPolynomial (Vertex 4) K}
     · by_cases heq4 : Cube.weight (Fin.insertNth j true (revV4 v)) = 4
       · have hlt' : ¬ Cube.weight (Fin.insertNth (Fin.rev j) true v) < 4 := by omega
         have heq4' : Cube.weight (Fin.insertNth (Fin.rev j) true v) = 4 := hw ▸ heq4
-        simp only [heq4, heq4', lt_irrefl, ↓reduceDIte, ↓reduceIte, map_neg, hlowB, hmiss_rev j v heq4]
+        simp only [hlt, hlt', heq4, heq4', ↓reduceDIte, ↓reduceIte]
+        exact rename_neg_eq_zppk revInit5 ((hlowB _).trans (by rw [hmiss_rev j v heq4]))
       · have hlt' : ¬ Cube.weight (Fin.insertNth (Fin.rev j) true v) < 4 := by omega
         have heq4' : Cube.weight (Fin.insertNth (Fin.rev j) true v) ≠ 4 := by omega
         simp only [hlt, hlt', heq4, heq4', ↓reduceDIte, ↓reduceIte, hc]
@@ -4167,19 +3733,21 @@ theorem crossPoly4_revPoly_eq_zero {P : MvPolynomial (Vertex 4) K}
       MvPolynomial.rename revInit5 (upperB4 (polyFn (revPoly P)) j) = upperB4 (polyFn P) (Fin.rev j) := by
     unfold upperB4
     rw [hhom_rev, hhom_map]
-    congr 1
-    · funext v; exact hupN 0 (map_zero _) j v
-    · funext v; exact hupD 1 (map_one _) j v
+    exact congrArg₂ (homog4 (polyFn P))
+      (funext fun v ↦ hupN 0 (map_zero _) j v)
+      (funext fun v ↦ hupD 1 (map_one _) j v)
   have hupA (j : Fin 5) :
       MvPolynomial.rename revInit5 (upperA4 (polyFn (revPoly P)) j) = upperA4 (polyFn P) (Fin.rev j) := by
     unfold upperA4
     rw [hhom_rev, hhom_map]
-    congr 1
-    · funext v; exact hupN 1 (map_one _) j v
-    · funext v; exact hupD 0 (map_zero _) j v
+    exact congrArg₂ (homog4 (polyFn P))
+      (funext fun v ↦ hupN 1 (map_one _) j v)
+      (funext fun v ↦ hupD 0 (map_zero _) j v)
   intro i j
   apply MvPolynomial.rename_injective revInit5 hrevInit5_inj
-  rw [map_zero, crossPoly4, map_sub, map_mul, map_mul, hupB i, hupA j, hupB j, hupA i]
+  rw [map_zero]
+  unfold crossPoly4
+  rw [rename_cross_eq_zppk revInit5 (hupB i) (hupA j) (hupB j) (hupA i)]
   exact hcross (Fin.rev i) (Fin.rev j)
 
 theorem topB_revPoly (P : MvPolynomial (Vertex 4) K) (x₀ x₁ x₂ : K) :

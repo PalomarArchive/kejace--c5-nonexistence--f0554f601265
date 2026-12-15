@@ -264,8 +264,9 @@ private theorem branchII'_of_y1_dvd_B_and_A01_zero [Infinite K] {P : MvPolynomia
       hF2_dvd_A0)
   -- Also `B₀₁ ≠ 0`!
   have hB₀₁_ne : B₀₁ ≠ 0 := fun h0 ↦ hF2_nd_cl2B1 (by
-    rw [h0, mul_zero, show clearedUpperZero P 2 0 (0 : MvPolynomial NonTop4 K) = 0 by simp [clearedUpperZero],
-      mul_zero, sub_zero] at hcl2_B_eq
+    have hcl0 : clearedUpperZero P 2 0 (0 : MvPolynomial NonTop4 K) = 0 := by
+      unfold clearedUpperZero; dsimp only; rw [map_zero, MvPolynomial.support_zero, Finset.sum_empty]
+    rw [h0, mul_zero, hcl0, mul_zero, sub_zero] at hcl2_B_eq
     exact (hF2_prime.dvd_or_dvd (hcl2_B_eq ▸ hF2_dvd_cl2B)).resolve_left hF2_dvd_A0)
   -- Sub-branch B3: factor `(g, b₁, b₀₁) := exists_coprime_factor B₁ B₀₁ hB₁_ne`, kill all `bit 0 = true` vars
   -- from `b₁, b₀₁` on `{F2 = 0}`, then call `branchII'_of_y1_dvd_B_and_bit0_false_coprime`!
@@ -473,7 +474,7 @@ private theorem branchII'_of_y1_dvd_B_and_A01_zero [Infinite K] {P : MvPolynomia
         have hF1_t : eval (update a e t) Fm₁ ≠ 0 := by
           have hc : eval (update a e t) Fm₁ = eval a Fm₁ := eval_congr_vars fun w hw ↦
             (by apply update_of_ne; intro h_u; rw [h_u] at hw; exact he_not_F2 (vars_pderiv_subset xstar F2 hw))
-          rwa [hc]
+          rw [hc]; exact hF1
         have ha't : update (update a e t) xstar (-eval (update a e t) Fm₀ / eval (update a e t) Fm₁) = update a' e t := by
           have hc0 : eval (update a e t) Fm₀ = eval a Fm₀ := eval_congr_vars fun w hw ↦
             (by apply update_of_ne; intro h_u; rw [h_u] at hw; exact he_not_F2 (vars_evalZeroVar_subset xstar F2 hw))
@@ -638,7 +639,7 @@ private theorem branchII'_of_y1_dvd_B_and_A01_zero [Infinite K] {P : MvPolynomia
         have hF1_t : eval (update a pv t) Fm₁ ≠ 0 := by
           have hc : eval (update a pv t) Fm₁ = eval a Fm₁ := eval_congr_vars fun w hw ↦
             (by apply update_of_ne; intro h_u; rw [h_u] at hw; exact hpv_not_F2 (vars_pderiv_subset xstar F2 hw))
-          rwa [hc]
+          rw [hc]; exact hF1
         have ha't : update (update a pv t) xstar (-eval (update a pv t) Fm₀ / eval (update a pv t) Fm₁) = update a' pv t := by
           have hc0 : eval (update a pv t) Fm₀ = eval a Fm₀ := eval_congr_vars fun w hw ↦
             (by apply update_of_ne; intro h_u; rw [h_u] at hw; exact hpv_not_F2 (vars_evalZeroVar_subset xstar F2 hw))

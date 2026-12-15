@@ -103,19 +103,35 @@ theorem exists_coeff_sqExp_ne_zero_of_not_X_dvd {P : MvPolynomial (Vertex 4) K}
   by_contra hall
   push Not at hall
   apply hndvd
-  refine ⟨∑ S ∈ Finset.univ.filter (fun S : Finset (Vertex 4) ↦ v ∈ S),
-      C (P.coeff (sqExp S)) * ∏ u ∈ S.erase v, X u, ?_⟩
-  conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-  rw [Finset.mul_sum]
-  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun S : Finset (Vertex 4) ↦ v ∈ S)]
-  have hzero : ∑ S ∈ Finset.univ.filter (fun S : Finset (Vertex 4) ↦ v ∉ S),
-      C (P.coeff (sqExp S)) * ∏ u ∈ S, X u = 0 :=
-    Finset.sum_eq_zero fun S hS ↦ by
-      rw [hall S (Finset.mem_filter.mp hS).2, map_zero, zero_mul]
-  rw [hzero, add_zero]
-  refine Finset.sum_congr rfl fun S hS ↦ ?_
-  have hvS : v ∈ S := (Finset.mem_filter.mp hS).2
-  rw [mul_left_comm, Finset.mul_prod_erase S (fun u ↦ (X u : MvPolynomial (Vertex 4) K)) hvS]
+  refine ⟨pderiv v P, MvPolynomial.ext _ _ fun m ↦ ?_⟩
+  rw [coeff_X_mul']
+  by_cases hmv : m v = 0
+  · rw [ite_eq_right (by simp [Finsupp.mem_support_iff, hmv])]
+    by_cases hm : m ∈ P.support
+    · have hsq : m = sqExp m.support := by
+        ext u; rw [sqExp_apply]
+        by_cases hu : u ∈ m.support
+        · have h1 := (monomial_le_degreeOf u hm).trans (hMA u)
+          have h0 : 0 < m u := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hu)
+          simp [hu]; omega
+        · simp [hu, Finsupp.notMem_support_iff.mp hu]
+      rw [hsq]
+      exact hall m.support (by simp [Finsupp.mem_support_iff, hmv])
+    · exact notMem_support_iff.mp hm
+  · rw [ite_eq_left (Finsupp.mem_support_iff.mpr hmv), coeff_pderiv]
+    have hadd : (m - Finsupp.single v 1) + Finsupp.single v 1 = m := by
+      ext u; simp only [Finsupp.add_apply, Finsupp.tsub_apply, Finsupp.single_apply]
+      by_cases hu : v = u
+      · subst hu; simp; omega
+      · simp [hu]
+    rw [hadd]
+    by_cases h1 : m v = 1
+    · simp [h1]
+    · have hzero : P.coeff m = 0 := by
+        by_contra hne
+        have hle := (monomial_le_degreeOf v (mem_support_iff.mpr hne)).trans (hMA v)
+        omega
+      rw [hzero, zero_mul]
 
 /-- Common inversion `invertPoly P` preserves `FullSupport` for irreducible full-support
 multiaffine `P`. -/
@@ -185,18 +201,38 @@ private theorem eval_invertOn {T : Finset (Vertex 4)} {R : MvPolynomial (Vertex 
     eval f (invertOn T R) = (∏ v ∈ T, f v) * eval (fun v ↦ (f v)⁻¹) R := by
   classical
   have hRsum : R = ∑ S ∈ T.powerset, C (R.coeff (sqExp S)) * ∏ v ∈ S, X v := by
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    symm
-    refine Finset.sum_subset (Finset.subset_univ _) fun S _ hnot ↦ ?_
-    have hcoeff0 : R.coeff (sqExp S) = 0 := by
-      by_contra hne
-      apply hnot
-      rw [Finset.mem_powerset]
-      intro v hv
-      apply hvars
-      rw [mem_vars_iff_mem_support]
-      exact ⟨sqExp S, mem_support_iff.mpr hne, by simp [sqExp_apply, hv]⟩
-    simp [hcoeff0]
+    refine MvPolynomial.ext _ _ fun m ↦ ?_
+    rw [coeff_sum]
+    by_cases hsq : m = sqExp m.support ∧ m.support ⊆ T
+    · rw [Finset.sum_eq_single m.support]
+      · rw [coeff_C_mul, ← monomial_sqExp, coeff_monomial, ite_eq_left hsq.1.symm, mul_one, ← hsq.1]
+      · intro S _ hne
+        rw [coeff_C_mul, ← monomial_sqExp, coeff_monomial,
+          ite_eq_right (fun h ↦ hne (sqExp_injective (h.trans hsq.1))), mul_zero]
+      · intro hnot; exact absurd (Finset.mem_powerset.mpr hsq.2) hnot
+    · have hc0 : R.coeff m = 0 := by
+        by_contra hne
+        have hm := mem_support_iff.mpr hne
+        apply hsq
+        refine ⟨?_, ?_⟩
+        · ext u; rw [sqExp_apply]; by_cases hu : u ∈ m.support
+          · have h1 := (monomial_le_degreeOf u hm).trans (hMA u)
+            have h0 : 0 < m u := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hu)
+            simp [hu]; omega
+          · simp [hu, Finsupp.notMem_support_iff.mp hu]
+        · intro v hv
+          exact hvars ((mem_vars_iff_mem_support v).mpr ⟨m, hm, hv⟩)
+      rw [hc0]
+      symm
+      refine Finset.sum_eq_zero fun S hS ↦ ?_
+      rw [coeff_C_mul, ← monomial_sqExp, coeff_monomial]
+      split_ifs with heq
+      · exfalso; apply hsq
+        have hsup : m.support = S := by
+          ext u; rw [← heq, Finsupp.mem_support_iff, sqExp_apply]
+          by_cases hu : u ∈ S <;> simp [hu]
+        exact ⟨by rw [hsup, heq], hsup ▸ Finset.mem_powerset.mp hS⟩
+      · exact mul_zero _
   conv_rhs => rw [hRsum]
   simp only [invertOn, map_sum, map_mul, eval_C, map_prod, eval_X, Finset.mul_sum]
   refine Finset.sum_congr rfl fun S hS ↦ ?_
@@ -262,19 +298,23 @@ private theorem eq_C_mul_prod_of_isUnit_invertOn {T : Finset (Vertex 4)}
     rw [hdeg0 v, sqExp_apply, ite_eq_left hv] at hle
     omega
   have hR_eq : R = C (R.coeff (sqExp T)) * ∏ v ∈ T, X v := by
-    conv_lhs => rw [eq_sum_sqExp_of_multiaffine hMA]
-    rw [Finset.sum_eq_single T]
-    · intro S _ hST
-      by_cases hsub : S ⊆ T
-      · rw [hzero_proper S (Finset.mem_powerset.mpr hsub) hST, map_zero, zero_mul]
-      · have hc0 : R.coeff (sqExp S) = 0 := by
-          by_contra hc
-          apply hsub
-          intro v hv
-          exact hvars ((mem_vars_iff_mem_support v).mpr
-            ⟨sqExp S, mem_support_iff.mpr hc, by simp [sqExp_apply, hv]⟩)
-        rw [hc0, map_zero, zero_mul]
-    · intro h; exact absurd (Finset.mem_univ T) h
+    refine MvPolynomial.ext _ _ fun m ↦ ?_
+    rw [coeff_C_mul, ← monomial_sqExp, coeff_monomial]
+    split_ifs with heq
+    · rw [← heq, mul_one]
+    · rw [mul_zero]
+      by_contra hne
+      have hm := mem_support_iff.mpr hne
+      have hsq : m = sqExp m.support := by
+        ext u; rw [sqExp_apply]; by_cases hu : u ∈ m.support
+        · have h1 := (monomial_le_degreeOf u hm).trans (hMA u)
+          have h0 : 0 < m u := Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hu)
+          simp [hu]; omega
+        · simp [hu, Finsupp.notMem_support_iff.mp hu]
+      have hsub : m.support ⊆ T := fun v hv ↦
+        hvars ((mem_vars_iff_mem_support v).mpr ⟨m, hm, hv⟩)
+      have hneT : m.support ≠ T := fun h ↦ heq (h ▸ hsq.symm)
+      exact hne (hsq ▸ hzero_proper m.support (Finset.mem_powerset.mpr hsub) hneT)
   refine ⟨R.coeff (sqExp T), ?_, hR_eq⟩
   intro hc0
   rw [hc0, map_zero, zero_mul] at hR_eq

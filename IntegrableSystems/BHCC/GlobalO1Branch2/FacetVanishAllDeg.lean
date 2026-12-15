@@ -408,11 +408,27 @@ private theorem coeff_zero_eq_eval_zero {σ : Type*} (p : MvPolynomial σ K) :
     p.coeff 0 = MvPolynomial.eval 0 p := by
   rw [eval_zero, constantCoeff_eq]
 
+private theorem map_sum_eq_sum_of_pointwise {ι A B : Type*} [Fintype ι] [AddCommMonoid A]
+    [AddCommMonoid B] {F : Type*} [FunLike F A B] [AddMonoidHomClass F A B]
+    (φ : F) (f : ι → A) (g : ι → B) (h : ∀ i : ι, φ (f i) = g i) :
+    φ (∑ i : ι, f i) = ∑ i : ι, g i := by
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun i _ ↦ h i
+
+private theorem sum_sub_eq_mul_sum_sub {ι R : Type*} [Fintype ι] [CommRing R]
+    (f₁ f₂ g₁ g₂ : ι → R) (r : R)
+    (h : ∀ i : ι, f₁ i - f₂ i = r * (g₁ i - g₂ i)) :
+    (∑ i : ι, f₁ i) - (∑ i : ι, f₂ i) = r * ((∑ i : ι, g₁ i) - (∑ i : ι, g₂ i)) := by
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ ↦ h i
+
 /-- Applying a `K`-algebra hom commutes with `homog4`. -/
 theorem map_homog4 {A B : Type*} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
     (φ : A →ₐ[K] B) (Q : (Vertex 4 → K) → K) (n d : Vertex 4 → A) :
     φ (homog4 Q n d) = homog4 Q (fun v ↦ φ (n v)) (fun v ↦ φ (d v)) := by
-  simp only [homog4, map_sum, map_mul, map_prod, map_sub, AlgHom.commutes]
+  unfold homog4
+  refine map_sum_eq_sum_of_pointwise φ _ _ fun S ↦ ?_
+  simp only [map_mul, map_prod, map_sub, AlgHom.commutes]
 
 /-- `homog4 (polyFn P) X 1 = P` for multiaffine `P` over an infinite field `K`. -/
 theorem homog4_polyFn_X [Infinite K] {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P) :
@@ -439,18 +455,18 @@ theorem homog4_polyFn_one [Infinite K] {A : Type*} [CommRing A] [Algebra K A]
 
 /-- Finite difference of `homog4` in coordinate `a`, packaged as an opaque definition so
 unification never unfolds `homog4`'s `2^16`-term sum. -/
-def homog4Diff {σ : Type*} (Q : (Vertex 4 → K) → K)
+def homog4Diff {σ : Type} (Q : (Vertex 4 → K) → K)
     (n d : Vertex 4 → MvPolynomial σ K) (a : Vertex 4) : MvPolynomial σ K :=
   homog4 Q (update n a 1) (update d a 1) - homog4 Q (update n a 0) (update d a 1)
 
-/-- Adding `r` to coordinate `a` of `n` in `homog4` shifts by `r` times the finite difference in `a`. -/
-theorem homog4_update_add {σ : Type*} (Q : (Vertex 4 → K) → K)
-    (n d : Vertex 4 → MvPolynomial σ K) (a : Vertex 4) (r : MvPolynomial σ K) :
-    homog4 Q (update n a (n a + r)) d - homog4 Q n d = r * homog4Diff Q n d a := by
-  unfold homog4Diff
-  simp only [homog4, Finset.mul_sum, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun S _ ↦ ?_
-  have key (p q : MvPolynomial σ K) :
+private theorem homog_update_add_gen {β R : Type*} [Fintype β] [DecidableEq β] [CommRing R]
+    (c : Finset β → R) (n d : β → R) (a : β) (r : R) :
+    (∑ S : Finset β, c S * ((∏ v ∈ S, update n a (n a + r) v) * ∏ v ∈ Sᶜ, (d v - update n a (n a + r) v))) -
+    (∑ S : Finset β, c S * ((∏ v ∈ S, n v) * ∏ v ∈ Sᶜ, (d v - n v))) =
+    r * ((∑ S : Finset β, c S * ((∏ v ∈ S, update n a 1 v) * ∏ v ∈ Sᶜ, (update d a 1 v - update n a 1 v))) -
+         (∑ S : Finset β, c S * ((∏ v ∈ S, update n a 0 v) * ∏ v ∈ Sᶜ, (update d a 1 v - update n a 0 v)))) := by
+  refine sum_sub_eq_mul_sum_sub _ _ _ _ r fun S ↦ ?_
+  have key (p q : R) :
       (∏ v ∈ S, update n a q v) * ∏ v ∈ Sᶜ, (update d a p v - update n a q v) =
         (if a ∈ S then q else p - q) *
           ((∏ v ∈ S.erase a, n v) * ∏ v ∈ Sᶜ.erase a, (d v - n v)) := by
@@ -478,6 +494,30 @@ theorem homog4_update_add {σ : Type*} (Q : (Vertex 4 → K) → K)
   rw [hL1, hL2, key 1 1, key 1 0]
   split_ifs <;> ring
 
+private theorem alg_eq_mvPoly {σ : Type}
+    (H : (Vertex 4 → MvPolynomial σ K) → (Vertex 4 → MvPolynomial σ K) → MvPolynomial σ K)
+    (n d : Vertex 4 → MvPolynomial σ K) (a : Vertex 4) (r : MvPolynomial σ K)
+    (h : (fun (A : Type _) [CommRing A]
+            (H' : (Vertex 4 → A) → (Vertex 4 → A) → A)
+            (n' d' : Vertex 4 → A) (a' : Vertex 4) (r' : A) ↦
+            H' (update n' a' (n' a' + r')) d' - H' n' d' =
+              r' * (H' (update n' a' 1) (update d' a' 1) - H' (update n' a' 0) (update d' a' 1)))
+          (MvPolynomial σ K) H n d a r) :
+    H (update n a (n a + r)) d - H n d =
+      r * (H (update n a 1) (update d a 1) - H (update n a 0) (update d a 1)) := h
+
+private theorem homog4_update_add_alg {A : Type*} [CommRing A] [Algebra K A]
+    (Q : (Vertex 4 → K) → K) (n d : Vertex 4 → A) (a : Vertex 4) (r : A) :
+    homog4 Q (update n a (n a + r)) d - homog4 Q n d =
+      r * (homog4 Q (update n a 1) (update d a 1) - homog4 Q (update n a 0) (update d a 1)) :=
+  homog_update_add_gen (fun S ↦ algebraMap K A (Q (boolVec4 S))) n d a r
+
+/-- Adding `r` to coordinate `a` of `n` in `homog4` shifts by `r` times the finite difference in `a`. -/
+theorem homog4_update_add {σ : Type} (Q : (Vertex 4 → K) → K)
+    (n d : Vertex 4 → MvPolynomial σ K) (a : Vertex 4) (r : MvPolynomial σ K) :
+    homog4 Q (update n a (n a + r)) d - homog4 Q n d = r * homog4Diff Q n d a :=
+  alg_eq_mvPoly (homog4 Q) n d a r (homog4_update_add_alg Q n d a r)
+
 private theorem eval_pderiv_eq_update_sub {P : MvPolynomial (Vertex 4) K}
     (hMA : IsMultiAffine P) (a : Vertex 4) (f₀ : Vertex 4 → K) :
     eval (update f₀ a 1) P - eval (update f₀ a 0) P = eval f₀ (pderiv a P) := by
@@ -485,7 +525,7 @@ private theorem eval_pderiv_eq_update_sub {P : MvPolynomial (Vertex 4) K}
   have h0 := eval_update_of_degreeOf_le_one (hMA a) f₀ 0
   linear_combination h1 - h0
 
-private theorem homog4_subZero_step_coeff0 [Infinite K] {σ : Type*}
+private theorem homog4_subZero_step_coeff0 [Infinite K] {σ : Type}
     {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
     (nT d f : Vertex 4 → MvPolynomial σ K) (a : Vertex 4)
     (hnT0 : ∀ w : Vertex 4, MvPolynomial.eval 0 (nT w) = MvPolynomial.eval 0 (d w) * MvPolynomial.eval 0 (f w)) :
@@ -523,11 +563,11 @@ private theorem homog4_subZero_step_coeff0 [Infinite K] {σ : Type*}
   rw [heq1, heq0, ← mul_sub, eval_pderiv_eq_update_sub hMA a f₀]
   simp only [f₀, coeff_zero_eq_eval_zero]
 
-private def subZeroMaskVec {σ : Type*} (d f r : Vertex 4 → MvPolynomial σ K)
+private def subZeroMaskVec {σ : Type} (d f r : Vertex 4 → MvPolynomial σ K)
     (T : Finset (Vertex 4)) : Vertex 4 → MvPolynomial σ K :=
   fun v ↦ if v ∈ T then d v * f v + r v else d v * f v
 
-private theorem subZero_linearize_finset_abstract {σ : Type*} {m₀ : σ →₀ ℕ}
+private theorem subZero_linearize_finset_abstract {σ : Type} {m₀ : σ →₀ ℕ}
     (H : (Vertex 4 → MvPolynomial σ K) → (Vertex 4 → MvPolynomial σ K) → MvPolynomial σ K)
     (base : MvPolynomial σ K) (g : Vertex 4 → K)
     (d f r : Vertex 4 → MvPolynomial σ K)
@@ -556,7 +596,7 @@ private theorem subZero_linearize_finset_abstract {σ : Type*} {m₀ : σ →₀
     rw [coeff_add_eq, ih.2, coeff_mul_of_subZero (hr a) q, hq0, Finset.sum_insert ha,
       add_comm, mul_comm ((r a).coeff m₀)]
 
-private theorem homog4_subZero_linearize_finset [Infinite K] {σ : Type*} {m₀ : σ →₀ ℕ} (hm₀ : m₀ ≠ 0)
+private theorem homog4_subZero_linearize_finset [Infinite K] {σ : Type} {m₀ : σ →₀ ℕ} (hm₀ : m₀ ≠ 0)
     {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
     (d f r : Vertex 4 → MvPolynomial σ K) (hr : ∀ v, SubZero m₀ (r v))
     (T : Finset (Vertex 4)) :
@@ -595,7 +635,7 @@ private theorem homog4_subZero_linearize_finset [Infinite K] {σ : Type*} {m₀ 
 if `n v = d v * f v + r v` with `SubZero m₀ (r v)` for all `v` and `m₀ ≠ 0`, then
 `R := homog4 (polyFn P) n d - (∏ v, d v) * aeval f P` satisfies `SubZero m₀ R` AND
 `R.coeff m₀ = ∑ v, (∏ w ∈ univ.erase v, (d w).coeff 0) * eval f₀ (pderiv v P) * (r v).coeff m₀`! -/
-theorem homog4_subZero_linearize [Infinite K] {σ : Type*} {m₀ : σ →₀ ℕ} (hm₀ : m₀ ≠ 0)
+theorem homog4_subZero_linearize [Infinite K] {σ : Type} {m₀ : σ →₀ ℕ} (hm₀ : m₀ ≠ 0)
     {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P)
     (n d f r : Vertex 4 → MvPolynomial σ K)
     (hn : ∀ v, n v = d v * f v + r v) (hr : ∀ v, SubZero m₀ (r v)) :
@@ -748,6 +788,39 @@ def upperU4 (P : MvPolynomial (Vertex 4) K) (z₅ : K) (i : Fin 5) :
     MvPolynomial (InitialVertex 4) K :=
   upperB4 (polyFn P) i + C z₅ * upperA4 (polyFn P) i
 
+private theorem homog4_upper_linear_alg {A : Type*} [CommRing A] [Algebra K A]
+    (Q : (Vertex 4 → K) → K) (n0 d1 : Vertex 4 → A) (z : A) :
+    homog4 Q (update n0 top4V 0) (update d1 top4V 1) +
+      z * homog4 Q (update n0 top4V 1) (update d1 top4V 0) =
+    homog4 Q (update n0 top4V z) (update d1 top4V 1) := by
+  have hA := homog4_update_top Q n0 d1 1 0
+  have hU := homog4_update_top Q n0 d1 z 1
+  have h_ring : ∀ a0 a1 a u : A,
+      a = 1 * a1 + (0 - 1) * a0 → u = z * a1 + (1 - z) * a0 → a0 + z * a = u := by
+    intro a0 a1 a u ha hu; rw [ha, hu]; ring
+  exact h_ring _ _ _ _ hA hU
+
+private theorem alg_upper_linear_mvPoly {σ : Type}
+    (H : (Vertex 4 → MvPolynomial σ K) → (Vertex 4 → MvPolynomial σ K) → MvPolynomial σ K)
+    (n0 d1 : Vertex 4 → MvPolynomial σ K) (z : MvPolynomial σ K)
+    (h : (fun (A : Type _) [CommRing A]
+            (H' : (Vertex 4 → A) → (Vertex 4 → A) → A)
+            (n' d' : Vertex 4 → A) (z' : A) ↦
+            H' (update n' top4V 0) (update d' top4V 1) +
+              z' * H' (update n' top4V 1) (update d' top4V 0) =
+            H' (update n' top4V z') (update d' top4V 1))
+          (MvPolynomial σ K) H n0 d1 z) :
+    H (update n0 top4V 0) (update d1 top4V 1) +
+      z * H (update n0 top4V 1) (update d1 top4V 0) =
+    H (update n0 top4V z) (update d1 top4V 1) := h
+
+theorem homog4_upper_linear {σ : Type} (Q : (Vertex 4 → K) → K)
+    (n0 d1 : Vertex 4 → MvPolynomial σ K) (z : MvPolynomial σ K) :
+    homog4 Q (update n0 top4V 0) (update d1 top4V 1) +
+      z * homog4 Q (update n0 top4V 1) (update d1 top4V 0) =
+    homog4 Q (update n0 top4V z) (update d1 top4V 1) :=
+  alg_upper_linear_mvPoly (homog4 Q) n0 d1 z (homog4_upper_linear_alg Q n0 d1 z)
+
 theorem upperU4_eq_homog4 (P : MvPolynomial (Vertex 4) K) (z₅ : K) (i : Fin 5) :
     upperU4 P z₅ i =
       homog4 (polyFn P) (upperN4 (polyFn P) (C z₅) i) (upperD4 (polyFn P) 1 i) := by
@@ -772,22 +845,20 @@ theorem upperU4_eq_homog4 (P : MvPolynomial (Vertex 4) K) (z₅ : K) (i : Fin 5)
   let n0 := upperN4 (polyFn P) 0 i
   let d1 := upperD4 (polyFn P) 1 i
   have hB : upperB4 (polyFn P) i = homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-    rw [upperB4, ← hn 0, ← hd 1]
-  have hA : upperA4 (polyFn P) i =
-      homog4 (polyFn P) (update n0 top4V 1) (update d1 top4V 1) -
-        homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-    rw [upperA4, hn 1, hd 0, homog4_update_top]; ring
+    rw [upperB4]; exact congrArg₂ (homog4 (polyFn P)) (hn 0) (hd 1)
+  have hA : upperA4 (polyFn P) i = homog4 (polyFn P) (update n0 top4V 1) (update d1 top4V 0) := by
+    rw [upperA4]; exact congrArg₂ (homog4 (polyFn P)) (hn 1) (hd 0)
   have hU : homog4 (polyFn P) (upperN4 (polyFn P) (C z₅) i) (upperD4 (polyFn P) 1 i) =
-      C z₅ * homog4 (polyFn P) (update n0 top4V 1) (update d1 top4V 1) +
-        (1 - C z₅) * homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-    rw [hn (C z₅), hd 1, homog4_update_top]
-  rw [upperU4, hB, hA, hU]; ring
+      homog4 (polyFn P) (update n0 top4V (C z₅)) (update d1 top4V 1) :=
+    congrArg₂ (homog4 (polyFn P)) (hn (C z₅)) (hd 1)
+  rw [upperU4, hB, hA, hU]
+  exact homog4_upper_linear (polyFn P) n0 d1 (C z₅)
 
 /-- **Minimal-Order `SubZero` `crossPoly4` Extraction Theorem:**
 for any `K`-algebra hom `Φ` specializing to `splitBg5 x` at `0` and any `m₀` where both
 `Φ (upperU4 P (x5Val P x) i)` and `Φ (upperU4 P (x5Val P x) l)` are `SubZero m₀`,
 their `m₀`-coefficients are EQUAL! -/
-theorem crossPoly4_subZero_eq [Infinite K] {σ : Type*} {m₀ : σ →₀ ℕ}
+theorem crossPoly4_subZero_eq [Infinite K] {σ : Type} {m₀ : σ →₀ ℕ}
     {P : MvPolynomial (Vertex 4) K} (hMA : IsMultiAffine P) (hc : Consistent5 (polyFn P))
     (hΔ : allDegDisc P = 0) {x : Fin 4 → K} (hreg : IsSplitRegular P x)
     (Φ : MvPolynomial (InitialVertex 4) K →ₐ[K] MvPolynomial σ K)
@@ -1432,45 +1503,47 @@ theorem coeff_perturbHom_lowerL [Infinite K] {P : MvPolynomial (Vertex 4) K}
       else 0 := by
   intro Φ Lr
   have hLr_eq : Lr = aeval (fun v ↦ if v = top4V then C (x4Val P x) else Φ (lowerVec4 0 r v)) P := by
-    have h1 : lowerB4 (polyFn P) r + C (x4Val P x) * lowerA4 (polyFn P) r =
-        homog4 (polyFn P) (lowerVec4 (C (x4Val P x)) r) 1 := by
-      have hupd (c : MvPolynomial (InitialVertex 4) K) :
-          lowerVec4 c r = update (lowerVec4 0 r) top4V c := by
-        ext v; by_cases hv : v = top4V
-        · subst hv; simp [lowerVec4, weight_insertNth_false_top]
-        · rw [update_of_ne hv]
-          have hw := lower4_of_ne_top r hv
-          simp [lowerVec4, hw]
-      let n0 := lowerVec4 (0 : MvPolynomial (InitialVertex 4) K) r
-      let d1 : Vertex 4 → MvPolynomial (InitialVertex 4) K := 1
-      have h1' : d1 = update d1 top4V 1 := (update_eq_self_iff.mpr rfl).symm
-      have hB : lowerB4 (polyFn P) r = homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-        rw [lowerB4, ← hupd 0, ← h1']
-      have hA : lowerA4 (polyFn P) r =
-          homog4 (polyFn P) (update n0 top4V 1) (update d1 top4V 1) -
-            homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-        rw [lowerA4, lowerB4, ← hupd 1, ← hupd 0, ← h1']
-      have hL : homog4 (polyFn P) (lowerVec4 (C (x4Val P x)) r) 1 =
-          C (x4Val P x) * homog4 (polyFn P) (update n0 top4V 1) (update d1 top4V 1) +
-            (1 - C (x4Val P x)) * homog4 (polyFn P) (update n0 top4V 0) (update d1 top4V 1) := by
-        rw [hupd (C (x4Val P x)), show (1 : Vertex 4 → MvPolynomial (InitialVertex 4) K) = update d1 top4V 1 from h1',
-          homog4_update_top]
-      rw [hB, hA, hL]; ring
-    have h2 := congrArg Φ h1
-    simp only [map_add, map_mul, map_homog4, Pi.one_apply, map_one] at h2
-    rw [← algebraMap_eq, AlgHom.commutes, algebraMap_eq] at h2
-    change Φ (lowerB4 (polyFn P) r) + C (x4Val P x) * Φ (lowerA4 (polyFn P) r) =
-      homog4 (polyFn P) (fun v ↦ Φ (lowerVec4 (C (x4Val P x)) r v)) 1 at h2
-    rw [homog4_polyFn_one hMA] at h2
-    have hvec : (fun v ↦ Φ (lowerVec4 (C (x4Val P x)) r v)) =
-        (fun v ↦ if v = top4V then C (x4Val P x) else Φ (lowerVec4 0 r v)) := by
-      ext v; by_cases hv : v = top4V
-      · subst hv
-        simp only [↓reduceIte, lowerVec4, weight_insertNth_false_top, show ¬ (4 < 4) by decide, ↓reduceDIte]
-        rw [← algebraMap_eq, AlgHom.commutes, algebraMap_eq]
-      · simp [hv, lowerVec4, lower4_of_ne_top r hv]
-    rw [hvec] at h2
-    exact h2
+    apply MvPolynomial.funext
+    intro a
+    let b : InitialData 4 K := fun w ↦ eval a (Φ (X w))
+    have hΦa (q : MvPolynomial (InitialVertex 4) K) : eval a (Φ q) = eval b q := by
+      have hcomp : (MvPolynomial.eval a).comp Φ.toRingHom = MvPolynomial.eval b := by
+        apply MvPolynomial.ringHom_ext
+        · intro c; simp
+        · intro w; simp [b]
+      exact RingHom.congr_fun hcomp q
+    have hQ := multiAffine4_polyFn hMA
+    have hlow0 : update (lower4 b r) top4V 0 = lower4 b r := by
+      funext v; by_cases hv : v = top4V
+      · subst hv; simp [lower4, ext0, weight_insertNth_false_top]
+      · simp [hv]
+    have hlin := eval_update_of_degreeOf_le_one (hMA top4V) (lower4 b r) (x4Val P x)
+    rw [hlow0] at hlin
+    have hslope : slope4 (polyFn P) (lower4 b r) = eval (lower4 b r) (pderiv top4V P) := by
+      have h1 := eval_update_of_degreeOf_le_one (hMA top4V) (lower4 b r) 1
+      rw [hlow0] at h1
+      unfold slope4 polyFn
+      rw [hlow0]
+      linear_combination h1
+    have hlhs : eval a Lr = eval (update (lower4 b r) top4V (x4Val P x)) P := by
+      simp only [Lr, map_add, map_mul, eval_C, hΦa, eval_lowerB4 hQ, eval_lowerA4 hQ, hslope, polyFn]
+      linear_combination -hlin
+    have hrhs : eval a (aeval (fun v ↦ if v = top4V then C (x4Val P x) else Φ (lowerVec4 0 r v)) P) =
+        eval (update (lower4 b r) top4V (x4Val P x)) P := by
+      have hcomp : (MvPolynomial.eval a).comp
+            (aeval (R := K) (fun v ↦ if v = top4V then C (x4Val P x) else Φ (lowerVec4 0 r v))).toRingHom =
+          MvPolynomial.eval (update (lower4 b r) top4V (x4Val P x)) := by
+        apply MvPolynomial.ringHom_ext
+        · intro c; simp
+        · intro v
+          simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X, eval_X]
+          by_cases hv : v = top4V
+          · subst hv; simp
+          · rw [update_of_ne hv, ite_eq_right hv, hΦa]
+            have hw := lower4_of_ne_top r hv
+            simp [lowerVec4, lower4, ext0, hw]
+      exact RingHom.congr_fun hcomp P
+    rw [hlhs, hrhs]
   let emb : Vertex 4 → Option (InitialVertex 4) := fun v ↦
     if h : weight (Fin.insertNth r false v : Vertex 5) < 4 then
       if (⟨Fin.insertNth r false v, h⟩ : InitialVertex 4) ∈ W then
@@ -1673,28 +1746,63 @@ theorem coeff_perturbHom_upperDirect {P : MvPolynomial (Vertex 4) K}
   · exact absurd (hiff.mpr ‹_›) ‹_›
   · rfl
 
-/-- **Split-Layer Minimal-Order `crossPoly4` Formula (`W` nonempty, no active `direct_i/l`):**
-if for all `r : Fin 5` every proper nonempty `T ⊂ W` with `∀ w ∈ T, w.1 r = false` has
-`(shiftEval X P).coeff (indM (dropLower r T)) = 0`, and for `i, l` every `T ⊆ W` with
-`∀ w ∈ T, w.1 i = true` (resp. `l`) has `(shiftEval Y P).coeff (indM (dropLower i T)) = 0`,
-then `∑ k : Fin 4, G_{lagW3 k}(Y) * L_{i.succAbove k}(W) = ∑ k : Fin 4, G_{lagW3 k}(Y) * L_{l.succAbove k}(W)`! -/
-theorem crossPoly4_subZero_split_sum_eq [Infinite K] {P : MvPolynomial (Vertex 4) K}
-    (hMA : IsMultiAffine P) (hc : Consistent5 (polyFn P))
-    (hΔ : allDegDisc P = 0) {x : Fin 4 → K} (hreg : IsSplitRegular P x)
-    (W : Finset (InitialVertex 4)) (hW : W.Nonempty) (i l : Fin 5)
+private theorem split_face_eval_sum {P : MvPolynomial (Vertex 4) K}
+    (d0 f0 rM : Vertex 4 → K) (a : K)
+    (hd0 : ∀ w, d0 w = if weight w = 3 then a else 1)
+    (hr0 : ∀ v, weight v ≠ 3 → rM v = 0) :
+    (∑ v : Vertex 4, (∏ w ∈ Finset.univ.erase v, d0 w) * eval f0 (pderiv v P) * rM v) =
+      a ^ 3 * ∑ k : Fin 4, eval f0 (pderiv (lagW3 k) P) * rM (lagW3 k) := by
+  have hprod_d (k : Fin 4) : ∏ w ∈ Finset.univ.erase (lagW3 k), d0 w = a ^ 3 := by
+    let S3 : Finset (Vertex 4) := (Finset.univ.image lagW3).erase (lagW3 k)
+    have hsub : S3 ⊆ Finset.univ.erase (lagW3 k) := fun w hw ↦
+      Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hw).1, Finset.mem_univ w⟩
+    rw [← Finset.prod_subset hsub]
+    · have heq : ∏ w ∈ S3, d0 w = ∏ _w ∈ S3, a := by
+        refine Finset.prod_congr rfl fun w hw ↦ ?_
+        obtain ⟨k', _, rfl⟩ := Finset.mem_image.mp (Finset.mem_erase.mp hw).2
+        rw [hd0, ite_eq_left_iff.mpr (fun hc ↦ absurd (weight_lagW3' k') hc)]
+      have hcard : S3.card = 3 := by
+        have hmem : lagW3 k ∈ (Finset.univ : Finset (Fin 4)).image lagW3 :=
+          Finset.mem_image_of_mem lagW3 (Finset.mem_univ k)
+        rw [Finset.card_erase_of_mem hmem, Finset.card_image_of_injective _ (fun x y h ↦ lagW3_inj' x y h),
+          Finset.card_fin]
+      rw [heq, Finset.prod_const, hcard]
+    · intro w hw hnot
+      rw [hd0]
+      have hne3 : weight w ≠ 3 := fun h3 ↦
+        hnot (Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hw).1, mem_image_lagW3_of_weight_three' w h3⟩)
+      rw [ite_eq_right_iff.mpr (fun hc ↦ absurd hc hne3)]
+  let S4 : Finset (Vertex 4) := Finset.univ.image lagW3
+  rw [← Finset.sum_subset (Finset.subset_univ S4)]
+  · rw [Finset.sum_image (fun x _ y _ h ↦ lagW3_inj' x y h), Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    rw [hprod_d k, mul_assoc]
+  · intro v _ hnot
+    have hne3 : weight v ≠ 3 := fun h3 ↦ hnot (mem_image_lagW3_of_weight_three' v h3)
+    rw [hr0 v hne3, mul_zero]
+
+private theorem subZero_and_coeff_of_sub {σ : Type} {m₀ : σ →₀ ℕ}
+    {u a b : MvPolynomial σ K} {c : K}
+    (hu : u = a) (hsub_ab : SubZero m₀ (a - b)) (hsub_b : SubZero m₀ b)
+    (hcb : b.coeff m₀ = 0) (hcab : (a - b).coeff m₀ = c) :
+    SubZero m₀ u ∧ u.coeff m₀ = c := by
+  have hd : u = (a - b) + b := by rw [hu, sub_add_cancel]
+  refine ⟨by rw [hd]; exact subZero_add hsub_ab hsub_b, ?_⟩
+  rw [hd, coeff_add_eq, hcb, add_zero, hcab]
+
+private theorem crossPoly4_subZero_split_face [Infinite K] {P : MvPolynomial (Vertex 4) K}
+    (hMA : IsMultiAffine P) (hΔ : allDegDisc P = 0) {x : Fin 4 → K} (hreg : IsSplitRegular P x)
+    (W : Finset (InitialVertex 4)) (hW : W.Nonempty) (j : Fin 5)
     (hLsub : ∀ r : Fin 5, ∀ T ⊂ W, (∀ w ∈ T, w.1 r = false) →
       (shiftEval (splitProfX P x) P).coeff (indM (dropLower r T)) = 0)
-    (hUi : ∀ T ⊆ W, (∀ w ∈ T, w.1 i = true) →
-      (shiftEval (splitProfY P x) P).coeff (indM (dropLower i T)) = 0)
-    (hUl : ∀ T ⊆ W, (∀ w ∈ T, w.1 l = true) →
-      (shiftEval (splitProfY P x) P).coeff (indM (dropLower l T)) = 0) :
-    (∑ k : Fin 4, eval (splitProfY P x) (pderiv (lagW3 k) P) *
-      (if ∀ w ∈ W, w.1 (i.succAbove k) = false then
-        (shiftEval (splitProfX P x) P).coeff (indM (dropLower (i.succAbove k) W)) else 0)) =
-    (∑ k : Fin 4, eval (splitProfY P x) (pderiv (lagW3 k) P) *
-      (if ∀ w ∈ W, w.1 (l.succAbove k) = false then
-        (shiftEval (splitProfX P x) P).coeff (indM (dropLower (l.succAbove k) W)) else 0)) := by
-  classical
+    (hUj : ∀ T ⊆ W, (∀ w ∈ T, w.1 j = true) →
+      (shiftEval (splitProfY P x) P).coeff (indM (dropLower j T)) = 0) :
+    SubZero (indM W) (perturbHom (splitBg5 x) W (upperU4 P (x5Val P x) j)) ∧
+    (perturbHom (splitBg5 x) W (upperU4 P (x5Val P x) j)).coeff (indM W) =
+      -(eval x (allDegA P) ^ 3 *
+        ∑ k : Fin 4, eval (splitProfY P x) (pderiv (lagW3 k) P) *
+          (if ∀ w ∈ W, w.1 (j.succAbove k) = false then
+            (shiftEval (splitProfX P x) P).coeff (indM (dropLower (j.succAbove k) W)) else 0)) := by
   let Φ := perturbHom (splitBg5 x) W
   let mW : InitialVertex 4 →₀ ℕ := indM W
   have hmW_ne : mW ≠ 0 := indM_ne_zero hW
@@ -1726,142 +1834,129 @@ theorem crossPoly4_subZero_split_sum_eq [Infinite K] {P : MvPolynomial (Vertex 4
       have hle : m w ≤ 1 := (hm w).trans (by rw [indM_apply]; split_ifs <;> omega)
       omega
     · rw [ite_eq_right_iff.mpr (fun hc ↦ absurd hc hw)]; exact Finsupp.notMem_support_iff.mp hw
-  -- Helper computing `SubZero mW (Φ (upperU4 P x₅ j))` and its `mW`-coeff for `j ∈ {i, l}`!
-  have hface (j : Fin 5)
-      (hUj : ∀ T ⊆ W, (∀ w ∈ T, w.1 j = true) →
-        (shiftEval (splitProfY P x) P).coeff (indM (dropLower j T)) = 0) :
-      SubZero mW (Φ (upperU4 P (x5Val P x) j)) ∧
-      (Φ (upperU4 P (x5Val P x) j)).coeff mW =
-        -(eval x (allDegA P) ^ 3 *
-          ∑ k : Fin 4, eval (splitProfY P x) (pderiv (lagW3 k) P) *
-            (if ∀ w ∈ W, w.1 (j.succAbove k) = false then
-              (shiftEval (splitProfX P x) P).coeff (indM (dropLower (j.succAbove k) W)) else 0)) := by
-    let n : Vertex 4 → MvPolynomial (InitialVertex 4) K := fun v ↦ Φ (upperN4 (polyFn P) (C (x5Val P x)) j v)
-    let d : Vertex 4 → MvPolynomial (InitialVertex 4) K := fun v ↦ Φ (upperD4 (polyFn P) 1 j v)
-    let f : Vertex 4 → MvPolynomial (InitialVertex 4) K := fun v ↦
-      if h : weight (Fin.insertNth j true v : Vertex 5) < 4 then Φ (X ⟨_, h⟩)
-      else if weight (Fin.insertNth j true v : Vertex 5) = 4 then C (x4Val P x)
-      else C (x5Val P x)
-    let r_vec : Vertex 4 → MvPolynomial (InitialVertex 4) K := fun v ↦
-      if weight (Fin.insertNth j true v : Vertex 5) < 4 then 0
-      else if weight (Fin.insertNth j true v : Vertex 5) = 4 then
-        -(Φ (lowerB4 (polyFn P) (missCoord (Fin.insertNth j true v))) +
-          C (x4Val P x) * Φ (lowerA4 (polyFn P) (missCoord (Fin.insertNth j true v))))
-      else 0
-    have hn : ∀ v, n v = d v * f v + r_vec v := fun v ↦ by
-      rcases weight_insertNth_true_cases j v with ⟨rfl, hw5⟩ | ⟨k, rfl, hw4, hmiss⟩ | ⟨_, hlt4⟩
-      · simp [n, d, f, r_vec, upperN4, upperD4, hw5]
-      · simp only [n, d, f, r_vec, upperN4, upperD4, hw4, show ¬ (4 < 4) by decide, ↓reduceDIte,
-          ↓reduceIte, map_neg, hmiss]
-        ring
-      · simp [n, d, f, r_vec, upperN4, upperD4, hlt4]
-    have hr : ∀ v, SubZero mW (r_vec v) := fun v ↦ by
-      rcases weight_insertNth_true_cases j v with ⟨rfl, hw5⟩ | ⟨k, rfl, hw4, hmiss⟩ | ⟨_, hlt4⟩
-      · simp only [r_vec, hw5, show ¬ (5 < 4) by decide, show ¬ (5 = 4) by decide, ↓reduceIte]
-        exact subZero_zero mW
-      · simp only [r_vec, hw4, show ¬ (4 < 4) by decide, ↓reduceIte, hmiss]
-        refine subZero_neg fun m hm hne ↦ ?_
-        rw [coeff_perturbHom_lowerL hMA x W (j.succAbove k) m hm]
-        split_ifs with hall
-        · obtain ⟨hmeq, hsub⟩ := hsupp_eq m hm
-          have hssub : m.support ⊂ W := Finset.ssubset_iff_subset_ne.mpr
-            ⟨hsub, fun heq ↦ hne (hmeq.trans (congrArg indM heq))⟩
-          exact hLsub (j.succAbove k) m.support hssub hall
-        · rfl
-      · simp only [r_vec, hlt4, ↓reduceIte]
-        exact subZero_zero mW
-    have hlin := homog4_subZero_linearize hmW_ne hMA n d f r_vec hn hr
-    have hUeq : Φ (upperU4 P (x5Val P x) j) = homog4 (polyFn P) n d := by
-      rw [upperU4_eq_homog4, map_homog4]
-    have hdir0 : ∀ m, m ≤ mW → (aeval f P).coeff m = 0 := fun m hm ↦ by
-      rw [coeff_perturbHom_upperDirect hMA hΔ hreg W j m hm]
-      split_ifs with hall
-      · exact hUj m.support (hsupp_eq m hm).2 hall
-      · rfl
-    have hprod_dir_sub : SubZero mW ((∏ v, d v) * aeval f P) := by
-      rw [mul_comm]
-      exact subZero_mul (fun m hm _ ↦ hdir0 m hm) _
-    have hprod_dir_mW : ((∏ v, d v) * aeval f P).coeff mW = 0 := by
-      rw [mul_comm, coeff_mul_of_subZero (fun m hm _ ↦ hdir0 m hm), hdir0 mW le_rfl, zero_mul]
-    have hdecomp : Φ (upperU4 P (x5Val P x) j) =
-        (homog4 (polyFn P) n d - (∏ v, d v) * aeval f P) + (∏ v, d v) * aeval f P := by
-      rw [hUeq]; ring
-    refine ⟨by rw [hdecomp]; exact subZero_add hlin.1 hprod_dir_sub, ?_⟩
-    rw [hdecomp, coeff_add_eq, hprod_dir_mW, add_zero, hlin.2]
-    -- Restrict the sum over `v : Vertex 4` to `v = lagW3 k` (`k : Fin 4`)!
-    have hf0 : (fun w ↦ (f w).coeff 0) = splitProfY P x := by
-      funext w
-      rcases weight_insertNth_true_cases j w with ⟨rfl, hw5⟩ | ⟨k, rfl, hw4, _⟩ | ⟨hle, hlt4⟩
-      · simp only [f, hw5, show ¬ (5 < 4) by decide, show ¬ (5 = 4) by decide, ↓reduceDIte,
-          ↓reduceIte, coeff_C, splitProfY_eq_weightFin5, weightFin5_top4V']
-        rfl
-      · simp only [f, hw4, show ¬ (4 < 4) by decide, ↓reduceDIte, ↓reduceIte, coeff_C,
-          splitProfY_eq_weightFin5, weightFin5_lagW3']
-        rfl
-      · simp only [f, hlt4, ↓reduceDIte, heval0, eval_X, splitBg5, splitProfY_eq_weightFin5]
-        have hwv := weight_insertNth_true_eq' j w
-        have hval : (⟨weight (Fin.insertNth j true w : Vertex 5), hlt4⟩ : Fin 4) =
-            ⟨weight w + 1, by omega⟩ := Fin.ext hwv
-        rw [hval]
-        exact splitBg5_insertNth_true_eq x (x4Val P x) (x5Val P x) (weight w) hle (by omega) (by omega)
-    have hd0 (w : Vertex 4) : (d w).coeff 0 =
-        if weight w = 3 then eval x (allDegA P) else 1 := by
-      simp only [d, heval0]
-      rcases weight_insertNth_true_cases j w with ⟨rfl, hw5⟩ | ⟨k, rfl, hw4, hmiss⟩ | ⟨hle, hlt4⟩
-      · simp [upperD4, hw5, weight_top4V_eq']
-      · simp only [upperD4, hw4, show ¬ (4 < 4) by decide, ↓reduceIte, hmiss, weight_lagW3']
-        exact eval_lowerA4_splitBg5 hMA x (j.succAbove k)
-      · have hne3 : weight w ≠ 3 := by omega
-        simp [upperD4, hlt4, hne3]
-    have hprod_d (k : Fin 4) :
-        ∏ w ∈ Finset.univ.erase (lagW3 k), (d w).coeff 0 = eval x (allDegA P) ^ 3 := by
-      let S3 : Finset (Vertex 4) := (Finset.univ.image lagW3).erase (lagW3 k)
-      have hsub : S3 ⊆ Finset.univ.erase (lagW3 k) := fun w hw ↦
-        Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hw).1, Finset.mem_univ w⟩
-      rw [← Finset.prod_subset hsub]
-      · have heq : ∏ w ∈ S3, (d w).coeff 0 = ∏ w ∈ S3, eval x (allDegA P) := by
-          refine Finset.prod_congr rfl fun w hw ↦ ?_
-          obtain ⟨k', _, rfl⟩ := Finset.mem_image.mp (Finset.mem_erase.mp hw).2
-          rw [hd0, ite_eq_left_iff.mpr (fun hc ↦ absurd (weight_lagW3' k') hc)]
-        rw [heq, Finset.prod_const, card_erase_lagW3']
-      · intro w hw hnot
-        rw [hd0]
-        have hne3 : weight w ≠ 3 := fun h3 ↦
-          hnot (Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp hw).1, mem_image_lagW3_of_weight_three' w h3⟩)
-        rw [ite_eq_right_iff.mpr (fun hc ↦ absurd hc hne3)]
-    have hsum_eq :
-        (∑ v : Vertex 4,
-          (∏ w ∈ Finset.univ.erase v, (d w).coeff 0) * eval (fun w ↦ (f w).coeff 0) (pderiv v P) * (r_vec v).coeff mW) =
-        ∑ k : Fin 4,
-          (∏ w ∈ Finset.univ.erase (lagW3 k), (d w).coeff 0) *
-            eval (splitProfY P x) (pderiv (lagW3 k) P) * (r_vec (lagW3 k)).coeff mW := by
-      rw [hf0]
-      let S4 : Finset (Vertex 4) := Finset.univ.image lagW3
-      rw [← Finset.sum_subset (Finset.subset_univ S4)]
-      · rw [Finset.sum_image (fun a _ b _ h ↦ lagW3_inj' a b h)]
-      · intro v _ hnot
-        rcases weight_insertNth_true_cases j v with ⟨rfl, hw5⟩ | ⟨k, rfl, _, _⟩ | ⟨_, hlt4⟩
-        · simp [r_vec, hw5]
-        · exact absurd (Finset.mem_image.mpr ⟨k, Finset.mem_univ k, rfl⟩) hnot
-        · simp [r_vec, hlt4]
-    rw [hsum_eq, Finset.mul_sum, ← Finset.sum_neg_distrib]
-    refine Finset.sum_congr rfl fun k _ ↦ ?_
-    rw [hprod_d k]
-    rcases weight_insertNth_true_cases j (lagW3 k) with ⟨ht, _⟩ | ⟨k', hk', hw4, hmiss⟩ | ⟨hle, _⟩
-    · exact absurd ht (lagW3_ne_top4V' k)
-    · have hk_eq : k' = k := lagW3_inj' k' k hk'.symm
-      rw [hk_eq] at hmiss
-      simp only [r_vec, hw4, show ¬ (4 < 4) by decide, ↓reduceIte, hmiss, coeff_neg]
-      rw [coeff_perturbHom_lowerL hMA x W (j.succAbove k) mW le_rfl]
-      have hsuppW : mW.support = W := by
-        ext w; simp only [mW, Finsupp.mem_support_iff, indM_apply]
-        by_cases hw : w ∈ W <;> simp [hw]
-      rw [hsuppW]
+  let n : Vertex 4 → MvPolynomial (InitialVertex 4) K := fun v ↦ Φ (upperN4 (polyFn P) (C (x5Val P x)) j v)
+  let d : Vertex 4 → MvPolynomial (InitialVertex 4) K := fun v ↦ Φ (upperD4 (polyFn P) 1 j v)
+  let f : Vertex 4 → MvPolynomial (InitialVertex 4) K := fun v ↦
+    if h : weight (Fin.insertNth j true v : Vertex 5) < 4 then Φ (X ⟨_, h⟩)
+    else if weight (Fin.insertNth j true v : Vertex 5) = 4 then C (x4Val P x)
+    else C (x5Val P x)
+  let r_vec : Vertex 4 → MvPolynomial (InitialVertex 4) K := fun v ↦
+    if weight (Fin.insertNth j true v : Vertex 5) < 4 then 0
+    else if weight (Fin.insertNth j true v : Vertex 5) = 4 then
+      -(Φ (lowerB4 (polyFn P) (missCoord (Fin.insertNth j true v))) +
+        C (x4Val P x) * Φ (lowerA4 (polyFn P) (missCoord (Fin.insertNth j true v))))
+    else 0
+  have hn : ∀ v, n v = d v * f v + r_vec v := fun v ↦ by
+    rcases weight_insertNth_true_cases j v with ⟨rfl, hw5⟩ | ⟨k, rfl, hw4, hmiss⟩ | ⟨_, hlt4⟩
+    · simp [n, d, f, r_vec, upperN4, upperD4, hw5]
+    · simp only [n, d, f, r_vec, upperN4, upperD4, hw4, show ¬ (4 < 4) by decide, ↓reduceDIte,
+        ↓reduceIte, map_neg, hmiss]
       ring
-    · have := weight_lagW3' k; omega
-  obtain ⟨hi_sub, hi_coeff⟩ := hface i hUi
-  obtain ⟨hl_sub, hl_coeff⟩ := hface l hUl
-  have heq := crossPoly4_subZero_eq hMA hc hΔ hreg Φ hΦ0 i l hi_sub hl_sub
+    · simp [n, d, f, r_vec, upperN4, upperD4, hlt4]
+  have hr : ∀ v, SubZero mW (r_vec v) := fun v ↦ by
+    rcases weight_insertNth_true_cases j v with ⟨rfl, hw5⟩ | ⟨k, rfl, hw4, hmiss⟩ | ⟨_, hlt4⟩
+    · simp only [r_vec, hw5, show ¬ (5 < 4) by decide, show ¬ (5 = 4) by decide, ↓reduceIte]
+      exact subZero_zero mW
+    · simp only [r_vec, hw4, show ¬ (4 < 4) by decide, ↓reduceIte, hmiss]
+      refine subZero_neg fun m hm hne ↦ ?_
+      rw [coeff_perturbHom_lowerL hMA x W (j.succAbove k) m hm]
+      split_ifs with hall
+      · obtain ⟨hmeq, hsub⟩ := hsupp_eq m hm
+        have hssub : m.support ⊂ W := Finset.ssubset_iff_subset_ne.mpr
+          ⟨hsub, fun heq ↦ hne (hmeq.trans (congrArg indM heq))⟩
+        exact hLsub (j.succAbove k) m.support hssub hall
+      · rfl
+    · simp only [r_vec, hlt4, ↓reduceIte]
+      exact subZero_zero mW
+  have hlin := homog4_subZero_linearize hmW_ne hMA n d f r_vec hn hr
+  have hUeq : Φ (upperU4 P (x5Val P x) j) = homog4 (polyFn P) n d := by
+    rw [upperU4_eq_homog4, map_homog4]
+  have hdir0 : ∀ m, m ≤ mW → (aeval f P).coeff m = 0 := fun m hm ↦ by
+    rw [coeff_perturbHom_upperDirect hMA hΔ hreg W j m hm]
+    split_ifs with hall
+    · exact hUj m.support (hsupp_eq m hm).2 hall
+    · rfl
+  have hprod_dir_sub : SubZero mW ((∏ v, d v) * aeval f P) := by
+    rw [mul_comm]
+    exact subZero_mul (fun m hm _ ↦ hdir0 m hm) _
+  have hprod_dir_mW : ((∏ v, d v) * aeval f P).coeff mW = 0 := by
+    rw [mul_comm, coeff_mul_of_subZero (fun m hm _ ↦ hdir0 m hm), hdir0 mW le_rfl, zero_mul]
+  obtain ⟨hsub, hcoeff⟩ := subZero_and_coeff_of_sub hUeq hlin.1 hprod_dir_sub hprod_dir_mW hlin.2
+  refine ⟨hsub, hcoeff.trans ?_⟩
+  have hf0 : (fun w ↦ (f w).coeff 0) = splitProfY P x := by
+    funext w
+    rcases weight_insertNth_true_cases j w with ⟨rfl, hw5⟩ | ⟨k, rfl, hw4, _⟩ | ⟨hle, hlt4⟩
+    · simp only [f, hw5, show ¬ (5 < 4) by decide, show ¬ (5 = 4) by decide, ↓reduceDIte,
+        ↓reduceIte, coeff_C, splitProfY_eq_weightFin5, weightFin5_top4V']
+      rfl
+    · simp only [f, hw4, show ¬ (4 < 4) by decide, ↓reduceDIte, ↓reduceIte, coeff_C,
+        splitProfY_eq_weightFin5, weightFin5_lagW3']
+      rfl
+    · simp only [f, hlt4, ↓reduceDIte, heval0, eval_X, splitBg5, splitProfY_eq_weightFin5]
+      have hwv := weight_insertNth_true_eq' j w
+      have hval : (⟨weight (Fin.insertNth j true w : Vertex 5), hlt4⟩ : Fin 4) =
+          ⟨weight w + 1, by omega⟩ := Fin.ext hwv
+      rw [hval]
+      exact splitBg5_insertNth_true_eq x (x4Val P x) (x5Val P x) (weight w) hle (by omega) (by omega)
+  have hd0 (w : Vertex 4) : (d w).coeff 0 =
+      if weight w = 3 then eval x (allDegA P) else 1 := by
+    simp only [d, heval0]
+    rcases weight_insertNth_true_cases j w with ⟨rfl, hw5⟩ | ⟨k, rfl, hw4, hmiss⟩ | ⟨hle, hlt4⟩
+    · simp [upperD4, hw5, weight_top4V_eq']
+    · simp only [upperD4, hw4, show ¬ (4 < 4) by decide, ↓reduceIte, hmiss, weight_lagW3']
+      exact eval_lowerA4_splitBg5 hMA x (j.succAbove k)
+    · have hne3 : weight w ≠ 3 := by omega
+      simp [upperD4, hlt4, hne3]
+  have hr0 (v : Vertex 4) (hv : weight v ≠ 3) : (r_vec v).coeff mW = 0 := by
+    rcases weight_insertNth_true_cases j v with ⟨rfl, hw5⟩ | ⟨k, rfl, _, _⟩ | ⟨_, hlt4⟩
+    · simp [r_vec, hw5]
+    · exact absurd (weight_lagW3' k) hv
+    · simp [r_vec, hlt4]
+  rw [hf0, split_face_eval_sum (fun w ↦ (d w).coeff 0) (splitProfY P x) (fun v ↦ (r_vec v).coeff mW)
+    (eval x (allDegA P)) hd0 hr0, ← mul_neg, ← Finset.sum_neg_distrib]
+  congr 1
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [← mul_neg]
+  congr 1
+  rcases weight_insertNth_true_cases j (lagW3 k) with ⟨ht, _⟩ | ⟨k', hk', hw4, hmiss⟩ | ⟨hle, _⟩
+  · exact absurd ht (lagW3_ne_top4V' k)
+  · have hk_eq : k' = k := lagW3_inj' k' k hk'.symm
+    rw [hk_eq] at hmiss
+    simp only [r_vec, hw4, show ¬ (4 < 4) by decide, ↓reduceIte, hmiss, coeff_neg]
+    rw [coeff_perturbHom_lowerL hMA x W (j.succAbove k) mW le_rfl]
+    have hsuppW : mW.support = W := by
+      ext w; simp only [mW, Finsupp.mem_support_iff, indM_apply]
+      by_cases hw : w ∈ W <;> simp [hw]
+    rw [hsuppW]
+  · have := weight_lagW3' k; omega
+
+/-- **Split-Layer Minimal-Order `crossPoly4` Formula (`W` nonempty, no active `direct_i/l`):**
+if for all `r : Fin 5` every proper nonempty `T ⊂ W` with `∀ w ∈ T, w.1 r = false` has
+`(shiftEval X P).coeff (indM (dropLower r T)) = 0`, and for `i, l` every `T ⊆ W` with
+`∀ w ∈ T, w.1 i = true` (resp. `l`) has `(shiftEval Y P).coeff (indM (dropLower i T)) = 0`,
+then `∑ k : Fin 4, G_{lagW3 k}(Y) * L_{i.succAbove k}(W) = ∑ k : Fin 4, G_{lagW3 k}(Y) * L_{l.succAbove k}(W)`! -/
+theorem crossPoly4_subZero_split_sum_eq [Infinite K] {P : MvPolynomial (Vertex 4) K}
+    (hMA : IsMultiAffine P) (hc : Consistent5 (polyFn P))
+    (hΔ : allDegDisc P = 0) {x : Fin 4 → K} (hreg : IsSplitRegular P x)
+    (W : Finset (InitialVertex 4)) (hW : W.Nonempty) (i l : Fin 5)
+    (hLsub : ∀ r : Fin 5, ∀ T ⊂ W, (∀ w ∈ T, w.1 r = false) →
+      (shiftEval (splitProfX P x) P).coeff (indM (dropLower r T)) = 0)
+    (hUi : ∀ T ⊆ W, (∀ w ∈ T, w.1 i = true) →
+      (shiftEval (splitProfY P x) P).coeff (indM (dropLower i T)) = 0)
+    (hUl : ∀ T ⊆ W, (∀ w ∈ T, w.1 l = true) →
+      (shiftEval (splitProfY P x) P).coeff (indM (dropLower l T)) = 0) :
+    (∑ k : Fin 4, eval (splitProfY P x) (pderiv (lagW3 k) P) *
+      (if ∀ w ∈ W, w.1 (i.succAbove k) = false then
+        (shiftEval (splitProfX P x) P).coeff (indM (dropLower (i.succAbove k) W)) else 0)) =
+    (∑ k : Fin 4, eval (splitProfY P x) (pderiv (lagW3 k) P) *
+      (if ∀ w ∈ W, w.1 (l.succAbove k) = false then
+        (shiftEval (splitProfX P x) P).coeff (indM (dropLower (l.succAbove k) W)) else 0)) := by
+  have hΦ0 (w : InitialVertex 4) : eval 0 (perturbHom (splitBg5 x) W (X w)) = splitBg5 x w := by
+    simp only [perturbHom, aeval_X, map_add, eval_C]
+    split_ifs <;> simp
+  obtain ⟨hi_sub, hi_coeff⟩ := crossPoly4_subZero_split_face hMA hΔ hreg W hW i hLsub hUi
+  obtain ⟨hl_sub, hl_coeff⟩ := crossPoly4_subZero_split_face hMA hΔ hreg W hW l hLsub hUl
+  have heq := crossPoly4_subZero_eq hMA hc hΔ hreg (perturbHom (splitBg5 x) W) hΦ0 i l hi_sub hl_sub
   rw [hi_coeff, hl_coeff] at heq
   have hneg := neg_inj.mp heq
   exact mul_left_cancel₀ (pow_ne_zero 3 hreg.2.2.1) hneg

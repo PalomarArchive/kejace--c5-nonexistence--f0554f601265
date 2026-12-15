@@ -52,13 +52,21 @@ def clearedUpperEval4 (P : MvPolynomial (Vertex 4) K) (r : Fin 5)
         if d u = 0 then lowerA4 (polyFn P) 4 else -lowerB4 (polyFn P) 4
       else 1)
 
-theorem eval_clearedUpperEval4 {P : MvPolynomial (Vertex 4) K} {r : Fin 5} (hr4 : r ≠ 4)
+private theorem eval_clearedUpperEval4_gen {P : MvPolynomial (Vertex 4) K} {r : Fin 5} (hr4 : r ≠ 4)
     {Q : MvPolynomial NonTop4 K} (hQd : ∀ v, Q.degreeOf v ≤ 1)
     (hQ0 : w3Sub 0 ∉ Q.vars) (hQ1 : w3Sub 1 ∉ Q.vars) (hQ2 : w3Sub 2 ∉ Q.vars)
-    (a : InitialData 4 K) (haA4 : eval a (lowerA4 (polyFn P) 4) ≠ 0) :
-    eval a (clearedUpperEval4 P r Q) =
-      eval a (lowerA4 (polyFn P) 4) * eval (upperProf P a r) Q := by
-  have hup4 : upSlot r 4 = w3Sub 3 := by fin_cases r <;> simp_all <;> decide
+    (a : InitialData 4 K) (LA LA' LB : MvPolynomial (InitialVertex 4) K)
+    (hLA : LA = LA') (haA4 : eval a LA' ≠ 0)
+    (hup3 : upperProf P a r (w3Sub 3) = -eval a LB / eval a LA') :
+    eval a (∑ d ∈ Q.support, C (Q.coeff d) *
+      (∏ u : NonTop4,
+        if hw : Cube.weight (Fin.insertNth r true u.1) < 4 then
+          (X ⟨Fin.insertNth r true u.1, hw⟩ : MvPolynomial (InitialVertex 4) K) ^ d u
+        else if u = w3Sub 3 then
+          if d u = 0 then LA else -LB
+        else 1)) =
+      eval a LA' * eval (upperProf P a r) Q := by
+  subst hLA
   have hsum : eval (upperProf P a r) Q =
       ∑ d ∈ Q.support, Q.coeff d * ∏ u : NonTop4, (upperProf P a r u) ^ d u := by
     conv_lhs => rw [Q.as_sum, map_sum]
@@ -67,13 +75,13 @@ theorem eval_clearedUpperEval4 {P : MvPolynomial (Vertex 4) K} {r : Fin 5} (hr4 
     congr 1; rw [← Finset.prod_subset (Finset.subset_univ d.support)]
     · exact Finset.prod_congr rfl fun u _ ↦ by rw [map_pow, eval_X]
     · intro u _ hu; simp [Finsupp.notMem_support_iff.mp hu]
-  rw [hsum, Finset.mul_sum]; unfold clearedUpperEval4; rw [map_sum]
+  rw [hsum, Finset.mul_sum, map_sum]
   refine Finset.sum_congr rfl fun d hd ↦ ?_
   rw [map_mul, eval_C, map_prod]
   have hpart : (∏ u : NonTop4, eval a (if hw : Cube.weight (Fin.insertNth r true u.1) < 4
       then (X ⟨Fin.insertNth r true u.1, hw⟩ : MvPolynomial (InitialVertex 4) K) ^ d u
-      else if u = w3Sub 3 then (if d u = 0 then lowerA4 (polyFn P) 4 else -lowerB4 (polyFn P) 4) else 1)) =
-      (∏ u : NonTop4, (if u = w3Sub 3 then eval a (lowerA4 (polyFn P) 4) else 1) * (upperProf P a r u) ^ d u) := by
+      else if u = w3Sub 3 then (if d u = 0 then LA else -LB) else 1)) =
+      (∏ u : NonTop4, (if u = w3Sub 3 then eval a LA else 1) * (upperProf P a r u) ^ d u) := by
     refine Finset.prod_congr rfl fun u _ ↦ ?_
     by_cases hw : Cube.weight (Fin.insertNth r true u.1) < 4
     · have hu3 : u ≠ w3Sub 3 := fun h' ↦ by subst h'; fin_cases r <;> simp_all <;> exact absurd hw (by decide)
@@ -82,9 +90,6 @@ theorem eval_clearedUpperEval4 {P : MvPolynomial (Vertex 4) K} {r : Fin 5} (hr4 
       by_cases hu3 : u = w3Sub 3
       · subst hu3; simp only [↓reduceIte]
         have hle : d (w3Sub 3) ≤ 1 := (monomial_le_degreeOf (w3Sub 3) hd).trans (hQd (w3Sub 3))
-        have hup3 : upperProf P a r (w3Sub 3) =
-            -eval a (lowerB4 (polyFn P) 4) / eval a (lowerA4 (polyFn P) 4) := by
-          rw [← hup4, upperProf_upSlot P a hr4.symm]; unfold lowerZ; simp only [Function.comp_id]
         by_cases hdu : d (w3Sub 3) = 0
         · simp [hdu]
         · have hd1 : d (w3Sub 3) = 1 := by omega
@@ -113,9 +118,22 @@ theorem eval_clearedUpperEval4 {P : MvPolynomial (Vertex 4) K} {r : Fin 5} (hr4 
           · exact hQ2 hum
         simp [hdu0]
   rw [hpart, Finset.prod_mul_distrib]
-  have hprodA4 : (∏ u : NonTop4, if u = w3Sub 3 then eval a (lowerA4 (polyFn P) 4) else 1) =
-      eval a (lowerA4 (polyFn P) 4) := by simp
+  have hprodA4 : (∏ u : NonTop4, if u = w3Sub 3 then eval a LA else 1) =
+      eval a LA := by simp
   rw [hprodA4]; ring
+
+theorem eval_clearedUpperEval4 {P : MvPolynomial (Vertex 4) K} {r : Fin 5} (hr4 : r ≠ 4)
+    {Q : MvPolynomial NonTop4 K} (hQd : ∀ v, Q.degreeOf v ≤ 1)
+    (hQ0 : w3Sub 0 ∉ Q.vars) (hQ1 : w3Sub 1 ∉ Q.vars) (hQ2 : w3Sub 2 ∉ Q.vars)
+    (a : InitialData 4 K) (haA4 : eval a (lowerA4 (polyFn P) 4) ≠ 0) :
+    eval a (clearedUpperEval4 P r Q) =
+      eval a (lowerA4 (polyFn P) 4) * eval (upperProf P a r) Q := by
+  have hup4 : upSlot r 4 = w3Sub 3 := by fin_cases r <;> simp_all <;> decide
+  unfold clearedUpperEval4
+  refine eval_clearedUpperEval4_gen hr4 hQd hQ0 hQ1 hQ2 a _ _ _ ?_ haA4 ?_
+  · exact congrArg (lowerA4 (polyFn P)) rfl
+  · rw [← hup4, upperProf_upSlot P a hr4.symm]
+    unfold lowerZ; simp only [Function.comp_id]
 
 theorem clearedUpperEval4_ne_zero [Infinite K] {P : MvPolynomial (Vertex 4) K}
     (h : AllDegCandidate P) {r : Fin 5} (hr4 : r ≠ 4)
@@ -134,6 +152,23 @@ def clearedUpperEval34 (P : MvPolynomial (Vertex 4) K) (r : Fin 5)
     (Q : MvPolynomial NonTop4 K) : MvPolynomial (InitialVertex 4) K :=
   lowerA4 (polyFn P) 3 * clearedUpperEval4 P r (evalZeroVar (w3Sub 2) Q) -
     lowerB4 (polyFn P) 3 * clearedUpperEval4 P r (pderiv (w3Sub 2) Q)
+
+theorem clearedUpperEval4_zero (P : MvPolynomial (Vertex 4) K) (r : Fin 5) :
+    clearedUpperEval4 P r (0 : MvPolynomial NonTop4 K) = 0 := by
+  unfold clearedUpperEval4; rw [MvPolynomial.support_zero, Finset.sum_empty]
+
+private theorem mvpoly_zsm_gen (a b₁ b₂ c : MvPolynomial (InitialVertex 4) K) (hb : b₁ = b₂) :
+    a * 0 - b₁ * c = -b₂ * c := by
+  subst hb; rw [mul_zero, zero_sub, neg_mul]
+
+theorem clearedUpperEval34_of_evalZeroVar_eq_zero {P : MvPolynomial (Vertex 4) K} {r : Fin 5}
+    {Q Q' : MvPolynomial NonTop4 K}
+    (hez : evalZeroVar (w3Sub 2) Q = 0) (hpd : pderiv (w3Sub 2) Q = Q') :
+    clearedUpperEval34 P r Q = -lowerB4 (polyFn P) 3 * clearedUpperEval4 P r Q' := by
+  unfold clearedUpperEval34
+  rw [hez, hpd, clearedUpperEval4_zero]
+  refine mvpoly_zsm_gen _ _ _ _ ?_
+  exact congrArg (lowerB4 (polyFn P)) rfl
 
 theorem eval_clearedUpperEval34 [Infinite K] {P : MvPolynomial (Vertex 4) K} {r : Fin 5}
     (hr3 : r ≠ 3) (hr4 : r ≠ 4)
