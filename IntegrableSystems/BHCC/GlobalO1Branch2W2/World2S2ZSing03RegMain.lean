@@ -1,4 +1,0 @@
-module
-
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2TwoLagRegDefs
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2S2ZSing03ResE12

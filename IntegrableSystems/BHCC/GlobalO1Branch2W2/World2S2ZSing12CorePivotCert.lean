@@ -1,3 +1,0 @@
-module
-
-public import IntegrableSystems.BHCC.GlobalO1Branch2W2.World2TwoLagSing12CoreResidual

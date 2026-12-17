@@ -1,5 +1,0 @@
-module
-
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check3a
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check3b
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D3_2D_L1P1_Check3c
