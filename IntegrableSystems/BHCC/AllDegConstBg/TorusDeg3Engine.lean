@@ -1235,63 +1235,10 @@ theorem eval_deg3Guards_ne_zero {K : Type*} [Field K] {r : Fin 4 → K}
       List.sum_cons, List.sum_nil, add_zero, mul_one, Int.cast_one]
     exact fun h ↦ hneneg1 (by linear_combination h)
 
-/-- Depth-9 `RowTrie` (holds up to 512 rows per shard). -/
-def shardDepth : ℕ := 9
-
-/-- Build a depth-9 `RowTrie` from a list of rows (at most 512). -/
-def buildShard (rows : List LinRow) : RowTrie :=
-  (RowTrie.ofListAux shardDepth .empty 0 rows).1
-
-/-- Sharded bank of `LinRow`s (`bank.get idx` accesses shard `idx >>> 9`, slot `idx &&& 511`). -/
-abbrev NodeBank := List RowTrie
-
-def NodeBank.get (bank : NodeBank) (idx : ℕ) : LinRow :=
-  RowTrie.get shardDepth (bank.getD (idx >>> 9) .empty) (idx &&& 511)
-
-/-- A stateless SLP justification step for node `idx` inside a pre-populated `NodeBank`. -/
-inductive BankStep where
-  | comb (idx : ℕ) (terms : List (ℕ × FPoly))
-  | divGuard (idx : ℕ) (prev : ℕ) (gIdx : ℕ)
-  | divInt (idx : ℕ) (prev : ℕ) (d : ℤ)
-
-/-- Target node index justified by a `BankStep`. -/
-def BankStep.targetIdx : BankStep → ℕ
-  | .comb idx _ => idx
-  | .divGuard idx _ _ => idx
-  | .divInt idx _ _ => idx
-
-/-- Pure-kernel check that one `BankStep` is valid in `bank` and only references indices `< idx`. -/
-def checkBankStep (bank : NodeBank) (guards : List FPoly) : BankStep → Bool
-  | .comb idx terms =>
-    terms.all (fun p ↦ p.1 < idx) &&
-      linBeq (linSum 32 (terms.map fun p ↦ linScale p.2 (bank.get p.1))) (bank.get idx)
-  | .divGuard idx prev gIdx =>
-    let g := guards.getD gIdx []
-    (prev < idx) && !fpolyEmpty g &&
-      linBeq (linScale g (bank.get idx)) (bank.get prev)
-  | .divInt idx prev d =>
-    (prev < idx) && !izero d &&
-      linBeq (linScale [(d, [])] (bank.get idx)) (bank.get prev)
-
 /-- Pure-kernel check that an init chunk `(idx, (face, a, b, c))` matches `bank.get idx`. -/
 def checkInitChunk (bank : NodeBank) (specs : List (ℕ × Fin 4 × Fin 26 × Fin 26 × Fin 26)) : Bool :=
   specs.all fun s ↦
     linBeq (deg3PolarRow s.2.1 s.2.2.1 s.2.2.2.1 s.2.2.2.2) (bank.get s.1)
-
-/-- Pure-kernel check that a step chunk is valid in `bank`. -/
-def checkStepChunk (bank : NodeBank) (guards : List FPoly) (steps : List BankStep) : Bool :=
-  steps.all (checkBankStep bank guards)
-
-/-- Build unit polynomial `intC * ∏_i guards[i]^{exps[i]}`. -/
-def buildUnitPoly (guards : List FPoly) (intC : ℤ) (exps : List ℕ) : FPoly :=
-  let rec powMul (acc g : FPoly) : ℕ → FPoly
-    | 0 => acc
-    | n + 1 => powMul (fastPmul acc g) g n
-  let rec go (acc : FPoly) : List FPoly → List ℕ → FPoly
-    | [], _ => acc
-    | _, [] => acc
-    | g :: gs, e :: es => go (powMul acc g e) gs es
-  go [(intC, [])] guards exps
 
 private theorem eval_buildUnitPoly_ne_zero {K : Type*} [Field K] [CharZero K]
     {c : ℕ → K} {guards : List FPoly} (hguards : ∀ g ∈ guards, FPoly.eval g c ≠ 0)

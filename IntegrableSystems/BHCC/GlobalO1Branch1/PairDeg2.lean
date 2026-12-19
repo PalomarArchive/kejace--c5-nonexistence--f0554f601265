@@ -1,23 +1,23 @@
 module
 
 public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2Engine
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_3D
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_P1
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_Q1
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_PQ
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_QS
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_11t
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_1t1
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_1tt
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_t11
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_t1t
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_tt1
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_ttt
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_1m11
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_1m1m1
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m111
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m11m1
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m1m11
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_3D
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_P1
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_Q1
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_PQ
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_2D_QS
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_11t
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_1t1
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_1tt
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_t11
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_t1t
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_tt1
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_ttt
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_1m11
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_1m1m1
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m111
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m11m1
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_0D_m1m11
 
 /-!
 # Complete Degree-2 Rigidity off the Diagonal Corner (`PairDeg2`)
@@ -46,6 +46,375 @@ open IntegrableSystems.BHCC.AllMinusAllDeg
 open IntegrableSystems.BHCC.QuadricCert
 open IntegrableSystems.BHCC.QuadricCert.Torus
 open IntegrableSystems.BHCC.GlobalO1Branch1.Certs
+
+namespace Certs
+
+open IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3
+open CubeType.TropicalCross CubeType.JetCert
+
+namespace D2_0D_1m11
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![1, -1, 1, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun _ ↦ 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![1, -1, 1, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_0D_1m11_tP, _p_Certs_D2_0D_1m11_tN, _p_Certs_D2_0D_1m11_m0, m1, m2, FPoly.eval, FMono.eval]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := fun _ h ↦ by simp [chartGuards] at h
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_0D_1m11
+
+namespace D2_0D_1m1m1
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![1, -1, -1, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun _ ↦ 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![1, -1, -1, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_0D_1m1m1_tP, _p_Certs_D2_0D_1m1m1_tN, _p_Certs_D2_0D_1m1m1_m0, m1, m2, FPoly.eval, FMono.eval]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := fun _ h ↦ by simp [chartGuards] at h
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_0D_1m1m1
+
+namespace D2_0D_m111
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![-1, 1, 1, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun _ ↦ 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![-1, 1, 1, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_0D_m111_tP, _p_Certs_D2_0D_m111_tN, _p_Certs_D2_0D_m111_m0, m1, m2, FPoly.eval, FMono.eval]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := fun _ h ↦ by simp [chartGuards] at h
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_0D_m111
+
+namespace D2_0D_m11m1
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![-1, 1, -1, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun _ ↦ 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![-1, 1, -1, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_0D_m11m1_tP, _p_Certs_D2_0D_m11m1_tN, _p_Certs_D2_0D_m11m1_m0, m1, m2, FPoly.eval, FMono.eval]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := fun _ h ↦ by simp [chartGuards] at h
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_0D_m11m1
+
+namespace D2_0D_m1m11
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![-1, -1, 1, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun _ ↦ 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![-1, -1, 1, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_0D_m1m11_tP, _p_Certs_D2_0D_m1m11_tN, _p_Certs_D2_0D_m1m11_m0, m1, m2, FPoly.eval, FMono.eval]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := fun _ h ↦ by simp [chartGuards] at h
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_0D_m1m11
+
+namespace D2_1D_11t
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![1, 1, t, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => t | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![1, 1, t, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_1D_11t_tP, _p_Certs_D2_1D_11t_tN, _p_Certs_D2_1D_11t_m0, _p_Certs_D2_1D_11t_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl <;>
+      simp [_p_Certs_D2_1D_11t_tP, _p_Certs_D2_1D_11t_tN, _p_Certs_D2_1D_11t_m0, _p_Certs_D2_1D_11t_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ht
+    · exact fun h0 ↦ ht1 (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_1D_11t
+
+namespace D2_1D_1t1
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1) (htm1 : t ≠ -1)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![1, t, 1, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => t | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![1, t, 1, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_1D_1t1_tP, _p_Certs_D2_1D_1t1_tN, _p_Certs_D2_1D_1t1_m0, _p_Certs_D2_1D_1t1_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_1D_1t1_tP, _p_Certs_D2_1D_1t1_tN, _p_Certs_D2_1D_1t1_m0, _p_Certs_D2_1D_1t1_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ht
+    · exact fun h0 ↦ ht1 (by linear_combination h0)
+    · exact fun h0 ↦ htm1 (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_1D_1t1
+
+namespace D2_1D_1tt
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1) (htm1 : t ≠ -1)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![1, t, t, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => t | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![1, t, t, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_1D_1tt_tP, _p_Certs_D2_1D_1tt_tN, _p_Certs_D2_1D_1tt_m0, _p_Certs_D2_1D_1tt_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_1D_1tt_tP, _p_Certs_D2_1D_1tt_tN, _p_Certs_D2_1D_1tt_m0, _p_Certs_D2_1D_1tt_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ht
+    · exact fun h0 ↦ ht1 (by linear_combination h0)
+    · exact fun h0 ↦ htm1 (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_1D_1tt
+
+namespace D2_1D_t11
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1) (htm1 : t ≠ -1)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![t, 1, 1, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => t | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![t, 1, 1, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_1D_t11_tP, _p_Certs_D2_1D_t11_tN, _p_Certs_D2_1D_t11_m0, _p_Certs_D2_1D_t11_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_1D_t11_tP, _p_Certs_D2_1D_t11_tN, _p_Certs_D2_1D_t11_m0, _p_Certs_D2_1D_t11_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ht
+    · exact fun h0 ↦ ht1 (by linear_combination h0)
+    · exact fun h0 ↦ htm1 (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_1D_t11
+
+namespace D2_1D_t1t
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1) (htm1 : t ≠ -1)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![t, 1, t, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => t | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![t, 1, t, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_1D_t1t_tP, _p_Certs_D2_1D_t1t_tN, _p_Certs_D2_1D_t1t_m0, _p_Certs_D2_1D_t1t_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_1D_t1t_tP, _p_Certs_D2_1D_t1t_tN, _p_Certs_D2_1D_t1t_m0, _p_Certs_D2_1D_t1t_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ht
+    · exact fun h0 ↦ ht1 (by linear_combination h0)
+    · exact fun h0 ↦ htm1 (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_1D_t1t
+
+namespace D2_1D_tt1
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1) (htm1 : t ≠ -1)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![t, t, 1, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => t | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![t, t, 1, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_1D_tt1_tP, _p_Certs_D2_1D_tt1_tN, _p_Certs_D2_1D_tt1_m0, _p_Certs_D2_1D_tt1_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_1D_tt1_tP, _p_Certs_D2_1D_tt1_tN, _p_Certs_D2_1D_tt1_m0, _p_Certs_D2_1D_tt1_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ht
+    · exact fun h0 ↦ ht1 (by linear_combination h0)
+    · exact fun h0 ↦ htm1 (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_1D_tt1
+
+namespace D2_1D_ttt
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![t, t, t, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => t | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![t, t, t, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_1D_ttt_tP, _p_Certs_D2_1D_ttt_tN, _p_Certs_D2_1D_ttt_m0, _p_Certs_D2_1D_ttt_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl <;>
+      simp [_p_Certs_D2_1D_ttt_tP, _p_Certs_D2_1D_ttt_tN, _p_Certs_D2_1D_ttt_m0, _p_Certs_D2_1D_ttt_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ht
+    · exact fun h0 ↦ ht1 (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_1D_ttt
+
+namespace D2_2D_P1
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) (ha1 : a ≠ 1) (hb1 : b ≠ 1) (hab : a ≠ b)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![1, a, b, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => a | 1 => b | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![1, a, b, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_2D_P1_tP, _p_Certs_D2_2D_P1_tN, _p_Certs_D2_2D_P1_m0, _p_Certs_D2_2D_P1_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_2D_P1_tP, _p_Certs_D2_2D_P1_tN, _p_Certs_D2_2D_P1_m0, _p_Certs_D2_2D_P1_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ha
+    · exact hb
+    · exact fun h0 ↦ ha1 (by linear_combination h0)
+    · exact fun h0 ↦ hb1 (by linear_combination h0)
+    · exact fun h0 ↦ hab (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_2D_P1
+
+namespace D2_2D_PQ
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) (ha1 : a ≠ 1) (hb1 : b ≠ 1) (hab : a ≠ b)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![a, a, b, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => a | 1 => b | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![a, a, b, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_2D_PQ_tP, _p_Certs_D2_2D_PQ_tN, _p_Certs_D2_2D_PQ_m0, _p_Certs_D2_2D_PQ_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_2D_PQ_tP, _p_Certs_D2_2D_PQ_tN, _p_Certs_D2_2D_PQ_m0, _p_Certs_D2_2D_PQ_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ha
+    · exact hb
+    · exact fun h0 ↦ ha1 (by linear_combination h0)
+    · exact fun h0 ↦ hb1 (by linear_combination h0)
+    · exact fun h0 ↦ hab (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_2D_PQ
+
+namespace D2_2D_Q1
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) (ha1 : a ≠ 1) (hb1 : b ≠ 1) (hab : a ≠ b)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![a, 1, b, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => a | 1 => b | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![a, 1, b, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_2D_Q1_tP, _p_Certs_D2_2D_Q1_tN, _p_Certs_D2_2D_Q1_m0, _p_Certs_D2_2D_Q1_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_2D_Q1_tP, _p_Certs_D2_2D_Q1_tN, _p_Certs_D2_2D_Q1_m0, _p_Certs_D2_2D_Q1_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ha
+    · exact hb
+    · exact fun h0 ↦ ha1 (by linear_combination h0)
+    · exact fun h0 ↦ hb1 (by linear_combination h0)
+    · exact fun h0 ↦ hab (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_2D_Q1
+
+namespace D2_2D_QS
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) (ha1 : a ≠ 1) (hb1 : b ≠ 1) (hab : a ≠ b)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![a, b, b, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => a | 1 => b | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![a, b, b, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_2D_QS_tP, _p_Certs_D2_2D_QS_tN, _p_Certs_D2_2D_QS_m0, _p_Certs_D2_2D_QS_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_2D_QS_tP, _p_Certs_D2_2D_QS_tN, _p_Certs_D2_2D_QS_m0, _p_Certs_D2_2D_QS_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact ha
+    · exact hb
+    · exact fun h0 ↦ ha1 (by linear_combination h0)
+    · exact fun h0 ↦ hb1 (by linear_combination h0)
+    · exact fun h0 ↦ hab (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_2D_QS
+
+namespace D2_3D
+private theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
+    {p q s : K} (hp : p ≠ 0) (hq : q ≠ 0) (hs : s ≠ 0)
+    (hp1 : p ≠ 1) (hq1 : q ≠ 1) (hpq : p ≠ q) (hqs : q ≠ s)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![p, q, s, 1] Flo Fup e face = 0) :
+    Flo = 0 ∧ Fup = 0 := by
+  let c : ℕ → K := fun n ↦ match n with | 0 => p | 1 => q | 2 => s | _ => 0
+  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![p, q, s, 1] : Fin 4 → K) i := by
+    intro i; fin_cases i <;> simp [chartRSub, vec4, _p_Certs_D2_3D_tP, _p_Certs_D2_3D_tN, _p_Certs_D2_3D_m0, _p_Certs_D2_3D_m1, m2, FPoly.eval, FMono.eval, c]
+  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
+    intro g hg; unfold chartGuards at hg
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
+    rcases hg with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp [_p_Certs_D2_3D_tP, _p_Certs_D2_3D_tN, _p_Certs_D2_3D_m0, _p_Certs_D2_3D_m1, m2, FPoly.eval, FMono.eval, c]
+    · exact hp
+    · exact hq
+    · exact hs
+    · exact fun h0 ↦ hp1 (by linear_combination h0)
+    · exact fun h0 ↦ hq1 (by linear_combination h0)
+    · exact fun h0 ↦ hpq (by linear_combination h0)
+    · exact fun h0 ↦ hqs (by linear_combination h0)
+  exact pair_deg2_eq_zero_of_certValid hrSub hLo hUp hgf hdef hguards cert_valid
+
+end D2_3D
+
+end Certs
 
 private theorem d2_1t1 {K : Type*} [Field K] [CharZero K] {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1)
     {Flo Fup : MvPolynomial (Vertex 4) K}

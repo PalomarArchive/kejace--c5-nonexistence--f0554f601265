@@ -3,6 +3,7 @@ module
 public import IntegrableSystems.Classification.CubeTypeCrossInitialArithmetic
 public import IntegrableSystems.Classification.CubeTypeSparseSupport
 public import IntegrableSystems.Classification.CubeTypeHomCubicInitial
+public import IntegrableSystems.BHCC.QuadricCert.RowTrieCore
 
 /-!
 # Formal-coefficient initial certificates for sparse cleared crosses
@@ -25,25 +26,6 @@ namespace IntegrableSystems.CubeType.TropicalCross
 open Polynomial LowestCoefficient CubicFamilies
 
 /-! ## Project-local Mathlib supplement — formal polynomials -/
-
-/-- A formal monomial: (variable index, exponent) pairs, sorted by index. -/
-abbrev FMono := List (ℕ × ℕ)
-
-/-- A formal polynomial: a list of (integer coefficient, monomial) terms, not normalised. -/
-abbrev FPoly := List (ℤ × FMono)
-
-/-- Merge a head factor `(k, e)` (with tail product `rec`) into a sorted monomial. -/
-def FMono.mulAux (k e : ℕ) (m : FMono) (rec : FMono → FMono) : FMono → FMono
-  | [] => (k, e) :: m
-  | (k', e') :: m' =>
-    if k < k' then (k, e) :: rec ((k', e') :: m')
-    else if k' < k then (k', e') :: FMono.mulAux k e m rec m'
-    else (k, e + e') :: rec m'
-
-/-- Product of sorted monomials: a merge adding exponents of equal indices. -/
-def FMono.mul : FMono → FMono → FMono
-  | [], m' => m'
-  | (k, e) :: m, m' => FMono.mulAux k e m (FMono.mul m) m'
 
 /-- Sum of formal polynomials: concatenation. -/
 def FPoly.add (p q : FPoly) : FPoly := p ++ q

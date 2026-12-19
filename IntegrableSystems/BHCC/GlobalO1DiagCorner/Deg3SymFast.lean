@@ -1,6 +1,6 @@
 module
 
-public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertEngine
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertCore
 
 /-!
 # Fast Pure-`Nat` Mod-3 Checker for `Deg3Sym` (`checkDeg3SymFastChunk`)

@@ -25,9 +25,6 @@ open CubeType.TropicalCross CubeType.JetCert
 
 /-! ## 1. Sorted sparse linear forms in `h : Fin 120 → K` over `FPoly` -/
 
-/-- A sparse linear form `∑ (j, p_j) ↦ p_j(c) * h_j`, sorted by strictly increasing `j : ℕ`. -/
-abbrev LinRow := List (ℕ × FPoly)
-
 /-- Evaluate a `LinRow` at parameter vector `c : ℕ → K` and Hessian vector `h : ℕ → K`. -/
 def linEval {K : Type*} [CommRing K] (c : ℕ → K) (h : ℕ → K) : LinRow → K
   | [] => 0
@@ -40,58 +37,11 @@ def linEval {K : Type*} [CommRing K] (c : ℕ → K) (h : ℕ → K) : LinRow �
     (rest : LinRow) :
     linEval c h ((j, p) :: rest) = FPoly.eval p c * h j + linEval c h rest := rfl
 
-/-- Check whether an `FPoly` is structurally empty (after normalization). -/
-def fpolyEmpty : FPoly → Bool
-  | [] => true
-  | _ => false
-
 theorem eval_eq_zero_of_fpolyEmpty {K : Type*} [CommRing K] {p : FPoly}
     (hp : fpolyEmpty p = true) (c : ℕ → K) : FPoly.eval p c = 0 := by
   cases p with
   | nil => rfl
   | cons _ _ => simp [fpolyEmpty] at hp
-
-/-- Merge-add a head entry `(j, p)` into a sorted `LinRow`, dropping entries whose `padd` is `[]`. -/
-def linAddAux (j : ℕ) (p : FPoly) (r1 : LinRow) (rec : LinRow → LinRow) : LinRow → LinRow
-  | [] => if fpolyEmpty p then r1 else (j, p) :: r1
-  | (k, q) :: r2 =>
-    if Nat.beq j k then
-      let s := padd p q
-      if fpolyEmpty s then rec r2 else (j, s) :: rec r2
-    else if Nat.blt j k then
-      (if fpolyEmpty p then rec ((k, q) :: r2) else (j, p) :: rec ((k, q) :: r2))
-    else
-      (k, q) :: linAddAux j p r1 rec r2
-
-/-- Sum of two sorted `LinRow`s. -/
-def linAdd : LinRow → LinRow → LinRow
-  | [], r2 => r2
-  | (j, p) :: r1, r2 => linAddAux j p r1 (linAdd r1) r2
-
-/-- Scale a `LinRow` by an `FPoly`, dropping empty products. -/
-def linScale (s : FPoly) : LinRow → LinRow
-  | [] => []
-  | (j, p) :: rest =>
-    let q := pmul s p
-    if fpolyEmpty q then linScale s rest else (j, q) :: linScale s rest
-
-/-- Balanced sum of a list of `LinRow`s. -/
-def linMergePairs : List LinRow → List LinRow
-  | [] => []
-  | [r] => [r]
-  | r1 :: r2 :: rest => linAdd r1 r2 :: linMergePairs rest
-
-def linSum : ℕ → List LinRow → LinRow
-  | _, [] => []
-  | _, [r] => r
-  | 0, r :: rs => (r :: rs).foldr linAdd []
-  | fuel + 1, r :: rs => linSum fuel (linMergePairs (r :: rs))
-
-/-- Structural equality of two `LinRow`s (after normalization). -/
-def linBeq : LinRow → LinRow → Bool
-  | [], [] => true
-  | (j, p) :: r1, (k, q) :: r2 => Nat.beq j k && pbeq p q && linBeq r1 r2
-  | _, _ => false
 
 section LinSoundness
 

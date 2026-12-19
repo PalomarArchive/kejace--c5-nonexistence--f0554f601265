@@ -1,6 +1,6 @@
 module
 
-public import IntegrableSystems.BHCC.GlobalO1Branch1.PairDeg2Engine
+public import IntegrableSystems.BHCC.QuadricCert.RowTrieCore
 
 @[expose] public section
 

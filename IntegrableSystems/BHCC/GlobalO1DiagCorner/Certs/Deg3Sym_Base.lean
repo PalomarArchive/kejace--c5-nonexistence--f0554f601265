@@ -1,6 +1,6 @@
 module
 
-public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertEngine
+public import IntegrableSystems.BHCC.GlobalO1DiagCorner.PairCertCore
 
 @[expose] public section
 

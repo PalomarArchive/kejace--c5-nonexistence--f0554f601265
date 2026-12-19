@@ -1,34 +1,32 @@
 module
 
-public import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_11t_Bank
+public import IntegrableSystems.BHCC.QuadricCert.RowTrieCore
+import IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_11t_Bank
 
-@[expose] public section
 
 set_option maxHeartbeats 16000000
 set_option maxRecDepth 200000
 
 namespace IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_11t
 
-open Cube MvPolynomial IntegrableSystems.BHCC
-open IntegrableSystems.BHCC.AllMinusAllDeg
-open IntegrableSystems.BHCC.QuadricCert
-open IntegrableSystems.BHCC.QuadricCert.Torus
-open IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3
-open IntegrableSystems.BHCC.GlobalO1Branch1
-open CubeType.TropicalCross CubeType.JetCert
+open IntegrableSystems.CubeType.TropicalCross IntegrableSystems.CubeType.JetCert
+open IntegrableSystems.BHCC.QuadricCert IntegrableSystems.BHCC.QuadricCert.Torus
+open IntegrableSystems.BHCC.AllDegConstBg.TorusDeg3 IntegrableSystems.BHCC.GlobalO1Branch1
 
+@[expose] public section
 abbrev _p_Certs_D2_1D_11t_m0 : List (Nat × Nat) := []
 abbrev _p_Certs_D2_1D_11t_m1 (a b : Nat) : List (Nat × Nat) := [(a, b)]
-private abbrev m2 (a b c d : Nat) : List (Nat × Nat) := [(a, b), (c, d)]
-private abbrev m3 (a b c d e f : Nat) : List (Nat × Nat) := [(a, b), (c, d), (e, f)]
-private abbrev m4 (a b c d e f g h : Nat) : List (Nat × Nat) := [(a, b), (c, d), (e, f), (g, h)]
+abbrev m2 (a b c d : Nat) : List (Nat × Nat) := [(a, b), (c, d)]
+abbrev m3 (a b c d e f : Nat) : List (Nat × Nat) := [(a, b), (c, d), (e, f)]
+abbrev m4 (a b c d e f g h : Nat) : List (Nat × Nat) := [(a, b), (c, d), (e, f), (g, h)]
 abbrev _p_Certs_D2_1D_11t_tP (c : Nat) (m : List (Nat × Nat)) : Int × List (Nat × Nat) := (Int.ofNat c, m)
 abbrev _p_Certs_D2_1D_11t_tN (c : Nat) (m : List (Nat × Nat)) : Int × List (Nat × Nat) := (Int.negSucc c, m)
 
-def chartRSub : Fin 4 → FPoly := ![[_p_Certs_D2_1D_11t_tP 1 _p_Certs_D2_1D_11t_m0], [_p_Certs_D2_1D_11t_tP 1 _p_Certs_D2_1D_11t_m0], [_p_Certs_D2_1D_11t_tP 1 (_p_Certs_D2_1D_11t_m1 0 1)], [_p_Certs_D2_1D_11t_tP 1 _p_Certs_D2_1D_11t_m0]]
+def chartRSub : Fin 4 → FPoly := vec4 ([_p_Certs_D2_1D_11t_tP 1 _p_Certs_D2_1D_11t_m0]) ([_p_Certs_D2_1D_11t_tP 1 _p_Certs_D2_1D_11t_m0]) ([_p_Certs_D2_1D_11t_tP 1 (_p_Certs_D2_1D_11t_m1 0 1)]) ([_p_Certs_D2_1D_11t_tP 1 _p_Certs_D2_1D_11t_m0])
 def chartGuards : List FPoly := [[_p_Certs_D2_1D_11t_tP 1 (_p_Certs_D2_1D_11t_m1 0 1)], [_p_Certs_D2_1D_11t_tP 1 (_p_Certs_D2_1D_11t_m1 0 1), _p_Certs_D2_1D_11t_tN 0 _p_Certs_D2_1D_11t_m0]]
+end
 
-private def initCh0 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh0 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (0, (0, 0, 1), 1, [0, 0]),
   (1, (0, 0, 5), 1, [0, 0]),
   (2, (0, 0, 9), 1, [0, 0]),
@@ -50,9 +48,9 @@ private def initCh0 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (18, (0, 1, 13), 1, [0, 0]),
   (19, (0, 1, 14), 1, [0, 0])
 ]
-private theorem initCh0_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh0 = true := by decide +kernel
+private theorem initCh0_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh0 = true := by decide +kernel
 
-private def initCh1 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh1 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (20, (0, 1, 15), 1, [0, 0]),
   (21, (0, 1, 16), 1, [0, 0]),
   (22, (0, 1, 17), 1, [1, 0]),
@@ -74,9 +72,9 @@ private def initCh1 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (38, (0, 4, 23), 1, [0, 0]),
   (39, (0, 5, 5), 2, [0, 0])
 ]
-private theorem initCh1_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh1 = true := by decide +kernel
+private theorem initCh1_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh1 = true := by decide +kernel
 
-private def initCh2 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh2 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (40, (0, 5, 9), 1, [0, 0]),
   (41, (0, 5, 12), 1, [0, 0]),
   (42, (0, 5, 13), 1, [0, 0]),
@@ -98,9 +96,9 @@ private def initCh2 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (58, (0, 9, 9), 2, [0, 0]),
   (59, (0, 9, 11), 1, [0, 0])
 ]
-private theorem initCh2_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh2 = true := by decide +kernel
+private theorem initCh2_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh2 = true := by decide +kernel
 
-private def initCh3 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh3 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (60, (0, 9, 12), 1, [0, 0]),
   (61, (0, 9, 13), 1, [0, 0]),
   (62, (0, 9, 15), 1, [0, 0]),
@@ -122,9 +120,9 @@ private def initCh3 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (78, (0, 13, 16), 1, [0, 0]),
   (79, (0, 13, 18), 1, [0, 0])
 ]
-private theorem initCh3_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh3 = true := by decide +kernel
+private theorem initCh3_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh3 = true := by decide +kernel
 
-private def initCh4 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh4 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (80, (0, 13, 19), 1, [0, 0]),
   (81, (0, 13, 20), 1, [0, 0]),
   (82, (0, 13, 23), 1, [0, 0]),
@@ -146,9 +144,9 @@ private def initCh4 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (98, (0, 20, 20), 2, [0, 0]),
   (99, (0, 20, 23), 1, [0, 0])
 ]
-private theorem initCh4_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh4 = true := by decide +kernel
+private theorem initCh4_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh4 = true := by decide +kernel
 
-private def initCh5 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh5 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (100, (0, 20, 24), 1, [0, 0]),
   (101, (0, 20, 25), 1, [0, 0]),
   (102, (0, 22, 23), 1, [0, 0]),
@@ -170,9 +168,9 @@ private def initCh5 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (118, (1, 3, 3), 2, [1, 0]),
   (119, (1, 3, 11), 1, [0, 0])
 ]
-private theorem initCh5_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh5 = true := by decide +kernel
+private theorem initCh5_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh5 = true := by decide +kernel
 
-private def initCh6 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh6 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (120, (1, 3, 18), 1, [0, 0]),
   (121, (1, 3, 19), 1, [0, 0]),
   (122, (1, 3, 25), 1, [0, 0]),
@@ -194,9 +192,9 @@ private def initCh6 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (138, (1, 9, 18), 1, [0, 0]),
   (139, (1, 9, 24), 1, [0, 0])
 ]
-private theorem initCh6_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh6 = true := by decide +kernel
+private theorem initCh6_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh6 = true := by decide +kernel
 
-private def initCh7 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh7 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (140, (1, 10, 10), 2, [0, 0]),
   (141, (1, 10, 11), 1, [0, 0]),
   (142, (1, 10, 12), 1, [0, 1]),
@@ -218,9 +216,9 @@ private def initCh7 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (158, (1, 15, 17), 1, [0, 0]),
   (159, (1, 15, 18), 1, [0, 0])
 ]
-private theorem initCh7_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh7 = true := by decide +kernel
+private theorem initCh7_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh7 = true := by decide +kernel
 
-private def initCh8 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh8 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (160, (1, 15, 24), 1, [0, 0]),
   (161, (1, 16, 18), 1, [0, 0]),
   (162, (1, 16, 24), 1, [0, 0]),
@@ -242,9 +240,9 @@ private def initCh8 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (178, (2, 3, 7), 1, [1, 0]),
   (179, (2, 3, 20), 1, [1, 0])
 ]
-private theorem initCh8_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh8 = true := by decide +kernel
+private theorem initCh8_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh8 = true := by decide +kernel
 
-private def initCh9 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh9 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (180, (2, 4, 4), 2, [0, 0]),
   (181, (2, 4, 19), 1, [0, 0]),
   (182, (2, 5, 9), 1, [0, 1]),
@@ -266,9 +264,9 @@ private def initCh9 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (198, (2, 17, 21), 1, [1, 0]),
   (199, (2, 18, 19), 1, [1, 0])
 ]
-private theorem initCh9_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh9 = true := by decide +kernel
+private theorem initCh9_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh9 = true := by decide +kernel
 
-private def initCh10 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh10 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (200, (2, 18, 21), 1, [1, 0]),
   (201, (2, 19, 19), 2, [0, 0]),
   (202, (2, 20, 21), 1, [0, 0]),
@@ -290,9 +288,9 @@ private def initCh10 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (218, (3, 7, 13), 1, [0, 0]),
   (219, (3, 7, 14), 1, [0, 0])
 ]
-private theorem initCh10_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh10 = true := by decide +kernel
+private theorem initCh10_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh10 = true := by decide +kernel
 
-private def initCh11 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ) := [
+private def initCh11 : List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat) := [
   (220, (3, 8, 8), 2, [0, 0]),
   (221, (3, 8, 12), 1, [0, 0]),
   (222, (3, 11, 11), 2, [0, 0]),
@@ -308,7 +306,7 @@ private def initCh11 : List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List �
   (232, (3, 14, 21), 1, [0, 1]),
   (233, (3, 14, 22), 1, [0, 0])
 ]
-private theorem initCh11_ok : checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh11 = true := by decide +kernel
+private theorem initCh11_ok : checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) initCh11 = true := by decide +kernel
 
 private def stepCh0 : List BankStep := [
   .comb 234 [(186, [_p_Certs_D2_1D_11t_tN 0 _p_Certs_D2_1D_11t_m0]), (223, [_p_Certs_D2_1D_11t_tP 1 _p_Certs_D2_1D_11t_m0])],
@@ -2134,11 +2132,11 @@ private def stepCh5 : List BankStep := [
 ]
 private theorem stepCh5_ok : checkStepChunk bank chartGuards stepCh5 = true := by decide +kernel
 
-private def allInitChunks : List (List (ℕ × (Fin 4 × Fin 26 × Fin 26) × ℤ × List ℕ)) := [initCh0, initCh1, initCh2, initCh3, initCh4, initCh5, initCh6, initCh7, initCh8, initCh9, initCh10, initCh11]
+private def allInitChunks : List (List (Nat × (Fin 4 × Fin 26 × Fin 26) × Int × List Nat)) := [initCh0, initCh1, initCh2, initCh3, initCh4, initCh5, initCh6, initCh7, initCh8, initCh9, initCh10, initCh11]
 private def allStepChunks : List (List BankStep) := [stepCh0, stepCh1, stepCh2, stepCh3, stepCh4, stepCh5]
 private theorem cov_ok : checkBankCoverage 234 2034 allInitChunks allStepChunks = true := by decide +kernel
 
-private def revOrder : List (ℕ × ℕ × ℤ × List ℕ) := [
+private def revOrder : List (Nat × Nat × Int × List Nat) := [
   (138, 2033, 1, [0, 0]),
   (148, 2030, 1, [0, 0]),
   (140, 2023, 1, [1, 0]),
@@ -2375,56 +2373,19 @@ private def revOrder : List (ℕ × ℕ × ℤ × List ℕ) := [
   (169, 223, -1, [0, 0])
 ]
 private theorem tri_ok : checkTriangularFree 240 bank chartGuards [0, 2, 16, 45, 91, 211] revOrder = true := by decide +kernel
-private theorem bound_ok : revOrder.all (fun e ↦ decide (e.2.1 < 2034)) = true := by decide +kernel
+private theorem bound_ok : revOrder.all (fun e => decide (e.2.1 < 2034)) = true := by decide +kernel
 
-private theorem allInit_ok : ∀ ch ∈ allInitChunks, checkInitScaledChunk bank chartGuards (fun s ↦ pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) ch = true := by
-  intro ch hch; unfold allInitChunks at hch
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hch
-  rcases hch with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact initCh0_ok
-  · exact initCh1_ok
-  · exact initCh2_ok
-  · exact initCh3_ok
-  · exact initCh4_ok
-  · exact initCh5_ok
-  · exact initCh6_ok
-  · exact initCh7_ok
-  · exact initCh8_ok
-  · exact initCh9_ok
-  · exact initCh10_ok
-  · exact initCh11_ok
+private theorem allInit_ok : ∀ ch ∈ allInitChunks, checkInitScaledChunk bank chartGuards (fun s => pairDeg2PolarRow chartRSub s.1 s.2.1 s.2.2) ch = true :=
+  forall_mem_cons_of_ok initCh0_ok (forall_mem_cons_of_ok initCh1_ok (forall_mem_cons_of_ok initCh2_ok (forall_mem_cons_of_ok initCh3_ok (forall_mem_cons_of_ok initCh4_ok (forall_mem_cons_of_ok initCh5_ok (forall_mem_cons_of_ok initCh6_ok (forall_mem_cons_of_ok initCh7_ok (forall_mem_cons_of_ok initCh8_ok (forall_mem_cons_of_ok initCh9_ok (forall_mem_cons_of_ok initCh10_ok (forall_mem_cons_of_ok initCh11_ok (forall_mem_nil))))))))))))
 
-private theorem allStep_ok : ∀ ch ∈ allStepChunks, checkStepChunk bank chartGuards ch = true := by
-  intro ch hch; unfold allStepChunks at hch
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hch
-  rcases hch with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact stepCh0_ok
-  · exact stepCh1_ok
-  · exact stepCh2_ok
-  · exact stepCh3_ok
-  · exact stepCh4_ok
-  · exact stepCh5_ok
+private theorem allStep_ok : ∀ ch ∈ allStepChunks, checkStepChunk bank chartGuards ch = true :=
+  forall_mem_cons_of_ok stepCh0_ok (forall_mem_cons_of_ok stepCh1_ok (forall_mem_cons_of_ok stepCh2_ok (forall_mem_cons_of_ok stepCh3_ok (forall_mem_cons_of_ok stepCh4_ok (forall_mem_cons_of_ok stepCh5_ok (forall_mem_nil))))))
 
-private theorem hbound : ∀ e ∈ revOrder, e.2.1 < 2034 := fun e he ↦ by
-  simpa only [decide_eq_true_eq] using (List.all_eq_true.mp bound_ok) e he
+private theorem hbound : ∀ e ∈ revOrder, e.2.1 < 2034 := fun e he =>
+  of_decide_eq_true ((List.all_eq_true.mp bound_ok) e he)
 
-theorem deg2_eq_zero {K : Type*} [Field K] [CharZero K]
-    {t : K} (ht : t ≠ 0) (ht1 : t ≠ 1)
-    {Flo Fup : MvPolynomial (Vertex 4) K}
-    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
-    (hgf : PairDeg2GaugeFixed Flo Fup)
-    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect ![1, 1, t, 1] Flo Fup e face = 0) :
-    Flo = 0 ∧ Fup = 0 := by
-  let c : ℕ → K := fun n ↦ match n with | 0 => t | _ => 0
-  have hrSub : ∀ i : Fin 4, FPoly.eval (chartRSub i) c = (![1, 1, t, 1] : Fin 4 → K) i := by
-    intro i; fin_cases i <;> simp [chartRSub, _p_Certs_D2_1D_11t_tP, _p_Certs_D2_1D_11t_tN, _p_Certs_D2_1D_11t_m0, _p_Certs_D2_1D_11t_m1, m2, FPoly.eval, FMono.eval, c]
-  have hguards : ∀ g ∈ chartGuards, FPoly.eval g c ≠ 0 := by
-    intro g hg; unfold chartGuards at hg
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg
-    rcases hg with rfl | rfl <;>
-      simp [_p_Certs_D2_1D_11t_tP, _p_Certs_D2_1D_11t_tN, _p_Certs_D2_1D_11t_m0, _p_Certs_D2_1D_11t_m1, m2, FPoly.eval, FMono.eval, c]
-    · exact ht
-    · exact fun h0 ↦ ht1 (by linear_combination h0)
-  exact pair_deg2_eq_zero_of_cert hrSub hLo hUp hgf hdef hguards cov_ok allInit_ok allStep_ok tri_ok hbound
+public theorem cert_valid : PairDeg2CertValid chartRSub chartGuards :=
+  ⟨234, 2034, bank, allInitChunks, allStepChunks, revOrder,
+    cov_ok, allInit_ok, allStep_ok, tri_ok, hbound⟩
 
 end IntegrableSystems.BHCC.GlobalO1Branch1.Certs.D2_1D_11t

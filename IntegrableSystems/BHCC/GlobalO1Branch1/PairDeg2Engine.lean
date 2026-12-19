@@ -32,9 +32,6 @@ open CubeType.TropicalCross CubeType.JetCert
 
 /-! ## 1. 6-Level Möbius Gauge-Fixing (`PairDeg2GaugeFixed`) -/
 
-/-- The 6 gauge-fixed quadratic columns `{lo(0,1), lo(0,3), lo(1,3), lo(3,7), lo(7,15), up(7,15)}`. -/
-def d2FreeCols : List ℕ := [0, 2, 16, 45, 91, 211]
-
 /-- Predicate asserting that the 6 gauge-fixed degree-2 coefficients vanish on `(Flo, Fup)`. -/
 def PairDeg2GaugeFixed {K : Type*} [CommRing K] (Flo Fup : MvPolynomial (Vertex 4) K) : Prop :=
   Flo.coeff (sqExp ({vtx 0, vtx 1} : Finset (Vertex 4))) = 0 ∧
@@ -150,17 +147,6 @@ theorem exists_mobiusLevel6_gaugeFixed {K : Type*} [Field K] [CharZero K]
 
 /-! ## 2. Indexing the 120 pairs (`240` pair columns) & `pairDeg2PolarRow` -/
 
-/-- All 120 strictly increasing pairs `(u, v)` in `Fin 16` in lexicographic order. -/
-def allPairsList : List (Fin 16 × Fin 16) :=
-  (List.finRange 16).flatMap fun u ↦
-    (List.finRange 16).filterMap fun v ↦ if u < v then some (u, v) else none
-
-theorem allPairsList_length : allPairsList.length = 120 := by decide +kernel
-
-/-- The `k`-th strictly increasing pair `(u, v)` in `Fin 16`. -/
-def pairOf (k : Fin 120) : Fin 16 × Fin 16 :=
-  allPairsList[k.val]'(by rw [allPairsList_length]; exact k.isLt)
-
 /-- O(1) lexicographic index in `0..119` for `0 ≤ u < v < 16`. -/
 def pairIdxSorted (u v : ℕ) : ℕ :=
   (120 - (16 - u) * (15 - u) / 2) + (v - u - 1)
@@ -249,44 +235,6 @@ theorem homogSqPart_two_eq_sum_pairs {K : Type*} [CommRing K] (P : MvPolynomial 
       exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _, Finset.card_pair (hf_ne k)⟩) hcard.ge).symm
   rw [hbij, Finset.sum_image (fun a _ b _ h ↦ hf_inj h)]
   refine Finset.sum_congr rfl fun k _ ↦ by dsimp only [f]; rw [Finset.prod_pair (hf_ne k)]
-
-/-- Symbolic 5-cube linear solution `linSolTorus r (e_a) w` for arbitrary `rSub : Fin 4 → FPoly`! -/
-def linSolSymOfCache (gc : Vec16 FPoly) (a : Fin 26) : Fin 32 → FPoly :=
-  let l1v := Vec5.ofFn (L1Fast gc (basisInt a))
-  let t1 := T1Fast0 gc (basisInt a) l1v
-  fun w ↦
-    match initIdxOptFast w with
-    | some idx => if idx == a then [(1, [])] else []
-    | none => if w == 31 then t1 else l1v.get (missBitFast w)
-
-/-- Exact symbolic polarized degree-2 pair defect row (cols `0..119 = Flo`, `120..239 = Fup`)! -/
-def pairDeg2PolarRow (rSub : Fin 4 → FPoly) (face : Fin 4) (a b : Fin 26) : LinRow :=
-  let gc := gradCache rSub
-  let xa := linSolSymOfCache gc a
-  let xb := linSolSymOfCache gc b
-  let rk := rSub face
-  let lo0a := Vec16.ofFn fun v ↦ xa (insertBitFast v face.castSucc false)
-  let lo0b := Vec16.ofFn fun v ↦ xb (insertBitFast v face.castSucc false)
-  let lo1a := Vec16.ofFn fun v ↦ xa (insertBitFast v face.succ false)
-  let lo1b := Vec16.ofFn fun v ↦ xb (insertBitFast v face.succ false)
-  let up0a := Vec16.ofFn fun v ↦ xa (insertBitFast v face.castSucc true)
-  let up0b := Vec16.ofFn fun v ↦ xb (insertBitFast v face.castSucc true)
-  let up1a := Vec16.ofFn fun v ↦ xa (insertBitFast v face.succ true)
-  let up1b := Vec16.ofFn fun v ↦ xb (insertBitFast v face.succ true)
-  let mkLo (ls : List (Fin 120 × Fin 16 × Fin 16)) : LinRow :=
-    ls.foldr (fun (k, u, v) acc ↦
-      let pLo := fastPmul rk (padd
-        (padd (fastPmul (lo0a.get u) (lo0b.get v)) (fastPmul (lo0b.get u) (lo0a.get v)))
-        (pscale (-1, []) (padd (fastPmul (lo1a.get u) (lo1b.get v)) (fastPmul (lo1b.get u) (lo1a.get v)))))
-      if fpolyEmpty pLo then acc else (k.val, pLo) :: acc) []
-  let mkUp (ls : List (Fin 120 × Fin 16 × Fin 16)) : LinRow :=
-    ls.foldr (fun (k, u, v) acc ↦
-      let pUp := padd
-        (padd (fastPmul (up0a.get u) (up0b.get v)) (fastPmul (up0b.get u) (up0a.get v)))
-        (pscale (-1, []) (padd (fastPmul (up1a.get u) (up1b.get v)) (fastPmul (up1b.get u) (up1a.get v))))
-      if fpolyEmpty pUp then acc else (120 + k.val, pUp) :: acc) []
-  let indexed := (List.finRange 120).map fun k ↦ (k, pairOf k)
-  mkLo indexed ++ mkUp indexed
 
 theorem eval_linSolSymOfCache {K : Type*} [CommRing K]
     {c : ℕ → K} {rSub : Fin 4 → FPoly} {r : Fin 4 → K}
@@ -567,5 +515,19 @@ theorem pair_deg2_eq_zero_of_cert {K : Type*} [Field K] [CharZero K]
     have hkeq : (⟨120 + k.val - 120, by omega⟩ : Fin 120) = k := Fin.ext (Nat.add_sub_cancel_left 120 k.val)
     rw [hkeq] at hk
     rw [hk, map_zero, zero_mul]
+
+/-- **Bundled Degree-2 Chart Rigidity Theorem** taking a zero-Mathlib `PairDeg2CertValid` witness. -/
+theorem pair_deg2_eq_zero_of_certValid {K : Type*} [Field K] [CharZero K]
+    {c : ℕ → K} {rSub : Fin 4 → FPoly} {r : Fin 4 → K}
+    (hrSub : ∀ i, FPoly.eval (rSub i) c = r i)
+    {Flo Fup : MvPolynomial (Vertex 4) K}
+    (hLo : homogSqPart 2 Flo = Flo) (hUp : homogSqPart 2 Fup = Fup)
+    (hgf : PairDeg2GaugeFixed Flo Fup)
+    (hdef : ∀ (e : Fin 26 → K) (face : Fin 4), pairConsecDefect r Flo Fup e face = 0)
+    {guards : List FPoly} (hguards : ∀ g ∈ guards, FPoly.eval g c ≠ 0)
+    (hcert : PairDeg2CertValid rSub guards) :
+    Flo = 0 ∧ Fup = 0 := by
+  obtain ⟨_, _, _, _, _, _, hcov, hinit, hsteps, htri, hbound⟩ := hcert
+  exact pair_deg2_eq_zero_of_cert hrSub hLo hUp hgf hdef hguards hcov hinit hsteps htri hbound
 
 end IntegrableSystems.BHCC.GlobalO1Branch1

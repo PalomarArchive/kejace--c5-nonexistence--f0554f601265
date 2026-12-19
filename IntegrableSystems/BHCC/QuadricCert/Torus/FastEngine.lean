@@ -3,6 +3,7 @@ module
 public import IntegrableSystems.BHCC.QuadricCert.Defs
 public import IntegrableSystems.BHCC.QuadricCert.PolyReflect
 public import IntegrableSystems.BHCC.QuadricCert.JetEngine
+public import IntegrableSystems.BHCC.QuadricCert.RowTrieCore
 
 /-!
 # Cached pure-kernel jet evaluators and O(log N) trie SLP checker for O1 Torus certificates
@@ -25,10 +26,6 @@ open Cube CubeType.TropicalCross CubeType.JetCert
 
 /-! ## 1. O(1) geometry helpers and fixed-size caches -/
 
-/-- Fast sparse product that short-circuits on empty polynomials. -/
-def fastPmul (a b : FPoly) : FPoly :=
-  if fpolyEmpty a || fpolyEmpty b then [] else pmul a b
-
 theorem eval_fastPmul {K : Type*} [CommRing K] (a b : FPoly) (c : ℕ → K) :
     FPoly.eval (fastPmul a b) c = FPoly.eval a c * FPoly.eval b c := by
   unfold fastPmul
@@ -38,106 +35,24 @@ theorem eval_fastPmul {K : Type*} [CommRing K] (a b : FPoly) (c : ℕ → K) :
     · rw [eval_eq_zero_of_fpolyEmpty hb c, mul_zero]; rfl
   · exact eval_pmul a b c
 
-/-- Fixed 5-element cache (avoids recomputing `L1`, `B2`, `B3`). -/
-structure Vec5 (α : Type*) where
-  v0 : α
-  v1 : α
-  v2 : α
-  v3 : α
-  v4 : α
-
-def Vec5.get {α : Type*} (v : Vec5 α) (i : Fin 5) : α :=
-  match i.val with
-  | 0 => v.v0
-  | 1 => v.v1
-  | 2 => v.v2
-  | 3 => v.v3
-  | _ => v.v4
-
-def Vec5.ofFn {α : Type*} (f : Fin 5 → α) : Vec5 α :=
-  ⟨f 0, f 1, f 2, f 3, f 4⟩
-
 theorem Vec5.get_ofFn {α : Type*} (f : Fin 5 → α) (i : Fin 5) :
     (Vec5.ofFn f).get i = f i := by
   fin_cases i <;> rfl
-
-/-- Fixed 16-element cache (avoids recomputing `segreGradSym`). -/
-structure Vec16 (α : Type*) where
-  v0 : α
-  v1 : α
-  v2 : α
-  v3 : α
-  v4 : α
-  v5 : α
-  v6 : α
-  v7 : α
-  v8 : α
-  v9 : α
-  v10 : α
-  v11 : α
-  v12 : α
-  v13 : α
-  v14 : α
-  v15 : α
-
-def Vec16.get {α : Type*} (v : Vec16 α) (i : Fin 16) : α :=
-  match i.val with
-  | 0 => v.v0 | 1 => v.v1 | 2 => v.v2 | 3 => v.v3
-  | 4 => v.v4 | 5 => v.v5 | 6 => v.v6 | 7 => v.v7
-  | 8 => v.v8 | 9 => v.v9 | 10 => v.v10 | 11 => v.v11
-  | 12 => v.v12 | 13 => v.v13 | 14 => v.v14 | _ => v.v15
-
-def Vec16.ofFn {α : Type*} (f : Fin 16 → α) : Vec16 α :=
-  ⟨f 0, f 1, f 2, f 3, f 4, f 5, f 6, f 7, f 8, f 9, f 10, f 11, f 12, f 13, f 14, f 15⟩
 
 theorem Vec16.get_ofFn {α : Type*} (f : Fin 16 → α) (i : Fin 16) :
     (Vec16.ofFn f).get i = f i := by
   fin_cases i <;> rfl
 
-/-- O(1) bit insertion matching `insertBit`. -/
-def insertBitFast (v : Fin 16) (i : Fin 5) (b : Bool) : Fin 32 :=
-  let low := v.val &&& ((1 <<< i.val) - 1)
-  let high := (v.val >>> i.val) <<< (i.val + 1)
-  let bit := if b then 1 <<< i.val else 0
-  ⟨(low ||| bit ||| high) % 32, Nat.mod_lt _ (by decide)⟩
-
 theorem insertBitFast_eq (v : Fin 16) (i : Fin 5) (b : Bool) :
     insertBitFast v i b = insertBit v i b := by
   revert v i b; decide +kernel
 
-/-- O(1) initial-vertex lookup matching `initIdxOpt`. -/
-def initIdxOptFast (w : Fin 32) : Option (Fin 26) :=
-  match w.val with
-  | 0 => some 0 | 1 => some 1 | 2 => some 2 | 3 => some 3
-  | 4 => some 4 | 5 => some 5 | 6 => some 6 | 7 => some 7
-  | 8 => some 8 | 9 => some 9 | 10 => some 10 | 11 => some 11
-  | 12 => some 12 | 13 => some 13 | 14 => some 14
-  | 16 => some 15 | 17 => some 16 | 18 => some 17 | 19 => some 18
-  | 20 => some 19 | 21 => some 20 | 22 => some 21
-  | 24 => some 22 | 25 => some 23 | 26 => some 24
-  | 28 => some 25
-  | _ => none
-
 theorem initIdxOptFast_eq (w : Fin 32) : initIdxOptFast w = initIdxOpt w := by
   revert w; decide +kernel
-
-/-- O(1) missing-coordinate lookup matching `missBit` on weight-4 vertices. -/
-def missBitFast (w : Fin 32) : Fin 5 :=
-  match w.val with
-  | 30 => 0
-  | 29 => 1
-  | 27 => 2
-  | 23 => 3
-  | 15 => 4
-  | _ => 0
 
 theorem missBitFast_eq (w : Fin 32) (hw : w ≠ 31) (hn : initIdxOpt w = none) :
     missBitFast w = missBit w := by
   revert w hw hn; decide +kernel
-
-/-- Literal list `[0, ..., 14]` of non-top 4-cube vertices. -/
-def fin15List : List (Fin 16) :=
-  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 
 theorem sum_fin15List {K : Type*} [AddCommMonoid K] (f : Fin 16 → K) :
     (fin15List.map f).sum = ∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15, f v := by
@@ -191,28 +106,6 @@ theorem sum_pairTriples {K : Type*} [AddCommMonoid K] (f : Fin 120 × Fin 16 × 
   ext k; simp
 
 /-! ## 2. Cached fast second-jet row generator -/
-
-/-- Precompute the 16 Segre gradient polynomials once. -/
-def gradCache (rSym : Fin 4 → FPoly) : Vec16 FPoly :=
-  Vec16.ofFn fun v ↦ segreGradSym rSym v
-
-/-- Fast `L1` using cached gradients `g`. -/
-def L1Fast (g : Vec16 FPoly) (e : Fin 26 → ℤ) (j : Fin 5) : FPoly :=
-  pscale (-1, []) <| psum 16 <| fin15List.map fun v ↦
-    match initIdxOptFast (insertBitFast v j false) with
-    | some a => if izero (e a) then [] else pscale (e a, []) (g.get v)
-    | none => []
-
-/-- Fast `z1` lookup using cached `L1` values `l1` and `t1`. -/
-def z1Fast (e : Fin 26 → ℤ) (l1 : Vec5 FPoly) (t1 : FPoly) (w : Fin 32) : FPoly :=
-  match initIdxOptFast w with
-  | some a => if izero (e a) then [] else [(e a, [])]
-  | none => if w = 31 then t1 else l1.get (missBitFast w)
-
-/-- Fast `T1` at face 0 using cached `g` and `l1`. -/
-def T1Fast0 (g : Vec16 FPoly) (e : Fin 26 → ℤ) (l1 : Vec5 FPoly) : FPoly :=
-  pscale (-1, []) <| psum 16 <| fin15List.map fun v ↦
-    fastPmul (g.get v) (z1Fast e l1 [] (insertBitFast v 0 true))
 
 /-- Cached `q2Coeff` on face `i` for a pair `(u, v)`. -/
 def q2CoeffFast (g : Vec16 FPoly) (e : Fin 26 → ℤ) (l1 : Vec5 FPoly) (t1 : FPoly)
@@ -703,33 +596,6 @@ theorem fastEvalΔ3Sym_eq_zero {K : Type*} [Field K] [Infinite K]
   exact thirdJet_eq_zero hc face _
 
 /-! ## 4. Fixed-depth O(log N) binary-trie SLP checker (`fastSlpTargetsOk`) -/
-
-/-- Binary trie storing `LinRow`s by bit-decomposition of `ℕ` (O(log N) lookup and update). -/
-inductive RowTrie where
-  | empty
-  | node (val : LinRow) (l r : RowTrie)
-
-/-- Lookup in a `RowTrie` of fixed bit-depth `d`. -/
-def RowTrie.get : ℕ → RowTrie → ℕ → LinRow
-  | _, .empty, _ => []
-  | 0, .node v _ _, _ => v
-  | d + 1, .node _ l r, n =>
-    if n % 2 == 0 then RowTrie.get d l (n / 2) else RowTrie.get d r (n / 2)
-
-/-- Update in a `RowTrie` of fixed bit-depth `d`. -/
-def RowTrie.set : ℕ → RowTrie → ℕ → LinRow → RowTrie
-  | 0, _, _, v => .node v .empty .empty
-  | d + 1, .empty, n, v =>
-    if n % 2 == 0 then .node [] (RowTrie.set d .empty (n / 2) v) .empty
-    else .node [] .empty (RowTrie.set d .empty (n / 2) v)
-  | d + 1, .node x l r, n, v =>
-    if n % 2 == 0 then .node x (RowTrie.set d l (n / 2) v) r
-    else .node x l (RowTrie.set d r (n / 2) v)
-
-/-- Load a list of initial rows into a `RowTrie` starting at index `idx`. -/
-def RowTrie.ofListAux (d : ℕ) : RowTrie → ℕ → List LinRow → RowTrie × ℕ
-  | t, idx, [] => (t, idx)
-  | t, idx, r :: rs => RowTrie.ofListAux d (RowTrie.set d t idx r) (idx + 1) rs
 
 /-- Fixed depth 12 supports up to `4096` rows per SLP with 12-step O(1) lookup/insert. -/
 def trieDepth : ℕ := 12

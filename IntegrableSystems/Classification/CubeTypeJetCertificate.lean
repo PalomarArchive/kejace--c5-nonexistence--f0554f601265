@@ -48,21 +48,6 @@ open CubicFamilies (sparseForm sparseEquation)
 
 /-! ## Sorted sparse arithmetic -/
 
-/-- Lexicographic order on sorted sparse monomials (a smaller index is more significant):
-`mlt m n` says that `m` comes first. Only efficiency, never soundness, depends on it. -/
-def mlt : FMono → FMono → Bool
-  | [], _ => false
-  | _ :: _, [] => true
-  | (k, e) :: m, (k', e') :: m' =>
-    if Nat.blt k k' then true else if Nat.blt k' k then false
-    else if Nat.blt e' e then true else if Nat.blt e e' then false else mlt m m'
-
-/-- Boolean equality of monomials (structural, for fast kernel evaluation). -/
-def mbeq : FMono → FMono → Bool
-  | [], [] => true
-  | (k, e) :: m, (k', e') :: m' => Nat.beq k k' && Nat.beq e e' && mbeq m m'
-  | _, _ => false
-
 theorem eq_of_mbeq : ∀ {m n : FMono}, mbeq m n = true → m = n
   | [], [], _ => rfl
   | (k, e) :: m, (k', e') :: m', h => by
@@ -71,56 +56,10 @@ theorem eq_of_mbeq : ∀ {m n : FMono}, mbeq m n = true → m = n
   | [], _ :: _, h => by simp [mbeq] at h
   | _ :: _, [], h => by simp [mbeq] at h
 
-/-- Is an integer zero (structural). -/
-def izero : ℤ → Bool
-  | .ofNat 0 => true
-  | _ => false
-
 theorem eq_zero_of_izero : ∀ {a : ℤ}, izero a = true → a = 0
   | .ofNat 0, _ => rfl
   | .ofNat (_ + 1), h => Bool.noConfusion h
   | .negSucc _, h => Bool.noConfusion h
-
-/-- Merge a head term `t` (with tail `p` and tail merge `rec`) into a sorted polynomial. -/
-def paddAux (t : ℤ × FMono) (p : FPoly) (rec : FPoly → FPoly) : FPoly → FPoly
-  | [] => t :: p
-  | s :: q =>
-    if mbeq t.2 s.2 then (if izero (t.1 + s.1) then rec q else (t.1 + s.1, t.2) :: rec q)
-    else if mlt t.2 s.2 then t :: rec (s :: q)
-    else s :: paddAux t p rec q
-
-/-- Sum of sorted formal polynomials: a merge adding the coefficients of equal monomials and
-dropping zero sums. -/
-def padd : FPoly → FPoly → FPoly
-  | [], q => q
-  | t :: p, q => paddAux t p (padd p) q
-
-/-- A term times a polynomial. -/
-def pscale (t : ℤ × FMono) (q : FPoly) : FPoly :=
-  q.map fun s ↦ (t.1 * s.1, FMono.mul t.2 s.2)
-
-/-- One round of pairwise merges. -/
-def mergePairs : List FPoly → List FPoly
-  | [] => []
-  | [p] => [p]
-  | p :: q :: rest => padd p q :: mergePairs rest
-
-/-- Sum of a list of sorted polynomials by rounds of pairwise merges (balanced; `fuel` bounds the
-number of rounds, after which the rest is merged sequentially). -/
-def psum : ℕ → List FPoly → FPoly
-  | _, [] => []
-  | _, [p] => p
-  | 0, p :: q :: l => (p :: q :: l).foldr padd []
-  | fuel + 1, p :: q :: l => psum fuel (mergePairs (p :: q :: l))
-
-/-- Product of sorted formal polynomials: scaled copies of `q`, merged in a balanced way. -/
-def pmul (p q : FPoly) : FPoly :=
-  psum 64 (p.map fun t ↦ pscale t q)
-
-/-- Powers. -/
-def ppow (p : FPoly) : ℕ → FPoly
-  | 0 => [(1, [])]
-  | n + 1 => pmul p (ppow p n)
 
 section Eval
 
@@ -210,12 +149,6 @@ theorem eval_ppow (p : FPoly) (c : ℕ → R) (n : ℕ) :
   | succ n ih => rw [ppow, eval_pmul, ih, pow_succ, mul_comm]
 
 end Eval
-
-/-- Boolean equality of polynomials (structural). -/
-def pbeq : FPoly → FPoly → Bool
-  | [], [] => true
-  | (a, m) :: p, (b, n) :: q => izero (a - b) && mbeq m n && pbeq p q
-  | _, _ => false
 
 theorem eq_of_pbeq : ∀ {p q : FPoly}, pbeq p q = true → p = q
   | [], [], _ => rfl

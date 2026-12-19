@@ -38,10 +38,8 @@ open CubeType.TropicalCross CubeType.JetCert
 /-! ## 1. Bit-index combinatorics and general linear 5-cube solution -/
 
 theorem vtx_insertBit_eq' (v : Fin 16) (i : Fin 5) (b : Bool) :
-    vtx5 (insertBit v i b) = Fin.insertNth (α := fun _ ↦ Bool) i b (vtx v) := by
-  have hall : ∀ (v : Fin 16) (i : Fin 5) (b : Bool) (j : Fin 5),
-      vtx5 (insertBit v i b) j = Fin.insertNth (α := fun _ ↦ Bool) i b (vtx v) j := by decide +kernel
-  funext j; exact hall v i b j
+    vtx5 (insertBit v i b) = Fin.insertNth (α := fun _ ↦ Bool) i b (vtx v) :=
+  vtx5_insertBit v i b
 
 theorem vtx5_top' : vtx5 31 = (fun _ ↦ true : Vertex 5) := by
   funext j; revert j; decide
@@ -51,19 +49,28 @@ theorem initBit_vtx5' (a : Fin 26) : weight (vtx5 (initBit a)) < 4 := by
 
 theorem lower_of_ne_top' (j : Fin 5) (v : Fin 16) (hv : v ≠ 15) :
     (initIdxOpt (insertBit v j false)).isSome = true := by
+  rw [← insertBitFast_eq, ← initIdxOptFast_eq]
   revert j v hv; decide +kernel
 
 theorem insertBit_top_true' (i : Fin 5) : insertBit 15 i true = 31 := by
-  revert i; decide +kernel
+  rw [← insertBitFast_eq]; revert i; decide +kernel
 
 theorem w4_eq_insertBit_top' (w : Fin 32) (hw : initIdxOpt w = none) (hne : w ≠ 31) :
     w = insertBit 15 (missBit w) false := by
+  rw [← insertBitFast_eq, ← missBitFast_eq w hne hw]
+  rw [← initIdxOptFast_eq] at hw
   revert w hw hne; decide +kernel
 
 theorem lagIdx_not_init' (i : Fin 5) (m : Fin 4) :
     initIdxOpt (insertBit (lagIdx m) i true) = none ∧
     insertBit (lagIdx m) i true ≠ 31 ∧
     missBit (insertBit (lagIdx m) i true) = i.succAbove m := by
+  have h1 : initIdxOpt (insertBit (lagIdx m) i true) = none := by
+    rw [← insertBitFast_eq, ← initIdxOptFast_eq]; revert i m; decide +kernel
+  have h2 : insertBit (lagIdx m) i true ≠ 31 := by
+    rw [← insertBitFast_eq]; revert i m; decide +kernel
+  refine ⟨h1, h2, ?_⟩
+  rw [← missBitFast_eq _ h2 h1, ← insertBitFast_eq]
   revert i m; decide +kernel
 
 theorem lagIdx_injective' : Function.Injective lagIdx := by
@@ -71,6 +78,7 @@ theorem lagIdx_injective' : Function.Injective lagIdx := by
 
 theorem init_of_ne_lagIdx' (i : Fin 5) (v : Fin 16) (hv : v ≠ 15)
     (hnl : ∀ m : Fin 4, v ≠ lagIdx m) : (initIdxOpt (insertBit v i true)).isSome = true := by
+  rw [← insertBitFast_eq, ← initIdxOptFast_eq]
   revert i v hv hnl; decide +kernel
 
 /-- Face restriction of a 5-cube assignment `x : Fin 32 → K` to face `(i, side)`. -/
@@ -154,9 +162,12 @@ theorem linSolTorus_lower_face {K : Type*} [CommRing K] (r : Fin 4 → K) (e : F
     ∑ v : Fin 16, segreGrad r v * linSolTorus r e (insertBit v j false) = 0 := by
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (15 : Fin 16)), segreGrad_top, one_mul]
   have h15 : linSolTorus r e (insertBit 15 j false) = L1 r e j := by
-    have hnone : initIdxOpt (insertBit 15 j false) = none := by revert j; decide +kernel
-    have hne : insertBit 15 j false ≠ 31 := by revert j; decide +kernel
-    have hmiss : missBit (insertBit 15 j false) = j := by revert j; decide +kernel
+    have hnone : initIdxOpt (insertBit 15 j false) = none := by
+      rw [← insertBitFast_eq, ← initIdxOptFast_eq]; revert j; decide +kernel
+    have hne : insertBit 15 j false ≠ 31 := by
+      rw [← insertBitFast_eq]; revert j; decide +kernel
+    have hmiss : missBit (insertBit 15 j false) = j := by
+      rw [← missBitFast_eq _ hne hnone, ← insertBitFast_eq]; revert j; decide +kernel
     unfold linSolTorus z1Val
     rw [hnone, ite_eq_right hne, hmiss]
   rw [h15]
@@ -514,18 +525,41 @@ theorem adjSol_face {K : Type*} [CommRing K] (r : Fin 4 → K) (j : Fin 4) (b : 
          (if vtx5 (insertBit (flipJ v) i side) j.succ then 1 else 0)) =
         ((if vtx5 (insertBit v i side) j.castSucc then 1 else 0) +
          (if vtx5 (insertBit v i side) j.succ then 1 else 0)) + 1) := by
-    have hall : ∀ (j' : Fin 4) (i' : Fin 5) (side' : Bool) (v' : Fin 16),
-        let fv := vtxBit (Function.update (vtx v') j' (!(vtx v' j')))
-        vtx5 (insertBit v' i' side') (otherCoords j' 0) = vtx5 (insertBit fv i' side') (otherCoords j' 0) ∧
-        vtx5 (insertBit v' i' side') (otherCoords j' 1) = vtx5 (insertBit fv i' side') (otherCoords j' 1) ∧
-        vtx5 (insertBit v' i' side') (otherCoords j' 2) = vtx5 (insertBit fv i' side') (otherCoords j' 2) ∧
-        (vtx v' j' = false →
-          ((if vtx5 (insertBit fv i' side') j'.castSucc then 1 else 0) +
-           (if vtx5 (insertBit fv i' side') j'.succ then 1 else 0)) =
-          ((if vtx5 (insertBit v' i' side') j'.castSucc then 1 else 0) +
-           (if vtx5 (insertBit v' i' side') j'.succ then 1 else 0)) + 1) := by
-      decide +kernel
-    exact hall j i side
+    intro v
+    have hpt : ∀ (m : Fin 5),
+        vtx5 (insertBit (flipJ v) i side) m =
+          if m = i.succAbove j then !(vtx v j) else vtx5 (insertBit v i side) m := by
+      intro m
+      rw [vtx_insertBit_eq', vtx_insertBit_eq']
+      simp only [flipJ, vtx_vtxBit]
+      refine Fin.succAboveCases i ?_ ?_ m
+      · have hne : i ≠ i.succAbove j := (Fin.succAbove_ne i j).symm
+        simp [hne]
+      · intro a
+        simp only [Fin.insertNth_apply_succAbove, Function.update_apply,
+          (Fin.succAbove_right_injective (p := i)).eq_iff]
+    have hother_ne : ∀ m : Fin 3, otherCoords j m ≠ i.succAbove j := by
+      have : ∀ (j' : Fin 4) (i' : Fin 5) (m' : Fin 3),
+          otherCoords j' m' ≠ i'.succAbove j' := by decide
+      exact this j i
+    have hsucc_cases : i.succAbove j = j.castSucc ∨ i.succAbove j = j.succ := by
+      have : ∀ (j' : Fin 4) (i' : Fin 5),
+          i'.succAbove j' = j'.castSucc ∨ i'.succAbove j' = j'.succ := by decide
+      exact this j i
+    refine ⟨(by rw [hpt, ite_eq_right (hother_ne 0)]),
+            (by rw [hpt, ite_eq_right (hother_ne 1)]),
+            (by rw [hpt, ite_eq_right (hother_ne 2)]), fun hv0 ↦ ?_⟩
+    rcases hsucc_cases with hcs | hs
+    · have hne : j.succ ≠ i.succAbove j := by rw [hcs]; exact (Fin.castSucc_lt_succ (i := j)).ne'
+      have h1 : vtx5 (insertBit v i side) j.castSucc = false := by
+        rw [← hcs, vtx_insertBit_eq', Fin.insertNth_apply_succAbove, hv0]
+      rw [hpt j.castSucc, ite_eq_left hcs.symm, hv0, hpt j.succ, ite_eq_right hne, h1]
+      cases vtx5 (insertBit v i side) j.succ <;> simp
+    · have hne : j.castSucc ≠ i.succAbove j := by rw [hs]; exact (Fin.castSucc_lt_succ (i := j)).ne
+      have h1 : vtx5 (insertBit v i side) j.succ = false := by
+        rw [← hs, vtx_insertBit_eq', Fin.insertNth_apply_succAbove, hv0]
+      rw [hpt j.succ, ite_eq_left hs.symm, hv0, hpt j.castSucc, ite_eq_right hne, h1]
+      cases vtx5 (insertBit v i side) j.castSucc <;> simp
   have hseg : ∀ v : Fin 16, vtx v j = false → segreGrad r v = r j * segreGrad r (flipJ v) := by
     intro v hv
     unfold segreGrad
@@ -745,9 +779,12 @@ in ANY initial vertex of `L_{k+1}`! -/
 private theorem insertBit_k_false_not_in_L_succ (k : Fin 4) (u : Fin 16)
     (hu1 : vtx u k = true) (v : Fin 16) :
     insertBit u k.castSucc false ≠ insertBit v k.succ false := by
-  have hall : ∀ (k' : Fin 4) (u' v' : Fin 16), vtx u' k' = true →
-      insertBit u' k'.castSucc false ≠ insertBit v' k'.succ false := by decide +kernel
-  exact hall k u v hu1
+  intro h
+  have h1 := congrArg (fun w ↦ vtx5 w k.succ) h
+  rw [vtx_insertBit_eq', vtx_insertBit_eq', Fin.insertNth_apply_same,
+    show k.succ = k.castSucc.succAbove k by simp [Fin.succAbove],
+    Fin.insertNth_apply_succAbove, hu1] at h1
+  exact Bool.noConfusion h1
 
 /-- Extract the symbolic polynomial `G(faceEval (linSolTorus r X) i false) ∈ MvPolynomial (Fin 26) K`. -/
 private noncomputable def evalOnLowerPoly {K : Type*} [CommRing K] (r : Fin 4 → K)
@@ -775,9 +812,12 @@ private theorem eval_evalOnLowerPoly {K : Type*} [CommRing K] (r : Fin 4 → K)
     by_cases hv : vtxBit v = 15
     · rw [ite_eq_left hv, hv]
       have h15 : linSolTorus r e (insertBit 15 i false) = L1 r e i := by
-        have hnone : initIdxOpt (insertBit 15 i false) = none := by revert i; decide +kernel
-        have hne : insertBit 15 i false ≠ 31 := by revert i; decide +kernel
-        have hmiss : missBit (insertBit 15 i false) = i := by revert i; decide +kernel
+        have hnone : initIdxOpt (insertBit 15 i false) = none := by
+          rw [← insertBitFast_eq, ← initIdxOptFast_eq]; revert i; decide +kernel
+        have hne : insertBit 15 i false ≠ 31 := by
+          rw [← insertBitFast_eq]; revert i; decide +kernel
+        have hmiss : missBit (insertBit 15 i false) = i := by
+          rw [← missBitFast_eq _ hne hnone, ← insertBitFast_eq]; revert i; decide +kernel
         unfold linSolTorus z1Val
         rw [hnone, ite_eq_right hne, hmiss]
       rw [h15]; unfold L1
@@ -1141,10 +1181,23 @@ theorem cond1_L_of_faceEq {K : Type*} [Field K] [CharZero K]
 private def anti16 (v : Fin 16) : Fin 16 := vtxBit (anti4V (vtx v))
 private def anti32 (w : Fin 32) : Fin 32 := vtx5Bit (anti5V (vtx5 w))
 
-private theorem anti16_invol (v : Fin 16) : anti16 (anti16 v) = v := by revert v; decide +kernel
-private theorem anti32_invol (w : Fin 32) : anti32 (anti32 w) = w := by revert w; decide +kernel
+private theorem anti16_invol (v : Fin 16) : anti16 (anti16 v) = v := by
+  have : anti4V (anti4V (vtx v)) = vtx v := funext fun i ↦ Bool.not_not _
+  simp only [anti16, vtx_vtxBit, this, vtxBit_vtx]
+
+private theorem anti32_invol (w : Fin 32) : anti32 (anti32 w) = w := by
+  have : anti5V (anti5V (vtx5 w)) = vtx5 w := funext fun i ↦ Bool.not_not _
+  simp only [anti32, vtx5_vtx5Bit, this, vtx5Bit_vtx5]
+
 private theorem anti32_insertBit (v : Fin 16) (i : Fin 5) (b : Bool) :
-    anti32 (insertBit v i b) = insertBit (anti16 v) i (!b) := by revert v i b; decide +kernel
+    anti32 (insertBit v i b) = insertBit (anti16 v) i (!b) := by
+  suffices h : vtx5 (anti32 (insertBit v i b)) = vtx5 (insertBit (anti16 v) i (!b)) by
+    simpa only [vtx5Bit_vtx5] using congrArg vtx5Bit h
+  funext j
+  simp only [anti32, vtx5_vtx5Bit, anti5V, vtx_insertBit_eq', anti16, vtx_vtxBit]
+  refine Fin.succAboveCases i ?_ ?_ j
+  · simp [Fin.insertNth_apply_same]
+  · intro a; simp [Fin.insertNth_apply_succAbove, anti4V]
 
 private theorem segreGrad_anti16 {K : Type*} [Field K] {r : Fin 4 → K}
     (hr : ∀ i : Fin 4, r i ≠ 0) (v : Fin 16) :
@@ -1197,17 +1250,29 @@ theorem cond1_U_of_faceEq {K : Type*} [Field K] [CharZero K]
         -- Split by `vtx v f = false` vs `vtx v f = true`!
         have hEq_true : ∀ v : Fin 16, vtx v f = true →
             insertBit v f.castSucc true = insertBit v f.succ true := by
+          intro v hv; rw [← insertBitFast_eq, ← insertBitFast_eq]
           have hall : ∀ (f' : Fin 4) (v' : Fin 16), vtx v' f' = true →
-              insertBit v' f'.castSucc true = insertBit v' f'.succ true := by decide +kernel
-          exact hall f
+              insertBitFast v' f'.castSucc true = insertBitFast v' f'.succ true := by decide +kernel
+          exact hall f v hv
         have hSwap : ∀ v : Fin 16, vtx v f = false →
             insertBit v f.castSucc true = insertBit (vtxBit (Function.update (vtx v) f true)) f.succ false ∧
             insertBit v f.succ true = insertBit (vtxBit (Function.update (vtx v) f true)) f.castSucc false := by
-          have hall : ∀ (f' : Fin 4) (v' : Fin 16), vtx v' f' = false →
-              insertBit v' f'.castSucc true = insertBit (vtxBit (Function.update (vtx v') f' true)) f'.succ false ∧
-              insertBit v' f'.succ true = insertBit (vtxBit (Function.update (vtx v') f' true)) f'.castSucc false := by
-            decide +kernel
-          exact hall f
+          intro v hv
+          constructor
+          · suffices h : vtx5 (insertBit v f.castSucc true) =
+                vtx5 (insertBit (vtxBit (Function.update (vtx v) f true)) f.succ false) by
+              simpa only [vtx5Bit_vtx5] using congrArg vtx5Bit h
+            funext j; rw [vtx_insertBit_eq', vtx_insertBit_eq', vtx_vtxBit]
+            fin_cases f <;> fin_cases j <;>
+              (dsimp at hv; simp [Fin.insertNth, Fin.succAboveCases, Function.update, hv] <;>
+               first | rfl | exact hv | exact Or.inl rfl | exact fun h ↦ absurd h (by decide))
+          · suffices h : vtx5 (insertBit v f.succ true) =
+                vtx5 (insertBit (vtxBit (Function.update (vtx v) f true)) f.castSucc false) by
+              simpa only [vtx5Bit_vtx5] using congrArg vtx5Bit h
+            funext j; rw [vtx_insertBit_eq', vtx_insertBit_eq', vtx_vtxBit]
+            fin_cases f <;> fin_cases j <;>
+              (dsimp at hv; simp [Fin.insertNth, Fin.succAboveCases, Function.update, hv] <;>
+               first | rfl | exact hv | exact Or.inl rfl | exact fun h ↦ absurd h (by decide))
         -- `∑_{v < 15} g_v x(U_f v) - ∑_{v < 15} g_v x(U_{f+1} v) = r'_f * (∑_u g_u x(L_{f+1} u) - ∑_u g_u x(L_f u)) = 0`!
         -- Wait: we only sum over `v ≠ 15` (all `v` with `vtx v f = false` have `v ≠ 15`!).
         have hsub : (∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15,
@@ -1241,9 +1306,10 @@ theorem cond1_U_of_faceEq {K : Type*} [Field K] [CharZero K]
           rw [← Finset.sum_sub_distrib, Finset.mul_sum]
           have hEq_false : ∀ u : Fin 16, vtx u f = false →
               insertBit u f.succ false = insertBit u f.castSucc false := by
+            intro u hu; rw [← insertBitFast_eq, ← insertBitFast_eq]
             have hall : ∀ (f' : Fin 4) (u' : Fin 16), vtx u' f' = false →
-                insertBit u' f'.succ false = insertBit u' f'.castSucc false := by decide +kernel
-            exact hall f
+                insertBitFast u' f'.succ false = insertBitFast u' f'.castSucc false := by decide +kernel
+            exact hall f u hu
           have hsub2 : Finset.univ.filter (fun u : Fin 16 ↦ vtx u f = true) ⊆ Finset.univ := Finset.subset_univ _
           rw [← Finset.sum_subset hsub2]
           · refine Finset.sum_bij (fun v _ ↦ vtxBit (Function.update (vtx v) f true)) ?_ ?_ ?_ ?_

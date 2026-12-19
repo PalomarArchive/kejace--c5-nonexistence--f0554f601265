@@ -38,47 +38,6 @@ open CubeType.TropicalCross CubeType.JetCert
 
 section GenericBankEngine
 
-/-- Walk `revOrder` (in reverse elimination order) starting from `zeroMask` (initialized with
-`freeCols`), verifying that every eliminated column `< nCols` has a unit pivot and all other
-entries in its row already lie in `zeroMask`. -/
-def checkTriangularFreeGo (nCols : ℕ) (bank : NodeBank) (guards : List FPoly) :
-    List (ℕ × ℕ × ℤ × List ℕ) → ℕ → Bool
-  | [], _ => true
-  | (col, nodeIdx, intC, gExps) :: rest, zeroMask =>
-    let row := bank.get nodeIdx
-    let uPoly := buildUnitPoly guards intC gExps
-    let rowOk :=
-      (col < nCols) && !izero intC &&
-      row.any (fun p ↦ (p.1 == col) && pbeq p.2 uPoly) &&
-      row.all (fun p ↦ if p.1 == col then pbeq p.2 uPoly else zeroMask.testBit p.1)
-    rowOk && checkTriangularFreeGo nCols bank guards rest (zeroMask ||| (1 <<< col))
-
-/-- Pure-kernel check that `freeCols` + `revOrder` cover all `nCols` columns `0..nCols-1` and
-form a unit-triangular elimination system in `bank`. -/
-def checkTriangularFree (nCols : ℕ) (bank : NodeBank) (guards : List FPoly)
-    (freeCols : List ℕ) (revOrder : List (ℕ × ℕ × ℤ × List ℕ)) : Bool :=
-  let initMask := freeCols.foldl (fun m c ↦ m ||| (1 <<< c)) 0
-  let finalMask := revOrder.foldl (fun m e ↦ m ||| (1 <<< e.1)) initMask
-  (finalMask == (1 <<< nCols) - 1) && checkTriangularFreeGo nCols bank guards revOrder initMask
-
-/-- Pure-kernel check that an init chunk `(idx, spec, intC, gExps)` satisfies
-`buildUnitPoly guards intC gExps * bank.get idx = initRow spec`. -/
-def checkInitScaledChunk {α : Type} (bank : NodeBank) (guards : List FPoly)
-    (initRow : α → LinRow) (specs : List (ℕ × α × ℤ × List ℕ)) : Bool :=
-  specs.all fun s ↦
-    !izero s.2.2.1 &&
-      linBeq (linScale (buildUnitPoly guards s.2.2.1 s.2.2.2) (bank.get s.1)) (initRow s.2.1)
-
-/-- Pure-kernel check that `initChunks` covers `0..nInit-1` and `stepChunks` covers
-`nInit..totalNodes-1`. -/
-def checkBankCoverage {α : Type} (nInit totalNodes : ℕ)
-    (initChunks : List (List (ℕ × α × ℤ × List ℕ)))
-    (stepChunks : List (List BankStep)) : Bool :=
-  let initIdxs := initChunks.flatMap (·.map Prod.fst)
-  let stepIdxs := stepChunks.flatMap (·.map BankStep.targetIdx)
-  (initIdxs == List.range nInit) &&
-    (stepIdxs == (List.range (totalNodes - nInit)).map (· + nInit))
-
 /-- Helper: `eval_buildUnitPoly_ne_zero` exposed for our engine. -/
 theorem eval_buildUnitPoly_ne_zero' {K : Type*} [Field K] [CharZero K]
     {c : ℕ → K} {guards : List FPoly} (hguards : ∀ g ∈ guards, FPoly.eval g c ≠ 0)

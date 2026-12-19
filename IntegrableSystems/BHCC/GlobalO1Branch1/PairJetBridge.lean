@@ -71,18 +71,41 @@ theorem adjSol_face {K : Type*} [CommRing K] (r : Fin 4 → K) (j : Fin 4) (b : 
          (if vtx5 (insertBit (flipJ v) i side) j.succ then 1 else 0)) =
         ((if vtx5 (insertBit v i side) j.castSucc then 1 else 0) +
          (if vtx5 (insertBit v i side) j.succ then 1 else 0)) + 1) := by
-    have hall : ∀ (j' : Fin 4) (i' : Fin 5) (side' : Bool) (v' : Fin 16),
-        let fv := vtxBit (Function.update (vtx v') j' (!(vtx v' j')))
-        vtx5 (insertBit v' i' side') (otherCoords j' 0) = vtx5 (insertBit fv i' side') (otherCoords j' 0) ∧
-        vtx5 (insertBit v' i' side') (otherCoords j' 1) = vtx5 (insertBit fv i' side') (otherCoords j' 1) ∧
-        vtx5 (insertBit v' i' side') (otherCoords j' 2) = vtx5 (insertBit fv i' side') (otherCoords j' 2) ∧
-        (vtx v' j' = false →
-          ((if vtx5 (insertBit fv i' side') j'.castSucc then 1 else 0) +
-           (if vtx5 (insertBit fv i' side') j'.succ then 1 else 0)) =
-          ((if vtx5 (insertBit v' i' side') j'.castSucc then 1 else 0) +
-           (if vtx5 (insertBit v' i' side') j'.succ then 1 else 0)) + 1) := by
-      decide +kernel
-    exact hall j i side
+    intro v
+    have hpt : ∀ (m : Fin 5),
+        vtx5 (insertBit (flipJ v) i side) m =
+          if m = i.succAbove j then !(vtx v j) else vtx5 (insertBit v i side) m := by
+      intro m
+      rw [vtx_insertBit_eq', vtx_insertBit_eq']
+      simp only [flipJ, vtx_vtxBit]
+      refine Fin.succAboveCases i ?_ ?_ m
+      · have hne : i ≠ i.succAbove j := (Fin.succAbove_ne i j).symm
+        simp [hne]
+      · intro a
+        simp only [Fin.insertNth_apply_succAbove, Function.update_apply,
+          (Fin.succAbove_right_injective (p := i)).eq_iff]
+    have hother_ne : ∀ m : Fin 3, otherCoords j m ≠ i.succAbove j := by
+      have : ∀ (j' : Fin 4) (i' : Fin 5) (m' : Fin 3),
+          otherCoords j' m' ≠ i'.succAbove j' := by decide
+      exact this j i
+    have hsucc_cases : i.succAbove j = j.castSucc ∨ i.succAbove j = j.succ := by
+      have : ∀ (j' : Fin 4) (i' : Fin 5),
+          i'.succAbove j' = j'.castSucc ∨ i'.succAbove j' = j'.succ := by decide
+      exact this j i
+    refine ⟨(by rw [hpt, ite_eq_right (hother_ne 0)]),
+            (by rw [hpt, ite_eq_right (hother_ne 1)]),
+            (by rw [hpt, ite_eq_right (hother_ne 2)]), fun hv0 ↦ ?_⟩
+    rcases hsucc_cases with hcs | hs
+    · have hne : j.succ ≠ i.succAbove j := by rw [hcs]; exact (Fin.castSucc_lt_succ (i := j)).ne'
+      have h1 : vtx5 (insertBit v i side) j.castSucc = false := by
+        rw [← hcs, vtx_insertBit_eq', Fin.insertNth_apply_succAbove, hv0]
+      rw [hpt j.castSucc, ite_eq_left hcs.symm, hv0, hpt j.succ, ite_eq_right hne, h1]
+      cases vtx5 (insertBit v i side) j.succ <;> simp
+    · have hne : j.castSucc ≠ i.succAbove j := by rw [hs]; exact (Fin.castSucc_lt_succ (i := j)).ne
+      have h1 : vtx5 (insertBit v i side) j.succ = false := by
+        rw [← hs, vtx_insertBit_eq', Fin.insertNth_apply_succAbove, hv0]
+      rw [hpt j.succ, ite_eq_left hs.symm, hv0, hpt j.castSucc, ite_eq_right hne, h1]
+      cases vtx5 (insertBit v i side) j.castSucc <;> simp
   have hseg : ∀ v : Fin 16, vtx v j = false → segreGrad r v = r j * segreGrad r (flipJ v) := by
     intro v hv; unfold segreGrad
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ j), ← Finset.mul_prod_erase _ _ (Finset.mem_univ j)]
@@ -510,10 +533,23 @@ section AntipodalDuality
 private def pAnti16 (v : Fin 16) : Fin 16 := vtxBit (anti4V (vtx v))
 private def pAnti32 (w : Fin 32) : Fin 32 := vtx5Bit (anti5V (vtx5 w))
 
-private theorem pAnti16_invol (v : Fin 16) : pAnti16 (pAnti16 v) = v := by revert v; decide +kernel
-private theorem pAnti32_invol (w : Fin 32) : pAnti32 (pAnti32 w) = w := by revert w; decide +kernel
+private theorem pAnti16_invol (v : Fin 16) : pAnti16 (pAnti16 v) = v := by
+  have : anti4V (anti4V (vtx v)) = vtx v := funext fun i ↦ Bool.not_not _
+  simp only [pAnti16, vtx_vtxBit, this, vtxBit_vtx]
+
+private theorem pAnti32_invol (w : Fin 32) : pAnti32 (pAnti32 w) = w := by
+  have : anti5V (anti5V (vtx5 w)) = vtx5 w := funext fun i ↦ Bool.not_not _
+  simp only [pAnti32, vtx5_vtx5Bit, this, vtx5Bit_vtx5]
+
 private theorem pAnti32_insertBit (v : Fin 16) (i : Fin 5) (b : Bool) :
-    pAnti32 (insertBit v i b) = insertBit (pAnti16 v) i (!b) := by revert v i b; decide +kernel
+    pAnti32 (insertBit v i b) = insertBit (pAnti16 v) i (!b) := by
+  suffices h : vtx5 (pAnti32 (insertBit v i b)) = vtx5 (insertBit (pAnti16 v) i (!b)) by
+    simpa only [vtx5Bit_vtx5] using congrArg vtx5Bit h
+  funext j
+  simp only [pAnti32, vtx5_vtx5Bit, anti5V, vtx_insertBit_eq', pAnti16, vtx_vtxBit]
+  refine Fin.succAboveCases i ?_ ?_ j
+  · simp [Fin.insertNth_apply_same]
+  · intro a; simp [Fin.insertNth_apply_succAbove, anti4V]
 
 private theorem pSegreGrad_anti16 {K : Type*} [Field K] {r : Fin 4 → K}
     (hr : ∀ i : Fin 4, r i ≠ 0) (v : Fin 16) :
@@ -543,17 +579,29 @@ theorem linSolTorus_all_faces {K : Type*} [CommRing K] (r : Fin 4 → K) (e : Fi
       intro f
       have hEq_true : ∀ v : Fin 16, vtx v f = true →
           insertBit v f.castSucc true = insertBit v f.succ true := by
+        intro v hv; rw [← insertBitFast_eq, ← insertBitFast_eq]
         have hall : ∀ (f' : Fin 4) (v' : Fin 16), vtx v' f' = true →
-            insertBit v' f'.castSucc true = insertBit v' f'.succ true := by decide +kernel
-        exact hall f
+            insertBitFast v' f'.castSucc true = insertBitFast v' f'.succ true := by decide +kernel
+        exact hall f v hv
       have hSwap : ∀ v : Fin 16, vtx v f = false →
           insertBit v f.castSucc true = insertBit (vtxBit (Function.update (vtx v) f true)) f.succ false ∧
           insertBit v f.succ true = insertBit (vtxBit (Function.update (vtx v) f true)) f.castSucc false := by
-        have hall : ∀ (f' : Fin 4) (v' : Fin 16), vtx v' f' = false →
-            insertBit v' f'.castSucc true = insertBit (vtxBit (Function.update (vtx v') f' true)) f'.succ false ∧
-            insertBit v' f'.succ true = insertBit (vtxBit (Function.update (vtx v') f' true)) f'.castSucc false := by
-          decide +kernel
-        exact hall f
+        intro v hv
+        constructor
+        · suffices h : vtx5 (insertBit v f.castSucc true) =
+              vtx5 (insertBit (vtxBit (Function.update (vtx v) f true)) f.succ false) by
+            simpa only [vtx5Bit_vtx5] using congrArg vtx5Bit h
+          funext j; rw [vtx_insertBit_eq', vtx_insertBit_eq', vtx_vtxBit]
+          fin_cases f <;> fin_cases j <;>
+            (dsimp at hv; simp [Fin.insertNth, Fin.succAboveCases, Function.update, hv] <;>
+             first | rfl | exact hv | exact Or.inl rfl | exact fun h ↦ absurd h (by decide))
+        · suffices h : vtx5 (insertBit v f.succ true) =
+              vtx5 (insertBit (vtxBit (Function.update (vtx v) f true)) f.castSucc false) by
+            simpa only [vtx5Bit_vtx5] using congrArg vtx5Bit h
+          funext j; rw [vtx_insertBit_eq', vtx_insertBit_eq', vtx_vtxBit]
+          fin_cases f <;> fin_cases j <;>
+            (dsimp at hv; simp [Fin.insertNth, Fin.succAboveCases, Function.update, hv] <;>
+             first | rfl | exact hv | exact Or.inl rfl | exact fun h ↦ absurd h (by decide))
       have hsub : (∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15,
             segreGrad r v * linSolTorus r e (insertBit v f.castSucc true)) -
           (∑ v ∈ (Finset.univ : Finset (Fin 16)).erase 15,
@@ -584,9 +632,10 @@ theorem linSolTorus_all_faces {K : Type*} [CommRing K] (r : Fin 4 → K) (e : Fi
         rw [← Finset.sum_sub_distrib, Finset.mul_sum]
         have hEq_false : ∀ u : Fin 16, vtx u f = false →
             insertBit u f.succ false = insertBit u f.castSucc false := by
+          intro u hu; rw [← insertBitFast_eq, ← insertBitFast_eq]
           have hall : ∀ (f' : Fin 4) (u' : Fin 16), vtx u' f' = false →
-              insertBit u' f'.succ false = insertBit u' f'.castSucc false := by decide +kernel
-          exact hall f
+              insertBitFast u' f'.succ false = insertBitFast u' f'.castSucc false := by decide +kernel
+          exact hall f u hu
         rw [← Finset.sum_subset (Finset.subset_univ (Finset.univ.filter (fun u : Fin 16 ↦ vtx u f = true)))]
         · refine Finset.sum_bij (fun v _ ↦ vtxBit (Function.update (vtx v) f true)) ?_ ?_ ?_ ?_
           · intro v _; simp [vtx_vtxBit]
@@ -946,14 +995,15 @@ theorem fiberSol_L_k {K : Type*} [Field K] (k : Fin 4) (r : Fin 4 → K) (a : Fi
 /-- On `L_k`, `proj3 k (insertBit (ins3to4 u k false) k.castSucc false) = u`! -/
 theorem proj3_L_k_ins3to4 (k : Fin 4) (u : Fin 8) :
     proj3 k (insertBit (ins3to4 u k false) k.castSucc false) = u := by
-  revert k u; decide +kernel
+  rw [← insertBitFast_eq]; revert k u; decide +kernel
 
 /-- Every `v : Vertex 4` with `v k = false` equals `vtx (ins3to4 u k false)` for `u = proj3 k (...)`! -/
 theorem vtx_ins3to4_proj3 (k : Fin 4) (v : Vertex 4) (hvk : v k = false) :
     vtx (ins3to4 (proj3 k (insertBit (vtxBit v) k.castSucc false)) k false) = v := by
   have hall : ∀ (k' : Fin 4) (x : Fin 16), vtx x k' = false →
-      ins3to4 (proj3 k' (insertBit x k'.castSucc false)) k' false = x := by decide +kernel
+      ins3to4 (proj3 k' (insertBitFast x k'.castSucc false)) k' false = x := by decide +kernel
   have hx := hall k (vtxBit v) (by rwa [vtx_vtxBit])
+  rw [insertBitFast_eq] at hx
   rw [hx, vtx_vtxBit]
 
 private theorem pSegreGrad_ne_zero {K : Type*} [Field K] {r : Fin 4 → K}
@@ -996,43 +1046,244 @@ private theorem segreGrad_eq_expr {K : Type*} [CommRing K] (r : Fin 4 → K) (v 
     (simp only [segreGrad, segreGradExpr, Fin.prod_univ_four, vtx, OppositeVertex4.vertex];
      simp [Nat.testBit])
 
-set_option maxHeartbeats 800000 in
+private theorem fiberC_other_zero {K : Type*} [Field K] (k : Fin 4) (r : Fin 4 → K)
+    (a : Fin 8 → K) :
+    fiberC k r a 3 = 0 ∧ fiberC k r a 5 = 0 ∧ fiberC k r a 6 = 0 ∧ fiberC k r a 7 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [fiberC]
+
+private theorem fiberC_lin_eqs {K : Type*} [Field K] {r : Fin 4 → K} (hr : ∀ i : Fin 4, r i ≠ 0)
+    (k : Fin 4) (a : Fin 8 → K) :
+    (segreGradExpr r (ins3to4 0 k false) * fiberC k r a 0 +
+      segreGradExpr r (ins3to4 1 k false) * fiberC k r a 1 +
+      segreGradExpr r (ins3to4 2 k false) * fiberC k r a 2 +
+      segreGradExpr r (ins3to4 4 k false) * fiberC k r a 4 = 0) ∧
+    (segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 1 true false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * fiberC k r a 1 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 1 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * a 1 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 3 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * a 3 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 5 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * a 5 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 7 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 0)) * a 7 = 0) ∧
+    (segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 2 true false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * fiberC k r a 2 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 2 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * a 2 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 3 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * a 3 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 6 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * a 6 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 7 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 1)) * a 7 = 0) ∧
+    (segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 4 true false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * fiberC k r a 4 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 4 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * a 4 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 5 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * a 5 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 6 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * a 6 +
+      segreGradExpr r (_p_GlobalO1Branch1_PairJetBridge_unins5 (wIdx5 k 7 false false) (_p_GlobalO1Branch1_PairJetBridge_fiberOther k 2)) * a 7 = 0) := by
+  have hne : ∀ v : Fin 16, segreGrad r v ≠ 0 := pSegreGrad_ne_zero hr
+  simp only [← segreGrad_eq_expr]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [fiberC, show (0 : Fin 8) ≠ 1 by decide, show (0 : Fin 8) ≠ 2 by decide,
+      show (0 : Fin 8) ≠ 4 by decide, show (1 : Fin 8) ≠ 2 by decide,
+      show (1 : Fin 8) ≠ 4 by decide, show (2 : Fin 8) ≠ 1 by decide,
+      show (2 : Fin 8) ≠ 4 by decide, show (4 : Fin 8) ≠ 1 by decide,
+      show (4 : Fin 8) ≠ 2 by decide, ↓reduceIte]
+    rw [neg_mul, mul_neg, ← mul_assoc, mul_inv_cancel₀ (hne _)]; ring
+  · simp only [fiberC, ↓reduceIte]
+    rw [neg_mul, mul_neg, ← mul_assoc, mul_inv_cancel₀ (hne _)]; ring
+  · simp only [fiberC, show (2 : Fin 8) ≠ 1 by decide, ↓reduceIte]
+    rw [neg_mul, mul_neg, ← mul_assoc, mul_inv_cancel₀ (hne _)]; ring
+  · simp only [fiberC, show (4 : Fin 8) ≠ 1 by decide, show (4 : Fin 8) ≠ 2 by decide, ↓reduceIte]
+    rw [neg_mul, mul_neg, ← mul_assoc, mul_inv_cancel₀ (hne _)]; ring
+
+private theorem fiberSol_face_k0 {K : Type*} [Field K] {r : Fin 4 → K} (hr : ∀ i : Fin 4, r i ≠ 0)
+    (a : Fin 8 → K)
+    (hsum : ∑ u : Fin 8, segreGrad r (ins3to4 u 0 false) * a u = 0)
+    (i : Fin 5) (b : Bool) :
+    ∑ v : Fin 16, segreGrad r v * fiberSol 0 r a (insertBit v i b) = 0 := by
+  have hr0 := hr 0; have hr1 := hr 1; have hr2 := hr 2; have hr3 := hr 3
+  have hsum' :
+      segreGradExpr r (ins3to4 0 0 false) * a 0 + segreGradExpr r (ins3to4 1 0 false) * a 1 +
+      segreGradExpr r (ins3to4 2 0 false) * a 2 + segreGradExpr r (ins3to4 3 0 false) * a 3 +
+      segreGradExpr r (ins3to4 4 0 false) * a 4 + segreGradExpr r (ins3to4 5 0 false) * a 5 +
+      segreGradExpr r (ins3to4 6 0 false) * a 6 + segreGradExpr r (ins3to4 7 0 false) * a 7 = 0 := by
+    simpa [Fin.sum_univ_eight, add_assoc, segreGrad_eq_expr] using hsum
+  obtain ⟨hc0, hc1, hc2, hc4⟩ := fiberC_lin_eqs hr 0 a
+  obtain ⟨hz3, hz5, hz6, hz7⟩ := fiberC_other_zero 0 r a
+  dsimp only [segreGradExpr, ins3to4, wIdx5, _p_GlobalO1Branch1_PairJetBridge_unins5,
+    _p_GlobalO1Branch1_PairJetBridge_fiberOther, otherCoords, insertBitFast] at hsum' hc0 hc1 hc2 hc4
+  norm_num at hsum' hc0 hc1 hc2 hc4
+  have hgoal :
+      ∑ v : Fin 16, segreGradExpr r v * fiberSol 0 r a (insertBitFast v i b) = 0 := by
+    rw [sum_fin16]
+    fin_cases i <;> cases b <;>
+      (dsimp only [segreGradExpr, fiberSol, insertBitFast, proj3, otherCoords]; norm_num;
+       try simp only [
+         show ∀ h, (⟨0, h⟩ : Fin 8) = 0 from fun _ ↦ rfl,
+         show ∀ h, (⟨1, h⟩ : Fin 8) = 1 from fun _ ↦ rfl,
+         show ∀ h, (⟨2, h⟩ : Fin 8) = 2 from fun _ ↦ rfl,
+         show ∀ h, (⟨3, h⟩ : Fin 8) = 3 from fun _ ↦ rfl,
+         show ∀ h, (⟨4, h⟩ : Fin 8) = 4 from fun _ ↦ rfl,
+         show ∀ h, (⟨5, h⟩ : Fin 8) = 5 from fun _ ↦ rfl,
+         show ∀ h, (⟨6, h⟩ : Fin 8) = 6 from fun _ ↦ rfl,
+         show ∀ h, (⟨7, h⟩ : Fin 8) = 7 from fun _ ↦ rfl,
+         hz3, hz5, hz6, hz7, mul_zero, add_zero, zero_add])
+    · linear_combination hsum'
+    · linear_combination hc0
+    · exact mul_left_cancel₀ hr0 (by linear_combination r 0 * hsum' + hc0)
+    · exact mul_left_cancel₀ (mul_ne_zero hr0 hr1)
+        (by linear_combination (r 0 * r 1) * hsum' + r 1 * hc0 - r 0 * hc1)
+    · linear_combination hc1
+    · exact mul_left_cancel₀ (mul_ne_zero (mul_ne_zero hr0 hr1) hr2)
+        (by linear_combination (r 0 * r 1 * r 2) * hsum' + (r 1 * r 2) * hc0 +
+          (r 0 * (r 1 - r 2)) * hc1 - (r 0 * r 1) * hc2)
+    · linear_combination hc2
+    · exact mul_left_cancel₀ (mul_ne_zero (mul_ne_zero (mul_ne_zero hr0 hr1) hr2) hr3)
+        (by linear_combination (r 0 * r 1 * r 2 * r 3) * hsum' + (r 1 * r 2 * r 3) * hc0 +
+          (r 0 * r 3 * (r 1 - r 2)) * hc1 + (r 0 * r 1 * (r 2 - r 3)) * hc2 -
+          (r 0 * r 1 * r 2) * hc4)
+    · linear_combination hc4
+  simpa only [segreGrad_eq_expr, insertBitFast_eq] using hgoal
+
+private theorem fiberSol_face_k1 {K : Type*} [Field K] {r : Fin 4 → K} (hr : ∀ i : Fin 4, r i ≠ 0)
+    (a : Fin 8 → K)
+    (hsum : ∑ u : Fin 8, segreGrad r (ins3to4 u 1 false) * a u = 0)
+    (i : Fin 5) (b : Bool) :
+    ∑ v : Fin 16, segreGrad r v * fiberSol 1 r a (insertBit v i b) = 0 := by
+  have hr0 := hr 0; have hr1 := hr 1; have hr2 := hr 2; have hr3 := hr 3
+  have hsum' :
+      segreGradExpr r (ins3to4 0 1 false) * a 0 + segreGradExpr r (ins3to4 1 1 false) * a 1 +
+      segreGradExpr r (ins3to4 2 1 false) * a 2 + segreGradExpr r (ins3to4 3 1 false) * a 3 +
+      segreGradExpr r (ins3to4 4 1 false) * a 4 + segreGradExpr r (ins3to4 5 1 false) * a 5 +
+      segreGradExpr r (ins3to4 6 1 false) * a 6 + segreGradExpr r (ins3to4 7 1 false) * a 7 = 0 := by
+    simpa [Fin.sum_univ_eight, add_assoc, segreGrad_eq_expr] using hsum
+  obtain ⟨hc0, hc1, hc2, hc4⟩ := fiberC_lin_eqs hr 1 a
+  obtain ⟨hz3, hz5, hz6, hz7⟩ := fiberC_other_zero 1 r a
+  dsimp only [segreGradExpr, ins3to4, wIdx5, _p_GlobalO1Branch1_PairJetBridge_unins5,
+    _p_GlobalO1Branch1_PairJetBridge_fiberOther, otherCoords, insertBitFast] at hsum' hc0 hc1 hc2 hc4
+  norm_num at hsum' hc0 hc1 hc2 hc4
+  have hgoal :
+      ∑ v : Fin 16, segreGradExpr r v * fiberSol 1 r a (insertBitFast v i b) = 0 := by
+    rw [sum_fin16]
+    fin_cases i <;> cases b <;>
+      (dsimp only [segreGradExpr, fiberSol, insertBitFast, proj3, otherCoords]; norm_num;
+       try simp only [
+         show ∀ h, (⟨0, h⟩ : Fin 8) = 0 from fun _ ↦ rfl,
+         show ∀ h, (⟨1, h⟩ : Fin 8) = 1 from fun _ ↦ rfl,
+         show ∀ h, (⟨2, h⟩ : Fin 8) = 2 from fun _ ↦ rfl,
+         show ∀ h, (⟨3, h⟩ : Fin 8) = 3 from fun _ ↦ rfl,
+         show ∀ h, (⟨4, h⟩ : Fin 8) = 4 from fun _ ↦ rfl,
+         show ∀ h, (⟨5, h⟩ : Fin 8) = 5 from fun _ ↦ rfl,
+         show ∀ h, (⟨6, h⟩ : Fin 8) = 6 from fun _ ↦ rfl,
+         show ∀ h, (⟨7, h⟩ : Fin 8) = 7 from fun _ ↦ rfl,
+         hz3, hz5, hz6, hz7, mul_zero, add_zero, zero_add])
+    · exact mul_left_cancel₀ hr0 (by linear_combination r 0 * hsum' + hc0 - hc1)
+    · linear_combination hc1
+    · linear_combination hsum'
+    · linear_combination hc0
+    · exact mul_left_cancel₀ hr1 (by linear_combination r 1 * hsum' + hc0)
+    · exact mul_left_cancel₀ (mul_ne_zero hr1 hr2)
+        (by linear_combination (r 1 * r 2) * hsum' + r 2 * hc0 - r 1 * hc2)
+    · linear_combination hc2
+    · exact mul_left_cancel₀ (mul_ne_zero (mul_ne_zero hr1 hr2) hr3)
+        (by linear_combination (r 1 * r 2 * r 3) * hsum' + (r 2 * r 3) * hc0 +
+          (r 1 * (r 2 - r 3)) * hc2 - (r 1 * r 2) * hc4)
+    · linear_combination hc4
+  simpa only [segreGrad_eq_expr, insertBitFast_eq] using hgoal
+
+private theorem fiberSol_face_k2 {K : Type*} [Field K] {r : Fin 4 → K} (hr : ∀ i : Fin 4, r i ≠ 0)
+    (a : Fin 8 → K)
+    (hsum : ∑ u : Fin 8, segreGrad r (ins3to4 u 2 false) * a u = 0)
+    (i : Fin 5) (b : Bool) :
+    ∑ v : Fin 16, segreGrad r v * fiberSol 2 r a (insertBit v i b) = 0 := by
+  have hr0 := hr 0; have hr1 := hr 1; have hr2 := hr 2; have hr3 := hr 3
+  have hsum' :
+      segreGradExpr r (ins3to4 0 2 false) * a 0 + segreGradExpr r (ins3to4 1 2 false) * a 1 +
+      segreGradExpr r (ins3to4 2 2 false) * a 2 + segreGradExpr r (ins3to4 3 2 false) * a 3 +
+      segreGradExpr r (ins3to4 4 2 false) * a 4 + segreGradExpr r (ins3to4 5 2 false) * a 5 +
+      segreGradExpr r (ins3to4 6 2 false) * a 6 + segreGradExpr r (ins3to4 7 2 false) * a 7 = 0 := by
+    simpa [Fin.sum_univ_eight, add_assoc, segreGrad_eq_expr] using hsum
+  obtain ⟨hc0, hc1, hc2, hc4⟩ := fiberC_lin_eqs hr 2 a
+  obtain ⟨hz3, hz5, hz6, hz7⟩ := fiberC_other_zero 2 r a
+  dsimp only [segreGradExpr, ins3to4, wIdx5, _p_GlobalO1Branch1_PairJetBridge_unins5,
+    _p_GlobalO1Branch1_PairJetBridge_fiberOther, otherCoords, insertBitFast] at hsum' hc0 hc1 hc2 hc4
+  norm_num at hsum' hc0 hc1 hc2 hc4
+  have hgoal :
+      ∑ v : Fin 16, segreGradExpr r v * fiberSol 2 r a (insertBitFast v i b) = 0 := by
+    rw [sum_fin16]
+    fin_cases i <;> cases b <;>
+      (dsimp only [segreGradExpr, fiberSol, insertBitFast, proj3, otherCoords]; norm_num;
+       try simp only [
+         show ∀ h, (⟨0, h⟩ : Fin 8) = 0 from fun _ ↦ rfl,
+         show ∀ h, (⟨1, h⟩ : Fin 8) = 1 from fun _ ↦ rfl,
+         show ∀ h, (⟨2, h⟩ : Fin 8) = 2 from fun _ ↦ rfl,
+         show ∀ h, (⟨3, h⟩ : Fin 8) = 3 from fun _ ↦ rfl,
+         show ∀ h, (⟨4, h⟩ : Fin 8) = 4 from fun _ ↦ rfl,
+         show ∀ h, (⟨5, h⟩ : Fin 8) = 5 from fun _ ↦ rfl,
+         show ∀ h, (⟨6, h⟩ : Fin 8) = 6 from fun _ ↦ rfl,
+         show ∀ h, (⟨7, h⟩ : Fin 8) = 7 from fun _ ↦ rfl,
+         hz3, hz5, hz6, hz7, mul_zero, add_zero, zero_add])
+    · exact mul_left_cancel₀ (mul_ne_zero hr0 hr1)
+        (by linear_combination (r 0 * r 1) * hsum' + r 0 * hc0 - r 1 * hc1 + (r 1 - r 0) * hc2)
+    · linear_combination hc1
+    · exact mul_left_cancel₀ hr1 (by linear_combination r 1 * hsum' + hc0 - hc2)
+    · linear_combination hc2
+    · linear_combination hsum'
+    · linear_combination hc0
+    · exact mul_left_cancel₀ hr2 (by linear_combination r 2 * hsum' + hc0)
+    · exact mul_left_cancel₀ (mul_ne_zero hr2 hr3)
+        (by linear_combination (r 2 * r 3) * hsum' + r 3 * hc0 - r 2 * hc4)
+    · linear_combination hc4
+  simpa only [segreGrad_eq_expr, insertBitFast_eq] using hgoal
+
+private theorem fiberSol_face_k3 {K : Type*} [Field K] {r : Fin 4 → K} (hr : ∀ i : Fin 4, r i ≠ 0)
+    (a : Fin 8 → K)
+    (hsum : ∑ u : Fin 8, segreGrad r (ins3to4 u 3 false) * a u = 0)
+    (i : Fin 5) (b : Bool) :
+    ∑ v : Fin 16, segreGrad r v * fiberSol 3 r a (insertBit v i b) = 0 := by
+  have hr0 := hr 0; have hr1 := hr 1; have hr2 := hr 2; have hr3 := hr 3
+  have hsum' :
+      segreGradExpr r (ins3to4 0 3 false) * a 0 + segreGradExpr r (ins3to4 1 3 false) * a 1 +
+      segreGradExpr r (ins3to4 2 3 false) * a 2 + segreGradExpr r (ins3to4 3 3 false) * a 3 +
+      segreGradExpr r (ins3to4 4 3 false) * a 4 + segreGradExpr r (ins3to4 5 3 false) * a 5 +
+      segreGradExpr r (ins3to4 6 3 false) * a 6 + segreGradExpr r (ins3to4 7 3 false) * a 7 = 0 := by
+    simpa [Fin.sum_univ_eight, add_assoc, segreGrad_eq_expr] using hsum
+  obtain ⟨hc0, hc1, hc2, hc4⟩ := fiberC_lin_eqs hr 3 a
+  obtain ⟨hz3, hz5, hz6, hz7⟩ := fiberC_other_zero 3 r a
+  dsimp only [segreGradExpr, ins3to4, wIdx5, _p_GlobalO1Branch1_PairJetBridge_unins5,
+    _p_GlobalO1Branch1_PairJetBridge_fiberOther, otherCoords, insertBitFast] at hsum' hc0 hc1 hc2 hc4
+  norm_num at hsum' hc0 hc1 hc2 hc4
+  have hgoal :
+      ∑ v : Fin 16, segreGradExpr r v * fiberSol 3 r a (insertBitFast v i b) = 0 := by
+    rw [sum_fin16]
+    fin_cases i <;> cases b <;>
+      (dsimp only [segreGradExpr, fiberSol, insertBitFast, proj3, otherCoords]; norm_num;
+       try simp only [
+         show ∀ h, (⟨0, h⟩ : Fin 8) = 0 from fun _ ↦ rfl,
+         show ∀ h, (⟨1, h⟩ : Fin 8) = 1 from fun _ ↦ rfl,
+         show ∀ h, (⟨2, h⟩ : Fin 8) = 2 from fun _ ↦ rfl,
+         show ∀ h, (⟨3, h⟩ : Fin 8) = 3 from fun _ ↦ rfl,
+         show ∀ h, (⟨4, h⟩ : Fin 8) = 4 from fun _ ↦ rfl,
+         show ∀ h, (⟨5, h⟩ : Fin 8) = 5 from fun _ ↦ rfl,
+         show ∀ h, (⟨6, h⟩ : Fin 8) = 6 from fun _ ↦ rfl,
+         show ∀ h, (⟨7, h⟩ : Fin 8) = 7 from fun _ ↦ rfl,
+         hz3, hz5, hz6, hz7, mul_zero, add_zero, zero_add])
+    · exact mul_left_cancel₀ (mul_ne_zero (mul_ne_zero hr0 hr1) hr2)
+        (by linear_combination (r 0 * r 1 * r 2) * hsum' + (r 0 * r 1) * hc0 - (r 1 * r 2) * hc1 +
+          (r 2 * (r 1 - r 0)) * hc2 + (r 0 * (r 2 - r 1)) * hc4)
+    · linear_combination hc1
+    · exact mul_left_cancel₀ (mul_ne_zero hr1 hr2)
+        (by linear_combination (r 1 * r 2) * hsum' + r 1 * hc0 - r 2 * hc2 + (r 2 - r 1) * hc4)
+    · linear_combination hc2
+    · exact mul_left_cancel₀ hr2 (by linear_combination r 2 * hsum' + hc0 - hc4)
+    · linear_combination hc4
+    · linear_combination hsum'
+    · linear_combination hc0
+    · exact mul_left_cancel₀ hr3 (by linear_combination r 3 * hsum' + hc0)
+  simpa only [segreGrad_eq_expr, insertBitFast_eq] using hgoal
+
 private theorem fiberSol_face_case {K : Type*} [Field K] {r : Fin 4 → K} (hr : ∀ i : Fin 4, r i ≠ 0)
     (k : Fin 4) (a : Fin 8 → K)
     (hsum : ∑ u : Fin 8, segreGrad r (ins3to4 u k false) * a u = 0)
     (i : Fin 5) (b : Bool) :
     ∑ v : Fin 16, segreGrad r v * fiberSol k r a (insertBit v i b) = 0 := by
-  have hr0 := hr 0; have hr1 := hr 1; have hr2 := hr 2; have hr3 := hr 3
-  have hg0 : segreGradExpr r (ins3to4 0 k false) ≠ 0 := by
-    rw [← segreGrad_eq_expr]; exact pSegreGrad_ne_zero hr _
-  have hsum' :
-      segreGradExpr r (ins3to4 0 k false) * a 0 + segreGradExpr r (ins3to4 1 k false) * a 1 +
-      segreGradExpr r (ins3to4 2 k false) * a 2 + segreGradExpr r (ins3to4 3 k false) * a 3 +
-      segreGradExpr r (ins3to4 4 k false) * a 4 + segreGradExpr r (ins3to4 5 k false) * a 5 +
-      segreGradExpr r (ins3to4 6 k false) * a 6 + segreGradExpr r (ins3to4 7 k false) * a 7 = 0 := by
-    simpa [Fin.sum_univ_eight, add_assoc, segreGrad_eq_expr] using hsum
-  have ha0 : a 0 = -(segreGradExpr r (ins3to4 0 k false))⁻¹ *
-      (segreGradExpr r (ins3to4 1 k false) * a 1 + segreGradExpr r (ins3to4 2 k false) * a 2 +
-       segreGradExpr r (ins3to4 3 k false) * a 3 + segreGradExpr r (ins3to4 4 k false) * a 4 +
-       segreGradExpr r (ins3to4 5 k false) * a 5 + segreGradExpr r (ins3to4 6 k false) * a 6 +
-       segreGradExpr r (ins3to4 7 k false) * a 7) := by
-    apply mul_left_cancel₀ hg0
-    field_simp [hg0]
-    linear_combination hsum'
-  have hgoal :
-      ∑ v : Fin 16, segreGradExpr r v * fiberSol k r a (insertBitFast v i b) = 0 := by
-    rw [sum_fin16]
-    fin_cases k <;> fin_cases i <;> cases b <;>
-      (dsimp only [fiberSol, fiberC];
-       simp only [segreGrad_eq_expr];
-       dsimp only [segreGradExpr, ins3to4, wIdx5, _p_GlobalO1Branch1_PairJetBridge_unins5, _p_GlobalO1Branch1_PairJetBridge_fiberOther, otherCoords, proj3,
-         insertBitFast];
-       norm_num;
-       first
-       | done
-       | (try (rw [ha0]; dsimp only [segreGradExpr, ins3to4]; norm_num);
-          field_simp [hr0, hr1, hr2, hr3]; ring))
-  simpa only [segreGrad_eq_expr, insertBitFast_eq] using hgoal
+  fin_cases k
+  · exact fiberSol_face_k0 hr a hsum i b
+  · exact fiberSol_face_k1 hr a hsum i b
+  · exact fiberSol_face_k2 hr a hsum i b
+  · exact fiberSol_face_k3 hr a hsum i b
 
 /-- Helper: for every `k : Fin 4` and every `a : Fin 8 → K` with `∑ u, segreGrad r (ins3to4 u k false) * a u = 0`,
 `fiberSol k r a` satisfies ALL 10 linear face equations of `ker(L_r)`! -/

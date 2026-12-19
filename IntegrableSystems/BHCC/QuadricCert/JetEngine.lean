@@ -511,10 +511,6 @@ end JetRecurrence
 
 /-! ## 3. Computable symbolic second-jet row generator (`secondJetRow`) + Soundness -/
 
-/-- Symbolic Segre gradient `g_v` as an `FPoly`, given symbolic parameters `rSym : Fin 4 → FPoly`. -/
-def segreGradSym (rSym : Fin 4 → FPoly) (v : Fin 16) : FPoly :=
-  (List.finRange 4).foldl (fun acc i ↦ if vtx v i then acc else pmul acc (rSym i)) [(1, [])]
-
 /-- Standard parameter `rSym` mapping `i : Fin 4` to `FPoly.var i.val`. -/
 def stdRSym : Fin 4 → FPoly := fun i ↦ FPoly.var i.val
 
@@ -538,6 +534,8 @@ theorem eval_segreGradSym {K : Type*} [CommRing K] (rSym : Fin 4 → FPoly) (c :
   have hfr : List.finRange 4 = [0, 1, 2, 3] := by decide
   rw [hfr]
   simp only [List.foldl_cons, List.foldl_nil]
+  have htb : ∀ i : Fin 4, v.val.testBit i.val = vtx v i := by revert v; decide
+  simp only [htb]
   cases vtx v 0 <;> cases vtx v 1 <;> cases vtx v 2 <;> cases vtx v 3 <;>
     simp only [Bool.false_eq_true, ite_true, ite_false, eval_pmul, FPoly.eval_cons,
       FPoly.eval_nil, FMono.eval_nil, Int.cast_one, mul_one, add_zero] <;> ring
@@ -589,9 +587,6 @@ def secondJetRowOfTangent (rSym : Fin 4 → FPoly) (face : Fin 5) (e : Fin 26 �
   ((List.finRange 120).filterMap fun k ↦
     let c := padd (q2CoeffSym rSym e face k) (pscale (-1, []) (q2CoeffSym rSym e 0 k))
     if fpolyEmpty c then none else some (k.val, c))
-
-/-- Basis integer tangent `δ_a` on `Fin 26`. -/
-def basisInt (a : Fin 26) : Fin 26 → ℤ := fun x ↦ if x = a then 1 else 0
 
 /-- Exact symbolic second-jet linear row for monomial `e_a * e_b` on upper face `face`. -/
 def secondJetRowSym (rSym : Fin 4 → FPoly) (face : Fin 5) (a b : Fin 26) : LinRow :=
