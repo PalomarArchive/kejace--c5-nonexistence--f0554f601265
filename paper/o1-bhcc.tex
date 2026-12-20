@@ -82,11 +82,12 @@ degree bound, or a regular constant background. The entire proof is formally
 verified in Lean~4 using only the standard foundational axioms.
 
 The proof combines automatic multiaffinity ($d\le 16$), Branch~I exclusion
-($\Delta\ne 0$, yielding all-degree exclusion of regular constant backgrounds
-as a corollary), Hamming-layer reduction to the split-layer
-regime, a corner-reversal duality folding the double-pole-vanishing stratum at
-infinity into the finite singular stratum, and an exhaustive elimination of all
-ten direction-reversal orbits of the singular weight-$3$ gradient support via
+($\Delta\ne 0$, which combines with the zero-gradient boundary theorem to
+exclude regular constant backgrounds), Hamming-layer reduction to the split-layer
+regime, a corner-reversal duality folding the entire double-pole-vanishing
+stratum at infinity into the finite singular stratum, and an exhaustive
+elimination of all ten direction-reversal orbits of the singular weight-$3$
+gradient support via
 four general algebraic methods: dead-slot propagation and cleared-pencil
 factorization, arbitrary-order regularity cascades with hyperplane rational
 rigidity, indeterminacy bootstraps with coordinate-field intersections, and
@@ -212,10 +213,11 @@ without assuming a regular constant solution. Two structural mechanisms
 collapse the all-degree classification over algebraically closed fields of
 characteristic zero into a single pipeline:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
-\item \textbf{Corner-reversal duality for double-pole-vanishing strata:}
+\item \textbf{Corner-reversal duality for the double-pole-vanishing stratum:}
   Corner reversal $Q\mapsto\REV(Q)$ (replacing each $u_v$ by $u_{\mathbf{1}-v}$)
-  maps every order-$r\ge 2$ double-pole-vanishing configuration at infinity
-  directly into the finite singular stratum (Theorem~\ref{thm:dpv-duality}).
+  transports the entire double-pole-vanishing stratum at infinity directly into
+  the finite singular stratum without any vanishing-order split
+  (Theorem~\ref{thm:dpv-duality}).
 \item \textbf{Four general algebraic methods:}
   Once non-singular branches are eliminated, the problem lies inside the ten
   direction-reversal orbits of the weight-$3$ gradient support
@@ -257,8 +259,9 @@ explicit boundary examples, and
 establish three general structural theorems on causal lattice extension,
 Jacobian rank, and formal defect relations.
 Section~\ref{sec:global-reduction} carries out the global all-degree reduction
-(ruling out $\Delta\ne 0$---from which regular constant-root exclusion follows
-as a corollary---together with $F\equiv 0$ and $W_0\ne 0$)
+(ruling out $\Delta\ne 0$---which combines with the zero-gradient boundary
+theorem to exclude regular constant roots, a result then invoked inside the
+Branch~II normalization---together with $F\equiv 0$ and $W_0\ne 0$)
 and proves corner-reversal duality (Theorem~\ref{thm:dpv-duality}), reducing
 the problem to the ten singular weight-$3$ support orbits depicted in
 Figure~\ref{fig:architecture}. Section~\ref{sec:methods} develops the four
@@ -608,14 +611,24 @@ No $\ECfive$ polynomial $P$ of any degree $d\le 16$ admits a regular constant
 root.
 \end{theorem}
 
-In the verified proof, Theorem~\ref{thm:constbg} is obtained as a direct
-corollary of the zero-gradient boundary exclusion (forcing $r\in(\K^\times)^4$)
-combined with Branch~I (Theorem~\ref{thm:branch1} below), and is not required
-as an input to the remaining Branch~II elimination. (The repository also
-retains an independent direct exhaustion of the $16$ \emph{sign corners}
-$r\in\{\pm 1\}^4$ and the \emph{open Segre $4$-torus}
-$(\K^\times)^4\setminus\{\pm 1\}^4$ as an alternative route outside the main
-proof's import closure.)
+In the verified proof, Theorem~\ref{thm:constbg} is derived directly from the
+zero-gradient boundary theorem and Branch~I (Theorem~\ref{thm:branch1} below):
+at any regular constant root $c\in\K$, the zero-gradient boundary exclusion
+forces every partial derivative $\partial_v P(c,\dots,c)$ to be nonzero (in
+particular $r\in(\K^\times)^4$ and $\partial_b P(c,\dots,c)\,\partial_t
+P(c,\dots,c)\ne 0$), while evaluating the layer
+discriminant~\eqref{eq:alldeg-layer} at $(c,c,c)$ yields
+$\Delta(c,c,c)=-\partial_b P(c,\dots,c)\,\partial_t P(c,\dots,c)\ne 0$, which
+Theorem~\ref{thm:branch1} excludes. Theorem~\ref{thm:constbg} is then invoked
+inside the Branch~II normalization in the split-regular World~II case where the
+upper weight-$3$ gradient support is empty: the layer solve $\varphi\equiv c_0$
+is constant, and translating by~$c_0$ produces a normalized $\ECfive$
+polynomial~$Q$ with $\beta=\delta=0$, vanishing upper non-top gradients, and
+$A_{\mathrm{lay}}(0,0,0,0)=0$ (forced by Theorem~\ref{thm:constbg} since
+$Q(0,\dots,0)=0$). (The repository also retains an independent direct
+exhaustion of the $16$ \emph{sign corners} $r\in\{\pm 1\}^4$ and the \emph{open
+Segre $4$-torus} $(\K^\times)^4\setminus\{\pm 1\}^4$ as an alternative route
+outside the main proof's import closure.)
 
 \subsection{Hamming-layer decomposition and Branch~I (\texorpdfstring{$\Delta\ne 0$}{Delta != 0})}
 
@@ -696,12 +709,14 @@ nonzero-layer Branch~II candidates into two $\REV$-self-dual regimes:
 \subsection{Degenerate split-layer regime (World~II) and corner-reversal duality}
 \label{sec:dpv-bridge}
 
-Within World~II, every non-singular configuration---regular or reversed poles,
-pole lines, and proportional-bottom strata---is eliminated directly or reduced
-to the finite singular stratum. Only the two degenerate strata introduced below
-remain.
+Within World~II, every non-singular configuration---split-regular facet
+configurations (where the case of empty upper weight-$3$ gradient support is
+normalized by constant translation via Theorem~\ref{thm:constbg} before
+eliminating all remaining layers), regular or reversed poles, pole lines, and
+proportional-bottom strata---is eliminated directly or reduced to the finite
+singular stratum. Only the two degenerate strata introduced below remain.
 
-\begin{definition}[Corner reversal, finite singular stratum, and double-pole-vanishing strata]
+\begin{definition}[Corner reversal, finite singular stratum, and double-pole-vanishing stratum]
 \label{def:sing-dpv}
 We introduce the following involution and degenerate World~II strata for the
 all-degree classification:
@@ -722,39 +737,44 @@ all-degree classification:
   gradients of $A$ and $B$ vanish at generic pole triples $(x_1,x_2,x_3)$
   (evaluated at the layered pole $x_0=-\gamma/\alpha$ where
   $A_{\mathrm{lay}}=B_{\mathrm{lay}}=0$).
-\item \emph{Double-pole-vanishing strata ($\mathrm{DPV}_r$, $r\ge 1$):} A
-  World~II polynomial $Q$ belongs to $\mathrm{DPV}_r$ if it exhibits a
-  double-pole indeterminacy configuration at infinity along the layered locus
-  (both $Q$ and $\REV Q$ have vanishing cleared upper leading coefficient)
-  whose corner reversal $\REV Q$ has minimal bottom-top vanishing order
-  $r\ge 1$ along generic layered pole triples.
+\item \emph{Double-pole-vanishing stratum ($\mathrm{DPV}$):} A World~II
+  polynomial $Q$ belongs to $\mathrm{DPV}$ if both $Q$ and $\REV Q$ lie in the
+  split-layer singular shifted-product locus (vanishing cleared upper
+  coefficients), both have nonzero $x_3$-layer Wronskian
+  $W_2:=\alpha\,\partial_{x_3}\beta-\beta\,\partial_{x_3}\alpha\ne 0$, and
+  both have identically vanishing top polynomials $A,B$ on generic layered pole
+  triples (with perturbed closure blocked on both sides).
 \end{enumerate}
 \end{definition}
 
-Within $\mathrm{DPV}_r$, the full-$W_3$ and order-$r=1$ sub-strata (as well as
-the supports $\{0,2,3\}$ and $\{0,3\}$) are already ruled out directly, leaving
-six strict partial-$W_3$ configurations with order $r\ge 2$. Corner-reversal
-duality folds this entire residual stratum into $\mathrm{Sing}$ in a single
-step.
+Corner-reversal duality transports the entire double-pole-vanishing stratum
+directly into $\mathrm{Sing}$ in a single step, without any vanishing-order
+split or separate double-pole case eliminations.
 
-\begin{theorem}[Corner-reversal duality: $\mathrm{DPV}_{r\ge 2}\subset\mathrm{Sing}$]
+\begin{theorem}[Corner-reversal duality: $\REV(\mathrm{DPV})\subset\mathrm{Sing}$]
 \label{thm:dpv-duality}
 If $Q\in\K[X_v:v\in V_4]$ belongs to the double-pole-vanishing stratum
-$\mathrm{DPV}_r$ with minimal bottom-top order $r\ge 2$, then its corner
-reversal $\REV Q$ belongs to the finite singular stratum $\mathrm{Sing}$.
+$\mathrm{DPV}$, then its corner reversal $\REV Q$ belongs to the finite
+singular stratum $\mathrm{Sing}$. Consequently, the exclusion of
+$\mathrm{Sing}$ in Section~\ref{sec:sing} directly excludes the entire
+double-pole-vanishing branch without an order hypothesis.
 \end{theorem}
 
 \begin{proof}
-Every defining condition of $\mathrm{Sing}$ except the vanishing of the
-$2\times 2$ bottom/weight-$2$ layered gradient minors on generic pole triples
-is transported directly from $\mathrm{DPV}_r$ on $Q$ to $\REV Q$ by
-corner-reversal equivariance and the involution $\REV(\REV Q)=Q$. The remaining
-minor condition follows from the order-$r\ge 2$ vanishing bound, which forces
-all weight-$2$ layered gradient minors against the bottom vertex to vanish on
-generic pole triples. Consequently, every residual order-$r\ge 2$
-double-pole-vanishing support ($\{1,2,3\}$, $\{0,2\}$, $\{1,2\}$, $\{0,1\}$,
-$\{0\}$, $\{1\}$) follows immediately from the corresponding finite singular
-exclusion in Section~\ref{sec:sing}.
+By corner-reversal equivariance and the involution $\REV(\REV Q)=Q$, the
+polynomial $\REV Q$ itself belongs to $\mathrm{DPV}$ and hence satisfies every
+defining condition of $\mathrm{Sing}$ except the vanishing of the $2\times 2$
+bottom/weight-$2$ layered gradient minors of $(A,B)$ on generic pole triples.
+Because $W_2(\REV Q)\ne 0$, the exact layer-sum Wronskian identity forces the
+sum of the four weight-$3$ lower gradients of $\REV Q$ to be nonzero, so
+$\REV Q$ has nonempty weight-$3$ lower gradient support. Across all fifteen
+nonempty weight-$3$ supports (reduced by direction reversal to a nonzero
+gradient in slot~$l_0$ or~$l_1$), the double-pole-vanishing hypotheses force
+all six $2\times 2$ bottom/weight-$2$ layered gradient minors of $\REV Q$ to
+vanish identically on generic layered pole triples, with no bottom-top
+vanishing-order hypothesis. Thus $\REV Q\in\mathrm{Sing}$, and applying the
+finite singular exclusion of Section~\ref{sec:sing} to $\REV Q$ closes the
+entire $\mathrm{DPV}$ branch directly.
 \end{proof}
 
 Figure~\ref{fig:architecture} depicts the resulting unified reduction from
@@ -763,47 +783,48 @@ $\ECfive$ to the ten singular weight-$3$ support orbits.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[every node/.style={font=\scriptsize},
-  nd/.style={box,text width=3.15cm,minimum height=1.65cm},
-  nd3/.style={box,text width=3.15cm,minimum height=1.35cm},
-  wide/.style={box,text width=4.65cm,minimum height=1.18cm},
-  wide5/.style={box,text width=4.65cm,minimum height=1.32cm},
+  nd/.style={box,text width=3.65cm,minimum height=1.50cm},
+  nd3/.style={box,text width=3.65cm,minimum height=1.55cm},
+  wide/.style={box,text width=5.05cm,minimum height=1.20cm},
+  wide5/.style={box,text width=5.05cm,minimum height=1.32cm},
   arr/.style={-{Stealth[length=4.5pt]},line width=.75pt}]
-\node[box,accentbox,text width=7.6cm,minimum height=.90cm] (root) at (0,0)
+\node[box,accentbox,text width=7.8cm,minimum height=.88cm] (root) at (0,0)
   {$\ECfive(P)$ over an algebraically closed char-$0$ field $\K$\\
    $\implies$ multiaffine, full support ($d\le 16$)};
 
-\node[nd,openbox] (cb)  at (-5.4,-2.10) {Regular constant root\\ corollary of zero-grad\\ \& Branch~I\\ \emph{Eliminated} (Thm.~\ref{thm:constbg})};
-\node[nd,nodebox] (b1)  at (-1.8,-2.10) {Branch~I ($\Delta\ne 0$)\\ $3$-torus, mixed\\ \& diagonal\\ \emph{Eliminated} (Thm.~\ref{thm:branch1})};
-\node[nd,nodebox] (lvl) at ( 1.8,-2.10) {Branch~II ($F\equiv 0$)\\ order strata\\ \& dead slots\\ \emph{Eliminated}};
-\node[nd,nodebox] (b2)  at ( 5.4,-2.10) {Branch~II\\ ($\Delta=0$, $F\not\equiv 0$)\\ split layer $\alpha\ne 0$};
+\node[nd,nodebox] (b1)  at (-4.95,-2.00) {Branch~I ($\Delta\ne 0$)\\ $3$-torus, mixed\\ \& diagonal\\ \emph{Eliminated} (Thm.~\ref{thm:branch1})};
+\node[nd,nodebox] (b2)  at ( 0.00,-2.00) {Branch~II\\ ($\Delta=0$, $F\not\equiv 0$)\\ split layer $\alpha\ne 0$};
+\node[nd,nodebox] (lvl) at ( 4.95,-2.00) {Branch~II ($F\equiv 0$)\\ order strata\\ \& dead slots\\ \emph{Eliminated}};
 
-\coordinate (rdrop) at ($(root.south)!0.5!(root.south |- b1.north)$);
-\foreach \x in {b1,lvl,b2}
+\coordinate (rdrop) at ($(root.south)!0.5!(root.south |- b2.north)$);
+\foreach \x in {b1,b2,lvl}
   \draw[arr] (root.south) -- (rdrop) -| (\x.north);
-\draw[arr,densely dashed] (b1.west) -- node[above=1pt,font=\scriptsize] {cor.} (cb.east);
 
-\node[nd3,nodebox] (w1) at ( 1.8,-4.35) {World~I ($W_0\ne 0$)\\ one-step jet rank cascade\\ \emph{Eliminated}};
-\node[nd3,nodebox] (w2) at ( 5.4,-4.35) {World~II ($W_0=0$)\\ non-singular\\ strata excluded};
+\node[nd3,nodebox] (cb) at (-4.95,-4.25) {Regular constant root\\ from zero-grad \& Branch~I\\ \emph{Eliminated} (Thm.~\ref{thm:constbg})};
+\node[nd3,nodebox] (w2) at ( 0.00,-4.25) {World~II ($W_0=0$)\\ non-singular excluded\\ (empty-$W_3$ norm.\\ via Thm.~\ref{thm:constbg})};
+\node[nd3,nodebox] (w1) at ( 4.95,-4.25) {World~I ($W_0\ne 0$)\\ one-step jet rank cascade\\ \emph{Eliminated}};
 
+\draw[arr] (b1.south) -- node[right=2pt,font=\scriptsize] {zero-grad} (cb.north);
+\draw[arr,densely dashed] (cb.east) -- node[above=2pt,font=\scriptsize] {norm.} (w2.west);
 \coordinate (b2drop) at ($(b2.south)!0.5!(b2.south |- w2.north)$);
-\draw[arr] (b2.south) -- (b2drop) -| (w1.north);
 \draw[arr] (b2.south) -- (w2.north);
+\draw[arr] (b2.south) -- (b2drop) -| (w1.north);
 
-\node[wide,nodebox] (dpv)  at (-1.75,-6.40) {$\mathrm{DPV}_{r\ge 2}$: all $6$ residual\\
-  double-pole-vanishing cases};
-\node[wide,nodebox] (sing) at ( 5.40,-6.40) {Finite singular stratum ($\mathrm{Sing}$):\\
+\node[wide,nodebox] (dpv)  at (-3.65,-6.45) {Double-pole-vanishing ($\mathrm{DPV}$):\\
+  entire branch transported directly\\ (no order hypothesis)};
+\node[wide,nodebox] (sing) at ( 3.65,-6.45) {Finite singular stratum ($\mathrm{Sing}$):\\
   $10$ $W_3$-support orbits\\ (plus $G\equiv 0$)};
 
 \coordinate (w2drop) at ($(w2.south)!0.5!(w2.south |- sing.north)$);
 \draw[arr] (w2.south) -- (w2drop) -| (dpv.north);
-\draw[arr] (w2.south) -- (sing.north);
+\draw[arr] (w2.south) -- (w2drop) -| (sing.north);
 \draw[arr,line width=.9pt] (dpv.east) -- node[above=2pt,align=center,font=\scriptsize]
   {$\REV$\\[-1pt](Thm.~\ref{thm:dpv-duality})} (sing.west);
 
-\node[wide5,nodebox] (sK) at (-1.75,-8.55) {Six orbits ($|T|\ge 3$, $\{0,3\}$, $\{0,2\}$, $\{0,1\}$),\\
+\node[wide5,nodebox] (sK) at (-3.65,-8.55) {Six direct orbits ($|T|\ge 3$, $\{0,3\}$, $\{0,2\}$, $\{0,1\}$),\\
   $G\equiv 0$, $W_3=W_2=0$\\
   \textbf{Eliminated} (Prop.~\ref{prop:four-cell-reduction})};
-\node[wide5,accentbox] (sP) at ( 5.40,-8.55) {Final $4$ orbits: $\{1,2\}$, $\{0\}$, $\{1\}$,\\
+\node[wide5,accentbox] (sP) at ( 3.65,-8.55) {Final $4$ orbits: $\{1,2\}$, $\{0\}$, $\{1\}$,\\
   and $W_3=0$ (nonzero $W_2$)\\
   \textbf{Eliminated} (Thm.~\ref{thm:main-o1})};
 
@@ -1614,9 +1635,9 @@ Support $T$ (mod rev.) & Primary Methods & Mathematical Elimination Mechanism \\
 \midrule
 $\{0,1,2,3\}$, $G\equiv 0$ & Jacobian-rank bounds, sparse lifts & Full weight-$3$ support exceeds first-order rank bounds; $G\equiv 0$ collapses differentials against full support \\
 $\{0,2,3\}$, $\{1,2,3\}$ & $14$D rank bound, invariant covector & Upper image rank exceeds $\dim I\le 13$, or an invariant covector drives an excess-order induction \\
-$\{0,3\}$ & Rank cover, Method~R & Onto faces $\{0,4\}$ close generic and residual loci; resonance $g_0=\pm g_3$ closed by higher-order cascade \\
-$\{0,2\}$ & Rank cover, Methods~E2, R & Anchor at face~$0$ and four transfer links give $\dim W=1$ uniformly on the sole residual stratum \\
-$\{0,1\}$ & Two-anchor Method~E2, Method~R & Anchors at faces $\{0,1\}$ and helper transfer links resolve every exceptional locus of the rank cover \\
+$\{0,3\}$ & Direct two-lag, Method~E2, Thm.~\ref{thm:n01} & Face-$0$ anchor, $(1,2)$--$(3,4)$ symmetry links, and Thm.~\ref{thm:n01} transfer the centered pencil via shared cleared factors; nonconsecutive two-lag projection collapses it to one line \\
+$\{0,2\}$ & Direct two-lag, Method~E2, Thm.~\ref{thm:n01} & Same face-$0$ anchor, symmetry links, and Thm.~\ref{thm:n01} make all five cleared factors nonzero; nonconsecutive two-lag projection forces proportional linear lowest forms \\
+$\{0,1\}$ & Direct two-lag, Method~E2 & Onto anchors at faces $\{0,1\}$ and face-$0$ symmetry links transfer the centered pencil across all five faces; three-coordinate restriction forces a common linear form \\
 \midrule
 $\{1,2\}$ & Methods~E2, R, L & Double swap collapse on the core forces $L_1L_3\mid P_F$, $\ord\ge 4$, and layer-degree exhaustion (Thm.~\ref{thm:sing12-core}) \\
 $\{0\}$ & Methods~B (Thm.~\ref{thm:n01}), E2, R & Swap collapse $\Delta_{01}\subset Z$ excluded via coordinate-field intersections; all five faces usable with $\dim W\le 1$ \\
@@ -1634,8 +1655,8 @@ direction reversal.}
 \label{sec:sing-direct}
 
 Six of the ten singular support orbits---together with the vanishing-gradient
-boundary $G\equiv 0$---close by first-order rank and transfer-link arguments
-without nonlinear bootstraps or multiaffine degree exhaustion. At the two
+boundary $G\equiv 0$---close uniformly without case-splitting the lower
+weight-$1$ and weight-$2$ gradients. At the two
 extremes, $G\equiv 0$ collapses the cleared upper differentials against full
 support, while $T=\{0,1,2,3\}$ generates too many linearly independent
 first-order pullbacks across every gradient sign and vanishing pattern. For
@@ -1645,22 +1666,49 @@ $\dim I\le 13$ or admits an invariant covector driving an excess-order
 induction; direction reversal immediately eliminates the conjugate supports
 $\{0,1,3\}$ and $\{0,1,2\}$.
 
-Each of the three direct two-element orbits enjoys at least one generically onto
-upper face---both extreme faces $\{0,4\}$ on $\{0,3\}$, face~$0$ on $\{0,2\}$,
-and both faces $\{0,1\}$ on $\{0,1\}$. A pointwise rank-certificate cover
-isolates the finite exceptional gradient loci where the generic Jacobian
-obstruction drops rank; most close directly by polynomial cofactor identities.
-On the residual onto-face strata, Method~E2 (Theorem~\ref{thm:method-e2})
-supplies anchor units and transfer links via criteria~(L1)--(L3), feeding
-directly into Method~R (Theorem~\ref{thm:method-r}): on $\{0,3\}$, onto faces
-$\{0,4\}$ close the off-core loci and a higher-order cascade eliminates the
-resonance $g_0=\pm g_3$; on $\{0,2\}$, the sole residual stratum
-($\mathbf{c}=0$, $\mathbf{a}=a_{13}e_{w_{13}}$, $g_0g_2\ne 0$) receives an
-anchor at face~$0$ and all four transfer links ($\dim W=1$ uniformly); and on
-$\{0,1\}$, anchor charts on faces $\{0,1\}$ plus helper transfer links from
-face~$0$ resolve every exceptional leaf of the rank cover. Deferring the finite
-leaf enumerations and cofactor certificates to Lean~4, combining
-Section~\ref{sec:global-reduction} with this subsection proves
+All three direct two-element orbits---$\{0,3\}$, $\{0,2\}$, and $\{0,1\}$ (and
+their direction-reversals $\{1,3\}$ and $\{2,3\}$)---close uniformly through
+the \emph{direct two-lag argument}, transferring the two-dimensional centered
+pencil $\{sA+tB\}$ at $Y_0$ across all five upper faces via the shared factors
+$G_0,\dots,G_4$ of the cleared face equations~\eqref{eq:ufd-factor}. At any
+nondegenerate layered profile realizing $T\in\{\{0,3\},\{0,2\},\{0,1\}\}$, one
+has $g_0\ne 0$, so face~$0$ admits an explicit private-pivot inverse on
+$\K^{15}$; hence face~$0$ is onto and $\gamma_0:=G_0(y_0)\ne 0$ by Theorem~U
+(Theorem~\ref{thm:method-e2}(a)). Because this face-$0$ lift preserves each
+adjacent-swap symmetry $\Delta_{12},\Delta_{23},\Delta_{34}$, face~$0$ maps all
+three swap loci dominantly onto the corresponding $11$-dimensional symmetry
+subspaces $\Sigma_{jk}$, yielding the three transfer links
+$\gamma_1=\gamma_2=\gamma_3=\gamma_4$ (where $\gamma_i:=G_i(y_0)$). The
+remaining nonvanishing $\gamma_1\ne 0$ splits only on whether $g_1$ vanishes:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Nonconsecutive supports $\{0,3\}$ and $\{0,2\}$:} Here $g_1=0$,
+  so $g_0+g_1=g_0\ne 0$. The swap-collapse exclusion $\Delta_{01}\not\subset Z$
+  (Theorem~\ref{thm:n01}, proved independently in
+  Subsection~\ref{sec:sing01-boot}) links faces~$0$ and~$1$, forcing
+  $\gamma_1=\gamma_0\ne 0$. With all five multipliers
+  $e_i=\gamma_i/\gamma_0\ne 0$, every nonzero member $F=sA+tB$ of the centered
+  pencil transfers its lowest homogeneous form $P_F$ by
+  $P_F\circ J_i = e_i(P_F\circ J_0)$, so its covector span~$W$ has the same
+  pullback image $J_i^*(W)$ across all five faces. Projecting~$W$ onto the ten
+  high output coordinates (the six weight-$2$ slots and four lag slots) loses
+  no dimensions and restricts the dual pullbacks to the missing-pair columns
+  supported on~$T$. For both $\{0,3\}$ and $\{0,2\}$, this projected
+  common-image subspace has dimension at most~$1$, forcing every nonzero pencil
+  member to have lowest degree~$1$ and proportional linear parts.
+\item \textbf{Consecutive support $\{0,1\}$:} Here $g_0\ne 0$ and $g_1\ne 0$,
+  so face~$1$ is itself an onto private-pivot anchor, and unit transfer from
+  face~$0$ directly gives $\gamma_1\ne 0$ without invoking
+  Theorem~\ref{thm:n01}. Again all five cleared multipliers are nonzero and the
+  centered pencil transfers uniformly across all five faces. Restricting~$W$ to
+  the three consecutive output coordinates $(w_{23},l_0,l_1)$ is injective and
+  pulls back along faces~$0,1,2$ to a three-variable identity that forces every
+  nonzero pencil member to have lowest degree~$1$ and lie along one common
+  line.
+\end{itemize}
+In all three supports $\{0,3\}$, $\{0,2\}$, and $\{0,1\}$, subtracting a scalar
+multiple cancels the common linear part of $A$ and $B$ to produce a nonzero
+centered-pencil member of vanishing order at least~$2$, a contradiction.
+Combining Section~\ref{sec:global-reduction} with this subsection proves
 Proposition~\ref{prop:four-cell-reduction}: Problem~\ref{prob:o1} reduces to
 the four genuine obstructions $\{1,2\}$, $\{0\}$, $\{1\}$, and $W_3=0$
 ($\mathbf{a}\not\equiv 0$).
@@ -1669,8 +1717,12 @@ the four genuine obstructions $\{1,2\}$, $\{0\}$, $\{1\}$, and $W_3=0$
 \subsection{Support \texorpdfstring{$\{1,2\}$}{\{1,2\}}: squarefree multiaffine rigidity}
 \label{sec:sing12}
 
-On $T=\{1,2\}$ ($g_1g_2\ne 0$, $g_0=g_3=0$), a rank-certificate cover closes
-every off-core leaf via Methods~E2 and~R, leaving the \emph{$\{1,2\}$ core}
+On $T=\{1,2\}$ ($g_1g_2\ne 0$, $g_0=g_3=0$), the same direct two-lag pencil
+argument closes every point where both cleared factors $\gamma_1,\gamma_3$ are
+nonzero (since face~$2$ is onto and $(0,1),(3,4)$ link), while global vanishing
+of $\gamma_3$ (or $\gamma_1$, by direction reversal) isolates a single residual
+stratum whose off-core loci close via Methods~E2 and~R, leaving the
+\emph{$\{1,2\}$ core}
 ($\mathbf{c}=0$, $\mathbf{a}=0$, $\mathbf{g}=(0,g_1,g_2,0)$,
 $\rho:=g_2/g_1\in\K^\times$) under \emph{double swap collapse}
 $\Delta_{12},\Delta_{23}\subset Z$, where neither $(1,2)$ nor $(2,3)$ can
